@@ -11,7 +11,7 @@ export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
       title: (
-        <>
+        <div className='text-foreground flex items-center gap-2 '>
           <svg
             width="24"
             height="24"
@@ -20,8 +20,10 @@ export function baseOptions(): BaseLayoutProps {
           >
             <circle cx={12} cy={12} r={12} fill="currentColor" />
           </svg>
-          My App
-        </>
+        <h1 className='text-lg  font-semibold'>
+           My App
+          </h1> 
+        </div>
       ),
     },
     // see https://fumadocs.dev/docs/ui/navigation/links
