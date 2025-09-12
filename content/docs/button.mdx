@@ -1,0 +1,49 @@
+---
+title: Button
+description: A simple form with a button
+category: Components
+version: 1.0.0
+status: Stable
+---
+
+import { Button } from "@/components/ui/button";
+import { Callout } from "fumadocs-ui/components/callout";
+
+<Callout type="info">
+  **Note:** This example shows a minimal form with a single submit button.
+</Callout>
+
+## Live Preview
+
+{" "}
+
+<div className="flex flex wrap items-center gap-3">
+  <Button type="submit" variant="glass">
+    Submit
+  </Button>
+  <Button type="submit" variant="link">
+    Submit
+  </Button>
+  <Button type="submit">Submit</Button>
+  <Button type="submit" variant="secondary">
+    Submit
+  </Button>
+  <Button type="submit" variant="normal">
+    Submit
+  </Button>
+
+</div>
+
+## Code
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export default function FormExample() {
+  return (
+    <Button type="submit" variant="glass">
+      Submit
+    </Button>
+  );
+}
+```

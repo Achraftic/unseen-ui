@@ -4,30 +4,33 @@ import { Search } from 'lucide-react';
 import { useSearchContext } from 'fumadocs-ui/contexts/search';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { cn } from '../lib/cn';
-import { type ButtonProps, buttonVariants } from './ui/button';
+import {  buttonVariants,Button } from './ui/button';
 
-interface SearchToggleProps
-  extends Omit<ComponentProps<'button'>, 'color'>,
-    ButtonProps {
-  hideIfDisabled?: boolean;
-}
+type SearchToggleProps={
+  hideIfDisabled?:boolean
+}&
+ComponentProps<'button'>
+
+
+
+
+
 
 export function SearchToggle({
   hideIfDisabled,
-  size = 'icon-sm',
-  color = 'ghost',
+  
   ...props
 }: SearchToggleProps) {
   const { setOpenSearch, enabled } = useSearchContext();
   if (hideIfDisabled && !enabled) return null;
 
   return (
-    <button
+    <Button
       type="button"
       className={cn(
         buttonVariants({
-          size,
-          color,
+        variant: 'ghost',
+        size:"sm"
         }),
         props.className,
       )}
@@ -38,7 +41,7 @@ export function SearchToggle({
       }}
     >
       <Search />
-    </button>
+    </Button>
   );
 }
 

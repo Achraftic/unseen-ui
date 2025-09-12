@@ -8,9 +8,10 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
     <DocsLayout 
     nav={{
       component: <CustomNavbar />,
+      
     }}
       tree={source.pageTree} {...baseOptions()}>
-        djij
+      
       {children}
     </DocsLayout>
   );

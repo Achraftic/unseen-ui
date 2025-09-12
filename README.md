@@ -43,3 +43,21 @@ resources:
   features and API.
 - [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 - [Fumadocs](https://fumadocs.vercel.app) - learn about Fumadocs
+
+# ShadowUI
+
+**ShadowUI** is a React UI component library built on top of [shadcn/ui](https://github.com/shadcn/ui), providing extended, customizable, and production-ready components for modern web applications. Designed with Tailwind CSS and TypeScript, ShadowUI aims to speed up development with a beautiful, accessible, and flexible design system.
+
+---
+
+## Features
+
+- Built on top of shadcn/ui for consistency and quality  
+- Extended and enhanced core components (Buttons, Forms, Modals, Data Tables, Notifications, etc.)  
+- Tailwind CSS utility-first styling with full customization support  
+- TypeScript-ready for type safety and better DX (Developer Experience)  
+- Accessible by default, following WAI-ARIA standards  
+- Theming support for light/dark mode and custom themes  
+- Comprehensive documentation with live examples
+
+
