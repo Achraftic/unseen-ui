@@ -20,13 +20,17 @@ export function baseOptions(): BaseLayoutProps {
           >
             <circle cx={12} cy={12} r={12} fill="currentColor" />
           </svg>
-        <h1 className='text-lg  font-semibold'>
-           My App
-          </h1> 
+          <h1 className='text-lg  font-semibold'>
+            My App
+          </h1>
         </div>
       ),
     },
     // see https://fumadocs.dev/docs/ui/navigation/links
-    links: [],
+    links: [
+
+    ],
+
+
   };
 }

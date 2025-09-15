@@ -10,13 +10,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground   shadow-primary/20 shadow-xl hover:shadow-primary/40 dark:bg-primary/60 dark:shadow-primary/40 dark:hover:bg-primary/80 dark:hover:shadow-primary/40",
+          "bg-primary text-primary-foreground   shadow-primary/20 shadow inset-shadow-sm inset-shadow-neutral-100/20   hover:shadow-primary/40 dark:bg-primary/60 dark:shadow-primary/40 dark:hover:bg-primary/80 dark:hover:shadow-primary/40",
         destructive:
           "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
           "border shadow-xs  text-foreground border-input/60  hover:border-input  dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
         secondary:
-          "bg-secondary/50 text-secondary-foreground shadow-xs hover:bg-secondary/70 hover:text-secondary-foreground",
+          "bg-secondary/50 text-secondary-foreground shadow hover:bg-secondary/70 hover:text-secondary-foreground",
         ghost:
           "hover:bg-secondary/50 dark:hover:bg-accent/50 ",
         link: "  bg-gradient-to-b from-foreground/65  to-foreground scale-100 active:scale-95 active:shadow-inner focus:scale-100 inset-shadow-sm inset-shadow-background  font-light   rounded-full   text-background shadow-xl shadow-muted-foreground/60 ",

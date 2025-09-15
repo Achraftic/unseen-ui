@@ -5,13 +5,10 @@ import CustomNavbar from '@/components/CustomNavbar';
 
 export default function Layout({ children }: LayoutProps<'/docs'>) {
   return (
-    <DocsLayout 
-    nav={{
-      component: <CustomNavbar />,
-      
-    }}
+    <DocsLayout
+
       tree={source.pageTree} {...baseOptions()}>
-      
+
       {children}
     </DocsLayout>
   );
