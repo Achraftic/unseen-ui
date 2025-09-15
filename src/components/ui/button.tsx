@@ -19,7 +19,7 @@ const buttonVariants = cva(
           "bg-secondary/50 text-secondary-foreground shadow hover:bg-secondary/70 hover:text-secondary-foreground",
         ghost:
           "hover:bg-secondary/50 dark:hover:bg-accent/50 ",
-        link: "  bg-gradient-to-b from-foreground/65  to-foreground scale-100 active:scale-95 active:shadow-inner focus:scale-100 inset-shadow-sm inset-shadow-background  font-light   rounded-full   text-background shadow-xl shadow-muted-foreground/60 ",
+        link: "  bg-gradient-to-b from-foreground/65  to-foreground scale-100 active:scale-95 active:shadow-inner focus:scale-100 inset-shadow-sm inset-shadow-background  font-light   rounded-full   text-background shadow-md shadow-muted-foreground/60 ",
 
 
         card: "border-white/30 bg-primary/90 shadow rounded-full text-primary-foreground  hover:bg-primary",

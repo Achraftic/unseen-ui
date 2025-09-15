@@ -1,17 +1,23 @@
 {
-  "$schema": "https://ui.shadcn.com/schema.json",
-  "name": "button",
-  "type": "registry:component",
-  "title": "Button",
-  "description": "A simple button component with variants.",
-  "dependencies": [
-    "clsx",
-    "tailwind-variants"
-  ],
-  "files": [
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "shadow-ui",
+  "homepage": "https://shadow-ui.com",
+  "items": [
     {
-      "path": "components/ui/button.tsx",
-      "type": "registry:component"
+      "name": "button",
+      "type": "registry:block",
+      "title": "Button",
+      "description": "A simple button component with variants.",
+      "dependencies": [
+        "clsx",
+        "tailwind-variants"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

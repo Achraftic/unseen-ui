@@ -12,10 +12,10 @@ const HeroSection = () => {
                     <Star className="w-4 h-4 mr-2 text-primary/80" />
                     Now with 50+ premium components
                 </div>
-                <h2 className="mb-6 md:text-6xl lg:text-7xl text-5xl    font-semibold text-foreground ">
+                <h2 className="mb-6 md:text-6xl lg:text-7xl text-4xl    font-semibold text-foreground ">
                     Build Beautiful UI <span className='text-primary  bg-gradient-to-l bg-clip-text from-primary to-pink-500'> Components</span>
                 </h2>
-                <p className="mb-8 text-lg  text-muted-foreground max-w-2xl  mx-auto leading-relaxed">
+                <p className="mb-8 md:text-lg sm:text-base text-sm  text-muted-foreground md:max-w-2xl max-w-md  mx-auto leading-relaxed">
                     ShadowUI extends shadcn/ui with advanced components, beautiful animations, and production-ready blocks.
                     Ship faster with our comprehensive design system.
                 </p>
