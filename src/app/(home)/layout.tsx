@@ -3,7 +3,7 @@ import { baseOptions } from '@/lib/layout.shared';
 import Footer from '@/components/layout/footer';
 
 export default function Layout({ children }: LayoutProps<'/'>) {
-  return <HomeLayout {...baseOptions()}>
+  return <HomeLayout {...baseOptions()} >
     {children}
     <Footer />
   </HomeLayout>;

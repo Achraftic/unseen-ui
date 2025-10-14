@@ -3,11 +3,11 @@ import { Shield, Users } from 'lucide-react'
 
 export default function FeaturesSection() {
     return (
-        <section className=" py-16 md:py-32 dark:bg-transparent">
-            <div className="mx-auto max-w-5xl px-6">
+        <section className=" py-16 md:py-32 ">
+            <div className="mx-auto  px-6">
                 <div className="relative">
                     <div className="relative z-10 grid grid-cols-6 gap-6">
-                        <Card className="relative col-span-full flex overflow-hidden lg:col-span-2">
+                        <Card className="relative col-span-full flex overflow-hidden lg:col-span-2 bg-card/90">
                             <CardContent className="relative m-auto size-fit pt-6">
                                 <div className="relative flex h-24 w-56 items-center">
                                     <svg
