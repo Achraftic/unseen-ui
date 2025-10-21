@@ -13,22 +13,23 @@ const HeroSection = () => {
                     <Star className="w-4 h-4 mr-2 text-primary/80" />
                     Now with 50+ premium components
                 </div>
-                <h2 className="lg:text-7xl md:text-6xl text-5xl     text-foreground ">
+                <h2 className="lg:text-7xl md:text-6xl text-5xl font-medium     text-foreground ">
                     Build Beautiful UI <span className='text-primary  bg-gradient-to-l bg-clip-text from-primary to-pink-500'> Components</span>
                 </h2>
                 <p className="max-w-xl sm:text-lg text-foreground/90">
                     ShadowUI extends shadcn/ui with advanced components, beautiful animations, and production-ready blocks.
                     Ship faster with our comprehensive design system.
                 </p>
-                <div className="flex flex-row flex-wrap items-center  gap-4">
-                    <Button asChild size="lg">
-                        <Link href="/docs">
-                            Get Started
-                        </Link>
-                    </Button>
-                    <Button variant="secondary" size="lg">
-                        View Components
-                    </Button>
+                <div className="flex flex-row flex-nowrap items-center  gap-4">
+                    <Link href="/docs" >
+                        <Button size="xl" className='rounded-4xl ring-2 ring-primary inset-shadow-sm inset-shadow-zinc-200/80 shadow-2xl  shadow-primary/70 relative overflow-hidden'>
+
+                            <span className=' absolute bottom-0 w-full h-2  blur rotate-8 bg-zinc-50'></span>
+                            Get Started </Button>
+                    </Link>
+                    <Button variant="ghost" size="xl" className='rounded-4xl ring-2 ring-foreground/40 bg-secondary/10  backdrop-blur-2xl inset-shadow-sm inset-shadow-zinc-200/80 shadow-2xl  shadow-foreground/40 relative overflow-hidden'>
+                        <span className=' absolute bottom-0 w-full h-2  blur rotate-8 bg-zinc-50/80'></span>
+                        View Components</Button>
                 </div>
             </div>
             <Showcase />

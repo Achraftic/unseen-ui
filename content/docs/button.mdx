@@ -9,26 +9,22 @@ status: Stable
 import { Button } from "@/components/ui/button";
 import { Callout } from "fumadocs-ui/components/callout";
 
-<Callout type="info">
-  **Note:** This example shows a minimal form with a single submit button.
-</Callout>
-
 ## Live Preview
 
 {" "}
 
 <div className="flex flex wrap items-center gap-3">
-  <Button type="submit" variant="glass">
+  <Button variant="glass">
     Submit
   </Button>
-  <Button type="submit" variant="link">
+  <Button variant="link">
     Submit
   </Button>
-  <Button type="submit">Submit</Button>
-  <Button type="submit" variant="secondary">
+  <Button>Submit</Button>
+  <Button variant="secondary">
     Submit
   </Button>
-  <Button type="submit" variant="normal">
+  <Button variant="normal">
     Submit
   </Button>
 
@@ -41,9 +37,13 @@ import { Button } from "@/components/ui/button";
 
 export default function FormExample() {
   return (
-    <Button type="submit" variant="glass">
-      Submit
-    </Button>
+    <div className="flex flex-wrap items-center gap-3">
+      <Button variant="glass">Submit</Button>
+      <Button variant="link">Submit</Button>
+      <Button>Submit</Button>
+      <Button variant="secondary">Submit</Button>
+      <Button variant="normal">Submit</Button>
+    </div>
   );
 }
 ```
