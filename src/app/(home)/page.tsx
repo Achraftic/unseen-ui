@@ -5,7 +5,7 @@ import BackgroundGlow from '@/components/ui/background-glow';
 
 export default function ShadowUIHomepage() {
   return (
-    <div className="min-h-screen  max-w-7xl  mx-auto  lg:px-10 xl:px-8 md:px-5  overflow-hidden   ">
+    <div className="min-h-screen  max-w-7xl  mx-auto  lg:px-10 xl:px-8 md:px-5     ">
       <BackgroundGlow />
       <HeroSection />
       <FeaturesSection />

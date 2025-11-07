@@ -27,8 +27,8 @@ const HeroSection = () => {
                             <span className=' absolute bottom-0 w-full h-2  blur rotate-8 bg-zinc-50'></span>
                             Get Started </Button>
                     </Link>
-                    <Button variant="ghost" size="xl" className='rounded-4xl ring-2 ring-foreground/40 bg-secondary/10  backdrop-blur-2xl inset-shadow-sm inset-shadow-zinc-200/80 shadow-2xl  shadow-foreground/40 relative overflow-hidden'>
-                        <span className=' absolute bottom-0 w-full h-2  blur rotate-8 bg-zinc-50/80'></span>
+                    <Button variant="ghost" size="xl" className='rounded-4xl ring-2 ring-zinc-50/80 dark:ring-zinc-500 bg-secondary  backdrop-blur-2xl inset-shadow-sm inset-shadow-zinc-200/80 shadow-2xl  shadow-foreground/40 relative overflow-hidden'>
+                        <span className=' absolute bottom-0 w-full h-2  blur rotate-8 dark:bg-zinc-50/80 bg-zinc-500'></span>
                         View Components</Button>
                 </div>
             </div>

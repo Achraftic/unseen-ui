@@ -4,7 +4,7 @@ import { Shield, Users } from 'lucide-react'
 export default function FeaturesSection() {
     return (
         <section className=" py-16 md:py-32 ">
-            <div className="mx-auto  px-6">
+            <div className="mx-auto  ">
                 <div className="relative">
                     <div className="relative z-10 grid grid-cols-6 gap-6">
                         <Card className="relative col-span-full flex overflow-hidden lg:col-span-2 bg-card/90">
