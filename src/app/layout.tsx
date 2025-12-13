@@ -1,6 +1,6 @@
 import '@/app/global.css';
 import { RootProvider } from 'fumadocs-ui/provider';
-import { Inter, Nunito, Urbanist } from 'next/font/google';
+import { Inter, Nunito, IBM_Plex_Sans } from 'next/font/google';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -11,15 +11,15 @@ const nunito = Nunito({
   variable: '--font-nunito',
   display: 'swap',
 })
-const urbanist = Urbanist({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  variable: '--font-urbanist',
+  variable: '--font-ibm-plex-sans',
   display: 'swap',
 })
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={` ${nunito.className} ${urbanist.className}`} suppressHydrationWarning>
-      <body className="flex flex-col min-h-screen  max-md:p-4 overflow-x-hidden ">
+    <html lang="en" className={` ${nunito.className} ${ibmPlexSans.className}`} suppressHydrationWarning>
+      <body className="flex flex-col min-h-screen px-4 overflow-x-hidden ">
         <RootProvider>{children}</RootProvider>
       </body>
     </html>

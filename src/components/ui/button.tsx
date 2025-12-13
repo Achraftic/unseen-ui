@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground   shadow-primary/20 shadow inset-shadow-sm inset-shadow-neutral-100/20   hover:shadow-primary/40 dark:bg-primary/60 dark:shadow-primary/40 dark:hover:bg-primary/80 dark:hover:shadow-primary/40",
+          "bg-primary text-primary-foreground   shadow-primary/20 shadow inset-shadow-sm inset-shadow-neutral-100/20   hover:shadow-primary/40 dark:bg-primary dark:shadow-primary/40 dark:hover:bg-primary/80 dark:hover:shadow-primary/40",
         destructive:
           "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
@@ -21,7 +21,7 @@ const buttonVariants = cva(
           "hover:bg-secondary/50 dark:hover:bg-accent/50 ",
         link: "  bg-gradient-to-b from-foreground/65  to-foreground scale-100 active:scale-95 active:shadow-inner focus:scale-100 inset-shadow-sm inset-shadow-background  font-light   rounded-full   text-background shadow-md shadow-muted-foreground/60 ",
 
-
+        fancy: "  bg-gradient-to-b from-foreground  to-foreground/90  inset-shadow-sm inset-shadow-background/90   dark:inset-shadow-background/40 text-background shadow-md shadow-muted-foreground/60 ",
         card: "border-white/30 bg-primary/90 shadow rounded-full text-primary-foreground  hover:bg-primary",
         normal: "bg-foreground ring ring-background/20   text-background",
         glass: " tech-item bg-gradient-to-l from-muted/50 inset-shadow-sm inset-shadow-muted-foreground/35  to-background inline-flex gap-2 rounded-3xl px-5 py-2.5 items-center font-medium text-foregroundshadow-sm hover:shadow-md transition backdrop-blur"

@@ -6,8 +6,8 @@ export default function FeaturesSection() {
         <section className=" py-16 md:py-32 ">
             <div className="mx-auto  ">
                 <div className="relative">
-                    <div className="relative z-10 grid grid-cols-6 gap-6">
-                        <Card className="relative col-span-full flex overflow-hidden lg:col-span-2 bg-card/90">
+                    <div className="relative z-10 grid grid-cols-6 ">
+                        <Card className="relative col-span-full flex overflow-hidden lg:col-span-2">
                             <CardContent className="relative m-auto size-fit pt-6">
                                 <div className="relative flex h-24 w-56 items-center">
                                     <svg
@@ -20,9 +20,9 @@ export default function FeaturesSection() {
                                             fill="currentColor"
                                         />
                                     </svg>
-                                    <span className="mx-auto block w-fit text-5xl font-bold">100%</span>
+                                    <span className="mx-auto block w-fit text-5xl font-medium">100%</span>
                                 </div>
-                                <h2 className="mt-6 text-center text-3xl font-bold">Customizable</h2>
+                                <h2 className="mt-6 text-center text-3xl font-medium">Customizable</h2>
                             </CardContent>
                         </Card>
                         <Card className="relative col-span-full overflow-hidden sm:col-span-3 lg:col-span-2">
@@ -80,9 +80,9 @@ export default function FeaturesSection() {
                                         </defs>
                                     </svg>
                                 </div>
-                                <div className="relative z-10 mt-6 space-y-2 text-center">
-                                    <h2 className="group-hover:text-secondary-950 md:text-2xl text-xl font-bold transition text-foreground ">Secure by default</h2>
-                                    <p className="text-foreground">Provident fugit and vero voluptate. magnam magni doloribus dolores voluptates a sapiente nisi.</p>
+                                <div className="relative z-10 mt-6 space-y-2 ">
+                                    <h2 className="group-hover:text-secondary-950 md:text-2xl text-xl font-medium transition text-foreground ">Secure by default</h2>
+                                    <p className="text-muted-foreground">Provident fugit and vero voluptate. magnam magni doloribus dolores voluptates a sapiente nisi.</p>
                                 </div>
                             </CardContent>
                         </Card>
@@ -172,9 +172,9 @@ export default function FeaturesSection() {
                                         </defs>
                                     </svg>
                                 </div>
-                                <div className="relative z-10 mt-14 space-y-2 text-center">
-                                    <h2 className="md:text-2xl font-bold transition">Faster than light</h2>
-                                    <p className="text-foreground">Provident fugit vero voluptate. magnam magni doloribus dolores voluptates inventore nisi.</p>
+                                <div className="relative z-10 mt-14 space-y-2 ">
+                                    <h2 className="md:text-2xl font-medium text-foreground transition">Faster than light</h2>
+                                    <p className="text-muted-foreground">Provident fugit vero voluptate. magnam magni doloribus dolores voluptates inventore nisi.</p>
                                 </div>
                             </CardContent>
                         </Card>
@@ -188,8 +188,8 @@ export default function FeaturesSection() {
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <h2 className="group-hover:text-secondary-950 md:text-2xl font-bold  transition text-foreground">Faster than light</h2>
-                                        <p className="text-foreground">Provident fugit vero voluptate. Voluptates a sapiente inventore nisi.</p>
+                                        <h2 className="group-hover:text-secondary-950 md:text-2xl font-medium  transition text-foreground">Faster than light</h2>
+                                        <p className="text-muted-foreground">Provident fugit vero voluptate. Voluptates a sapiente inventore nisi.</p>
                                     </div>
                                 </div>
                                 <div className="rounded-tl-(--radius) relative -mb-6 -mr-6 mt-6 h-fit border-l border-t p-6 py-6 sm:ml-6">
@@ -249,8 +249,8 @@ export default function FeaturesSection() {
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <h2 className="md:text-2xl font-bold transition">Keep your loved ones safe</h2>
-                                        <p className="text-foreground">Voluptate. magnam magni doloribus dolores voluptates a sapiente inventore nisi.</p>
+                                        <h2 className="md:text-2xl font-medium transition">Keep your loved ones safe</h2>
+                                        <p className="text-muted-foreground">Voluptate. magnam magni doloribus dolores voluptates a sapiente inventore nisi.</p>
                                     </div>
                                 </div>
                                 <div className="before:bg-(--color-border) relative mt-6 before:absolute before:inset-0 before:mx-auto before:w-px sm:-my-6 sm:-mr-6">

@@ -1,3 +1,4 @@
+import Logo from '@/components/logo';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 
 /**
@@ -12,14 +13,7 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: (
         <div className='text-foreground flex items-center gap-2  '>
-          <svg
-            width="24"
-            height="24"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-label="Logo"
-          >
-            <circle cx={12} cy={12} r={12} fill="var(--primary)" />
-          </svg>
+          <Logo className="size-6" />
           <h1 className='text-lg  font-medium'>
             ShadowUi
           </h1>

@@ -3,36 +3,71 @@ import { Button } from '../ui/button';
 import Link from 'next/link';
 import { Star } from 'lucide-react';
 import Showcase from './showcase';
+import { FlickeringGrid } from '../ui/lickering-grid';
+import { Icons } from '../icons';
+import Logo from '../logo';
 
 const HeroSection = () => {
     return (
-        <section className="  flex  md:min-h-[80vh] min-h-screen max-md:py-10 flex-col md:flex-row   items-center gap-6 ">
+        <section className=" my-10  relative z-10 flex  items-center min-h-[50vh]  gap-8 py-16 overflow-hidden rounded-2xl px-8    flex-col md:flex-row  ">
 
-            <div className=" flex-1  flex gap-5 flex-col w-full">
-                <div className="inline-flex w-max items-center  px-4 py-1.5  text-xs dark:bg-primary/10 bg-primary/4  backdrop-blur-sm border border-primary/30 rounded-full ">
-                    <Star className="w-4 h-4 mr-2 text-primary/80" />
-                    Now with 50+ premium components
-                </div>
-                <h2 className="lg:text-7xl md:text-6xl text-5xl font-medium     text-foreground ">
-                    Build Beautiful UI <span className='text-primary  bg-gradient-to-l bg-clip-text from-primary to-pink-500'> Components</span>
-                </h2>
-                <p className="max-w-xl sm:text-lg text-foreground/90">
-                    ShadowUI extends shadcn/ui with advanced components, beautiful animations, and production-ready blocks.
-                    Ship faster with our comprehensive design system.
-                </p>
-                <div className="flex flex-row flex-nowrap items-center  gap-4">
-                    <Link href="/docs" >
-                        <Button size="xl" className='rounded-4xl ring-2 ring-primary inset-shadow-sm inset-shadow-zinc-200/80 shadow-2xl  shadow-primary/70 relative overflow-hidden'>
+            <FlickeringGrid
+                className="absolute inset-0 -z-1 mask-[radial-gradient(900px_circle_at_right,white,transparent)]"
+                squareSize={4}
+                gridGap={6}
+                color="#9fd300"
+                maxOpacity={0.5}
+                flickerChance={0.1}
+                height={800}
+                width={1300}
+            />
+            <div className="relative w-full   z-0   ">
+                <div className="z-10">
 
-                            <span className=' absolute bottom-0 w-full h-2  blur rotate-8 bg-zinc-50'></span>
-                            Get Started </Button>
-                    </Link>
-                    <Button variant="ghost" size="xl" className='rounded-4xl ring-2 ring-zinc-50/80 dark:ring-zinc-500 bg-secondary  backdrop-blur-2xl inset-shadow-sm inset-shadow-zinc-200/80 shadow-2xl  shadow-foreground/40 relative overflow-hidden'>
-                        <span className=' absolute bottom-0 w-full h-2  blur rotate-8 dark:bg-zinc-50/80 bg-zinc-500'></span>
-                        View Components</Button>
+
+                    <div className="mb-5">
+                        <div className="flex *:size-4.5 text-muted-foreground gap-1 mb-1.5 ">
+
+                            <Icons.shadcn />
+                            <Icons.nextjs />
+                            <Icons.react />
+                        </div>
+
+                        <h1 className="text-5xl  font-medium leading-tight tracking-tighter md:text-7xl max-w-xl lg:leading-[1.1]">
+                            Build your component library
+                        </h1>
+                        <p className=" mt-4 max-w-[750px] text-lg text-muted-foreground/80 sm:text-xl">
+                            Beautifully designed components that you can copy and paste into your
+                            apps. Accessible. Customizable. Open Source.
+                        </p>
+                    </div>
+
+                    <div>
+                        <Button
+                            asChild
+                            size="lg"
+                        >
+
+                            <Link href="/docs">
+
+
+                                Browses Components
+                            </Link>
+
+                        </Button>
+                        <Button
+                            variant="fancy"
+                            size="lg"
+                            className="ml-4">
+                            Ai  Components
+                        </Button>
+                    </div>
                 </div>
             </div>
-            <Showcase />
+            <div className=" max-md:self-start outline-3 p-4 lg:mx-10 rounded-4xl outline-foreground">
+
+                <Logo className=" md:size-38 size-20       " />
+            </div>
         </section>
     );
 }

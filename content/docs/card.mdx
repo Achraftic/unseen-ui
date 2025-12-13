@@ -1,0 +1,74 @@
+---
+title: "Card"
+description: "Your first document"
+---
+
+import { Button } from "@/components/ui/button";
+import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+import WithHoverCard from "@/components/ui/card/with-hover-card";
+
+## Card Info
+
+<Tabs defaultValue="preview" items={["preview", "code"]}>
+  <Tab label="preview" value="preview">
+    <WithHoverCard />
+  </Tab>
+  <Tab label="code" value="code">
+    ```tsx
+    import { Button } from "@/components/ui/button";
+import Image from "next/image";
+
+     <div className="not-prose relative w-80 mx-auto  h-max  bg-neutral-900  text-neutral-100 z-0 rounded overflow-hidden shadow-2xl  shadow-neutral-900  ">
+            <Image src={cardOne.image as string} alt="Picture of the author" width={250} height={250}
+                className=" absolute -z-1 size-full   object-cover mask-b-from-neutral-600  mask-b-from-40% brightness-95" />
+            <span className=" absolute">
+                {cardOne.price && (
+                    <span className="absolute top-4 text-xs left-4 bg-neutral-900/40 backdrop-blur-2xl px-2 py-1 rounded">
+                        {cardOne.price / 100}
+                    </span>
+                )
+                }
+            </span>
+            <div className="p-4 h-96 w-full flex items-end outline-amber-200 outline-4">
+                <div className="w-full outline-amber-200 border  flex flex-col">
+
+                    <h1 className="text-lg font-medium outline-amber-100 outline-4">
+                        {cardOne.title}
+                    </h1>
+                    <h2 className="text-xs outline-4 text-neutral-300">
+                        {cardOne.subtitle}
+                    </h2>
+                    <div className="flex gap-1 ">
+
+                        {cardOne.tags?.map((tag, i) => (
+                            <span className="text-xs border px-1 opacity-65 " key={i}>{tag}</span>
+                        ))}
+                    </div>
+                    <div className="flex gap-1.5  w-full">
+                        <Button className="bg-transparent backdrop-blur-2xl hover:bg-neutral-700 shrink-0" size="sm">Buy</Button>
+                        <Button variant="secondary" className="flex-1   " size="sm">Add to Cart</Button>
+                    </div>
+                    <div className=" flex gap-6  border-t border-neutral-700 text-[11px] text-neutral-400 space-y-1">
+                        {"weightKg" in (cardOne.metadata || {}) && (
+                            <p>Weight:  <span className="text-neutral-200">
+                                {cardOne.metadata?.weightKg as number}kg
+                            </span> </p>
+                        )}
+
+                        {"warrantyYears" in (cardOne.metadata || {}) && (
+                            <p>Warranty: <span className="text-neutral-200">
+                                {cardOne?.metadata?.warrantyYears as number} years
+                            </span></p>
+                        )}
+
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    ```
+
+  </Tab>
+</Tabs>
