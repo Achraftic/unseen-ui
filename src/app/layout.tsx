@@ -1,25 +1,29 @@
-import '@/app/global.css';
-import { RootProvider } from 'fumadocs-ui/provider';
-import { Inter, Nunito, IBM_Plex_Sans } from 'next/font/google';
+import "@/app/global.css";
+import { RootProvider } from "fumadocs-ui/provider";
+import { Inter, Nunito, IBM_Plex_Sans } from "next/font/google";
 
 const inter = Inter({
-  subsets: ['latin'],
+  subsets: ["latin"],
 });
 
 const nunito = Nunito({
-  subsets: ['latin'],
-  variable: '--font-nunito',
-  display: 'swap',
-})
+  subsets: ["latin"],
+  variable: "--font-nunito",
+  display: "swap",
+});
 const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  variable: '--font-ibm-plex-sans',
-  display: 'swap',
-})
-export default function Layout({ children }: LayoutProps<'/'>) {
+  subsets: ["latin"],
+  variable: "--font-ibm-plex-sans",
+  display: "swap",
+});
+export default function Layout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={` ${nunito.className} ${ibmPlexSans.className}`} suppressHydrationWarning>
-      <body className="flex flex-col min-h-screen px-4 overflow-x-hidden ">
+    <html
+      lang="en"
+      className={` ${nunito.className} ${ibmPlexSans.className}`}
+      suppressHydrationWarning
+    >
+      <body className="flex min-h-screen flex-col overflow-x-hidden px-4">
         <RootProvider>{children}</RootProvider>
       </body>
     </html>

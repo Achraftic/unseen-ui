@@ -6,12 +6,15 @@ description: "Your first document"
 import { Button } from "@/components/ui/button";
 import { Tabs, Tab } from "fumadocs-ui/components/tabs";
 import WithHoverCard from "@/components/ui/card/with-hover-card";
+import MasterCard from "@/components/ui/card/master-card";
 
 ## Card Info
 
 <Tabs defaultValue="preview" items={["preview", "code"]}>
   <Tab label="preview" value="preview">
-    <WithHoverCard />
+   <Preview>
+      <WithHoverCard />
+    </Preview>
   </Tab>
   <Tab label="code" value="code">
     ```tsx
@@ -68,6 +71,74 @@ import Image from "next/image";
 
             </div>
         </div>
+    ```
+
+  </Tab>
+</Tabs>
+
+## Master Card
+
+<Tabs defaultValue="preview" items={["preview", "code"]}>
+  <Tab label="preview" value="preview">
+   <Preview>
+      <MasterCard />
+    </Preview>
+  </Tab>
+  <Tab label="code" value="code">
+    ```tsx
+  import { EyeClosed } from 'lucide-react';
+
+const MasterCard = () => {
+return (
+
+    <div className='bg-neutral-100  h-dvh w-full'>
+    <div className='h-full w-full p-2 grid place-items-center'>
+    <div className=' relative shadow-2xl  overflow-hidden portfolio py-7 px-5 bg-neutral-800/90 max-w-110 w-full sm:h-74 h-70 rounded-4xl inset-shadow-sm inset-shadow-neutral-400 '>
+    <div className='card hover:rotate-2 hover:-translate-y-1 duration-300 transition-transform ease-in-out inset-shadow-sm inset-shadow-neutral-300 shadow-2xl shadow-neutral-300 h-full w-full bg-linear-to-tr from-neutral-300 via-neutral-400  to-neutral-300  rounded-2xl '>
+    <div className='text-neutral-100 py-6 px-4 flex items-center  justify-between '>
+    <div className='flex items-center gap-2'>
+    <div className='flex'>
+    <div className='bg-red-600/80 translate-x-1 rounded-full size-3.5'></div>
+    <div className='bg-orange-400/70   rounded-full size-3.5 z-40'></div>
+    </div>
+    <h2 className='text-lg font-medium text-shadow-sm '>
+    Master Card
+    </h2>
+    </div>
+
+                            <p className='font-medium text-sm'>
+                                8213742-2847-03
+                            </p>
+                        </div>
+                    </div>
+                    <div className='inner-curve w-full h-2/3 absolute bottom-0 left-0 z-50 bg-neutral-700 rounded-4xl py-3.5 px-2 inset-shadow-sm inset-shadow-neutral-600 '>
+                        <div className='inner-curve size-full bg-neutral-600 border-dashed border-2 rounded-4xl border-neutral-500/50 pt-6 pb-10 px-5 inset-shadow-xs inset-shadow-neutral-700 '>
+                            <div className='flex items-center justify-between'>
+                                <div className='size-4 inset-shadow-xs inset-shadow-neutral-800 bg-neutral-700 rounded-full'>
+                                </div>
+                                <div className='size-4 inset-shadow-xs inset-shadow-neutral-800 bg-neutral-700 rounded-full'>
+                                </div>
+                            </div>
+                            <div className=' h-full relative flex flex-col justify-end'>
+                                <h3 className='text-lg text-neutral-400 font-semibold my-2'>Limit Card</h3>
+                                <span className='text-neutral-300 absolute -left-2 bottom-5 font-light'>$</span>
+                                <div className='flex  gap-4'>
+
+                                    <h1 className='text-3xl text-neutral-200 font-bold'> 43,093.00</h1>
+                                    <EyeClosed className='text-neutral-400 cursor-pointer ' size={20} />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+
+}
+
+export default MasterCard;
+
     ```
 
   </Tab>
