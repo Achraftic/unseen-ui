@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 
 const LoginGradient = () => {
   return (
-    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded bg-neutral-200 px-6 py-14 pt-14 dark:bg-neutral-950">
+    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded bg-stone-50 px-6 py-14 pt-14 dark:bg-stone-950">
       <Logo className="mx-auto size-12" />
       <div className="mt-10 mb-8 space-y-2 text-center">
         <h1 className="text-foreground text-3xl font-medium">Welcome back!</h1>

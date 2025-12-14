@@ -1,0 +1,63 @@
+---
+title: Button
+description: A simple button component with variants.
+---
+
+import { Button } from "@/components/ui/button";
+import { Callout } from "fumadocs-ui/components/callout";
+import { CopyButton } from "@/components/copy-button";
+
+## Variants
+
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  {/* Default Button */}
+  <div className="flex flex-col items-center p-4 border rounded-md">
+    <Button className="mb-2">Default</Button>
+    <CopyButton value="<Button>Default</Button>" />
+  </div>
+
+  {/* Secondary Button */}
+  <div className="flex flex-col items-center p-4 border rounded-md">
+    <Button variant="secondary" className="mb-2">Secondary</Button>
+    <CopyButton value='<Button variant="secondary">Secondary</Button>' />
+  </div>
+
+  {/* Destructive Button */}
+  <div className="flex flex-col items-center p-4 border rounded-md">
+    <Button variant="destructive" className="mb-2">Destructive</Button>
+    <CopyButton value='<Button variant="destructive">Destructive</Button>' />
+  </div>
+
+  {/* Outline Button */}
+  <div className="flex flex-col items-center p-4 border rounded-md">
+    <Button variant="outline" className="mb-2">Outline</Button>
+    <CopyButton value='<Button variant="outline">Outline</Button>' />
+  </div>
+
+  {/* Ghost Button */}
+  <div className="flex flex-col items-center p-4 border rounded-md">
+    <Button variant="ghost" className="mb-2">Ghost</Button>
+    <CopyButton value='<Button variant="ghost">Ghost</Button>' />
+  </div>
+
+  {/* Link Button */}
+  <div className="flex flex-col items-center p-4 border rounded-md">
+    <Button variant="link" className="mb-2">Link</Button>
+    <CopyButton value='<Button variant="link">Link</Button>' />
+  </div>
+  
+  {/* Glass Button */}
+  <div className="flex flex-col items-center p-4 border rounded-md">
+    <Button variant="glass" className="mb-2">Glass</Button>
+    <CopyButton value='<Button variant="glass">Glass</Button>' />
+  </div>
+    {/* Normal Button */}
+  <div className="flex flex-col items-center p-4 border rounded-md">
+    <Button variant="normal" className="mb-2">Normal</Button>
+    <CopyButton value='<Button variant="normal">Normal</Button>' />
+  </div>
+</div>
+
+<Callout className="mt-6">
+  **Note:** The `Button` component accepts all standard HTML button attributes.
+</Callout>

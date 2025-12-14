@@ -16,7 +16,6 @@ const MasterCard = () => {
                   Master Card
                 </h2>
               </div>
-
               <p className="text-sm font-medium">8213742-2847-03</p>
             </div>
           </div>
@@ -33,7 +32,6 @@ const MasterCard = () => {
                 <span className="absolute bottom-5 -left-2 font-light text-neutral-300">
                   $
                 </span>
-
                 <div className="flex gap-4">
                   <h1 className="text-3xl font-bold text-neutral-200">
                     {" "}
