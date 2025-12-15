@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 
 interface CopyButtonProps extends React.HTMLAttributes<HTMLButtonElement> {
   value: string;
+  className?: string;
 }
 
 export function CopyButton({ value, className, ...props }: CopyButtonProps) {
@@ -22,7 +23,7 @@ export function CopyButton({ value, className, ...props }: CopyButtonProps) {
     <Button
       size="icon"
       variant="ghost"
-      className="h-7 w-7"
+      className={`h-7 w-7 ${className}`}
       onClick={() => {
         navigator.clipboard.writeText(value);
         setHasCopied(true);
@@ -30,11 +31,7 @@ export function CopyButton({ value, className, ...props }: CopyButtonProps) {
       {...props}
     >
       <span className="sr-only">Copy</span>
-      {hasCopied ? (
-        <Check className="h-4 w-4" />
-      ) : (
-        <Copy className="h-4 w-4" />
-      )}
+      {hasCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
     </Button>
   );
 }

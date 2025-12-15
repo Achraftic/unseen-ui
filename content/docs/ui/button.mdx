@@ -9,52 +9,77 @@ import { CopyButton } from "@/components/copy-button";
 
 ## Variants
 
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<div className="grid grid-cols-2 lg:grid-cols-3 ">
   {/* Default Button */}
-  <div className="flex flex-col items-center p-4 border rounded-md">
+  <div className="flex flex-col relative rounded-lg items-center p-8  hover:bg-secondary/80 transition-colors ease-in-out duration-300 group">
     <Button className="mb-2">Default</Button>
-    <CopyButton value="<Button>Default</Button>" />
+    <CopyButton className="absolute right-2 top-2 group-hover:opacity-50 opacity-0 transition-opacity"  value="<Button>Default</Button>" />
   </div>
 
-  {/* Secondary Button */}
-  <div className="flex flex-col items-center p-4 border rounded-md">
-    <Button variant="secondary" className="mb-2">Secondary</Button>
-    <CopyButton value='<Button variant="secondary">Secondary</Button>' />
-  </div>
+{/* Secondary Button */}
 
-  {/* Destructive Button */}
-  <div className="flex flex-col items-center p-4 border rounded-md">
-    <Button variant="destructive" className="mb-2">Destructive</Button>
-    <CopyButton value='<Button variant="destructive">Destructive</Button>' />
-  </div>
+<div className="flex flex-col relative rounded-lg items-center hover:bg-secondary/80 transition-colors ease-in-out duration-300 group p-8">
+  <Button variant="secondary" className="mb-2">
+    Secondary
+  </Button>
+  <CopyButton
+    className="absolute right-2 top-2 group-hover:opacity-50 opacity-0 transition-opacity"
+    value='<Button variant="secondary">Secondary</Button>'
+  />
+</div>
 
-  {/* Outline Button */}
-  <div className="flex flex-col items-center p-4 border rounded-md">
-    <Button variant="outline" className="mb-2">Outline</Button>
-    <CopyButton value='<Button variant="outline">Outline</Button>' />
-  </div>
+{/* Destructive Button */}
 
-  {/* Ghost Button */}
-  <div className="flex flex-col items-center p-4 border rounded-md">
-    <Button variant="ghost" className="mb-2">Ghost</Button>
-    <CopyButton value='<Button variant="ghost">Ghost</Button>' />
-  </div>
+<div className="flex flex-col relative rounded-lg items-center hover:bg-secondary/80 transition-colors ease-in-out duration-300 group p-8">
+  <Button variant="destructive" className="mb-2">
+    Destructive
+  </Button>
+  <CopyButton
+    className="absolute right-2 top-2 group-hover:opacity-50 opacity-0 transition-opacity"
+    value='<Button variant="destructive">Destructive</Button>'
+  />
+</div>
 
-  {/* Link Button */}
-  <div className="flex flex-col items-center p-4 border rounded-md">
+{/* Outline Button */}
+
+<div className="flex flex-col relative rounded-lg items-center hover:bg-secondary/80 transition-colors ease-in-out duration-300 group p-8">
+  <Button variant="outline" className="mb-2">
+    Outline
+  </Button>
+  <CopyButton
+    className="absolute right-2 top-2 group-hover:opacity-50 opacity-0 transition-opacity"
+    value='<Button variant="outline">Outline</Button>'
+  />
+</div>
+
+{/* Ghost Button */}
+
+<div className="flex flex-col relative rounded-lg items-center hover:bg-secondary/80 transition-colors ease-in-out duration-300 group p-8">
+  <Button variant="ghost" className="mb-2">
+    Ghost
+  </Button>
+  <CopyButton
+    className="absolute right-2 top-2 group-hover:opacity-50 opacity-0 transition-opacity"
+    value='<Button variant="ghost">Ghost</Button>'
+  />
+</div>
+
+{/* Link Button */}
+
+  <div className="flex flex-col relative rounded-lg items-center p-8  hover:bg-secondary/80 transition-colors ease-in-out duration-300 group">
     <Button variant="link" className="mb-2">Link</Button>
-    <CopyButton value='<Button variant="link">Link</Button>' />
+    <CopyButton className="absolute right-2 top-2 group-hover:opacity-50 opacity-0 transition-opacity" value='<Button variant="link">Link</Button>' />
   </div>
   
   {/* Glass Button */}
-  <div className="flex flex-col items-center p-4 border rounded-md">
+  <div className="flex flex-col relative rounded-lg items-center p-8  hover:bg-secondary/80 transition-colors ease-in-out duration-300 group">
     <Button variant="glass" className="mb-2">Glass</Button>
-    <CopyButton value='<Button variant="glass">Glass</Button>' />
+    <CopyButton className="absolute right-2 top-2 group-hover:opacity-50 opacity-0 transition-opacity" value='<Button variant="glass">Glass</Button>' />
   </div>
     {/* Normal Button */}
-  <div className="flex flex-col items-center p-4 border rounded-md">
+  <div className="flex flex-col relative rounded-lg items-center p-8  hover:bg-secondary/80 transition-colors ease-in-out duration-300 group">
     <Button variant="normal" className="mb-2">Normal</Button>
-    <CopyButton value='<Button variant="normal">Normal</Button>' />
+    <CopyButton className="absolute right-2 top-2 group-hover:opacity-50 opacity-0 transition-opacity" value='<Button variant="normal">Normal</Button>' />
   </div>
 </div>
 

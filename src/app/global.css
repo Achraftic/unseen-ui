@@ -52,11 +52,11 @@
   --popover-foreground: oklch(0.2 0 0);
   --primary: oklch(0.98 0.18 124.46);
   --primary-foreground: oklch(0.145 0 0);
-  --secondary: oklch(0.95 0 0);
+  --secondary: oklch(0.96 0 0);
   --secondary-foreground: oklch(0.2 0 0);
-  --muted: oklch(0.94 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.92 0.09 124.46);
+  --muted: oklch(0.955 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.94 0.04 124.46);
   --accent-foreground: oklch(0.2 0 0);
   --destructive: oklch(0.5523 0.1927 32.7272);
   --destructive-foreground: oklch(0.9934 0.0032 17.2118);
@@ -76,7 +76,7 @@
   --sidebar-accent-foreground: oklch(0.2 0 0);
   --sidebar-border: oklch(0.88 0 0);
   --sidebar-ring: oklch(0.9251 0.2258 124.46);
-  /* --color-fd-muted-foreground: hsl(0, 100%, 50%); */
+
   --radius: 0.3rem;
   --shadow-2xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.09);
   --shadow-xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.09);
@@ -103,11 +103,11 @@
   --popover-foreground: oklch(0.92 0 0);
   --primary: oklch(0.951 0.2258 124.46);
   --primary-foreground: oklch(0.18 0 0);
-  --secondary: oklch(0.23 0 0);
+  --secondary: oklch(0.24 0 0);
   --secondary-foreground: oklch(0.92 0 0);
-  --muted: oklch(0.22 0 0);
-  --muted-foreground: oklch(0.55 0 0);
-  --accent: oklch(0.25 0.09 124.46);
+  --muted: oklch(0.23 0 0);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.23 0.04 124.46);
   --accent-foreground: oklch(0.92 0 0);
   --destructive: oklch(0.3123 0.0852 29.7877);
   --destructive-foreground: oklch(0.9368 0.0045 34.3092);
@@ -206,4 +206,7 @@ div[role="tablist"] button[aria-selected="true"] {
   @apply border-b-primary text-foreground border-b-2;
 }
 
-/* relative flex flex-row items-center gap-2 rounded-xl p-2 ps-(--sidebar-item-offset) text-start text-fd-muted-foreground [overflow-wrap:anywhere] [&_svg]:size-4 [&_svg]:shrink-0 transition-colors hover:bg-fd-accent/50 hover:text-fd-accent-foreground/80 hover:transition-none */
+[data-search-full] {
+  @apply rounded-lg;
+}
+/* relative flex flex-row items-center gap-2 rounded-lg p-2 ps-(--sidebar-item-offset) text-start text-fd-muted-foreground [overflow-wrap:anywhere] [&_svg]:size-4 [&_svg]:shrink-0 transition-colors hover:bg-fd-accent/50 hover:text-fd-accent-foreground/80 hover:transition-none */
