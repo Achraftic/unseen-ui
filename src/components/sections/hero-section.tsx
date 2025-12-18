@@ -32,17 +32,27 @@ const HeroSection = () => {
             <h1 className="max-w-xl text-5xl leading-tight font-medium tracking-tighter md:text-7xl lg:leading-[1.1]">
               Build your component library
             </h1>
-            <p className="text-muted-foreground/80 mt-4 max-w-[750px] text-lg sm:text-xl">
+            <p className="text-foreground/80 mt-4 max-w-[750px] text-lg sm:text-xl">
               Beautifully designed components that you can copy and paste into
               your apps. Accessible. Customizable. Open Source.
             </p>
           </div>
 
-          <div>
-            <Button asChild size="lg">
-              <Link href="/docs">Browses Components</Link>
+          <div className="flex gap-4">
+            <Button
+              size="lg"
+              className="rounded-lg ring-2 ring-primary inset-shadow-sm inset-shadow-stone-100/80 shadow  shadow-primary/70 relative overflow-hidden"
+            >
+              <span className=" absolute bottom-0 w-full h-2  blur rotate-8 bg-white"></span>
+              Browses Components
             </Button>
-            <Button variant="fancy" size="lg" className="ml-4">
+
+            <Button
+              size="lg"
+              variant="fancy"
+              className="rounded-lg ring-2 ring-stone-600/80 bg-stone-900 text-stone-50  inset-shadow-sm inset-shadow-stone-100/80 dark:inset-shadow-stone-400/70 shadow  shadow-stone-900/70 relative overflow-hidden"
+            >
+              <span className=" absolute bottom-0 w-full h-2  blur rotate-8 bg-stone-100"></span>
               Ai Components
             </Button>
           </div>
