@@ -36,23 +36,23 @@ const Chat = () => {
   return (
     <div className="bg-background relative grid items-center">
       <div className="m-auto flex w-full max-w-3xl flex-col gap-5">
-        <div className="flex h-66 items-end rounded-4xl border border-t-0 px-4 py-10 md:px-6">
-          <h1 className="text-3xl font-medium text-neutral-500">
+        <div className="flex h-66 items-end rounded-4xl shadow-sm shadow-foreground/10 px-4 py-10 md:px-6">
+          <h1 className="text-3xl font-medium text-foreground">
             Turn you
-            <span className="text-neutral-950 dark:text-neutral-200">
+            <span className="text-foreground dark:text-foreground">
               {" "}
               ideas
             </span>{" "}
             into{" "}
-            <span className="text-neutral-950 dark:text-neutral-200">
+            <span className="text-foreground dark:text-foreground">
               interfaces
             </span>
           </h1>
         </div>
 
-        <div className="h-full rounded-4xl bg-neutral-100/50 py-4 shadow-lg shadow-neutral-300/80 dark:bg-neutral-900 dark:shadow-neutral-800/80">
+        <div className="h-full rounded-4xl bg-background/80 py-4 shadow-sm shadow-foreground/10  ">
           <textarea
-            className="min-h-24 w-full resize-none border-0 p-4 text-neutral-800 outline-0 placeholder:text-neutral-400 focus:border-transparent focus:ring-0 focus:outline-none"
+            className="min-h-24 w-full resize-none border-0 p-4 text-foreground outline-0 placeholder:text-foreground focus:border-transparent focus:ring-0 focus:outline-none"
             placeholder="Type here your prompt..."
           />
 
@@ -61,21 +61,21 @@ const Chat = () => {
               <Button
                 size="icon"
                 variant="outline"
-                className="bg-background/20 inset-shadow-primary/12 rounded-full border-0 inset-shadow-sm"
+                className="bg-background/20 inset-shadow-muted rounded-full border-0 inset-shadow-sm"
               >
                 <ArchiveIcon />
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="bg-background/20 inset-shadow-primary/12 hidden rounded-full border-0 inset-shadow-sm md:block"
+                className="bg-background/20 inset-shadow-muted hidden rounded-full border-0 inset-shadow-sm md:block"
               >
                 Design Style
               </Button>
               <Button
                 size="lg"
-                variant="secondary"
-                className="inset-shadow-primary/12 rounded-full border-0 inset-shadow-sm"
+                variant="outline"
+                className="inset-shadow-muted rounded-full border-0 inset-shadow-sm"
               >
                 <ArchiveIcon /> Ideas
               </Button>
@@ -84,14 +84,14 @@ const Chat = () => {
               <Button
                 size="lg"
                 variant="outline"
-                className="bg-background/20 inset-shadow-primary/12 rounded-full border-0 inset-shadow-sm"
+                className="bg-background/20 inset-shadow-muted rounded-full border-0 inset-shadow-sm"
               >
                 <ZapIcon /> Framer Ai
               </Button>
               <Button
                 size="lg"
                 variant="default"
-                className="rounded-full inset-shadow-sm inset-shadow-neutral-200/80"
+                className="rounded-full inset-shadow-xs inset-shadow-muted/80"
               >
                 <AudioLinesIcon />
               </Button>
@@ -101,12 +101,12 @@ const Chat = () => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-6 rounded-4xl border border-b-0 px-4 py-8 md:px-6">
+        <div className="flex flex-col gap-6 rounded-4xl shadow-sm shadow-foreground/10 px-4 py-8 md:px-6">
           <div className="flex flex-wrap gap-2 gap-y-3 *:flex-1">
             <Button
               size="lg"
               variant="outline"
-              className="rounded-full bg-neutral-300/60"
+              className="rounded-full bg-muted border-0"
             >
               <LayoutTemplateIcon /> Wireframe
             </Button>
@@ -144,7 +144,7 @@ const Chat = () => {
             {suggestions.map(({ icon, text }, index) => (
               <div
                 key={index}
-                className="group flex items-center gap-2 rounded-[10px] p-3 text-sm outline-neutral-300 transition-colors ease-in-out hover:bg-neutral-300/60 hover:shadow hover:outline"
+                className="group flex items-center gap-2 rounded-[10px] p-3 text-sm outline-muted transition-colors ease-in-out hover:bg-muted/60 hover:shadow hover:outline"
               >
                 {icon}
 

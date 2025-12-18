@@ -45,11 +45,11 @@ const LoginGradient = () => {
         <div className="flex flex-col gap-2">
           <Button
             className={cn(
-              "ring-primary via-primary relative overflow-hidden bg-linear-to-tl from-amber-500 from-0% via-70% to-amber-300 font-medium ring-2 inset-shadow-sm inset-shadow-zinc-200/80 outline-1 hover:from-amber-400 hover:to-amber-300"
+              "ring-primary via-primary relative overflow-hidden bg-linear-to-tl from-amber-500 from-0% via-70% to-amber-300 font-medium ring-2 inset-shadow-sm inset-shadow-stone-50/80 outline-1 hover:from-amber-400 hover:to-amber-300"
             )}
           >
             Sign in
-            <span className="absolute bottom-0 h-2 w-full rotate-8 bg-zinc-50 blur"></span>
+            <span className="absolute bottom-0 h-2 w-full rotate-8 bg-stone-50 blur"></span>
           </Button>
         </div>
       </div>
