@@ -28,7 +28,7 @@ export async function ComponentExample({
   return (
     <Tabs defaultValue="preview" items={["Preview", "Code"]}>
       <Tab value="preview">
-        <div className="flex min-h-[350px] w-full justify-center items-center p-10 border rounded-lg bg-background">
+        <div className="flex min-h-[350px] w-full justify-center items-center p-10  rounded-lg bg-background">
           {preview}
         </div>
       </Tab>

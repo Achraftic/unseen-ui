@@ -1,19 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
 
 const InvertedCard = () => {
-  const tags = [
-    "Accessible",
-    "Customizable",
-    "Open Source",
-    "Responsive",
-    "Dark Mode",
-  ];
+  const tags = ["Accessible", "Customizable", "Open Source"];
   return (
-    <div className="relative overflow-hidden  z-3 w-full">
-      <div className="inverted-radius bg-zinc-950/40  w-full min-h-60"></div>
+    <div className="relative overflow-hidden rounded-3xl z-3">
+      <div className="inverted-radius bg-stone-50 dark:bg-stone-800        min-h-60 min-w-70"></div>
       <div className="absolute bottom-0 right-0 blur-2xl size-30 bg-primary/80 rounded-full  "></div>
-      <div className="absolute top-40 right-0 blur-2xl size-30 bg-background/30 rounded-full"></div>
-      <div className="size-14 cursor-pointer right-0 top-0 absolute  bg-primary grid place-items-center z-20 group inset-shadow-sm inset-shadow-accent">
+      <div className="absolute top-40 right-0 blur-2xl size-30 bg-foreground/10 rounded-full"></div>
+      <div className="size-14 cursor-pointer right-2 top-0 absolute rounded-full bg-primary grid place-items-center z-20 group">
         <ArrowUpRight
           size={42}
           strokeWidth={1.3}
@@ -22,14 +16,13 @@ const InvertedCard = () => {
       </div>
 
       <div className="absolute inset-0 flex flex-col justify-between text-left p-4 z-10">
-        <span className="text-sm text-background font-medium">
+        <span className="text-sm text-card-foreground font-medium">
           Explore Components
         </span>
-        <h2 className="text-3xl font-light  text-background  leading-tight">
-          Discover a world of beautifully designed, accessible, and customizable
-          components to elevate your projects.
+        <h2 className="text-3xl font-light  text-card-foreground  leading-tight">
+          Discover Why People Love Us
         </h2>
-        <div className="text-xs text-muted space-x-2">
+        <div className="text-xs text-muted-foreground space-x-2">
           {tags.map((tag, i) => (
             <span key={i}>{tag}</span>
           ))}
