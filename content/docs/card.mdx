@@ -1,147 +1,20 @@
 ---
 title: "Card"
-description: "Your first document"
+description: "Collection of interactive card components."
 ---
 
-import { Button } from "@/components/ui/button";
-import { Tabs, Tab } from "fumadocs-ui/components/tabs";
+import { ComponentExample } from "@/components/mdx/component-example";
 import WithHoverCard from "@/components/ui/card/with-hover-card";
 import MasterCard from "@/components/ui/card/master-card";
 
 ## Card Info
 
-<Tabs defaultValue="preview" items={["preview", "code"]}>
-  <Tab label="preview" value="preview">
-   <Preview>
-      <WithHoverCard />
-    </Preview>
-  </Tab>
-  <Tab label="code" value="code">
-    ```tsx
-    import { Button } from "@/components/ui/button";
-import Image from "next/image";
+Display a detailed product card featuring hover effects and metadata.
 
-     <div className="not-prose relative w-80 mx-auto  h-max  bg-neutral-900  text-neutral-100 z-0 rounded overflow-hidden shadow-2xl  shadow-neutral-900  ">
-            <Image src={cardOne.image as string} alt="Picture of the author" width={250} height={250}
-                className=" absolute -z-1 size-full   object-cover mask-b-from-neutral-600  mask-b-from-40% brightness-95" />
-            <span className=" absolute">
-                {cardOne.price && (
-                    <span className="absolute top-4 text-xs left-4 bg-neutral-900/40 backdrop-blur-2xl px-2 py-1 rounded">
-                        {cardOne.price / 100}
-                    </span>
-                )
-                }
-            </span>
-            <div className="p-4 h-96 w-full flex items-end outline-amber-200 outline-4">
-                <div className="w-full outline-amber-200 border  flex flex-col">
-
-                    <h1 className="text-lg font-medium outline-amber-100 outline-4">
-                        {cardOne.title}
-                    </h1>
-                    <h2 className="text-xs outline-4 text-neutral-300">
-                        {cardOne.subtitle}
-                    </h2>
-                    <div className="flex gap-1 ">
-
-                        {cardOne.tags?.map((tag, i) => (
-                            <span className="text-xs border px-1 opacity-65 " key={i}>{tag}</span>
-                        ))}
-                    </div>
-                    <div className="flex gap-1.5  w-full">
-                        <Button className="bg-transparent backdrop-blur-2xl hover:bg-neutral-700 shrink-0" size="sm">Buy</Button>
-                        <Button variant="secondary" className="flex-1   " size="sm">Add to Cart</Button>
-                    </div>
-                    <div className=" flex gap-6  border-t border-neutral-700 text-[11px] text-neutral-400 space-y-1">
-                        {"weightKg" in (cardOne.metadata || {}) && (
-                            <p>Weight:  <span className="text-neutral-200">
-                                {cardOne.metadata?.weightKg as number}kg
-                            </span> </p>
-                        )}
-
-                        {"warrantyYears" in (cardOne.metadata || {}) && (
-                            <p>Warranty: <span className="text-neutral-200">
-                                {cardOne?.metadata?.warrantyYears as number} years
-                            </span></p>
-                        )}
-
-
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-    ```
-
-  </Tab>
-</Tabs>
+<ComponentExample preview={<WithHoverCard />} src="card/with-hover-card.tsx" />
 
 ## Master Card
 
-<Tabs defaultValue="preview" items={["preview", "code"]}>
-  <Tab label="preview" value="preview">
-   <Preview>
-      <MasterCard />
-    </Preview>
-  </Tab>
-  <Tab label="code" value="code">
-    ```jsx
-  import { EyeClosed } from "lucide-react";
+A sleek, glassmorphism-inspired credit card UI with depth and shadow effects.
 
-const MasterCard = () => {
-return (
-<div className="w-full py-10">
-<div className="grid h-full w-full place-items-center p-2">
-<div className="portfolio relative h-70 w-full max-w-110 overflow-hidden rounded-4xl bg-neutral-800/90 px-5 py-7 shadow-2xl inset-shadow-sm inset-shadow-neutral-400 sm:h-74 dark:inset-shadow-neutral-700">
-<div className="card h-full w-full rounded-2xl bg-linear-to-tr from-neutral-300 via-neutral-400 to-neutral-300 shadow-2xl inset-shadow-sm shadow-neutral-300 inset-shadow-neutral-300 transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:rotate-2 dark:to-neutral-400 dark:shadow-neutral-400">
-<div className="flex items-center justify-between px-4 py-6 text-neutral-100">
-<div className="flex items-center gap-2">
-<div className="flex">
-<div className="size-3.5 translate-x-1 rounded-full bg-red-600/80"></div>
-<div className="z-40 size-3.5 rounded-full bg-orange-400/70"></div>
-</div>
-<h2 className="text-lg font-medium text-shadow-sm">
-Master Card
-</h2>
-</div>
-<p className="text-sm font-medium">8213742-2847-03</p>
-</div>
-</div>
-<div className="inner-curve absolute bottom-0 left-0 z-50 h-2/3 w-full rounded-4xl bg-neutral-700 px-2 py-3.5 inset-shadow-sm inset-shadow-neutral-600">
-<div className="inner-curve size-full rounded-4xl border-2 border-dashed border-neutral-500/50 bg-neutral-600 px-5 pt-6 pb-10 inset-shadow-xs inset-shadow-neutral-700">
-<div className="flex items-center justify-between">
-<div className="size-4 rounded-full bg-neutral-700 inset-shadow-xs inset-shadow-neutral-800"></div>
-<div className="size-4 rounded-full bg-neutral-700 inset-shadow-xs inset-shadow-neutral-800"></div>
-</div>
-<div className="relative flex h-full flex-col justify-end">
-<h3 className="my-2 text-lg font-semibold text-neutral-400">
-Limit Card
-</h3>
-<span className="absolute bottom-5 -left-2 font-light text-neutral-300">
-$
-</span>
-<div className="flex gap-4">
-<h1 className="text-3xl font-bold text-neutral-200">
-{" "}
-43,093.00
-</h1>
-<EyeClosed
-                    className="cursor-pointer text-neutral-400"
-                    size={20}
-                  />
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-);
-};
-
-export default MasterCard;
-
-    ```
-
-  </Tab>
-</Tabs>
+<ComponentExample preview={<MasterCard />} src="card/master-card.tsx" />
