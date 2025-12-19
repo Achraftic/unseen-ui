@@ -227,6 +227,9 @@ div[role="tablist"] button[aria-selected="true"] {
   @apply border-b-primary text-foreground border-b-2;
 }
 
+a {
+  text-decoration: none;
+}
 [data-search-full] {
   @apply rounded-lg;
 }
