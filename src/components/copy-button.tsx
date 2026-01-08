@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
 import { Check, Copy } from "lucide-react";
+import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -17,7 +17,7 @@ export function CopyButton({ value, className, ...props }: CopyButtonProps) {
     setTimeout(() => {
       setHasCopied(false);
     }, 2000);
-  }, [hasCopied]);
+  }, []);
 
   return (
     <Button
@@ -28,8 +28,7 @@ export function CopyButton({ value, className, ...props }: CopyButtonProps) {
         navigator.clipboard.writeText(value);
         setHasCopied(true);
       }}
-      {...props}
-    >
+      {...props}>
       <span className="sr-only">Copy</span>
       {hasCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
     </Button>

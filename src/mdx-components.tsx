@@ -1,6 +1,6 @@
+import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
 import defaultComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
-import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
 // 1. Import your custom wrapper
 import { Preview } from "@/components/preview";
 

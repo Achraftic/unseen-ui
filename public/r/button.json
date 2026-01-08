@@ -4,10 +4,7 @@
   "type": "registry:block",
   "title": "Button",
   "description": "A simple button component with variants.",
-  "dependencies": [
-    "clsx",
-    "tailwind-variants"
-  ],
+  "dependencies": ["clsx", "tailwind-variants"],
   "files": [
     {
       "path": "src/components/ui/button.tsx",

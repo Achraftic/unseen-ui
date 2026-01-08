@@ -1,17 +1,17 @@
-import React from "react";
-import { Card } from "../ui/card";
-import Image from "next/image";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
 import { Eye } from "lucide-react";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { Button } from "../ui/button";
+import { Card } from "../ui/card";
+import { Input } from "../ui/input";
 
 type ShowcaseProps = {
   className?: string;
 };
 const Showcase = ({ className }: ShowcaseProps) => {
   return (
-    <div className=" max-md:w-full rounded-2xl  ">
-      <Card className="w-full p-5 bg-card/40 backdrop-blur-2xl">
+    <div className={cn("rounded-2xl max-md:w-full", className)}>
+      <Card className="w-full bg-card/40 p-5 backdrop-blur-2xl">
         <div className="flex gap-2">
           <Button variant="glass" size="lg">
             Button
@@ -20,21 +20,18 @@ const Showcase = ({ className }: ShowcaseProps) => {
             Button
           </Button>
         </div>
-        <div className="relative h-max ">
+        <div className="relative h-max">
           <Input
             className="border-primary/40 py-5"
             placeholder="password"
             type="password"
             name="password"
           />
-          <Eye
-            className="absolute right-2 top-3 text-muted-foreground cursor-pointer "
-            size={15}
-          />
+          <Eye className="absolute top-3 right-2 cursor-pointer text-muted-foreground" size={15} />
         </div>
 
-        <div className="relative bg-accent p-2 rounded-3xl flex ">
-          <div className="relative  p-3 rounded-3xl space-y-3  ">
+        <div className="relative flex rounded-3xl bg-accent p-2">
+          <div className="relative space-y-3 rounded-3xl p-3">
             <Image
               alt="image"
               src={
@@ -42,11 +39,11 @@ const Showcase = ({ className }: ShowcaseProps) => {
               }
               width={100}
               height={100}
-              className="object-cover rounded-lg"
+              className="rounded-lg object-cover"
             />
-            <h1 className="text-lg font-medium">Gallery Art</h1>
+            <h1 className="font-medium text-lg">Gallery Art</h1>
           </div>
-          <div className="relative  p-3 rounded-3xl space-y-3  ">
+          <div className="relative space-y-3 rounded-3xl p-3">
             <Image
               alt="image"
               src={
@@ -54,11 +51,11 @@ const Showcase = ({ className }: ShowcaseProps) => {
               }
               width={100}
               height={100}
-              className="object-cover rounded-lg"
+              className="rounded-lg object-cover"
             />
-            <h1 className="text-lg font-medium">Gallery Art</h1>
+            <h1 className="font-medium text-lg">Gallery Art</h1>
           </div>
-          <div className="relative  p-3 rounded-3xl space-y-3  ">
+          <div className="relative space-y-3 rounded-3xl p-3">
             <Image
               alt="image"
               src={
@@ -66,9 +63,9 @@ const Showcase = ({ className }: ShowcaseProps) => {
               }
               width={100}
               height={100}
-              className="object-cover rounded-lg"
+              className="rounded-lg object-cover"
             />
-            <h1 className="text-lg font-medium">Gallery Art</h1>
+            <h1 className="font-medium text-lg">Gallery Art</h1>
           </div>
         </div>
       </Card>

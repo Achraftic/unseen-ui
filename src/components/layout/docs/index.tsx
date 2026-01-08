@@ -1,13 +1,15 @@
-import type { PageTree } from 'fumadocs-core/server';
-import {
-  type ComponentProps,
-  type HTMLAttributes,
-  type ReactNode,
-  useMemo,
-} from 'react';
-import { Languages, Sidebar as SidebarIcon } from 'lucide-react';
-import { cn } from '../../../lib/cn';
-import { buttonVariants } from '../../ui/button';
+import { HideIfEmpty } from "fumadocs-core/hide-if-empty";
+import Link from "fumadocs-core/link";
+import type { PageTree } from "fumadocs-core/server";
+import { NavProvider } from "fumadocs-ui/contexts/layout";
+import { TreeContextProvider } from "fumadocs-ui/contexts/tree";
+import { type GetSidebarTabsOptions, getSidebarTabs } from "fumadocs-ui/utils/get-sidebar-tabs";
+import { Languages, Sidebar as SidebarIcon } from "lucide-react";
+import { type ComponentProps, type HTMLAttributes, type ReactNode, useMemo } from "react";
+import { cn } from "../../../lib/cn";
+import { LanguageToggle, LanguageToggleText } from "../../language-toggle";
+import { type Option, RootToggle } from "../../root-toggle";
+import { LargeSearchToggle, SearchToggle } from "../../search-toggle";
 import {
   Sidebar,
   SidebarCollapseTrigger,
@@ -25,33 +27,17 @@ import {
   type SidebarProps,
   SidebarTrigger,
   SidebarViewport,
-} from '../../sidebar';
-import { type Option, RootToggle } from '../../root-toggle';
+} from "../../sidebar";
+import { ThemeToggle } from "../../theme-toggle";
+import { buttonVariants } from "../../ui/button";
 import {
   type BaseLayoutProps,
   BaseLinkItem,
   getLinks,
   type IconItemType,
   type LinkItemType,
-} from '../shared/index';
-import {
-  LanguageToggle,
-  LanguageToggleText,
-} from '../../language-toggle';
-import { CollapsibleControl, LayoutBody, Navbar } from './client';
-import { TreeContextProvider } from 'fumadocs-ui/contexts/tree';
-import { ThemeToggle } from '../../theme-toggle';
-import { NavProvider } from 'fumadocs-ui/contexts/layout';
-import Link from 'fumadocs-core/link';
-import {
-  LargeSearchToggle,
-  SearchToggle,
-} from '../../search-toggle';
-import { HideIfEmpty } from 'fumadocs-core/hide-if-empty';
-import {
-  getSidebarTabs,
-  type GetSidebarTabsOptions,
-} from 'fumadocs-ui/utils/get-sidebar-tabs';
+} from "../shared/index";
+import { CollapsibleControl, LayoutBody, Navbar } from "./client";
 
 export interface DocsLayoutProps extends BaseLayoutProps {
   tree: PageTree.Root;
@@ -65,8 +51,8 @@ export interface DocsLayoutProps extends BaseLayoutProps {
 }
 
 interface SidebarOptions
-  extends ComponentProps<'aside'>,
-    Pick<SidebarProps, 'defaultOpenLevel' | 'prefetch'> {
+  extends ComponentProps<"aside">,
+    Pick<SidebarProps, "defaultOpenLevel" | "prefetch"> {
   enabled?: boolean;
   component?: ReactNode;
   components?: Partial<SidebarComponents>;
@@ -89,11 +75,7 @@ interface SidebarOptions
 
 export function DocsLayout({
   nav: { transparentMode, ...nav } = {},
-  sidebar: {
-    tabs: sidebarTabs,
-    enabled: sidebarEnabled = true,
-    ...sidebarProps
-  } = {},
+  sidebar: { tabs: sidebarTabs, enabled: sidebarEnabled = true, ...sidebarProps } = {},
   searchToggle = {},
   disableThemeSwitch = false,
   themeSwitch = { enabled: !disableThemeSwitch },
@@ -105,7 +87,7 @@ export function DocsLayout({
     if (Array.isArray(sidebarTabs)) {
       return sidebarTabs;
     }
-    if (typeof sidebarTabs === 'object') {
+    if (typeof sidebarTabs === "object") {
       return getSidebarTabs(props.tree, sidebarTabs);
     }
     if (sidebarTabs !== false) {
@@ -114,9 +96,7 @@ export function DocsLayout({
     return [];
   }, [sidebarTabs, props.tree]);
   const links = getLinks(props.links ?? [], props.githubUrl);
-  const sidebarVariables = cn(
-    'md:[--fd-sidebar-width:268px] lg:[--fd-sidebar-width:286px]',
-  );
+  const sidebarVariables = cn("md:[--fd-sidebar-width:268px] lg:[--fd-sidebar-width:286px]");
 
   function sidebar() {
     const {
@@ -131,20 +111,14 @@ export function DocsLayout({
     } = sidebarProps;
     if (component) return component;
 
-    const iconLinks = links.filter(
-      (item): item is IconItemType => item.type === 'icon',
-    );
+    const iconLinks = links.filter((item): item is IconItemType => item.type === "icon");
 
     const viewport = (
       <SidebarViewport>
         {links
-          .filter((v) => v.type !== 'icon')
+          .filter((v) => v.type !== "icon")
           .map((item, i, list) => (
-            <SidebarLinkItem
-              key={i}
-              item={item}
-              className={cn(i === list.length - 1 && 'mb-4')}
-            />
+            <SidebarLinkItem key={i} item={item} className={cn(i === list.length - 1 && "mb-4")} />
           ))}
         <SidebarPageTree components={components} />
       </SidebarViewport>
@@ -153,7 +127,7 @@ export function DocsLayout({
     const mobile = (
       <SidebarContentMobile {...rest}>
         <SidebarHeader>
-          <div className="flex text-fd-muted-foreground items-center gap-1.5">
+          <div className="flex items-center gap-1.5 text-fd-muted-foreground">
             <div className="flex flex-1">
               {iconLinks.map((item, i) => (
                 <BaseLinkItem
@@ -162,12 +136,11 @@ export function DocsLayout({
                   className={cn(
                     buttonVariants({
                       size: "sm",
-                     
-                      className: 'p-2',
+
+                      className: "p-2",
                     }),
                   )}
-                  aria-label={item.label}
-                >
+                  aria-label={item.label}>
                   {item.icon}
                 </BaseLinkItem>
               ))}
@@ -179,18 +152,14 @@ export function DocsLayout({
               </LanguageToggle>
             ) : null}
             {themeSwitch.enabled !== false &&
-              (themeSwitch.component ?? (
-                <ThemeToggle className="p-0" mode={themeSwitch.mode} />
-              ))}
+              (themeSwitch.component ?? <ThemeToggle className="p-0" mode={themeSwitch.mode} />)}
             <SidebarTrigger
               className={cn(
                 buttonVariants({
-               
-                  size: 'sm',
-                  className: 'p-2',
+                  size: "sm",
+                  className: "p-2",
                 }),
-              )}
-            >
+              )}>
               <SidebarIcon />
             </SidebarTrigger>
           </div>
@@ -207,9 +176,8 @@ export function DocsLayout({
         <SidebarHeader>
           <div className="flex">
             <Link
-              href={nav.url ?? '/'}
-              className="inline-flex text-[15px] items-center gap-2.5 font-medium me-auto "
-            >
+              href={nav.url ?? "/"}
+              className="me-auto inline-flex items-center gap-2.5 font-medium text-[15px]">
               {nav.title}
             </Link>
             {nav.children}
@@ -217,27 +185,23 @@ export function DocsLayout({
               <SidebarCollapseTrigger
                 className={cn(
                   buttonVariants({
-                    
-                    size: 'sm',
-                    className: 'mb-auto text-fd-muted-foreground ',
+                    size: "sm",
+                    className: "mb-auto text-fd-muted-foreground",
                   }),
-                )}
-              >
+                )}>
                 <SidebarIcon />
               </SidebarCollapseTrigger>
             )}
           </div>
           {searchToggle.enabled !== false &&
-            (searchToggle.components?.lg ?? (
-              <LargeSearchToggle hideIfDisabled />
-            ))}
+            (searchToggle.components?.lg ?? <LargeSearchToggle hideIfDisabled />)}
           {tabs.length > 0 && <RootToggle options={tabs} />}
 
           {banner}
         </SidebarHeader>
         {viewport}
         <HideIfEmpty as={SidebarFooter}>
-          <div className="flex text-fd-muted-foreground items-center empty:hidden">
+          <div className="flex items-center text-fd-muted-foreground empty:hidden">
             {i18n ? (
               <LanguageToggle>
                 <Languages className="size-4.5" />
@@ -247,11 +211,8 @@ export function DocsLayout({
               <BaseLinkItem
                 key={i}
                 item={item}
-                className={cn(
-                  buttonVariants({ size: 'sm' }),
-                )}
-                aria-label={item.label}
-              >
+                className={cn(buttonVariants({ size: "sm" }))}
+                aria-label={item.label}>
                 {item.icon}
               </BaseLinkItem>
             ))}
@@ -287,26 +248,21 @@ export function DocsLayout({
           (nav.component ?? (
             <Navbar className="h-14 md:hidden">
               <Link
-                href={nav.url ?? '/'}
-                className="inline-flex items-center gap-2.5 font-semibold"
-              >
+                href={nav.url ?? "/"}
+                className="inline-flex items-center gap-2.5 font-semibold">
                 {nav.title}
               </Link>
               <div className="flex-1">{nav.children}</div>
               {searchToggle.enabled !== false &&
-                (searchToggle.components?.sm ?? (
-                  <SearchToggle className="p-2" hideIfDisabled />
-                ))}
+                (searchToggle.components?.sm ?? <SearchToggle className="p-2" hideIfDisabled />)}
               {sidebarEnabled && (
                 <SidebarTrigger
                   className={cn(
                     buttonVariants({
-                      
-                      size: 'sm',
-                      className: 'p-2',
+                      size: "sm",
+                      className: "p-2",
                     }),
-                  )}
-                >
+                  )}>
                   <SidebarIcon />
                 </SidebarTrigger>
               )}
@@ -315,14 +271,13 @@ export function DocsLayout({
         <LayoutBody
           {...props.containerProps}
           className={cn(
-            'md:[&_#nd-page_article]:pt-12 xl:[--fd-toc-width:286px] xl:[&_#nd-page_article]:px-8',
+            "xl:[--fd-toc-width:286px] md:[&_#nd-page_article]:pt-12 xl:[&_#nd-page_article]:px-8",
             sidebarEnabled && sidebarVariables,
             !nav.component &&
               nav.enabled !== false &&
-              '[--fd-nav-height:56px] md:[--fd-nav-height:0px]',
+              "[--fd-nav-height:56px] md:[--fd-nav-height:0px]",
             props.containerProps?.className,
-          )}
-        >
+          )}>
           {sidebarEnabled && sidebar()}
           {children}
         </LayoutBody>
@@ -335,10 +290,10 @@ function SidebarLinkItem({
   item,
   ...props
 }: {
-  item: Exclude<LinkItemType, { type: 'icon' }>;
+  item: Exclude<LinkItemType, { type: "icon" }>;
   className?: string;
 }) {
-  if (item.type === 'menu')
+  if (item.type === "menu")
     return (
       <SidebarFolder {...props}>
         {item.url ? (
@@ -360,15 +315,10 @@ function SidebarLinkItem({
       </SidebarFolder>
     );
 
-  if (item.type === 'custom') return <div {...props}>{item.children}</div>;
+  if (item.type === "custom") return <div {...props}>{item.children}</div>;
 
   return (
-    <SidebarItem
-      href={item.url}
-      icon={item.icon}
-      external={item.external}
-      {...props}
-    >
+    <SidebarItem href={item.url} icon={item.icon} external={item.external} {...props}>
       {item.text}
     </SidebarItem>
   );

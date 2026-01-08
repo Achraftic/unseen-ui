@@ -8,10 +8,7 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "A simple button component with variants.",
-      "dependencies": [
-        "clsx",
-        "tailwind-variants"
-      ],
+      "dependencies": ["clsx", "tailwind-variants"],
       "files": [
         {
           "path": "src/components/ui/button.tsx",
@@ -24,10 +21,7 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "A simple card component.",
-      "dependencies": [
-        "clsx",
-        "tailwind-variants"
-      ],
+      "dependencies": ["clsx", "tailwind-variants"],
       "files": [
         {
           "path": "src/components/ui/card.tsx",
@@ -40,10 +34,7 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
-      "dependencies": [
-        "@radix-ui/react-accordion",
-        "lucide-react"
-      ],
+      "dependencies": ["@radix-ui/react-accordion", "lucide-react"],
       "files": [
         {
           "path": "src/components/ui/accordion.tsx",
@@ -56,9 +47,7 @@
       "type": "registry:ui",
       "title": "Alert",
       "description": "Displays a callout for user attention.",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": ["lucide-react"],
       "files": [
         {
           "path": "src/components/ui/alert.tsx",
@@ -71,9 +60,7 @@
       "type": "registry:ui",
       "title": "Avatar",
       "description": "An image element with a fallback for representing a user.",
-      "dependencies": [
-        "@radix-ui/react-avatar"
-      ],
+      "dependencies": ["@radix-ui/react-avatar"],
       "files": [
         {
           "path": "src/components/ui/avatar.tsx",
@@ -99,10 +86,7 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "A control that allows the user to toggle between checked and not checked.",
-      "dependencies": [
-        "@radix-ui/react-checkbox",
-        "lucide-react"
-      ],
+      "dependencies": ["@radix-ui/react-checkbox", "lucide-react"],
       "files": [
         {
           "path": "src/components/ui/checkbox.tsx",
@@ -115,9 +99,7 @@
       "type": "registry:ui",
       "title": "Collapsible",
       "description": "An interactive component which expands/collapses a content section.",
-      "dependencies": [
-        "@radix-ui/react-collapsible"
-      ],
+      "dependencies": ["@radix-ui/react-collapsible"],
       "files": [
         {
           "path": "src/components/ui/collapsible.tsx",
@@ -143,9 +125,7 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "Renders an accessible label associated with controls.",
-      "dependencies": [
-        "@radix-ui/react-label"
-      ],
+      "dependencies": ["@radix-ui/react-label"],
       "files": [
         {
           "path": "src/components/ui/label.tsx",
@@ -158,9 +138,7 @@
       "type": "registry:ui",
       "title": "Popover",
       "description": "Displays rich content in a portal, triggered by a button.",
-      "dependencies": [
-        "@radix-ui/react-popover"
-      ],
+      "dependencies": ["@radix-ui/react-popover"],
       "files": [
         {
           "path": "src/components/ui/popover.tsx",
@@ -173,9 +151,7 @@
       "type": "registry:ui",
       "title": "Scroll Area",
       "description": "Augments native scroll functionality for custom, cross-browser styling.",
-      "dependencies": [
-        "@radix-ui/react-scroll-area"
-      ],
+      "dependencies": ["@radix-ui/react-scroll-area"],
       "files": [
         {
           "path": "src/components/ui/scroll-area.tsx",
@@ -188,9 +164,7 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
-      "dependencies": [
-        "@radix-ui/react-tabs"
-      ],
+      "dependencies": ["@radix-ui/react-tabs"],
       "files": [
         {
           "path": "src/components/ui/tabs.tsx",
@@ -203,9 +177,7 @@
       "type": "registry:block",
       "title": "Call to Action",
       "description": "A call to action block with a title, description, and button.",
-      "dependencies": [
-        "button"
-      ],
+      "dependencies": ["button"],
       "files": [
         {
           "path": "src/components/sections/call-to-action.tsx",
@@ -218,11 +190,7 @@
       "type": "registry:block",
       "title": "Login",
       "description": "A login form block.",
-      "dependencies": [
-        "clsx",
-        "tailwind-variants",
-        "button"
-      ],
+      "dependencies": ["clsx", "tailwind-variants", "button"],
       "files": [
         {
           "path": "src/components/ui/login/login-gradient.tsx",
@@ -443,9 +411,7 @@
       "type": "registry:block",
       "title": "Master Card",
       "description": "A master card component.",
-      "dependencies": [
-        "card"
-      ],
+      "dependencies": ["card"],
       "files": [
         {
           "path": "src/components/ui/card/master-card.tsx",
@@ -458,9 +424,7 @@
       "type": "registry:block",
       "title": "With Hover Card",
       "description": "A card with a hover effect.",
-      "dependencies": [
-        "card"
-      ],
+      "dependencies": ["card"],
       "files": [
         {
           "path": "src/components/ui/card/with-hover-card.tsx",

@@ -15,8 +15,8 @@ export default function CustomNavbar() {
   const pathname = usePathname();
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-background/90 backdrop-blur-md border-b border-border h-20 flex items-center px-6">
-      <Link href="/" className="text-xl font-bold">
+    <nav className="sticky top-0 z-50 flex h-20 w-full items-center border-border border-b bg-background/90 px-6 backdrop-blur-md">
+      <Link href="/" className="font-bold text-xl">
         MyDocs
       </Link>
       <ul className="ml-auto flex gap-6">
@@ -25,10 +25,9 @@ export default function CustomNavbar() {
             <Link
               href={href}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-primary",
-                pathname === href ? "text-primary" : "text-muted-foreground"
-              )}
-            >
+                "font-medium text-sm transition-colors hover:text-primary",
+                pathname === href ? "text-primary" : "text-muted-foreground",
+              )}>
               {label}
             </Link>
           </li>

@@ -1,6 +1,16 @@
 "use client";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import type { CollapsibleContentProps, CollapsibleTriggerProps } from "@radix-ui/react-collapsible";
+import { Presence } from "@radix-ui/react-presence";
+import type { ScrollAreaProps } from "@radix-ui/react-scroll-area";
+import { cva } from "class-variance-authority";
 import { usePathname } from "fumadocs-core/framework";
+import Link, { type LinkProps } from "fumadocs-core/link";
+import type { PageTree } from "fumadocs-core/server";
+import { useMediaQuery } from "fumadocs-core/utils/use-media-query";
+import { useOnChange } from "fumadocs-core/utils/use-on-change";
+import { useSidebar } from "fumadocs-ui/contexts/sidebar";
+import { useTreeContext, useTreePath } from "fumadocs-ui/contexts/tree";
+import { ChevronDown, ExternalLink } from "lucide-react";
 import {
   type ComponentProps,
   createContext,
@@ -12,27 +22,10 @@ import {
   useRef,
   useState,
 } from "react";
-import Link, { type LinkProps } from "fumadocs-core/link";
-import { useOnChange } from "fumadocs-core/utils/use-on-change";
 import { cn } from "../lib/cn";
-import { ScrollArea, ScrollViewport } from "./ui/scroll-area";
 import { isActive } from "../lib/is-active";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "./ui/collapsible";
-import { type ScrollAreaProps } from "@radix-ui/react-scroll-area";
-import { useSidebar } from "fumadocs-ui/contexts/sidebar";
-import { cva } from "class-variance-authority";
-import type {
-  CollapsibleContentProps,
-  CollapsibleTriggerProps,
-} from "@radix-ui/react-collapsible";
-import type { PageTree } from "fumadocs-core/server";
-import { useTreeContext, useTreePath } from "fumadocs-ui/contexts/tree";
-import { useMediaQuery } from "fumadocs-core/utils/use-media-query";
-import { Presence } from "@radix-ui/react-presence";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
+import { ScrollArea, ScrollViewport } from "./ui/scroll-area";
 
 export interface SidebarProps {
   /**
@@ -77,7 +70,7 @@ const itemVariants = cva(
           "transition-colors hover:bg-fd-accent/50 hover:text-fd-accent-foreground/80 hover:transition-none",
       },
     },
-  }
+  },
 );
 
 const Context = createContext<InternalContext | null>(null);
@@ -86,12 +79,7 @@ const FolderContext = createContext<{
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 } | null>(null);
 
-export function Sidebar({
-  defaultOpenLevel = 0,
-  prefetch = true,
-  Mobile,
-  Content,
-}: SidebarProps) {
+export function Sidebar({ defaultOpenLevel = 0, prefetch = true, Mobile, Content }: SidebarProps) {
   const isMobile = useMediaQuery("(width < 768px)") ?? false;
   const context = useMemo<InternalContext>(() => {
     return {
@@ -125,12 +113,12 @@ export function SidebarContent(props: ComponentProps<"aside">) {
       {...props}
       data-collapsed={collapsed}
       className={cn(
-        "fixed start-0 flex flex-col items-end top-(--fd-sidebar-top) bottom-(--fd-sidebar-margin) z-20 bg-fd-card text-sm border-e max-md:hidden *:w-(--fd-sidebar-width)",
+        "fixed start-0 top-(--fd-sidebar-top) bottom-(--fd-sidebar-margin) z-20 flex flex-col items-end border-e bg-fd-card text-sm *:w-(--fd-sidebar-width) max-md:hidden",
         collapsed && [
-          "rounded-lg border translate-x-(--fd-sidebar-offset) rtl:-translate-x-(--fd-sidebar-offset)",
+          "translate-x-(--fd-sidebar-offset) rounded-lg border rtl:-translate-x-(--fd-sidebar-offset)",
           hover ? "z-50 shadow-lg" : "opacity-0",
         ],
-        props.className
+        props.className,
       )}
       style={
         {
@@ -138,9 +126,7 @@ export function SidebarContent(props: ComponentProps<"aside">) {
             .map((v) => `${v} ease 250ms`)
             .join(", "),
           ...props.style,
-          "--fd-sidebar-offset": hover
-            ? "calc(var(--spacing) * 2)"
-            : "calc(16px - 100%)",
+          "--fd-sidebar-offset": hover ? "calc(var(--spacing) * 2)" : "calc(16px - 100%)",
           "--fd-sidebar-margin": collapsed ? "0.5rem" : "0px",
           "--fd-sidebar-top": `calc(var(--fd-banner-height) + var(--fd-nav-height) + var(--fd-sidebar-margin))`,
           width: collapsed
@@ -149,12 +135,7 @@ export function SidebarContent(props: ComponentProps<"aside">) {
         } as object
       }
       onPointerEnter={(e) => {
-        if (
-          !collapsed ||
-          e.pointerType === "touch" ||
-          closeTimeRef.current > Date.now()
-        )
-          return;
+        if (!collapsed || e.pointerType === "touch" || closeTimeRef.current > Date.now()) return;
         window.clearTimeout(timerRef.current);
         setHover(true);
       }}
@@ -167,22 +148,15 @@ export function SidebarContent(props: ComponentProps<"aside">) {
             setHover(false);
             closeTimeRef.current = Date.now() + 150;
           },
-          Math.min(e.clientX, document.body.clientWidth - e.clientX) > 100
-            ? 0
-            : 500
+          Math.min(e.clientX, document.body.clientWidth - e.clientX) > 100 ? 0 : 500,
         );
-      }}
-    >
+      }}>
       {props.children}
     </aside>
   );
 }
 
-export function SidebarContentMobile({
-  className,
-  children,
-  ...props
-}: ComponentProps<"aside">) {
+export function SidebarContentMobile({ className, children, ...props }: ComponentProps<"aside">) {
   const { open, setOpen } = useSidebar();
   const state = open ? "open" : "closed";
 
@@ -191,7 +165,7 @@ export function SidebarContentMobile({
       <Presence present={open}>
         <div
           data-state={state}
-          className="fixed z-40 inset-0 backdrop-blur-xs data-[state=open]:animate-fd-fade-in data-[state=closed]:animate-fd-fade-out"
+          className="fixed inset-0 z-40 backdrop-blur-xs data-[state=closed]:animate-fd-fade-out data-[state=open]:animate-fd-fade-in"
           onClick={() => setOpen(false)}
         />
       </Presence>
@@ -202,11 +176,10 @@ export function SidebarContentMobile({
             {...props}
             data-state={state}
             className={cn(
-              "fixed text-[15px] flex flex-col shadow-lg border-s end-0 inset-y-0 w-[85%] max-w-[380px] z-40 bg-fd-background data-[state=open]:animate-fd-sidebar-in data-[state=closed]:animate-fd-sidebar-out",
+              "fixed inset-y-0 end-0 z-40 flex w-[85%] max-w-[380px] flex-col border-s bg-fd-background text-[15px] shadow-lg data-[state=closed]:animate-fd-sidebar-out data-[state=open]:animate-fd-sidebar-in",
               !present && "invisible",
-              className
-            )}
-          >
+              className,
+            )}>
             {children}
           </aside>
         )}
@@ -217,10 +190,7 @@ export function SidebarContentMobile({
 
 export function SidebarHeader(props: ComponentProps<"div">) {
   return (
-    <div
-      {...props}
-      className={cn("flex flex-col gap-3 p-4 pb-2", props.className)}
-    >
+    <div {...props} className={cn("flex flex-col gap-3 p-4 pb-2", props.className)}>
       {props.children}
     </div>
   );
@@ -228,10 +198,7 @@ export function SidebarHeader(props: ComponentProps<"div">) {
 
 export function SidebarFooter(props: ComponentProps<"div">) {
   return (
-    <div
-      {...props}
-      className={cn("flex flex-col border-t p-4 pt-2", props.className)}
-    >
+    <div {...props} className={cn("flex flex-col border-t p-4 pt-2", props.className)}>
       {props.children}
     </div>
   );
@@ -241,15 +208,14 @@ export function SidebarViewport(props: ScrollAreaProps) {
   return (
     <ScrollArea {...props} className={cn("h-full", props.className)}>
       <ScrollViewport
-        className="p-4 overscroll-contain"
+        className="overscroll-contain p-4"
         style={
           {
             "--sidebar-item-offset": "calc(var(--spacing) * 2)",
             maskImage:
               "linear-gradient(to bottom, transparent, white 12px, white calc(100% - 12px), transparent)",
           } as object
-        }
-      >
+        }>
         {props.children}
       </ScrollViewport>
     </ScrollArea>
@@ -261,10 +227,9 @@ export function SidebarSeparator(props: ComponentProps<"p">) {
     <p
       {...props}
       className={cn(
-        "inline-flex items-center gap-2 mb-1.5 px-2 ps-(--sidebar-item-offset) empty:mb-0 [&_svg]:size-4 [&_svg]:shrink-0",
-        props.className
-      )}
-    >
+        "mb-1.5 inline-flex items-center gap-2 px-2 ps-(--sidebar-item-offset) empty:mb-0 [&_svg]:size-4 [&_svg]:shrink-0",
+        props.className,
+      )}>
       {props.children}
     </p>
   );
@@ -277,8 +242,7 @@ export function SidebarItem({
   icon?: ReactNode;
 }) {
   const pathname = usePathname();
-  const active =
-    props.href !== undefined && isActive(props.href, pathname, false);
+  const active = props.href !== undefined && isActive(props.href, pathname, false);
   const { prefetch } = useInternalContext();
 
   return (
@@ -286,8 +250,7 @@ export function SidebarItem({
       {...props}
       data-active={active}
       className={cn(itemVariants({ active }), props.className)}
-      prefetch={prefetch}
-    >
+      prefetch={prefetch}>
       {icon ?? (props.external ? <ExternalLink /> : null)}
       {props.children}
     </Link>
@@ -308,26 +271,20 @@ export function SidebarFolder({
 
   return (
     <Collapsible open={open} onOpenChange={setOpen} {...props}>
-      <FolderContext.Provider
-        value={useMemo(() => ({ open, setOpen }), [open])}
-      >
+      <FolderContext.Provider value={useMemo(() => ({ open, setOpen }), [open])}>
         {props.children}
       </FolderContext.Provider>
     </Collapsible>
   );
 }
 
-export function SidebarFolderTrigger({
-  className,
-  ...props
-}: CollapsibleTriggerProps) {
+export function SidebarFolderTrigger({ className, ...props }: CollapsibleTriggerProps) {
   const { open } = useFolderContext();
 
   return (
     <CollapsibleTrigger
       className={cn(itemVariants({ active: false }), "w-full", className)}
-      {...props}
-    >
+      {...props}>
       {props.children}
       <ChevronDown
         data-icon
@@ -342,8 +299,7 @@ export function SidebarFolderLink(props: LinkProps) {
   const { prefetch } = useInternalContext();
 
   const pathname = usePathname();
-  const active =
-    props.href !== undefined && isActive(props.href, pathname, false);
+  const active = props.href !== undefined && isActive(props.href, pathname, false);
 
   return (
     <Link
@@ -351,18 +307,14 @@ export function SidebarFolderLink(props: LinkProps) {
       data-active={active}
       className={cn(itemVariants({ active }), "w-full", props.className)}
       onClick={(e) => {
-        if (
-          e.target instanceof Element &&
-          e.target.matches("[data-icon], [data-icon] *")
-        ) {
+        if (e.target instanceof Element && e.target.matches("[data-icon], [data-icon] *")) {
           setOpen(!open);
           e.preventDefault();
         } else {
           setOpen(active ? !open : true);
         }
       }}
-      prefetch={prefetch}
-    >
+      prefetch={prefetch}>
       {props.children}
       <ChevronDown
         data-icon
@@ -381,45 +333,36 @@ export function SidebarFolderContent(props: CollapsibleContentProps) {
       className={cn(
         "relative",
         level === 1 && [
-          "before:content-[''] before:absolute before:w-px before:inset-y-1 before:bg-fd-border before:start-2.5",
-          "**:data-[active=true]:before:content-[''] **:data-[active=true]:before:bg-fd-primary **:data-[active=true]:before:absolute **:data-[active=true]:before:w-px **:data-[active=true]:before:inset-y-2.5 **:data-[active=true]:before:start-2.5",
+          "before:absolute before:inset-y-1 before:start-2.5 before:w-px before:bg-fd-border before:content-['']",
+          "**:data-[active=true]:before:absolute **:data-[active=true]:before:inset-y-2.5 **:data-[active=true]:before:start-2.5 **:data-[active=true]:before:w-px **:data-[active=true]:before:bg-fd-primary **:data-[active=true]:before:content-['']",
         ],
-        props.className
+        props.className,
       )}
       style={
         {
           "--sidebar-item-offset": `calc(var(--spacing) * ${(level + 1) * 3})`,
           ...props.style,
         } as object
-      }
-    >
+      }>
       <Context.Provider
         value={useMemo(
           () => ({
             ...ctx,
             level: level + 1,
           }),
-          [ctx, level]
-        )}
-      >
+          [ctx, level],
+        )}>
         {props.children}
       </Context.Provider>
     </CollapsibleContent>
   );
 }
 
-export function SidebarTrigger({
-  children,
-  ...props
-}: ComponentProps<"button">) {
+export function SidebarTrigger({ children, ...props }: ComponentProps<"button">) {
   const { setOpen } = useSidebar();
 
   return (
-    <button
-      {...props}
-      aria-label="Open Sidebar"
-      onClick={() => setOpen((prev) => !prev)}
-    >
+    <button {...props} aria-label="Open Sidebar" onClick={() => setOpen((prev) => !prev)}>
       {children}
     </button>
   );
@@ -436,8 +379,7 @@ export function SidebarCollapseTrigger(props: ComponentProps<"button">) {
       {...props}
       onClick={() => {
         setCollapsed((prev) => !prev);
-      }}
-    >
+      }}>
       {props.children}
     </button>
   );
@@ -466,18 +408,13 @@ export interface SidebarComponents {
 /**
  * Render sidebar items from page tree
  */
-export function SidebarPageTree(props: {
-  components?: Partial<SidebarComponents>;
-}) {
+export function SidebarPageTree(props: { components?: Partial<SidebarComponents> }) {
   const { root } = useTreeContext();
 
   return useMemo(() => {
     const { Separator, Item, Folder } = props.components ?? {};
 
-    function renderSidebarList(
-      items: PageTree.Node[],
-      level: number
-    ): ReactNode[] {
+    function renderSidebarList(items: PageTree.Node[], level: number): ReactNode[] {
       return items.map((item, i) => {
         if (item.type === "separator") {
           if (Separator) return <Separator key={i} item={item} />;
@@ -507,46 +444,26 @@ export function SidebarPageTree(props: {
 
         if (Item) return <Item key={item.url} item={item} />;
         return (
-          <SidebarItem
-            key={item.url}
-            href={item.url}
-            external={item.external}
-            icon={item.icon}
-          >
+          <SidebarItem key={item.url} href={item.url} external={item.external} icon={item.icon}>
             {item.name}
           </SidebarItem>
         );
       });
     }
 
-    return (
-      <Fragment key={root.$id}>{renderSidebarList(root.children, 1)}</Fragment>
-    );
+    return <Fragment key={root.$id}>{renderSidebarList(root.children, 1)}</Fragment>;
   }, [props.components, root]);
 }
 
-function PageTreeFolder({
-  item,
-  ...props
-}: {
-  item: PageTree.Folder;
-  children: ReactNode;
-}) {
+function PageTreeFolder({ item, ...props }: { item: PageTree.Folder; children: ReactNode }) {
   const { defaultOpenLevel, level } = useInternalContext();
   const path = useTreePath();
 
   return (
     <SidebarFolder
-      defaultOpen={
-        (item.defaultOpen ?? defaultOpenLevel >= level) || path.includes(item)
-      }
-    >
+      defaultOpen={(item.defaultOpen ?? defaultOpenLevel >= level) || path.includes(item)}>
       {item.index ? (
-        <SidebarFolderLink
-          href={item.index.url}
-          external={item.index.external}
-          {...props}
-        >
+        <SidebarFolderLink href={item.index.url} external={item.index.external} {...props}>
           {item.icon}
           {item.name}
         </SidebarFolderLink>

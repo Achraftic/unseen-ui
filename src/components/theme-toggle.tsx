@@ -1,27 +1,20 @@
 "use client";
 import { cva } from "class-variance-authority";
-import { Moon, Sun, Airplay } from "lucide-react";
+import { Airplay, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { type HTMLAttributes, useLayoutEffect, useState } from "react";
 import { cn } from "../lib/cn";
 
-const itemVariants = cva(
-  "size-6.5 rounded-full p-1.5 text-fd-muted-foreground",
-  {
-    variants: {
-      active: {
-        true: "bg-fd-accent text-fd-accent-foreground",
-        false: "text-fd-muted-foreground",
-      },
+const itemVariants = cva("size-6.5 rounded-full p-1.5 text-fd-muted-foreground", {
+  variants: {
+    active: {
+      true: "bg-fd-accent text-fd-accent-foreground",
+      false: "text-fd-muted-foreground",
     },
-  }
-);
+  },
+});
 
-const full = [
-  ["light", Sun] as const,
-  ["dark", Moon] as const,
-  ["system", Airplay] as const,
-];
+const full = [["light", Sun] as const, ["dark", Moon] as const, ["system", Airplay] as const];
 
 export function ThemeToggle({
   className,
@@ -37,10 +30,7 @@ export function ThemeToggle({
     setMounted(true);
   }, []);
 
-  const container = cn(
-    "inline-flex items-center rounded-full border p-1",
-    className
-  );
+  const container = cn("inline-flex items-center rounded-full border p-1", className);
 
   if (mode === "light-dark") {
     const value = mounted ? resolvedTheme : null;
@@ -51,8 +41,7 @@ export function ThemeToggle({
         aria-label={`Toggle Theme`}
         onClick={() => setTheme(value === "light" ? "dark" : "light")}
         data-theme-toggle=""
-        {...props}
-      >
+        {...props}>
         {full.map(([key, Icon]) => {
           if (key === "system") return;
 
@@ -77,8 +66,7 @@ export function ThemeToggle({
           key={key}
           aria-label={key}
           className={cn(itemVariants({ active: value === key }))}
-          onClick={() => setTheme(key)}
-        >
+          onClick={() => setTheme(key)}>
           <Icon className="size-full" fill="currentColor" />
         </button>
       ))}

@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
 
 const image = [
   "https://images.unsplash.com/photo-1488161628813-04466f872be2?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHBlcnNvbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600",
@@ -60,7 +60,7 @@ const WithHoverCard = () => {
         alt="Picture of the author"
         width={250}
         height={250}
-        className="absolute -z-1 size-full mask-b-from-neutral-600 mask-b-from-40% object-cover brightness-95"
+        className="mask-b-from-neutral-600 mask-b-from-40% absolute -z-1 size-full object-cover brightness-95"
       />
       <span className="absolute">
         {cardOne.price && (
@@ -72,9 +72,9 @@ const WithHoverCard = () => {
       <div className="flex h-96 w-full items-end p-4">
         <div className="flex w-full flex-col gap-2">
           <div className="flex flex-col">
-            <h1 className="text-lg font-medium">{cardOne.title}</h1>
+            <h1 className="font-medium text-lg">{cardOne.title}</h1>
 
-            <h2 className="text-xs text-neutral-300">{cardOne.subtitle}</h2>
+            <h2 className="text-neutral-300 text-xs">{cardOne.subtitle}</h2>
           </div>
 
           <div className="flex gap-1">
@@ -88,8 +88,7 @@ const WithHoverCard = () => {
           <div className="flex w-full gap-1.5">
             <Button
               className="shrink-0 bg-transparent backdrop-blur-2xl hover:bg-neutral-700"
-              size="sm"
-            >
+              size="sm">
               Buy
             </Button>
 
@@ -98,13 +97,11 @@ const WithHoverCard = () => {
             </Button>
           </div>
 
-          <div className="flex items-center gap-6 border-t border-neutral-700 text-[11px] text-neutral-400">
+          <div className="flex items-center gap-6 border-neutral-700 border-t text-[11px] text-neutral-400">
             {"weightKg" in (cardOne.metadata || {}) && (
               <p>
                 Weight:{" "}
-                <span className="text-neutral-200">
-                  {cardOne.metadata?.weightKg as number}kg
-                </span>
+                <span className="text-neutral-200">{cardOne.metadata?.weightKg as number}kg</span>
               </p>
             )}
 

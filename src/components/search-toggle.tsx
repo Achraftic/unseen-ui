@@ -1,24 +1,18 @@
-'use client';
-import type { ComponentProps } from 'react';
-import { Search } from 'lucide-react';
-import { useSearchContext } from 'fumadocs-ui/contexts/search';
-import { useI18n } from 'fumadocs-ui/contexts/i18n';
-import { cn } from '../lib/cn';
-import {  buttonVariants,Button } from './ui/button';
+"use client";
+import { useI18n } from "fumadocs-ui/contexts/i18n";
+import { useSearchContext } from "fumadocs-ui/contexts/search";
+import { Search } from "lucide-react";
+import type { ComponentProps } from "react";
+import { cn } from "../lib/cn";
+import { Button, buttonVariants } from "./ui/button";
 
-type SearchToggleProps={
-  hideIfDisabled?:boolean
-}&
-ComponentProps<'button'>
-
-
-
-
-
+type SearchToggleProps = {
+  hideIfDisabled?: boolean;
+} & ComponentProps<"button">;
 
 export function SearchToggle({
   hideIfDisabled,
-  
+
   ...props
 }: SearchToggleProps) {
   const { setOpenSearch, enabled } = useSearchContext();
@@ -29,8 +23,8 @@ export function SearchToggle({
       type="button"
       className={cn(
         buttonVariants({
-        variant: 'ghost',
-        size:"sm"
+          variant: "ghost",
+          size: "sm",
         }),
         props.className,
       )}
@@ -38,8 +32,7 @@ export function SearchToggle({
       aria-label="Open Search"
       onClick={() => {
         setOpenSearch(true);
-      }}
-    >
+      }}>
       <Search />
     </Button>
   );
@@ -48,7 +41,7 @@ export function SearchToggle({
 export function LargeSearchToggle({
   hideIfDisabled,
   ...props
-}: ComponentProps<'button'> & {
+}: ComponentProps<"button"> & {
   hideIfDisabled?: boolean;
 }) {
   const { enabled, hotKey, setOpenSearch } = useSearchContext();
@@ -61,13 +54,12 @@ export function LargeSearchToggle({
       data-search-full=""
       {...props}
       className={cn(
-        'inline-flex items-center gap-2 rounded-lg border bg-fd-secondary/50 p-1.5 ps-2 text-sm text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground',
+        "inline-flex items-center gap-2 rounded-lg border bg-fd-secondary/50 p-1.5 ps-2 text-fd-muted-foreground text-sm transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground",
         props.className,
       )}
       onClick={() => {
         setOpenSearch(true);
-      }}
-    >
+      }}>
       <Search className="size-4" />
       {text.search}
       <div className="ms-auto inline-flex gap-0.5">

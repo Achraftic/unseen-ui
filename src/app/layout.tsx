@@ -1,8 +1,8 @@
 import "@/app/global.css";
 import { RootProvider } from "fumadocs-ui/provider";
-import { Inter, Nunito, IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Sans, Inter, Nunito } from "next/font/google";
 
-const inter = Inter({
+const _inter = Inter({
   subsets: ["latin"],
 });
 
@@ -21,8 +21,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={` ${nunito.className} ${ibmPlexSans.className}`}
-      suppressHydrationWarning
-    >
+      suppressHydrationWarning>
       <body className="flex min-h-screen flex-col overflow-x-hidden px-4">
         <RootProvider>{children}</RootProvider>
       </body>

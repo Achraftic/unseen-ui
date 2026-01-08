@@ -18,8 +18,8 @@ const PopoverContent = React.forwardRef<
       sideOffset={sideOffset}
       side="bottom"
       className={cn(
-        "z-50 origin-(--radix-popover-content-transform-origin) min-w-[240px] max-w-[98vw] rounded-lg border bg-fd-popover/60 backdrop-blur-lg p-2 text-sm text-fd-popover-foreground shadow-lg focus-visible:outline-none data-[state=closed]:animate-fd-popover-out data-[state=open]:animate-fd-popover-in",
-        className
+        "z-50 min-w-[240px] max-w-[98vw] origin-(--radix-popover-content-transform-origin) rounded-lg border bg-fd-popover/60 p-2 text-fd-popover-foreground text-sm shadow-lg backdrop-blur-lg focus-visible:outline-none data-[state=closed]:animate-fd-popover-out data-[state=open]:animate-fd-popover-in",
+        className,
       )}
       {...props}
     />

@@ -1,5 +1,5 @@
-import Logo from "@/components/logo";
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
+import Logo from "@/components/logo";
 
 /**
  * Shared layout configurations
@@ -12,9 +12,9 @@ export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
       title: (
-        <div className="text-foreground flex items-center gap-2">
+        <div className="flex items-center gap-2 text-foreground">
           <Logo className="size-6" />
-          <h1 className="text-lg font-medium">ShadowUi</h1>
+          <h1 className="font-medium text-lg">ShadowUi</h1>
         </div>
       ),
     },

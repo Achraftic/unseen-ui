@@ -1,38 +1,38 @@
-import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
+import type * as React from "react";
 
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground   shadow-primary/20 shadow inset-shadow-sm inset-shadow-neutral-100/20   hover:shadow-primary/40 dark:bg-primary dark:shadow-primary/40 dark:hover:bg-primary/80 dark:hover:shadow-primary/40",
+          "inset-shadow-neutral-100/20 inset-shadow-sm bg-primary text-primary-foreground shadow shadow-primary/20 hover:shadow-primary/40 dark:bg-primary dark:shadow-primary/40 dark:hover:bg-primary/80 dark:hover:shadow-primary/40",
         destructive:
-          "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
         outline:
-          "border shadow-xs  text-foreground border-input/60  hover:border-input  dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+          "border border-input/60 text-foreground shadow-xs hover:border-input dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
           "bg-secondary/50 text-secondary-foreground shadow hover:bg-secondary/70 hover:text-secondary-foreground",
-        ghost: "hover:bg-secondary/50 dark:hover:bg-accent/50 ",
-        link: "  bg-gradient-to-b from-foreground/65  to-foreground scale-100 active:scale-95 active:shadow-inner focus:scale-100 inset-shadow-sm inset-shadow-background  font-light   rounded-full   text-background shadow-md shadow-muted-foreground/60 ",
+        ghost: "hover:bg-secondary/50 dark:hover:bg-accent/50",
+        link: "inset-shadow-background inset-shadow-sm scale-100 rounded-full bg-gradient-to-b from-foreground/65 to-foreground font-light text-background shadow-md shadow-muted-foreground/60 focus:scale-100 active:scale-95 active:shadow-inner",
 
         fancy:
-          "  bg-gradient-to-b from-foreground  to-foreground/90  inset-shadow-sm inset-shadow-background/90   dark:inset-shadow-background/40 text-background shadow-md shadow-muted-foreground/60 ",
-        card: "border-white/30 bg-primary/90 shadow rounded-full text-primary-foreground  hover:bg-primary",
-        normal: "bg-foreground ring ring-background/20   text-background",
+          "inset-shadow-background/90 inset-shadow-sm bg-gradient-to-b from-foreground to-foreground/90 text-background shadow-md shadow-muted-foreground/60 dark:inset-shadow-background/40",
+        card: "rounded-full border-white/30 bg-primary/90 text-primary-foreground shadow hover:bg-primary",
+        normal: "bg-foreground text-background ring ring-background/20",
         glass:
-          " tech-item bg-gradient-to-l from-muted/50 inset-shadow-sm inset-shadow-muted-foreground/35  to-background inline-flex gap-2 rounded-3xl px-5 py-2.5 items-center font-medium text-foregroundshadow-sm hover:shadow-md transition backdrop-blur",
+          "tech-item inset-shadow-muted-foreground/35 inset-shadow-sm inline-flex items-center gap-2 rounded-3xl bg-gradient-to-l from-muted/50 to-background px-5 py-2.5 font-medium text-foregroundshadow-sm backdrop-blur transition hover:shadow-md",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        sm: "h-8 rounded-md gap-1.5 text-xs px-3 has-[>svg]:px-2.5",
+        sm: "h-8 gap-1.5 rounded-md px-3 text-xs has-[>svg]:px-2.5",
         lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
 
-        xl: "h-12 rounded-md px-7 has-[>svg]:px-8 text-base max-md:h-11  max-md:text-sm",
+        xl: "h-12 rounded-md px-7 text-base has-[>svg]:px-8 max-md:h-11 max-md:text-sm",
         icon: "size-8",
       },
     },
@@ -40,7 +40,7 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
-  }
+  },
 );
 
 function Button({
