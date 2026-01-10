@@ -32,7 +32,7 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border py-16">
+    <footer className="relative overflow-hidden py-16">
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 md:flex-row">
         <div className="space-y-4">
           <div className="mb-3 flex items-center gap-3">
