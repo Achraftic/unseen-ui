@@ -16,7 +16,7 @@ const Header01 = () => {
     { name: "home", href: "/home" },
   ];
   return (
-    <header className="sticky top-0 z-50 w-full">
+    <header className="sticky top-0 w-full">
       <nav className="">
         <div className={cn("relative mx-auto mt-2 transition-all duration-300")}>
           <div className="relative flex items-center justify-between gap-6 py-3 md:gap-0 md:py-4">

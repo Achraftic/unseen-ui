@@ -54,7 +54,7 @@ export const cardOne: CardRecord = {
 
 const WithHoverCard = () => {
   return (
-    <div className="not-prose relative z-0 mx-auto h-max w-80 overflow-hidden rounded bg-neutral-900 text-neutral-100 shadow-2xl shadow-neutral-900">
+    <div className="not-prose relative z-0 mx-auto h-max w-80 overflow-hidden rounded bg-neutral-900 text-neutral-100 shadow-neutral-400 shadow-sm dark:shadow-neutral-700">
       <Image
         src={cardOne.image as string}
         alt="Picture of the author"
