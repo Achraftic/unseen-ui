@@ -13,18 +13,18 @@ const Header01 = () => {
     { name: "Home", href: "/home" },
     { name: "About", href: "/about" },
     { name: "Solution", href: "/solution" },
-    { name: "Pricing", href: "/pricing" },
+    { name: "home", href: "/home" },
   ];
   return (
     <header className="sticky top-0 z-50 w-full">
       <nav className="">
         <div className={cn("relative mx-auto mt-2 transition-all duration-300")}>
           <div className="relative flex items-center justify-between gap-6 py-3 md:gap-0 md:py-4">
-            <div className="inset-shadow-md flex h-18 w-full items-center justify-between gap-2.5 space-x-2 rounded-4xl bg-muted py-2 max-md:px-7 md:w-auto md:pr-5 md:pl-3 dark:inset-shadow-foreground/8 dark:inset-shadow-sm">
+            <div className="inset-shadow-md flex h-18 w-full items-center justify-between gap-2.5 space-x-2 rounded-4xl bg-muted py-2 capitalize max-md:px-7 md:w-auto md:pr-5 md:pl-3 dark:inset-shadow-foreground/8 dark:inset-shadow-sm">
               <Link href="/" aria-label="home" className="flex items-center">
                 <Logo height={40} width={40} />
               </Link>
-              <span className="cursor-pointer max-md:hidden">Pricing</span>
+              <span className="cursor-pointer font-medium max-md:hidden">home</span>
               <button
                 type="button"
                 onClick={() => setMenuState(!menuState)}
