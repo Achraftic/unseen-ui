@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "showcase",
+  "type": "registry:block",
+  "title": "Showcase",
+  "description": "A showcase component.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "src/components/sections/showcase.tsx",
+      "content": "import { Eye } from \"lucide-react\";\nimport Image from \"next/image\";\nimport { cn } from \"@/lib/utils\";\nimport { Button } from \"../ui/button\";\nimport { Card } from \"../ui/card\";\nimport { Input } from \"../ui/input\";\n\ntype ShowcaseProps = {\n  className?: string;\n};\nconst Showcase = ({ className }: ShowcaseProps) => {\n  return (\n    <div className={cn(\"rounded-2xl max-md:w-full\", className)}>\n      <Card className=\"w-full bg-card/40 p-5 backdrop-blur-2xl\">\n        <div className=\"flex gap-2\">\n          <Button variant=\"glass\" size=\"lg\">\n            Button\n          </Button>\n          <Button variant=\"link\" size=\"lg\">\n            Button\n          </Button>\n        </div>\n        <div className=\"relative h-max\">\n          <Input\n            className=\"border-primary/40 py-5\"\n            placeholder=\"password\"\n            type=\"password\"\n            name=\"password\"\n          />\n          <Eye className=\"absolute top-3 right-2 cursor-pointer text-muted-foreground\" size={15} />\n        </div>\n\n        <div className=\"relative flex rounded-3xl bg-accent p-2\">\n          <div className=\"relative space-y-3 rounded-3xl p-3\">\n            <Image\n              alt=\"image\"\n              src={\n                \"https://res.cloudinary.com/dyzxnud9z/image/upload/w_300,ar_1:1,c_fill,g_auto/v1758271369/smoothui/manup.webp\"\n              }\n              width={100}\n              height={100}\n              className=\"rounded-lg object-cover\"\n            />\n            <h1 className=\"font-medium text-lg\">Gallery Art</h1>\n          </div>\n          <div className=\"relative space-y-3 rounded-3xl p-3\">\n            <Image\n              alt=\"image\"\n              src={\n                \"https://res.cloudinary.com/dyzxnud9z/image/upload/w_600,ar_1:1,c_fill,g_auto/v1758266959/smoothui/youngman.webp\"\n              }\n              width={100}\n              height={100}\n              className=\"rounded-lg object-cover\"\n            />\n            <h1 className=\"font-medium text-lg\">Gallery Art</h1>\n          </div>\n          <div className=\"relative space-y-3 rounded-3xl p-3\">\n            <Image\n              alt=\"image\"\n              src={\n                \"https://res.cloudinary.com/dyzxnud9z/image/upload/w_600,ar_1:1,c_fill,g_auto/v1758266441/smoothui/personchair.webp\"\n              }\n              width={100}\n              height={100}\n              className=\"rounded-lg object-cover\"\n            />\n            <h1 className=\"font-medium text-lg\">Gallery Art</h1>\n          </div>\n        </div>\n      </Card>\n    </div>\n  );\n};\n\nexport default Showcase;\n",
+      "type": "registry:component"
+    }
+  ]
+}

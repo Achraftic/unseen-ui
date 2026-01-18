@@ -42,7 +42,7 @@ export default function FAQ01() {
 
   return (
     <section className="my-sections flex flex-wrap gap-7">
-      <div className="h-max flex-1 space-y-3 rounded-3xl bg-neutral-100/90 px-7 py-10 outline-9 outline-neutral-100/50">
+      <div className="h-max flex-1 space-y-3 rounded-3xl bg-muted px-7 py-10 outline-8 outline-muted-foreground/5 dark:outline-muted-foreground/15">
         <h4 className="font-light text-xl">FAQ</h4>
         <h1 className="text-4xl capitalize md:text-5xl">
           Questions,
@@ -56,7 +56,7 @@ export default function FAQ01() {
           <a href="mailto:achraftichirra3@gmail.com">Email me</a>
         </Button>
       </div>
-      <div className="flex-1 space-y-7 rounded-3xl bg-muted/50 px-3 py-10 max-lg:min-w-full md:px-5">
+      <div className="flex-1 space-y-7 rounded-3xl bg-muted px-3 py-10 max-lg:min-w-full md:px-5">
         <h1 className="text-center text-2xl md:text-3xl">Your Questions, Answered</h1>
 
         <div className="grid gap-4">
@@ -68,7 +68,7 @@ export default function FAQ01() {
                 key={index}
                 onClick={() => handleToggle(index)}
                 className={cn(
-                  "overflow-hidden rounded-3xl bg-neutral-100/60 p-4 transition-all duration-300 ease-in-out",
+                  "overflow-hidden rounded-3xl bg-background p-4 transition-all duration-300 ease-in-out dark:bg-background/50",
                 )}>
                 <div className="flex justify-between gap-2">
                   <h3 className="font-medium sm:text-lg md:text-xl">{item.question}</h3>
@@ -80,7 +80,6 @@ export default function FAQ01() {
                   />
                 </div>
 
-                {/* Animated answer */}
                 <div
                   className={cn(
                     "overflow-hidden transition-all duration-300 ease-in-out",

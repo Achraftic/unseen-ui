@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "background-glow",
+  "type": "registry:block",
+  "title": "Background Glow",
+  "description": "A background glow effect.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/background-glow.tsx",
+      "content": "const BackgroundGlow = () => {\n  return (\n    <>\n      {/* <div\n                className=\"absolute w-full inset-0 -z-1 opacity-50\"\n                style={{\n                    background: \"radial-gradient(circle at top center, rgba(173, 109, 244, 0.5), transparent 70%)\",\n                    backgroundImage: `\n        radial-gradient(\n          circle at top center,\n          rgba(173, 109, 244, 0.5),\n          transparent 70%\n        )\n      `,\n                    filter: \"blur(120px)\",\n                    backgroundRepeat: \"no-repeat\",\n                }}\n            /> */}\n\n      {/* Violet Dream Sphere Gradient */}\n      <div\n        className=\"absolute right-0 bottom-30 -z-1 h-[240px] w-screen -rotate-45 opacity-60 blur-[100px]\"\n        style={{\n          background: `radial-gradient(ellipse at center, #DDD6FE 2%, #C4B5FD 13%, #A78BFA 10%, #8B5CF6 55%, #7C3AED 80%)`,\n        }}\n      />\n    </>\n  );\n};\n\nexport default BackgroundGlow;\n",
+      "type": "registry:component"
+    }
+  ]
+}

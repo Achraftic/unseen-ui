@@ -30,58 +30,6 @@
       ]
     },
     {
-      "name": "accordion",
-      "type": "registry:ui",
-      "title": "Accordion",
-      "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
-      "dependencies": ["@radix-ui/react-accordion", "lucide-react"],
-      "files": [
-        {
-          "path": "src/components/ui/accordion.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "alert",
-      "type": "registry:ui",
-      "title": "Alert",
-      "description": "Displays a callout for user attention.",
-      "dependencies": ["lucide-react"],
-      "files": [
-        {
-          "path": "src/components/ui/alert.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "avatar",
-      "type": "registry:ui",
-      "title": "Avatar",
-      "description": "An image element with a fallback for representing a user.",
-      "dependencies": ["@radix-ui/react-avatar"],
-      "files": [
-        {
-          "path": "src/components/ui/avatar.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "badge",
-      "type": "registry:ui",
-      "title": "Badge",
-      "description": "Displays a badge or a tag.",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "src/components/ui/badge.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -160,40 +108,29 @@
       ]
     },
     {
-      "name": "tabs",
-      "type": "registry:ui",
-      "title": "Tabs",
-      "description": "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
-      "dependencies": ["@radix-ui/react-tabs"],
-      "files": [
-        {
-          "path": "src/components/ui/tabs.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "call-to-action",
-      "type": "registry:block",
-      "title": "Call to Action",
-      "description": "A call to action block with a title, description, and button.",
-      "dependencies": ["button"],
-      "files": [
-        {
-          "path": "src/components/sections/call-to-action.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "login",
       "type": "registry:block",
       "title": "Login",
       "description": "A login form block.",
-      "dependencies": ["clsx", "tailwind-variants", "button"],
+      "dependencies": ["clsx", "tailwind-variants"],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/components/ui/login/login-gradient.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "login-with-email",
+      "type": "registry:block",
+      "title": "Login With Email",
+      "description": "A login form with email.",
+      "dependencies": ["clsx", "tailwind-variants", "next/image"],
+      "registryDependencies": ["button", "input", "label", "logo"],
+      "files": [
+        {
+          "path": "src/components/ui/login/login-with-email.tsx",
           "type": "registry:component"
         }
       ]
@@ -220,32 +157,6 @@
       "files": [
         {
           "path": "src/components/ui/lickering-grid.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "code-viewer",
-      "type": "registry:block",
-      "title": "Code Viewer",
-      "description": "A component for viewing code.",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "src/components/code-viewer.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "component-preview",
-      "type": "registry:block",
-      "title": "Component Preview",
-      "description": "A component for previewing other components.",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "src/components/component-preview.tsx",
           "type": "registry:component"
         }
       ]
@@ -411,7 +322,8 @@
       "type": "registry:block",
       "title": "Master Card",
       "description": "A master card component.",
-      "dependencies": ["card"],
+      "dependencies": [],
+      "registryDependencies": ["card"],
       "files": [
         {
           "path": "src/components/ui/card/master-card.tsx",
@@ -424,10 +336,81 @@
       "type": "registry:block",
       "title": "With Hover Card",
       "description": "A card with a hover effect.",
-      "dependencies": ["card"],
+      "dependencies": [],
+      "registryDependencies": ["card"],
       "files": [
         {
           "path": "src/components/ui/card/with-hover-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inverted-card",
+      "type": "registry:block",
+      "title": "Inverted Card",
+      "description": "A card with inverted colors.",
+      "dependencies": [],
+      "registryDependencies": ["card"],
+      "files": [
+        {
+          "path": "src/components/ui/card/inverted-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-chat",
+      "type": "registry:block",
+      "title": "AI Chat",
+      "description": "An AI chat interface block.",
+      "dependencies": [],
+      "registryDependencies": ["button", "input", "scroll-area"],
+      "files": [
+        {
+          "path": "src/components/ui/ai-elements/chat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-01",
+      "type": "registry:block",
+      "title": "Header 01",
+      "description": "A header component variant 01.",
+      "dependencies": [],
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "src/components/ui/header/header-01.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-02",
+      "type": "registry:block",
+      "title": "Header 02",
+      "description": "A header component variant 02.",
+      "dependencies": [],
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "src/components/ui/header/header-02.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-01",
+      "type": "registry:block",
+      "title": "FAQ 01",
+      "description": "A FAQ component variant 01.",
+      "dependencies": [],
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "src/components/ui/faqs/faq-01.tsx",
           "type": "registry:component"
         }
       ]

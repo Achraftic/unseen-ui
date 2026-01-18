@@ -1,0 +1,14 @@
+ {
+      "name": "login-with-email",
+      "type": "registry:block",
+      "title": "Login With Email",
+      "description": "A login form with email.",
+      "dependencies": ["clsx", "tailwind-variants", "next/image"],
+      "registryDependencies": ["button", "input", "label", "logo"],
+      "files": [
+        {
+          "path": "src/components/ui/login/login-with-email.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
