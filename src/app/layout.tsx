@@ -1,5 +1,5 @@
 import "@/app/global.css";
-import { RootProvider } from "fumadocs-ui/provider";
+import { RootProvider } from "fumadocs-ui/provider/next";
 import { IBM_Plex_Sans, Inter, Nunito } from "next/font/google";
 
 const _inter = Inter({

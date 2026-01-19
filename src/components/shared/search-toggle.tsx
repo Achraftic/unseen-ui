@@ -3,8 +3,8 @@ import { useI18n } from "fumadocs-ui/contexts/i18n";
 import { useSearchContext } from "fumadocs-ui/contexts/search";
 import { Search } from "lucide-react";
 import type { ComponentProps } from "react";
-import { cn } from "../lib/cn";
-import { Button, buttonVariants } from "./ui/button";
+import { cn } from "@/lib/utils";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 type SearchToggleProps = {
   hideIfDisabled?: boolean;

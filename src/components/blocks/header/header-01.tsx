@@ -2,10 +2,10 @@
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import React from "react";
-import Logo from "@/components/logo";
-import { ThemeToggle } from "@/components/theme-toggle";
+import Logo from "@/components/shared/logo";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { cn } from "@/lib/utils";
-import { Button } from "../button";
+import { Button } from "@/components/ui/button";
 
 const Header01 = () => {
   const [menuState, setMenuState] = React.useState(false);

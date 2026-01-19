@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { JSX, SVGProps } from "react";
-import Logo from "@/components/logo";
+import Logo from "@/components/shared/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";

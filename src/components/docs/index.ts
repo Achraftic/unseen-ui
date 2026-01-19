@@ -1,5 +1,5 @@
 // Documentation components - used in MDX files
-export { ComponentPreview } from "./component-preview";
-export { ComponentExample } from "./component-example";
-export { CopyButton } from "./copy-button";
-export { Preview } from "./preview";
+export { ComponentPreview } from "@/components/docs/component-preview";
+export { ComponentExample } from "@/components/docs/component-example";
+export { CopyButton } from "@/components/docs/copy-button";
+export { Preview } from "@/components/docs/preview";

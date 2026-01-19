@@ -1,6 +1,6 @@
-import FeaturesSection from "@/components/sections/features-section";
-import ComponentGrid from "@/components/sections/component-grid";
-import HeroSection from "@/components/sections/hero-section";
+import ComponentGrid from "@/components/landing/component-grid";
+import FeaturesSection from "@/components/landing/features";
+import HeroSection from "@/components/landing/hero";
 
 export default function ShadowUIHomepage() {
   return (

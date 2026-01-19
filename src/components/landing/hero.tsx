@@ -1,8 +1,8 @@
+import { FlickeringGrid } from "@/components/ui/lickering-grid";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/components/shared/icons";
+import { Logo } from "@/components/shared";
 import Link from "next/link";
-import { Icons } from "../icons";
-import Logo from "../logo";
-import { Button } from "../ui/button";
-import { FlickeringGrid } from "../ui/lickering-grid";
 
 const HeroSection = () => {
   return (

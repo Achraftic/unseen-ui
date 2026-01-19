@@ -5,10 +5,10 @@ import type { ScrollAreaProps } from "@radix-ui/react-scroll-area";
 import { cva } from "class-variance-authority";
 import { usePathname } from "fumadocs-core/framework";
 import Link, { type LinkProps } from "fumadocs-core/link";
-import type { PageTree } from "fumadocs-core/server";
+import type * as PageTree from "fumadocs-core/page-tree";
 import { useMediaQuery } from "fumadocs-core/utils/use-media-query";
 import { useOnChange } from "fumadocs-core/utils/use-on-change";
-import { useSidebar } from "fumadocs-ui/contexts/sidebar";
+import { useSidebar } from "fumadocs-ui/components/sidebar/base";
 import { useTreeContext, useTreePath } from "fumadocs-ui/contexts/tree";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import {
@@ -22,10 +22,10 @@ import {
   useRef,
   useState,
 } from "react";
-import { cn } from "../lib/cn";
-import { isActive } from "../lib/is-active";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
-import { ScrollArea, ScrollViewport } from "./ui/scroll-area";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { ScrollArea, ScrollViewport } from "@/components/ui/scroll-area";
+import { isActive } from "@/lib/is-active";
+import { cn } from "@/lib/utils";
 
 export interface SidebarProps {
   /**
