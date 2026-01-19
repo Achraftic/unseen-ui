@@ -1,0 +1,5 @@
+{
+  "title": "Blocks",
+  "description": "Pre-built page sections ready to use.",
+  "pages": ["hero", "features", "showcase"]
+}

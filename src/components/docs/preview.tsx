@@ -9,9 +9,10 @@ export function Preview({ children, className, ...props }: PreviewProps) {
     <div
       className={cn(
         "not-prose flex min-h-[350px] w-full items-center justify-center rounded-lg bg-background p-10",
-        className,
+        className
       )}
-      {...props}>
+      {...props}
+    >
       {children}
     </div>
   );

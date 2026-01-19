@@ -1,12 +1,12 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "with-hover-card",
-  "type": "registry:block",
+  "type": "registry:ui",
   "title": "With Hover Card",
-  "description": "A card with a hover effect.",
+  "description": "The With Hover Card component.",
   "dependencies": [],
   "registryDependencies": [
-    "card"
+    "button"
   ],
   "files": [
     {

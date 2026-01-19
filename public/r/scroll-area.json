@@ -3,10 +3,12 @@
   "name": "scroll-area",
   "type": "registry:ui",
   "title": "Scroll Area",
-  "description": "Augments native scroll functionality for custom, cross-browser styling.",
+  "description": "The Scroll Area component.",
   "dependencies": [
-    "@radix-ui/react-scroll-area"
+    "clsx",
+    "tailwind-merge"
   ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/ui/scroll-area.tsx",

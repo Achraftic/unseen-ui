@@ -3,10 +3,12 @@
   "name": "popover",
   "type": "registry:ui",
   "title": "Popover",
-  "description": "Displays rich content in a portal, triggered by a button.",
+  "description": "The Popover component.",
   "dependencies": [
-    "@radix-ui/react-popover"
+    "clsx",
+    "tailwind-merge"
   ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/ui/popover.tsx",

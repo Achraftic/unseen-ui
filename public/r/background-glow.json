@@ -1,10 +1,11 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "background-glow",
-  "type": "registry:block",
+  "type": "registry:ui",
   "title": "Background Glow",
-  "description": "A background glow effect.",
+  "description": "The Background Glow component.",
   "dependencies": [],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/ui/background-glow.tsx",

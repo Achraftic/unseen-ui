@@ -1,13 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "header-02",
-  "type": "registry:block",
+  "type": "registry:ui",
   "title": "Header 02",
-  "description": "A header component variant 02.",
-  "dependencies": [],
-  "registryDependencies": [
-    "button"
+  "description": "The Header 02 component.",
+  "dependencies": [
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
   ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/ui/header/header-02.tsx",

@@ -3,8 +3,12 @@
   "name": "input",
   "type": "registry:ui",
   "title": "Input",
-  "description": "Displays a form input field.",
-  "dependencies": [],
+  "description": "The Input component.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/ui/input.tsx",

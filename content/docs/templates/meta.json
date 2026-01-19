@@ -1,0 +1,5 @@
+{
+  "title": "Templates",
+  "description": "Complete page templates and sections.",
+  "pages": ["header", "login", "faqs", "ai-elements"]
+}

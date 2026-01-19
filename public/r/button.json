@@ -3,11 +3,12 @@
   "name": "button",
   "type": "registry:ui",
   "title": "Button",
-  "description": "A simple button component with variants.",
+  "description": "The Button component.",
   "dependencies": [
     "clsx",
-    "tailwind-variants"
+    "tailwind-merge"
   ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/ui/button.tsx",

@@ -1,13 +1,13 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "master-card",
-  "type": "registry:block",
+  "type": "registry:ui",
   "title": "Master Card",
-  "description": "A master card component.",
-  "dependencies": [],
-  "registryDependencies": [
-    "card"
+  "description": "The Master Card component.",
+  "dependencies": [
+    "lucide-react"
   ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/ui/card/master-card.tsx",

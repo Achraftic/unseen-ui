@@ -1,10 +1,14 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "lickering-grid",
-  "type": "registry:block",
+  "type": "registry:ui",
   "title": "Lickering Grid",
-  "description": "A lickering grid effect.",
-  "dependencies": [],
+  "description": "The Lickering Grid component.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/ui/lickering-grid.tsx",

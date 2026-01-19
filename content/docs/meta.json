@@ -1,14 +1,9 @@
 {
-    "title": "Components",
-    "pages": [
-        "index",
-        "---Getting Started",
-        "ai-elements",
-        "---Components",
-        "button",
-        "card",
-        "header",
-        "login",
-        "faqs"
-    ]
+  "title": "Documentation",
+  "pages": [
+    "index",
+    "ui",
+    "blocks",
+    "templates"
+  ]
 }

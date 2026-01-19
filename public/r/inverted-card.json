@@ -1,13 +1,13 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "inverted-card",
-  "type": "registry:block",
+  "type": "registry:ui",
   "title": "Inverted Card",
-  "description": "A card with inverted colors.",
-  "dependencies": [],
-  "registryDependencies": [
-    "card"
+  "description": "The Inverted Card component.",
+  "dependencies": [
+    "lucide-react"
   ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/ui/card/inverted-card.tsx",

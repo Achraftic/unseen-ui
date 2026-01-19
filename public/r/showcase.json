@@ -3,8 +3,13 @@
   "name": "showcase",
   "type": "registry:block",
   "title": "Showcase",
-  "description": "A showcase component.",
-  "dependencies": [],
+  "description": "The Showcase component.",
+  "dependencies": [
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/sections/showcase.tsx",

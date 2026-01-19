@@ -3,8 +3,13 @@
   "name": "features-section",
   "type": "registry:block",
   "title": "Features Section",
-  "description": "A features section component.",
-  "dependencies": [],
+  "description": "The Features Section component.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "card"
+  ],
   "files": [
     {
       "path": "src/components/sections/features-section.tsx",

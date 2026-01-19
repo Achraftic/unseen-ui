@@ -3,11 +3,12 @@
   "name": "card",
   "type": "registry:ui",
   "title": "Card",
-  "description": "A simple card component.",
+  "description": "The Card component.",
   "dependencies": [
     "clsx",
-    "tailwind-variants"
+    "tailwind-merge"
   ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/ui/card.tsx",

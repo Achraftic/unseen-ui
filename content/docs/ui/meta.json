@@ -1,0 +1,5 @@
+{
+  "title": "UI Components",
+  "description": "Core UI building blocks for your applications.",
+  "pages": ["button", "card"]
+}

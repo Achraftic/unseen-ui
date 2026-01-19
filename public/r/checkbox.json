@@ -3,11 +3,13 @@
   "name": "checkbox",
   "type": "registry:ui",
   "title": "Checkbox",
-  "description": "A control that allows the user to toggle between checked and not checked.",
+  "description": "The Checkbox component.",
   "dependencies": [
-    "@radix-ui/react-checkbox",
-    "lucide-react"
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
   ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/ui/checkbox.tsx",

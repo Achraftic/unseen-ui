@@ -11,8 +11,11 @@ interface ComponentExampleProps {
   className?: string;
 }
 
-export async function ComponentExample({ preview, src, className }: ComponentExampleProps) {
-  //   const filePath = path.join(process.cwd(), src);
+export async function ComponentExample({
+  preview,
+  src,
+  className,
+}: ComponentExampleProps) {
   const code = await fs.readFile(`src/components/ui/${src}`, "utf-8");
 
   const rendered = await highlight(code, {
@@ -29,8 +32,9 @@ export async function ComponentExample({ preview, src, className }: ComponentExa
         <div
           className={cn(
             "flex min-h-[350px] w-full items-center justify-center rounded-lg bg-background p-10",
-            className,
-          )}>
+            className
+          )}
+        >
           {preview}
         </div>
       </Tab>

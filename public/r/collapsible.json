@@ -3,10 +3,12 @@
   "name": "collapsible",
   "type": "registry:ui",
   "title": "Collapsible",
-  "description": "An interactive component which expands/collapses a content section.",
+  "description": "The Collapsible component.",
   "dependencies": [
-    "@radix-ui/react-collapsible"
+    "clsx",
+    "tailwind-merge"
   ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/ui/collapsible.tsx",

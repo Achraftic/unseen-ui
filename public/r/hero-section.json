@@ -3,8 +3,9 @@
   "name": "hero-section",
   "type": "registry:block",
   "title": "Hero Section",
-  "description": "A hero section component.",
+  "description": "The Hero Section component.",
   "dependencies": [],
+  "registryDependencies": [],
   "files": [
     {
       "path": "src/components/sections/hero-section.tsx",
