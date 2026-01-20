@@ -4,7 +4,6 @@ import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { Terminal } from "lucide-react";
 
 interface ComponentPreviewProps {
   name: string;

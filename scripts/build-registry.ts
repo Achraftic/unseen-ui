@@ -30,10 +30,16 @@ interface RegistryItem {
   files: { path: string; type: string }[];
 }
 
-function extractMetadata(content: string, filename: string) {
+function extractMetadata(
+  content: string,
+  filename: string,
+): { name: string; title: string; description: string } {
   // 1. Try to parse JSDoc: /** @name "..." @description "..." */
   const jsDocMatch = content.match(/\/\*\*([\s\S]*?)\*\//);
-  const metadata: any = {};
+
+  let name: string | undefined;
+  let title: string | undefined;
+  let description: string | undefined;
 
   if (jsDocMatch) {
     const doc = jsDocMatch[1];
@@ -41,24 +47,24 @@ function extractMetadata(content: string, filename: string) {
     const titleMatch = doc.match(/@title\s+"([^"]+)"/);
     const descMatch = doc.match(/@description\s+"([^"]+)"/);
 
-    if (nameMatch) metadata.name = nameMatch[1];
-    if (titleMatch) metadata.title = titleMatch[1];
-    if (descMatch) metadata.description = descMatch[1];
+    if (nameMatch) name = nameMatch[1];
+    if (titleMatch) title = titleMatch[1];
+    if (descMatch) description = descMatch[1];
   }
 
   // Fallback defaults
   const basename = path.basename(filename, path.extname(filename));
-  if (!metadata.name) metadata.name = basename;
-  if (!metadata.title) {
+  if (!name) name = basename;
+  if (!title) {
     // kebab-case to Title Case
-    metadata.title = basename
+    title = basename
       .split("-")
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(" ");
   }
-  if (!metadata.description) metadata.description = `The ${metadata.title} component.`;
+  if (!description) description = `The ${title} component.`;
 
-  return metadata;
+  return { name, title, description };
 }
 
 function extractDependencies(content: string) {
@@ -67,9 +73,9 @@ function extractDependencies(content: string) {
 
   // Regex to find imports
   const importRegex = /import\s+.*?from\s+["'](.*?)["']/g;
-  let match;
+  let match: RegExpExecArray | null = importRegex.exec(content);
 
-  while ((match = importRegex.exec(content)) !== null) {
+  while (match !== null) {
     const importPath = match[1];
 
     // Check for external dependencies
@@ -91,6 +97,8 @@ function extractDependencies(content: string) {
       // Avoid self-reference
       if (componentName) registryDependencies.add(componentName);
     }
+
+    match = importRegex.exec(content);
   }
 
   // Custom check: clsx and tailwind-merge are often used in 'cn' but might not be direct imports if using utility file
