@@ -1,5 +1,5 @@
 import { loader } from "fumadocs-core/source";
-import { docs } from "@/.source";
+import { docs, templates } from "@/.source";
 
 // See https://fumadocs.vercel.app/docs/headless/source-api for more info
 export const source = loader({
@@ -7,3 +7,6 @@ export const source = loader({
   baseUrl: "/docs",
   source: docs.toFumadocsSource(),
 });
+
+// Templates collection - array of template files
+export { templates };

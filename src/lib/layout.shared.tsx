@@ -1,5 +1,6 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import Logo from "@/components/shared/logo";
+import { BookOpen, Github, LayoutTemplate } from "lucide-react";
 
 /**
  * Shared layout configurations
@@ -19,6 +20,24 @@ export function baseOptions(): BaseLayoutProps {
       ),
     },
     // see https://fumadocs.dev/docs/ui/navigation/links
-    links: [],
+    links: [
+      {
+        text: "Docs",
+        url: "/docs",
+        icon: <BookOpen />,
+      },
+      {
+        text: "Templates",
+        url: "/templates",
+        icon: <LayoutTemplate />,
+      },
+      {
+        type: "icon",
+        text: "GitHub",
+        url: "https://github.com/Achraftic/ShadowUI",
+        icon: <Github />,
+        external: true,
+      },
+    ],
   };
 }

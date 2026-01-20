@@ -176,7 +176,7 @@ export function SidebarContentMobile({ className, children, ...props }: Componen
             {...props}
             data-state={state}
             className={cn(
-              "fixed inset-y-0 end-0 z-40 flex w-[85%] max-w-[380px] flex-col border-s bg-fd-background text-[15px] shadow-lg data-[state=closed]:animate-fd-sidebar-out data-[state=open]:animate-fd-sidebar-in",
+              "fixed inset-y-0 end-0 z-40 flex w-[85%] max-w-95 flex-col border-s bg-fd-background text-[15px] shadow-lg data-[state=closed]:animate-fd-sidebar-out data-[state=open]:animate-fd-sidebar-in",
               !present && "invisible",
               className,
             )}>
