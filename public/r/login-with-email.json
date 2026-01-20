@@ -4,14 +4,8 @@
   "type": "registry:ui",
   "title": "Login With Email",
   "description": "The Login With Email component.",
-  "dependencies": [
-    "clsx",
-    "tailwind-merge"
-  ],
-  "registryDependencies": [
-    "button",
-    "input"
-  ],
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": ["button", "input"],
   "files": [
     {
       "path": "src/components/ui/login/login-with-email.tsx",

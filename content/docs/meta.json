@@ -2,8 +2,20 @@
   "title": "Documentation",
   "pages": [
     "index",
-    "ui",
-    "blocks",
-    "templates"
+    "---Getting Started---",
+    "installation",
+    "quick-start",
+    "---Components---",
+    "button",
+    "card",
+    "checkbox",
+    "input",
+    "hero",
+    "features",
+    "showcase",
+    "header",
+    "faqs",
+    "login",
+    "ai-elements"
   ]
 }

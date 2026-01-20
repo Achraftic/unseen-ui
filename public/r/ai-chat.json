@@ -5,11 +5,7 @@
   "title": "AI Chat",
   "description": "An AI chat interface block.",
   "dependencies": [],
-  "registryDependencies": [
-    "button",
-    "input",
-    "scroll-area"
-  ],
+  "registryDependencies": ["button", "input", "scroll-area"],
   "files": [
     {
       "path": "src/components/ui/ai-elements/chat.tsx",

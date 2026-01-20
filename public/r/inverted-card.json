@@ -4,9 +4,7 @@
   "type": "registry:ui",
   "title": "Inverted Card",
   "description": "The Inverted Card component.",
-  "dependencies": [
-    "lucide-react"
-  ],
+  "dependencies": ["lucide-react"],
   "registryDependencies": [],
   "files": [
     {

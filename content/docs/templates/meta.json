@@ -1,5 +1,0 @@
-{
-  "title": "Templates",
-  "description": "Full page layouts and authentication flows.",
-  "pages": ["index", "login", "ai-elements"]
-}

@@ -1,51 +1,125 @@
-"use client";
-
-import * as React from "react";
+import fs from "node:fs/promises";
+import { highlight } from "fumadocs-core/highlight";
+import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { CopyButton } from "@/components/docs/copy-button";
 import { Terminal } from "lucide-react";
 
-interface ComponentPreviewProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ComponentPreviewProps {
   name: string;
-  children: React.ReactNode;
+  children: ReactNode;
   align?: "center" | "start" | "end";
+  code?: string;
+  src?: string; // Path to source file relative to src/components/
+  className?: string;
 }
 
-export function ComponentPreview({
+export async function ComponentPreview({
   name,
   children,
   className,
   align = "center",
-  ...props
+  code,
+  src,
 }: ComponentPreviewProps) {
   const installCommand = `npx shadcn@latest add http://localhost:3000/r/${name}.json`;
 
+  // Highlight usage code if provided
+  let renderedCode: ReactNode = null;
+  if (code) {
+    renderedCode = await highlight(code, {
+      lang: "tsx",
+      themes: {
+        light: "github-light",
+        dark: "github-dark",
+      },
+    });
+  }
+
+  // Read and highlight source file if provided
+  let renderedSource: ReactNode = null;
+  if (src) {
+    try {
+      const sourceCode = await fs.readFile(`src/components/${src}`, "utf-8");
+      renderedSource = await highlight(sourceCode, {
+        lang: "tsx",
+        themes: {
+          light: "github-light",
+          dark: "github-dark",
+        },
+      });
+    } catch (error) {
+      console.error(`Failed to read source file: src/components/${src}`, error);
+    }
+  }
+
+  // Determine which tabs to show
+  const hasTabs = code || src;
+  const tabItems: string[] = ["Preview"];
+  if (code) tabItems.push("Code");
+  if (src) tabItems.push("Source");
+
+  // Highlight install command
+  const renderedInstall = await highlight(installCommand, {
+    lang: "bash",
+    themes: {
+      light: "github-light",
+      dark: "github-dark",
+    },
+  });
+
   return (
-    <div
-      className={cn("group relative my-4 flex flex-col space-y-2", className)}
-      {...props}
-    >
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Terminal className="size-4 text-muted-foreground" />
-          <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm text-muted-foreground">
-            {installCommand}
-          </code>
+    <div className={cn("group relative my-4 flex flex-col space-y-2", className)}>
+      <div className="relative">
+        <CodeBlock>
+          <Pre className="flex items-center gap-2">{renderedInstall}</Pre>
+        </CodeBlock>
+      </div>
+
+      {hasTabs ? (
+        <Tabs defaultValue="preview" items={tabItems}>
+          <Tab value="preview">
+            <div
+              className={cn(
+                "preview flex min-h-[350px] w-full justify-center rounded-xl border bg-background p-10 ring-offset-background",
+                {
+                  "items-center": align === "center",
+                  "items-start": align === "start",
+                  "items-end": align === "end",
+                },
+              )}>
+              {children}
+            </div>
+          </Tab>
+          {code && (
+            <Tab value="code">
+              <CodeBlock>
+                <Pre>{renderedCode}</Pre>
+              </CodeBlock>
+            </Tab>
+          )}
+          {src && (
+            <Tab value="source">
+              <CodeBlock>
+                <Pre>{renderedSource}</Pre>
+              </CodeBlock>
+            </Tab>
+          )}
+        </Tabs>
+      ) : (
+        <div
+          className={cn(
+            "preview flex min-h-[350px] w-full justify-center rounded-xl border bg-background p-10 ring-offset-background",
+            {
+              "items-center": align === "center",
+              "items-start": align === "start",
+              "items-end": align === "end",
+            },
+          )}>
+          {children}
         </div>
-        <CopyButton value={installCommand} />
-      </div>
-      <div
-        className={cn(
-          "preview flex min-h-[350px] w-full justify-center rounded-xl border bg-background p-10 ring-offset-background",
-          {
-            "items-center": align === "center",
-            "items-start": align === "start",
-            "items-end": align === "end",
-          }
-        )}
-      >
-        {children}
-      </div>
+      )}
     </div>
   );
 }

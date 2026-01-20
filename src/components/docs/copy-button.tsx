@@ -23,10 +23,9 @@ export function CopyButton({ value, className, ...props }: CopyButtonProps) {
       onClick={handleCopy}
       className={cn(
         "inline-flex items-center justify-center rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-        className
+        className,
       )}
-      {...props}
-    >
+      {...props}>
       {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
       <span className="sr-only">{copied ? "Copied" : "Copy to clipboard"}</span>
     </button>

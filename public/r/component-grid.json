@@ -4,9 +4,7 @@
   "type": "registry:block",
   "title": "Component Grid",
   "description": "The Component Grid component.",
-  "dependencies": [
-    "lucide-react"
-  ],
+  "dependencies": ["lucide-react"],
   "registryDependencies": [],
   "files": [
     {

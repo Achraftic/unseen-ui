@@ -65,7 +65,7 @@ const itemVariants = cva(
   {
     variants: {
       active: {
-        true: "bg-fd-primary/10 text-fd-primary",
+        true: "bg-primary font-medium text-primary-foreground shadow-sm",
         false:
           "transition-colors hover:bg-fd-accent/50 hover:text-fd-accent-foreground/80 hover:transition-none",
       },
@@ -227,7 +227,7 @@ export function SidebarSeparator(props: ComponentProps<"p">) {
     <p
       {...props}
       className={cn(
-        "mb-1.5 inline-flex items-center gap-2 px-2 ps-(--sidebar-item-offset) empty:mb-0 [&_svg]:size-4 [&_svg]:shrink-0",
+        "mb-1.5 inline-flex items-center gap-2 px-2 ps-(--sidebar-item-offset) font-semibold text-primary/80 text-xs uppercase tracking-wider empty:mb-0 [&_svg]:size-4 [&_svg]:shrink-0",
         props.className,
       )}>
       {props.children}
@@ -244,10 +244,18 @@ export function SidebarItem({
   const pathname = usePathname();
   const active = props.href !== undefined && isActive(props.href, pathname, false);
   const { prefetch } = useInternalContext();
+  const ref = useRef<HTMLAnchorElement>(null);
+
+  useOnChange(active, (v) => {
+    if (v && ref.current) {
+      ref.current.scrollIntoView({ block: "nearest" });
+    }
+  });
 
   return (
     <Link
       {...props}
+      ref={ref}
       data-active={active}
       className={cn(itemVariants({ active }), props.className)}
       prefetch={prefetch}>

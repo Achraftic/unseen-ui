@@ -4,11 +4,7 @@
   "type": "registry:block",
   "title": "Showcase",
   "description": "The Showcase component.",
-  "dependencies": [
-    "lucide-react",
-    "clsx",
-    "tailwind-merge"
-  ],
+  "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
   "registryDependencies": [],
   "files": [
     {

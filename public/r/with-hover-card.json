@@ -5,9 +5,7 @@
   "title": "With Hover Card",
   "description": "The With Hover Card component.",
   "dependencies": [],
-  "registryDependencies": [
-    "button"
-  ],
+  "registryDependencies": ["button"],
   "files": [
     {
       "path": "src/components/ui/card/with-hover-card.tsx",

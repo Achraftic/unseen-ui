@@ -3,7 +3,6 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { cn } from "@/lib/utils";
 import { Eye, Mail, Lock } from "lucide-react";
 
 export default function ComponentGrid() {
@@ -11,9 +10,7 @@ export default function ComponentGrid() {
     <section className="py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <div className="mb-12 text-center">
-          <h2 className="text-3xl font-semibold md:text-4xl">
-            Beautifully crafted components
-          </h2>
+          <h2 className="font-semibold text-3xl md:text-4xl">Beautifully crafted components</h2>
           <p className="mt-4 text-muted-foreground">
             A collection of premium components ready to drop into your project.
           </p>
@@ -23,10 +20,8 @@ export default function ComponentGrid() {
           {/* Buttons Card */}
           <Card className="group relative overflow-hidden bg-card/50 p-6 backdrop-blur-xl transition hover:shadow-lg">
             <div className="mb-4">
-              <h3 className="text-lg font-medium">Buttons</h3>
-              <p className="text-sm text-muted-foreground">
-                Various styles for different contexts
-              </p>
+              <h3 className="font-medium text-lg">Buttons</h3>
+              <p className="text-muted-foreground text-sm">Various styles for different contexts</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Button>Default</Button>
@@ -42,10 +37,8 @@ export default function ComponentGrid() {
           {/* Inputs Card */}
           <Card className="group relative overflow-hidden bg-card/50 p-6 backdrop-blur-xl transition hover:shadow-lg">
             <div className="mb-4">
-              <h3 className="text-lg font-medium">Inputs</h3>
-              <p className="text-sm text-muted-foreground">
-                Clean and accessible form controls
-              </p>
+              <h3 className="font-medium text-lg">Inputs</h3>
+              <p className="text-muted-foreground text-sm">Clean and accessible form controls</p>
             </div>
             <div className="space-y-4">
               <div className="space-y-2">
@@ -68,39 +61,36 @@ export default function ComponentGrid() {
 
           {/* Cards & Toggles */}
           <Card className="group relative overflow-hidden bg-card/50 p-6 backdrop-blur-xl transition hover:shadow-lg">
-             <div className="mb-4">
-              <h3 className="text-lg font-medium">Interactive</h3>
-              <p className="text-sm text-muted-foreground">
-                Interactive elements and states
-              </p>
+            <div className="mb-4">
+              <h3 className="font-medium text-lg">Interactive</h3>
+              <p className="text-muted-foreground text-sm">Interactive elements and states</p>
             </div>
             <div className="space-y-6">
               <div className="flex items-center space-x-2">
                 <Checkbox id="terms" />
                 <Label
                   htmlFor="terms"
-                  className="font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                >
+                  className="font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                   Accept terms and conditions
                 </Label>
               </div>
-              
+
               <div className="rounded-lg border bg-background/50 p-4">
-                 <div className="flex items-center justify-between">
-                    <div className="space-y-0.5">
-                        <Label className="text-base">Notifications</Label>
-                        <p className="text-xs text-muted-foreground">Receive daily updates</p>
-                    </div>
-                    {/* Placeholder for Switch if it exists, otherwise Checkbox */}
-                     <Checkbox checked />
-                 </div>
+                <div className="flex items-center justify-between">
+                  <div className="space-y-0.5">
+                    <Label className="text-base">Notifications</Label>
+                    <p className="text-muted-foreground text-xs">Receive daily updates</p>
+                  </div>
+                  {/* Placeholder for Switch if it exists, otherwise Checkbox */}
+                  <Checkbox checked />
+                </div>
               </div>
 
-               <div className="flex justify-center">
-                  <Button variant="link" className="text-primary">
-                    View more components &rarr;
-                  </Button>
-               </div>
+              <div className="flex justify-center">
+                <Button variant="link" className="text-primary">
+                  View more components &rarr;
+                </Button>
+              </div>
             </div>
           </Card>
         </div>

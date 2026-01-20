@@ -4,14 +4,8 @@
   "type": "registry:ui",
   "title": "Faq 01",
   "description": "The Faq 01 component.",
-  "dependencies": [
-    "lucide-react",
-    "clsx",
-    "tailwind-merge"
-  ],
-  "registryDependencies": [
-    "button"
-  ],
+  "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+  "registryDependencies": ["button"],
   "files": [
     {
       "path": "src/components/ui/faqs/faq-01.tsx",

@@ -4,16 +4,8 @@
   "type": "registry:ui",
   "title": "Login Gradient",
   "description": "The Login Gradient component.",
-  "dependencies": [
-    "clsx",
-    "tailwind-merge"
-  ],
-  "registryDependencies": [
-    "button",
-    "checkbox",
-    "input",
-    "label"
-  ],
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": ["button", "checkbox", "input", "label"],
   "files": [
     {
       "path": "src/components/ui/login/login-gradient.tsx",

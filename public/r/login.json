@@ -4,13 +4,8 @@
   "type": "registry:block",
   "title": "Login",
   "description": "A login form block.",
-  "dependencies": [
-    "clsx",
-    "tailwind-variants"
-  ],
-  "registryDependencies": [
-    "button"
-  ],
+  "dependencies": ["clsx", "tailwind-variants"],
+  "registryDependencies": ["button"],
   "files": [
     {
       "path": "src/components/ui/login/login-gradient.tsx",

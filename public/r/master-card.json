@@ -4,9 +4,7 @@
   "type": "registry:ui",
   "title": "Master Card",
   "description": "The Master Card component.",
-  "dependencies": [
-    "lucide-react"
-  ],
+  "dependencies": ["lucide-react"],
   "registryDependencies": [],
   "files": [
     {

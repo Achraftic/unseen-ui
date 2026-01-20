@@ -1,0 +1,34 @@
+---
+title: "Login"
+description: "Authentication and login form components with modern styling."
+---
+
+import { ComponentPreview } from "@/components/docs";
+import LoginGradient from "@/components/templates/login/login-gradient";
+import LoginWithEmail from "@/components/templates/login/login-with-email";
+
+## Login 01
+
+<ComponentPreview 
+  name="login" 
+  src="templates/login/login-gradient.tsx"
+  code={`import LoginGradient from "@/components/templates/login/login-gradient";
+
+export default function Example() {
+  return <LoginGradient />;
+}`}>
+  <LoginGradient />
+</ComponentPreview>
+
+## Login 02
+
+<ComponentPreview 
+  name="login-with-email" 
+  src="templates/login/login-with-email.tsx"
+  code={`import LoginWithEmail from "@/components/templates/login/login-with-email";
+
+export default function Example() {
+  return <LoginWithEmail />;
+}`}>
+  <LoginWithEmail />
+</ComponentPreview>

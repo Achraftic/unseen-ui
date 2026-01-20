@@ -5,9 +5,7 @@
   "title": "Chat",
   "description": "The Chat component.",
   "dependencies": [],
-  "registryDependencies": [
-    "button"
-  ],
+  "registryDependencies": ["button"],
   "files": [
     {
       "path": "src/components/ui/ai-elements/chat.tsx",

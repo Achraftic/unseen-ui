@@ -1,0 +1,52 @@
+---
+title: Quick Start
+description: Get up and running with ShadowUI in minutes.
+---
+
+Welcome to ShadowUI! This guide will help you start building your application using our components.
+
+## Copy and Paste
+
+The quickest way to use a component is to copy its code directly into your project.
+
+### 1. Find a component
+
+Browse the [Components](/docs/ui) section to find a component you need.
+
+### 2. Copy the code
+
+Each component page has a "Code" tab. Copy the content of the file.
+
+### 3. Move it to your project
+
+Create a new file in your `components/ui` directory and paste the code.
+
+For example, to use the `Button`:
+
+```tsx
+// components/ui/button.tsx
+import * as React from "react";
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
+
+// ... pasted code
+```
+
+### 4. Use it
+
+Now you can import and use the component anywhere in your app:
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export default function Home() {
+  return <Button variant="primary">Click Me</Button>;
+}
+```
+
+## Next Steps
+
+- Explore the [Blocks](/docs/blocks) for larger sections like Heros and Features.
+- Check out the [Templates](/docs/templates) for full page layouts.
+- Learn how to customize components to match your brand.

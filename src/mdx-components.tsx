@@ -11,7 +11,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
 
     // HTML `ref` attribute conflicts with `forwardRef`
     pre: ({ ref: _ref, ...props }) => (
-      <CodeBlock  {...props}>
+      <CodeBlock {...props}>
         <Pre>{props.children}</Pre>
       </CodeBlock>
     ),

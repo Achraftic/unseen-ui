@@ -4,10 +4,7 @@
   "type": "registry:ui",
   "title": "Lickering Grid",
   "description": "The Lickering Grid component.",
-  "dependencies": [
-    "clsx",
-    "tailwind-merge"
-  ],
+  "dependencies": ["clsx", "tailwind-merge"],
   "registryDependencies": [],
   "files": [
     {

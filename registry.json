@@ -9,9 +9,7 @@
       "title": "Chat",
       "description": "The Chat component.",
       "dependencies": [],
-      "registryDependencies": [
-        "button"
-      ],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/components/ui/ai-elements/chat.tsx",
@@ -38,10 +36,7 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "The Button component.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -55,9 +50,7 @@
       "type": "registry:ui",
       "title": "Inverted Card",
       "description": "The Inverted Card component.",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": ["lucide-react"],
       "registryDependencies": [],
       "files": [
         {
@@ -71,9 +64,7 @@
       "type": "registry:ui",
       "title": "Master Card",
       "description": "The Master Card component.",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": ["lucide-react"],
       "registryDependencies": [],
       "files": [
         {
@@ -88,9 +79,7 @@
       "title": "With Hover Card",
       "description": "The With Hover Card component.",
       "dependencies": [],
-      "registryDependencies": [
-        "button"
-      ],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/components/ui/card/with-hover-card.tsx",
@@ -103,10 +92,7 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "The Card component.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -120,11 +106,7 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "The Checkbox component.",
-      "dependencies": [
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -138,10 +120,7 @@
       "type": "registry:ui",
       "title": "Collapsible",
       "description": "The Collapsible component.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -155,14 +134,8 @@
       "type": "registry:ui",
       "title": "Faq 01",
       "description": "The Faq 01 component.",
-      "dependencies": [
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "button"
-      ],
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+      "registryDependencies": ["button"],
       "files": [
         {
           "path": "src/components/ui/faqs/faq-01.tsx",
@@ -175,11 +148,7 @@
       "type": "registry:ui",
       "title": "Header 01",
       "description": "The Header 01 component.",
-      "dependencies": [
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -193,11 +162,7 @@
       "type": "registry:ui",
       "title": "Header 02",
       "description": "The Header 02 component.",
-      "dependencies": [
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -211,10 +176,7 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "The Input component.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -228,10 +190,7 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "The Label component.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -245,10 +204,7 @@
       "type": "registry:ui",
       "title": "Lickering Grid",
       "description": "The Lickering Grid component.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -262,16 +218,8 @@
       "type": "registry:ui",
       "title": "Login Gradient",
       "description": "The Login Gradient component.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "button",
-        "checkbox",
-        "input",
-        "label"
-      ],
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["button", "checkbox", "input", "label"],
       "files": [
         {
           "path": "src/components/ui/login/login-gradient.tsx",
@@ -284,14 +232,8 @@
       "type": "registry:ui",
       "title": "Login With Email",
       "description": "The Login With Email component.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "button",
-        "input"
-      ],
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": ["button", "input"],
       "files": [
         {
           "path": "src/components/ui/login/login-with-email.tsx",
@@ -304,10 +246,7 @@
       "type": "registry:ui",
       "title": "Popover",
       "description": "The Popover component.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -321,10 +260,7 @@
       "type": "registry:ui",
       "title": "Scroll Area",
       "description": "The Scroll Area component.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {
@@ -338,9 +274,7 @@
       "type": "registry:block",
       "title": "Component Grid",
       "description": "The Component Grid component.",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": ["lucide-react"],
       "registryDependencies": [],
       "files": [
         {
@@ -354,12 +288,8 @@
       "type": "registry:block",
       "title": "Features Section",
       "description": "The Features Section component.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "card"
-      ],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["card"],
       "files": [
         {
           "path": "src/components/sections/features-section.tsx",
@@ -386,11 +316,7 @@
       "type": "registry:block",
       "title": "Showcase",
       "description": "The Showcase component.",
-      "dependencies": [
-        "lucide-react",
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
         {

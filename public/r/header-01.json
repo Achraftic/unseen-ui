@@ -4,11 +4,7 @@
   "type": "registry:ui",
   "title": "Header 01",
   "description": "The Header 01 component.",
-  "dependencies": [
-    "lucide-react",
-    "clsx",
-    "tailwind-merge"
-  ],
+  "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
   "registryDependencies": [],
   "files": [
     {
