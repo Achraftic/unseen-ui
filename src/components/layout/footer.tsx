@@ -62,7 +62,7 @@ export default function Footer() {
           </div>
           <span className="block text-muted-foreground text-sm">
             {" "}
-            © {new Date().getFullYear()} Tailark, All rights reserved
+            © {new Date().getFullYear()} ShadowUi, All rights reserved
           </span>
         </div>
       </div>
