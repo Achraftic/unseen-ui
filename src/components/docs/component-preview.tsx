@@ -22,7 +22,8 @@ export async function ComponentPreview({
   code,
   src,
 }: ComponentPreviewProps) {
-  const installCommand = `npx shadcn@latest add http://localhost:3000/r/${name}.json`;
+  const publicApiUrl = process.env.NEXT_PUBLIC_API_URL;
+  const installCommand = `npx shadcn@latest add ${publicApiUrl}/r/${name}.json`;
 
   // Highlight usage code if provided
   let renderedCode: ReactNode = null;
@@ -81,7 +82,7 @@ export async function ComponentPreview({
           <Tab value="preview">
             <div
               className={cn(
-                "preview flex min-h-[350px] w-full justify-center rounded-xl border bg-background p-10 ring-offset-background",
+                "preview flex min-h-87.5 w-full justify-center rounded-xl border bg-background p-10 ring-offset-background",
                 {
                   "items-center": align === "center",
                   "items-start": align === "start",
@@ -109,7 +110,7 @@ export async function ComponentPreview({
       ) : (
         <div
           className={cn(
-            "preview flex min-h-[350px] w-full justify-center rounded-xl border bg-background p-10 ring-offset-background",
+            "preview flex min-h-87.5 w-full justify-center rounded-xl border bg-background p-10 ring-offset-background",
             {
               "items-center": align === "center",
               "items-start": align === "start",

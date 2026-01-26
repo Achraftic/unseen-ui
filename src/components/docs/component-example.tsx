@@ -27,7 +27,7 @@ export async function ComponentExample({ preview, src, className }: ComponentExa
       <Tab value="preview">
         <div
           className={cn(
-            "flex min-h-[350px] w-full items-center justify-center rounded-lg bg-background p-10",
+            "flex min-h-87.5 w-full items-center justify-center rounded-lg bg-background p-10",
             className,
           )}>
           {preview}
