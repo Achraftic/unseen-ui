@@ -39,7 +39,7 @@ const Chat = () => {
           </h1>
         </div>
 
-        <div className="h-full rounded-4xl bg-background/80 py-4 shadow-foreground/10 shadow-sm">
+        <div className="inset-shadow-foreground/8 inset-shadow-sm h-full rounded-4xl bg-muted/80 py-4 shadow-foreground/10 shadow-sm dark:inset-shadow-foreground/20">
           <textarea
             className="min-h-24 w-full resize-none border-0 p-4 text-foreground outline-0 placeholder:text-foreground focus:border-transparent focus:outline-none focus:ring-0"
             placeholder="Type here your prompt..."

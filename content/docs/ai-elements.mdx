@@ -5,6 +5,7 @@ description: "AI-powered chat and assistant components for modern interfaces."
 
 import { ComponentPreview } from "@/components/docs";
 import Chat from "@/components/templates/ai-elements/chat";
+import Chat01 from "@/components/templates/ai-elements/chat01";
 
 ## Chat
 
@@ -17,4 +18,17 @@ export default function Example() {
   return <Chat />;
 }`}>
   <Chat />
+</ComponentPreview>
+
+## Chat Variant 01
+
+<ComponentPreview
+  name="ai-chat-01"
+  src="templates/ai-elements/chat01.tsx"
+  code={`import Chat01 from "@/components/templates/ai-elements/chat01";  
+export default function Example() {
+  return <Chat01 />;
+}`}
+>
+  <Chat01 />
 </ComponentPreview>
