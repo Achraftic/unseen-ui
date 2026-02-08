@@ -4,11 +4,11 @@ import HeroSection from "@/components/landing/hero";
 
 export default function ShadowUIHomepage() {
   return (
-    <div className="mx-auto min-h-screen max-w-7xl md:px-5 lg:px-10 xl:px-8">
+    <div className="mx-auto min-h-screen w-full max-w-7xl md:px-5 lg:px-10 xl:px-8">
       {/* <BackgroundGlow /> */}
       <HeroSection />
-      <ComponentGrid />
-      <FeaturesSection />
+      {/* <ComponentGrid />
+      <FeaturesSection /> */}
     </div>
   );
 }

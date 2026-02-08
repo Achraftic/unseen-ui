@@ -1,7 +1,7 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import Logo from "@/components/shared/logo";
 import { BookOpen, LayoutTemplate } from "lucide-react";
-import { GitHubDark, } from "developer-icons";
+import { GitHubDark } from "developer-icons";
 
 /**
  * Shared layout configurations

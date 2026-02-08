@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "inset-shadow-neutral-100/20 inset-shadow-sm bg-primary text-primary-foreground shadow shadow-primary/20 hover:shadow-primary/40 dark:bg-primary dark:shadow-primary/40 dark:hover:bg-primary/80 dark:hover:shadow-primary/40",
+          "bg-primary text-primary-foreground shadow shadow-primary/20 hover:shadow-primary/40 dark:bg-primary dark:shadow-primary/40 dark:hover:bg-primary/80 dark:hover:shadow-primary/40",
         destructive:
           "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
         outline:
@@ -23,7 +23,7 @@ const buttonVariants = cva(
         fancy:
           "inset-shadow-background/90 inset-shadow-sm bg-gradient-to-b from-foreground to-foreground/90 text-background shadow-md shadow-muted-foreground/60 dark:inset-shadow-background/40",
         card: "rounded-full border-white/30 bg-primary/90 text-primary-foreground shadow hover:bg-primary",
-        normal: "bg-foreground text-background ring ring-background/20",
+        normal: "bg-foreground text-background text-foreground shadow-sm hover:bg-background/70",
         glass:
           "tech-item inset-shadow-muted-foreground/35 inset-shadow-sm inline-flex items-center gap-2 rounded-3xl bg-gradient-to-l from-muted/50 to-background px-5 py-2.5 font-medium text-foregroundshadow-sm backdrop-blur transition hover:shadow-md",
       },

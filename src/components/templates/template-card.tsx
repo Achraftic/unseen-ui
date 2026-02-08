@@ -16,25 +16,19 @@ export function TemplateCard({ template, className }: TemplateCardProps) {
       className={cn(
         "group relative overflow-hidden rounded-2xl border bg-card transition-all hover:shadow-xl",
         className,
-      )}
-    >
+      )}>
       <div className="grid gap-6 p-6 md:grid-cols-2 md:gap-8 md:p-8">
         {/* Left Side - Content */}
         <div className="flex flex-col justify-center space-y-4">
-          <h3 className="font-bold text-2xl tracking-tight md:text-3xl">
-            {template.title}
-          </h3>
-          <p className="text-muted-foreground leading-relaxed">
-            {template.description}
-          </p>
+          <h3 className="font-bold text-2xl tracking-tight md:text-3xl">{template.title}</h3>
+          <p className="text-muted-foreground leading-relaxed">{template.description}</p>
 
           {/* Tech Stack */}
           <div className="flex flex-wrap gap-2">
             {template.techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary text-xs"
-              >
+                className="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary text-xs">
                 {tech}
               </span>
             ))}
@@ -43,22 +37,14 @@ export function TemplateCard({ template, className }: TemplateCardProps) {
           {/* Buttons */}
           <div className="flex flex-wrap gap-3 pt-2">
             <Button asChild variant="default">
-              <Link
-                href={template.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link href={template.githubUrl} target="_blank" rel="noopener noreferrer">
                 <Github className="mr-2 size-4" />
                 View on GitHub
               </Link>
             </Button>
             {template.previewUrl && (
               <Button asChild variant="secondary">
-                <Link
-                  href={template.previewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <Link href={template.previewUrl} target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="mr-2 size-4" />
                   Live Preview
                 </Link>
