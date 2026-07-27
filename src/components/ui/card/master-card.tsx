@@ -10,7 +10,7 @@ const MasterCard = () => {
               <div className="flex items-center gap-2">
                 <div className="flex">
                   <div className="size-3.5 translate-x-1 rounded-full bg-red-600/80"></div>
-                  <div className="z-40 size-3.5 rounded-full bg-orange-400/70"></div>
+                  <div className="z-40 size-3.5 rounded-full bg-amber-400/70"></div>
                 </div>
                 <h2 className="font-medium text-lg text-shadow-sm">Master Card</h2>
               </div>

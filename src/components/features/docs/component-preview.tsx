@@ -22,8 +22,16 @@ export async function ComponentPreview({
   code,
   src,
 }: ComponentPreviewProps) {
-  const publicApiUrl = process.env.NEXT_PUBLIC_API_URL;
-  const installCommand = `npx shadcn@latest add ${publicApiUrl}/r/${name}.json`;
+  const installCommand = `npx shadow-ui add ${name}`;
+
+  // Highlight install command with vibrant light/dark themes
+  const renderedInstall = await highlight(installCommand, {
+    lang: "bash",
+    themes: {
+      light: "vitesse-light",
+      dark: "vitesse-dark",
+    },
+  });
 
   // Highlight usage code if provided
   let renderedCode: ReactNode = null;
@@ -31,8 +39,8 @@ export async function ComponentPreview({
     renderedCode = await highlight(code, {
       lang: "tsx",
       themes: {
-        light: "github-light",
-        dark: "github-dark",
+        light: "vitesse-light",
+        dark: "vitesse-dark",
       },
     });
   }
@@ -45,8 +53,8 @@ export async function ComponentPreview({
       renderedSource = await highlight(sourceCode, {
         lang: "tsx",
         themes: {
-          light: "github-light",
-          dark: "github-dark",
+          light: "vitesse-light",
+          dark: "vitesse-dark",
         },
       });
     } catch (error) {
@@ -60,22 +68,11 @@ export async function ComponentPreview({
   if (code) tabItems.push("Code");
   if (src) tabItems.push("Source");
 
-  // Highlight install command
-  const renderedInstall = await highlight(installCommand, {
-    lang: "bash",
-    themes: {
-      light: "github-light",
-      dark: "github-dark",
-    },
-  });
-
   return (
     <div className={cn("group relative my-4 flex flex-col space-y-2", className)}>
-      <div className="relative">
-        <CodeBlock>
-          <Pre className="flex items-center gap-2">{renderedInstall}</Pre>
-        </CodeBlock>
-      </div>
+      <CodeBlock keepBackground className="[&_pre]:!bg-transparent [&_.shiki]:!bg-transparent">
+        <Pre>{renderedInstall}</Pre>
+      </CodeBlock>
 
       {hasTabs ? (
         <Tabs defaultValue="preview" items={tabItems}>
@@ -94,14 +91,18 @@ export async function ComponentPreview({
           </Tab>
           {code && (
             <Tab value="code">
-              <CodeBlock>
+              <CodeBlock
+                keepBackground
+                className="[&_pre]:!bg-transparent [&_.shiki]:!bg-transparent">
                 <Pre>{renderedCode}</Pre>
               </CodeBlock>
             </Tab>
           )}
           {src && (
             <Tab value="source">
-              <CodeBlock>
+              <CodeBlock
+                keepBackground
+                className="[&_pre]:!bg-transparent [&_.shiki]:!bg-transparent">
                 <Pre>{renderedSource}</Pre>
               </CodeBlock>
             </Tab>

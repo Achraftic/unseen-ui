@@ -5,7 +5,7 @@ description: A simple button component with variants.
 
 import { Button } from "@/components/ui/button";
 import { Callout } from "fumadocs-ui/components/callout";
-import { CopyButton } from "@/components/docs/copy-button";
+import { CopyButton } from "@/components/features/docs/copy-button";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -96,7 +96,7 @@ import { cn } from "@/lib/utils";
                           className=
                             {cn(" ring-2 ring-primary inset-shadow-sm inset-shadow-zinc-200/80 shadow-2xl  shadow-primary/70 relative overflow-hidden outline-2 bg-linear-to-tl from-amber-500 from-0% via-70%  via-primary to-amber-200 hover:from-amber-400 hover:to-amber-300")} >
                             Sign in
-                            <span className=' absolute bottom-0 w-full h-2  blur rotate-8 bg-zinc-50'></span>
+                            <span className=' absolute bottom-0 w-full h-2  blur rotate-8 bg-primary-foreground/30'></span>
                         </Button>
                
     <CopyButton className="absolute right-2 top-2 group-hover:opacity-50 opacity-0 transition-opacity" value='<Button variant="default"><Plus /> With Icon</Button>' />
@@ -104,7 +104,7 @@ import { cn } from "@/lib/utils";
   <div className="flex flex-col relative rounded-lg items-center p-8  hover:bg-secondary/80 transition-colors ease-in-out duration-300 group">
      <Button size="lg" className='rounded-lg ring-2 ring-primary inset-shadow-sm inset-shadow-stone-100/80 shadow-2xl  shadow-primary/70 relative overflow-hidden'>
 
-                            <span className=' absolute bottom-0 w-full h-2  blur rotate-8 bg-white'></span>
+                            <span className=' absolute bottom-0 w-full h-2  blur rotate-8 bg-primary-foreground/30'></span>
                             Get Started
                             </Button>
 

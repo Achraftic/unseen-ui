@@ -20,7 +20,7 @@ export function TemplateCard({ template, className }: TemplateCardProps) {
       <div className="grid gap-6 p-6 md:grid-cols-2 md:gap-8 md:p-8">
         {/* Left Side - Content */}
         <div className="flex flex-col justify-center space-y-4">
-          <h3 className="font-bold text-2xl tracking-tight md:text-3xl">{template.title}</h3>
+          <h3 className="font-semibold text-2xl tracking-tight md:text-3xl">{template.title}</h3>
           <p className="text-muted-foreground leading-relaxed">{template.description}</p>
 
           {/* Tech Stack */}

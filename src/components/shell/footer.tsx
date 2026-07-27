@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Icons } from "@/components/shared/icons";
-import Logo from "@/components/shared/logo";
+import { Icons } from "@/components/core/icons";
+import Logo from "@/components/core/logo";
 import { Button } from "@/components/ui/button";
 
 const links = [
@@ -67,7 +67,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <h1 className="absolute -bottom-14 left-1/2 -translate-x-1/2 transform font-bold text-[120px] opacity-5 md:-bottom-30 md:text-[180px]">
+      <h1 className="absolute -bottom-14 left-1/2 -translate-x-1/2 transform font-semibold text-[120px] opacity-5 md:-bottom-30 md:text-[180px]">
         ShadowUi
       </h1>
     </footer>

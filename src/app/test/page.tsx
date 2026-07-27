@@ -1,7 +1,7 @@
 import type { JSX, SVGProps } from "react";
 import { Button } from "@/components/ui/button";
 import { ArchiveIcon, Plus, SendHorizonal } from "lucide-react";
-import { ThemeToggle } from "@/components/shared";
+import { ThemeToggle } from "@/components/core";
 
 const _image_url =
   "https://images.unsplash.com/photo-1765873360461-bcb05dd82e7b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDEyNnxibzhqUUtUYUUwWXx8ZW58MHx8fHx8";

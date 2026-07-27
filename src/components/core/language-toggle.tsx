@@ -25,9 +25,7 @@ export function LanguageToggle(props: LanguageSelectProps): React.ReactElement {
         {props.children}
       </PopoverTrigger>
       <PopoverContent className="flex flex-col overflow-hidden p-0">
-        <p className="mb-1 p-2 font-medium text-fd-muted-foreground text-xs">
-          Choose a language
-        </p>
+        <p className="mb-1 p-2 font-medium text-fd-muted-foreground text-xs">Choose a language</p>
         {context.locales.map((item) => (
           <button
             key={item.locale}

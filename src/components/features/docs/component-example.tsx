@@ -17,8 +17,8 @@ export async function ComponentExample({ preview, src, className }: ComponentExa
   const rendered = await highlight(code, {
     lang: "tsx",
     themes: {
-      light: "github-light",
-      dark: "github-dark",
+      light: "vitesse-light",
+      dark: "vitesse-dark",
     },
   });
 
@@ -34,7 +34,7 @@ export async function ComponentExample({ preview, src, className }: ComponentExa
         </div>
       </Tab>
       <Tab value="code">
-        <CodeBlock>
+        <CodeBlock keepBackground className="[&_pre]:!bg-transparent [&_.shiki]:!bg-transparent">
           <Pre>{rendered}</Pre>
         </CodeBlock>
       </Tab>

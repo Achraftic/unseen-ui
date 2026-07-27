@@ -2,8 +2,8 @@
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import React from "react";
-import Logo from "@/components/shared/logo";
-import { ThemeToggle } from "@/components/shared/theme-toggle";
+import Logo from "@/components/core/logo";
+import { ThemeToggle } from "@/components/core/theme-toggle";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 

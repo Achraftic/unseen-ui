@@ -3,17 +3,9 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { templates } from "@/lib/source";
-import {
-  NextJs,
-  React,
-  TailwindCSS,
-  FramerDark,
-  ShadcnUI,
-  Supabase,
-  GitHubDark,
-} from "developer-icons";
+import { NextJs, React, TailwindCSS, FramerDark, ShadcnUI, Supabase } from "developer-icons";
 import { cn } from "@/lib/utils";
-import PrimaryBtn from "@/components/shared/primary-btn";
+import PrimaryBtn from "@/components/core/primary-btn";
 
 export default function TemplatesPage() {
   const icons = {
@@ -46,7 +38,7 @@ export default function TemplatesPage() {
             const description = template.description || "";
             const image = template.image || "";
             const techStack = (template.techStack || []) as Tech[];
-            const githubUrl = template.githubUrl || "#";
+            const _githubUrl = template.githubUrl || "#";
             const previewUrl = template.previewUrl;
 
             return (

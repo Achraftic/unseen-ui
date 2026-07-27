@@ -1,7 +1,7 @@
+import { Logo } from "@/components/core";
+import { Icons } from "@/components/core/icons";
+import PrimaryBtn from "@/components/core/primary-btn";
 import { FlickeringGrid } from "@/components/ui/lickering-grid";
-import { Icons } from "@/components/shared/icons";
-import { Logo } from "@/components/shared";
-import PrimaryBtn from "../shared/primary-btn";
 
 const HeroSection = () => {
   return (

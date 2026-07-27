@@ -1,9 +1,8 @@
-import Logo from "@/components/shared/logo";
-import { Button } from "@/components/ui/button";
+import Logo from "@/components/core/logo";
 import { Checkbox } from "@/components/ui/checkbox";
+import { GradientButton } from "@/components/ui/gradient-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
 
 const LoginGradient = () => {
   return (
@@ -31,13 +30,7 @@ const LoginGradient = () => {
           </div>
         </div>
         <div className="flex flex-col gap-2">
-          <Button
-            className={cn(
-              "relative inset-shadow-sm inset-shadow-stone-50/80 overflow-hidden bg-linear-to-tl from-0% from-amber-500 via-70% via-primary to-amber-300 font-medium outline-1 ring-2 ring-primary hover:from-amber-400 hover:to-amber-300",
-            )}>
-            Sign in
-            <span className="absolute bottom-0 h-2 w-full rotate-8 bg-stone-50 blur"></span>
-          </Button>
+          <GradientButton className="w-full py-5">Sign in</GradientButton>
         </div>
       </div>
 

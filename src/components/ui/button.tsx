@@ -26,6 +26,8 @@ const buttonVariants = cva(
         normal: "bg-foreground text-background text-foreground shadow-sm hover:bg-background/70",
         glass:
           "tech-item inset-shadow-muted-foreground/35 inset-shadow-sm inline-flex items-center gap-2 rounded-3xl bg-gradient-to-l from-muted/50 to-background px-5 py-2.5 font-medium text-foregroundshadow-sm backdrop-blur transition hover:shadow-md",
+        gradient:
+          "relative overflow-hidden bg-gradient-to-tr from-accent/90 via-primary to-accent/70 text-primary-foreground shadow-md shadow-primary/20 ring-1 ring-primary/30 hover:from-accent hover:to-accent/90 hover:shadow-lg hover:shadow-primary/30 active:scale-[0.98]",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",
