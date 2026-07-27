@@ -17,7 +17,7 @@ const LoginWithEmail = () => {
   return (
     <div className="flex w-full items-center justify-center">
       <div className="flex h-[70vh] w-full max-w-[800px] flex-wrap *:flex-1">
-        <div className="z-0 flex flex-col justify-center overflow-hidden bg-stone-50 px-6 dark:bg-stone-950">
+        <div className="z-0 flex flex-col justify-center overflow-hidden bg-card px-6">
           <Logo className="size-12" />
           <div className="mt-6 mb-8 space-y-2">
             <h1 className="font-medium text-3xl text-foreground">Welcome back!</h1>

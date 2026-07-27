@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const LoginGradient = () => {
   return (
-    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded bg-stone-50 px-6 py-14 pt-14 dark:bg-stone-950">
+    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded bg-card px-6 py-14 pt-14">
       <Logo className="mx-auto size-12" />
       <div className="mt-10 mb-8 space-y-2 text-center">
         <h1 className="font-medium text-3xl text-foreground">Welcome back!</h1>

@@ -1,26 +1,23 @@
 import "@/app/global.css";
 import { RootProvider } from "fumadocs-ui/provider/next";
-import { IBM_Plex_Sans, Inter, Nunito } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 
-const _inter = Inter({
+const geistSans = Geist({
   subsets: ["latin"],
-});
-
-const nunito = Nunito({
-  subsets: ["latin"],
-  variable: "--font-nunito",
+  variable: "--font-geist-sans",
   display: "swap",
 });
-const ibmPlexSans = IBM_Plex_Sans({
+
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-ibm-plex-sans",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={` ${nunito.className} ${ibmPlexSans.className}`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning>
       <body className="flex min-h-screen flex-col overflow-x-hidden px-4">
         <RootProvider>{children}</RootProvider>

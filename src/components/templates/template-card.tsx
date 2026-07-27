@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { TemplateProject } from "@/data/templates-data";
 import { cn } from "@/lib/utils";
@@ -38,7 +38,6 @@ export function TemplateCard({ template, className }: TemplateCardProps) {
           <div className="flex flex-wrap gap-3 pt-2">
             <Button asChild variant="default">
               <Link href={template.githubUrl} target="_blank" rel="noopener noreferrer">
-                <Github className="mr-2 size-4" />
                 View on GitHub
               </Link>
             </Button>

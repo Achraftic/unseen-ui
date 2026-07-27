@@ -13,6 +13,7 @@ import {
   GitHubDark,
 } from "developer-icons";
 import { cn } from "@/lib/utils";
+import PrimaryBtn from "@/components/shared/primary-btn";
 
 export default function TemplatesPage() {
   const icons = {
@@ -79,12 +80,7 @@ export default function TemplatesPage() {
                       </div>
 
                       <div className="flex flex-wrap gap-3 pt-2">
-                        <Button asChild variant="default">
-                          <Link href={githubUrl} target="_blank" rel="noopener noreferrer">
-                            <GitHubDark className="mr-2 size-4" />
-                            View on GitHub
-                          </Link>
-                        </Button>
+                        <PrimaryBtn asChild />
 
                         {previewUrl && (
                           <Button asChild variant="secondary">

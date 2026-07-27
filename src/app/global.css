@@ -61,7 +61,7 @@
   --secondary: oklch(0.944 0.015 42);
   --secondary-foreground: oklch(0.25 0.03 42);
 
-  --muted: oklch(0.93 0.01 42);
+  --muted: oklch(0.948 0.01 42);
   --muted-foreground: oklch(0.48 0.02 42);
 
   --accent: oklch(0.94 0.04 42);
@@ -107,7 +107,7 @@
   --popover-foreground: oklch(0.92 0.015 42);
 
   /* Punchy Dark-Mode Orange */
-  --primary: oklch(0.69 0.19 42);
+  --primary: oklch(0.66 0.19 42);
   --primary-foreground: oklch(0.9 0.02 42);
 
   --secondary: oklch(0.22 0.03 42);
@@ -149,6 +149,15 @@
 
   body {
     @apply bg-background text-foreground selection:bg-primary/30 antialiased;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      "Liberation Mono", "Courier New", monospace;
   }
 
   header {

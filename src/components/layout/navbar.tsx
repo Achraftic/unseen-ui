@@ -15,7 +15,7 @@ export default function CustomNavbar() {
   const pathname = usePathname();
 
   return (
-    <nav className="sticky top-0 z-50 flex h-20 w-full items-center border-border border-b bg-background/90 px-6 backdrop-blur-md">
+    <nav className="sticky top-0 z-10 flex h-20 w-full items-center border-border border-b bg-background/90 px-6 backdrop-blur-md">
       <ul className="ml-auto flex gap-6">
         {navLinks.map(({ href, label }) => (
           <li key={href}>
