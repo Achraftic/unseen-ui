@@ -52,7 +52,7 @@ export default function FAQ01() {
           Answers to common questions to help you understand the process and how we can work
           together
         </p>
-        <Button size="xl" asChild>
+        <Button size="lg" asChild>
           <a href="mailto:achraftichirra3@gmail.com">Email me</a>
         </Button>
       </div>
