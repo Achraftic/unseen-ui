@@ -19,17 +19,27 @@ ShadowUI is a modern, open-source **shadcn/ui block registry** inspired by `bloc
 ## 2. Design System & Aesthetics Guidelines
 
 ### A. Modern OKLCH Color System (`src/app/global.css`)
-Never use harsh, classic pure blacks (`#000000`, `oklch(0 0 0)`) or stark whites (`#ffffff`, `oklch(1 0 0)`). The project uses curated, modern OKLCH tokens:
+Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). The project uses a curated warm, editorial OKLCH palette:
+| Name | HEX | OKLCH | Primary Semantic Usage |
+|---|---|---|---|
+| **Off White** | `#FDFCF8` | `oklch(0.9907 0.0053 95.29)` | Light background canvas & dark mode luminous foreground text / primary button |
+| **Ivory** | `#F3F0E9` | `oklch(0.9555 0.0098 87.51)` | Light mode secondary & muted backgrounds, dropdown accents |
+| **Nude** | `#E3DBCC` | `oklch(0.8937 0.0219 83.27)` | Architectural hairline borders (`border`, `input`), dark mode focus ring |
+| **Obsidian** | `#101010` | `oklch(0.173 0 0)` | Light mode foreground text & primary buttons; dark mode canvas void |
+
 - **Light Canvas**:
-  - `--background: oklch(0.985 0.002 247.8)` (refined alabaster / soft canvas)
-  - `--foreground: oklch(0.145 0.005 285.8)` (obsidian ink)
-  - `--card: oklch(1 0 0)` (elevated surface)
-  - `--border: oklch(0.915 0.004 260)` (hairline architectural divider)
+  - `--background: oklch(0.9907 0.0053 95.29)` (Off White #FDFCF8)
+  - `--foreground: oklch(0.173 0 0)` (Obsidian #101010)
+  - `--primary: oklch(0.173 0 0)` / `--primary-foreground: oklch(0.9907 0.0053 95.29)`
+  - `--secondary: oklch(0.9555 0.0098 87.51)` (Ivory #F3F0E9)
+  - `--muted: oklch(0.9555 0.0098 87.51)` (Ivory #F3F0E9)
+  - `--border: oklch(0.8937 0.0219 83.27)` (Nude #E3DBCC)
 - **Dark Canvas**:
-  - `--background: oklch(0.13 0.006 285.8)` (deep obsidian graphite void)
-  - `--foreground: oklch(0.985 0.002 247.8)` (luminous pearl white)
-  - `--card: oklch(0.165 0.006 285.8)` (elevated obsidian surface)
-  - `--border: oklch(0.24 0.006 285.8)` (subtle divider)
+  - `--background: oklch(0.173 0 0)` (Obsidian #101010)
+  - `--foreground: oklch(0.9907 0.0053 95.29)` (Off White #FDFCF8)
+  - `--card: oklch(0.208 0.004 85)` (warm elevated obsidian surface)
+  - `--primary: oklch(0.9907 0.0053 95.29)` / `--primary-foreground: oklch(0.173 0 0)`
+  - `--border: oklch(0.28 0.006 85)` / `--ring: oklch(0.8937 0.0219 83.27)` (Nude accent ring)
 
 ### B. Strict Rule: Use ONLY shadcn CSS Variables
 **NEVER use hardcoded color utility classes** such as:
