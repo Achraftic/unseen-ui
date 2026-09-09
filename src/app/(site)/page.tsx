@@ -13,7 +13,7 @@ export default function HomePage() {
       <div className="mb-12 space-y-4">
        
 
-        <h1 className="font-medium text-3xl tracking-tight text-foreground sm:text-5xl">
+        <h1 className="font-medium text-4xl tracking-tight text-foreground ">
           Component Groups & Block Registry
         </h1>
 
