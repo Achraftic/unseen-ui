@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Check, Copy, FileText, Code2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface CodeBlockProps {
@@ -38,24 +39,25 @@ export function CodeBlock({
   return (
     <div
       className={cn(
-        "group relative overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs transition-colors dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100",
+        "group relative overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs transition-colors",
         className,
       )}>
       {/* Code Block Header */}
-      <div className="flex items-center justify-between border-border border-b bg-muted/50 px-4 py-2 text-muted-foreground text-xs dark:border-zinc-800/80 dark:bg-zinc-900/60 dark:text-zinc-400">
+      <div className="flex items-center justify-between border-border border-b bg-muted/50 px-4 py-2 text-muted-foreground text-xs">
         <div className="flex items-center gap-2 font-mono">
           <Code2 className="size-3.5 text-primary" />
-          <span className="font-medium text-foreground dark:text-zinc-200">
+          <span className="font-medium text-foreground">
             {filename || language}
           </span>
         </div>
 
         <div className="flex items-center gap-1.5">
           {showCopyMarkdown && (
-            <button
-              type="button"
+            <Button
+              variant="outline"
+              size="sm"
               onClick={handleCopyMarkdown}
-              className="inline-flex items-center gap-1 rounded-md border border-border/80 bg-background/80 px-2 py-1 font-medium text-[11px] text-muted-foreground transition hover:border-primary/40 hover:bg-accent hover:text-foreground dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-primary/50 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+              className="h-7 gap-1 px-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"
               title="Copy as Markdown codeblock">
               {copiedMarkdown ? (
                 <>
@@ -68,13 +70,14 @@ export function CodeBlock({
                   <span>Copy MD</span>
                 </>
               )}
-            </button>
+            </Button>
           )}
 
-          <button
-            type="button"
+          <Button
+            variant="outline"
+            size="sm"
             onClick={handleCopyCode}
-            className="inline-flex items-center gap-1 rounded-md border border-border/80 bg-background/80 px-2 py-1 font-medium text-[11px] text-muted-foreground transition hover:border-primary/40 hover:bg-accent hover:text-foreground dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-primary/50 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            className="h-7 gap-1 px-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"
             title="Copy raw code">
             {copiedCode ? (
               <>
@@ -87,12 +90,12 @@ export function CodeBlock({
                 <span>Copy Code</span>
               </>
             )}
-          </button>
+          </Button>
         </div>
       </div>
 
       {/* Code Content */}
-      <div className="overflow-x-auto bg-background/40 p-4 font-mono text-foreground text-xs leading-relaxed dark:bg-zinc-950 dark:text-zinc-100">
+      <div className="overflow-x-auto bg-muted/30 p-4 font-mono text-foreground text-xs leading-relaxed">
         <pre className="outline-none">
           <code>{code}</code>
         </pre>

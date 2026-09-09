@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "team-01",
+  "type": "registry:block",
+  "title": "Team Showcase Grid",
+  "description": "Four-column leadership and team member showcase with portraits, roles, and concise biographies.",
+  "registryDependencies": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "content/components/team/team-01.tsx",
+      "type": "registry:component",
+      "target": "components/team-01.tsx",
+      "content": "\"use client\";\n\nimport Image from \"next/image\";\n\nconst TEAM = [\n  {\n    name: \"Amine El Hadi\",\n    role: \"Creative Director\",\n    bio: \"Leads visual design strategy and oversees UX architecture across digital products.\",\n    imageUrl:\n      \"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80\",\n  },\n  {\n    name: \"Sara Benali\",\n    role: \"Lead Interface Designer\",\n    bio: \"Specializes in design systems, micro-interactions, and accessible typography.\",\n    imageUrl:\n      \"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300&auto=format&fit=crop&q=80\",\n  },\n  {\n    name: \"Youssef Karim\",\n    role: \"Full-Stack Engineer\",\n    bio: \"Builds high-throughput React server components and distributed cloud APIs.\",\n    imageUrl:\n      \"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&auto=format&fit=crop&q=80\",\n  },\n  {\n    name: \"Lina Tazi\",\n    role: \"Frontend Developer\",\n    bio: \"Crafts responsive, fluid user interfaces with Next.js, Radix UI, and Tailwind CSS.\",\n    imageUrl:\n      \"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&auto=format&fit=crop&q=80\",\n  },\n];\n\nexport default function Team01() {\n  return (\n    <section className=\"w-full py-12\">\n      <div className=\"mx-auto max-w-6xl\">\n        <div className=\"mb-10 text-center\">\n          <span className=\"font-medium text-xs text-primary uppercase tracking-wider\">\n            Our People\n          </span>\n          <h2 className=\"mt-2 font-medium text-3xl tracking-tight text-foreground sm:text-4xl\">\n            Meet the Builders\n          </h2>\n          <p className=\"mx-auto mt-3 max-w-xl text-sm text-muted-foreground\">\n            A distributed team of passionate designers and engineers building the future of the web.\n          </p>\n        </div>\n\n        <div className=\"grid gap-6 sm:grid-cols-2 lg:grid-cols-4\">\n          {TEAM.map((member) => (\n            <div\n              key={member.name}\n              className=\"group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:border-neutral-400 dark:hover:border-neutral-600\"\n            >\n              <div className=\"relative h-60 w-full overflow-hidden bg-muted\">\n                <Image\n                  src={member.imageUrl}\n                  alt={member.name}\n                  fill\n                  className=\"object-cover transition-transform duration-500 group-hover:scale-105\"\n                />\n              </div>\n\n              <div className=\"p-4\">\n                <h4 className=\"font-medium text-base text-foreground\">{member.name}</h4>\n                <p className=\"font-medium text-xs text-primary\">{member.role}</p>\n                <p className=\"mt-2 text-xs text-muted-foreground leading-relaxed\">\n                  {member.bio}\n                </p>\n              </div>\n            </div>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "team"
+  ]
+}

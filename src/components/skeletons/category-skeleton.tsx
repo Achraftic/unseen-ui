@@ -1,0 +1,135 @@
+import * as React from "react";
+import type { SkeletonProps } from "./types";
+import {
+  CardInvertedSkeleton,
+  CardMasterSkeleton,
+  CardOrderReceiptSkeleton,
+  CardWithHoverSkeleton,
+  CardDefaultSkeleton,
+} from "./card-skeletons";
+import {
+  Chat01Skeleton,
+  Chat02Skeleton,
+  PromptInput01Skeleton,
+  ChatDefaultSkeleton,
+} from "./chat-skeletons";
+import {
+  Login01Skeleton,
+  LoginGradientSkeleton,
+  LoginWithEmailSkeleton,
+  LoginDefaultSkeleton,
+} from "./login-skeletons";
+import {
+  Sidebar01Skeleton,
+  SidebarCompactSkeleton,
+  Header01Skeleton,
+  Header02Skeleton,
+} from "./nav-skeletons";
+import {
+  RainbowButton01Skeleton,
+  Cta01Skeleton,
+  VideoDialog01Skeleton,
+  Features01Skeleton,
+  Hero01Skeleton,
+  Pricing01Skeleton,
+  Stats01Skeleton,
+} from "./marketing-skeletons";
+import {
+  Faq01Skeleton,
+  Faq02Skeleton,
+  ContactForm01Skeleton,
+  Table01Skeleton,
+  Team01Skeleton,
+  Testimonials01Skeleton,
+} from "./content-skeletons";
+
+export type { SkeletonProps };
+
+export function CategorySkeleton({
+  name,
+  category = "",
+  className = "",
+}: SkeletonProps) {
+  const normalizedName = (name || "").toLowerCase().trim();
+  const normalizedCat = (category || "").toLowerCase().trim();
+
+  // 1. Specific component skeletons (27 bespoke wireframes)
+  switch (normalizedName) {
+    // ---------------- CARD CATEGORY ----------------
+    case "card-inverted":
+      return <CardInvertedSkeleton className={className} />;
+    case "card-master":
+      return <CardMasterSkeleton className={className} />;
+    case "card-order-receipt":
+      return <CardOrderReceiptSkeleton className={className} />;
+    case "card-with-hover":
+      return <CardWithHoverSkeleton className={className} />;
+
+    // ---------------- CHAT CATEGORY ----------------
+    case "chat-01":
+      return <Chat01Skeleton className={className} />;
+    case "chat-02":
+      return <Chat02Skeleton className={className} />;
+    case "prompt-input-01":
+      return <PromptInput01Skeleton className={className} />;
+
+    // ---------------- LOGIN CATEGORY ----------------
+    case "login-01":
+      return <Login01Skeleton className={className} />;
+    case "login-gradient":
+      return <LoginGradientSkeleton className={className} />;
+    case "login-with-email":
+      return <LoginWithEmailSkeleton className={className} />;
+
+    // ---------------- NAVIGATION CATEGORY ----------------
+    case "sidebar-01":
+      return <Sidebar01Skeleton className={className} />;
+    case "sidebar-compact":
+      return <SidebarCompactSkeleton className={className} />;
+    case "header-01":
+      return <Header01Skeleton className={className} />;
+    case "header-02":
+      return <Header02Skeleton className={className} />;
+
+    // ---------------- FAQS & FORMS CATEGORY ----------------
+    case "faq-01":
+      return <Faq01Skeleton className={className} />;
+    case "faq-02":
+      return <Faq02Skeleton className={className} />;
+    case "contact-form-01":
+      return <ContactForm01Skeleton className={className} />;
+
+    // ---------------- MARKETING & DISPLAY ----------------
+    case "rainbow-button-01":
+      return <RainbowButton01Skeleton className={className} />;
+    case "cta-01":
+      return <Cta01Skeleton className={className} />;
+    case "video-dialog-01":
+      return <VideoDialog01Skeleton className={className} />;
+    case "features-01":
+      return <Features01Skeleton className={className} />;
+    case "hero-01":
+      return <Hero01Skeleton className={className} />;
+    case "pricing-01":
+      return <Pricing01Skeleton className={className} />;
+    case "stats-01":
+      return <Stats01Skeleton className={className} />;
+    case "table-01":
+      return <Table01Skeleton className={className} />;
+    case "team-01":
+      return <Team01Skeleton className={className} />;
+    case "testimonials-01":
+      return <Testimonials01Skeleton className={className} />;
+  }
+
+  // 2. Fallback by Category if block name wasn't matched
+  switch (normalizedCat) {
+    case "login":
+      return <LoginDefaultSkeleton className={className} />;
+    case "chat":
+      return <ChatDefaultSkeleton className={className} />;
+    case "card":
+    default:
+      return <CardDefaultSkeleton className={className} />;
+  }
+}

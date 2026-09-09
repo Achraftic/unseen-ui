@@ -1,74 +1,60 @@
 "use client";
-import { cva } from "class-variance-authority";
+
+import * as React from "react";
 import { Airplay, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { type HTMLAttributes, useLayoutEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-const itemVariants = cva("size-6.5 rounded-full p-1.5 text-fd-muted-foreground", {
-  variants: {
-    active: {
-      true: "bg-fd-accent text-fd-accent-foreground",
-      false: "text-fd-muted-foreground",
-    },
-  },
-});
 
 const full = [["light", Sun] as const, ["dark", Moon] as const, ["system", Airplay] as const];
 
 export function ThemeToggle({
   className,
   mode = "light-dark",
-  ...props
-}: HTMLAttributes<HTMLElement> & {
+}: {
+  className?: string;
   mode?: "light-dark" | "light-dark-system";
 }) {
   const { setTheme, theme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const [mounted, setMounted] = React.useState(false);
 
-  useLayoutEffect(() => {
+  React.useEffect(() => {
     setMounted(true);
   }, []);
 
-  const container = cn("inline-flex items-center rounded-full border p-1", className);
+  if (!mounted) {
+    return <div className="size-8 rounded-md" />;
+  }
 
   if (mode === "light-dark") {
-    const value = mounted ? resolvedTheme : null;
+    const isDark = resolvedTheme === "dark";
 
     return (
-      <button
-        className={container}
-        aria-label={`Toggle Theme`}
-        onClick={() => setTheme(value === "light" ? "dark" : "light")}
-        data-theme-toggle=""
-        {...props}>
-        {full.map(([key, Icon]) => {
-          if (key === "system") return;
-
-          return (
-            <Icon
-              key={key}
-              fill="currentColor"
-              className={cn(itemVariants({ active: value === key }))}
-            />
-          );
-        })}
-      </button>
+      <Button
+        variant="outline"
+        size="icon"
+        className={cn("size-8 rounded-lg", className)}
+        aria-label="Toggle Theme"
+        onClick={() => setTheme(isDark ? "light" : "dark")}
+      >
+        {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+      </Button>
     );
   }
 
-  const value = mounted ? theme : null;
-
   return (
-    <div className={container} data-theme-toggle="" {...props}>
+    <div className={cn("inline-flex items-center gap-1 rounded-full border border-border p-1", className)}>
       {full.map(([key, Icon]) => (
-        <button
+        <Button
           key={key}
+          variant={theme === key ? "secondary" : "ghost"}
+          size="icon"
+          className="size-7 rounded-full"
           aria-label={key}
-          className={cn(itemVariants({ active: value === key }))}
-          onClick={() => setTheme(key)}>
-          <Icon className="size-full" fill="currentColor" />
-        </button>
+          onClick={() => setTheme(key)}
+        >
+          <Icon className="size-3.5" />
+        </Button>
       ))}
     </div>
   );

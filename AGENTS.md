@@ -1,0 +1,162 @@
+# AGENTS.md — Developer & AI Agent Guidelines for ShadowUI
+
+Welcome to **ShadowUI**. This document contains essential architectural rules, design standards, and development conventions for any AI coding assistant or human engineer working on this codebase.
+
+---
+
+## 1. Project Overview & Mission
+
+ShadowUI is a modern, open-source **shadcn/ui block registry** inspired by `blocks.so`. It serves as a single source of truth for production-ready, beautifully designed React 19 components and Next.js 16 App Router blocks that developers can inspect, preview, and install directly via the `shadcn` CLI (`npx shadcn@latest add @shadow-ui/<name>`).
+
+- **Framework**: Next.js 16.2+ (Turbopack, App Router)
+- **Runtime Target**: Standard Node.js / Vercel (No Cloudflare Workers/Wrangler/D1/OpenNext tooling).
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/postcss`) with CSS theme variables.
+- **Component Primitives**: shadcn/ui (Radix UI primitives under the hood).
+- **Icons**: `lucide-react`.
+
+---
+
+## 2. Design System & Aesthetics Guidelines
+
+### A. Modern OKLCH Color System (`src/app/global.css`)
+Never use harsh, classic pure blacks (`#000000`, `oklch(0 0 0)`) or stark whites (`#ffffff`, `oklch(1 0 0)`). The project uses curated, modern OKLCH tokens:
+- **Light Canvas**:
+  - `--background: oklch(0.985 0.002 247.8)` (refined alabaster / soft canvas)
+  - `--foreground: oklch(0.145 0.005 285.8)` (obsidian ink)
+  - `--card: oklch(1 0 0)` (elevated surface)
+  - `--border: oklch(0.915 0.004 260)` (hairline architectural divider)
+- **Dark Canvas**:
+  - `--background: oklch(0.13 0.006 285.8)` (deep obsidian graphite void)
+  - `--foreground: oklch(0.985 0.002 247.8)` (luminous pearl white)
+  - `--card: oklch(0.165 0.006 285.8)` (elevated obsidian surface)
+  - `--border: oklch(0.24 0.006 285.8)` (subtle divider)
+
+### B. Strict Rule: Use ONLY shadcn CSS Variables
+**NEVER use hardcoded color utility classes** such as:
+- `neutral-*` (e.g. `bg-neutral-900`, `text-neutral-500`, `border-neutral-200`)
+- `zinc-*` (e.g. `dark:bg-zinc-950`, `dark:border-zinc-800`)
+- `slate-*`, `stone-*`, or `gray-*`
+- Hardcoded `bg-white dark:bg-black`
+
+**ALWAYS use shadcn semantic variables:**
+- Surfaces: `bg-background`, `bg-card`, `bg-muted`, `bg-accent`, `bg-primary`, `bg-secondary`
+- Text: `text-foreground`, `text-card-foreground`, `text-muted-foreground`, `text-primary-foreground`
+- Borders: `border-border`, `border-input`, `ring-ring`
+
+### C. Strict Rule: Use ONLY shadcn `<Button>`
+**NEVER author raw `<button>` HTML elements** in site chrome, pages, or components:
+- Always import `Button` from `@/components/ui/button`.
+- Use standard variants (`default`, `outline`, `ghost`, `secondary`) and sizes (`default`, `sm`, `lg`, `icon`).
+- For links styled as buttons, compose with `Button asChild` wrapping `<Link>`.
+
+### D. Layout & Dividers Rule
+- **No harsh border dividers**: Do NOT add `border-t` or `border-b` horizontal cutting lines across page headers, category lists, or component streams.
+- Rely on modern whitespace, structured rounded card surfaces (`rounded-2xl border border-border bg-card`), and subtle contrast rather than arbitrary lines cutting across the screen.
+- Do **NOT** reintroduce the "Jump to:" quick jump bar in `src/app/(site)/[category]/page.tsx`.
+
+### E. Typography
+- Next.js Inter font (`var(--font-sans)`).
+- Maximum font weight across site chrome is `font-medium`. Avoid `font-bold` or `font-semibold` in site chrome navigation and labels.
+
+---
+
+## 3. Project Structure & Code Organization
+
+```
+ShadowUI/
+├── content/
+│   ├── components/            # Single source of truth for registry blocks
+│   │   ├── card/              # E.g. card-inverted.tsx, card-master.tsx
+│   │   ├── chat/              # E.g. chat-01.tsx, chat-02.tsx
+│   │   ├── login/             # E.g. login-01.tsx, login-gradient.tsx
+│   │   └── ... (17 categories total)
+│   └── docs/                  # Markdown / MDX documentation files
+├── public/
+│   └── r/                     # Generated shadcn registry item JSON files
+├── scripts/
+│   ├── generate-registry.ts   # Scans content/components -> builds public/r/*.json
+│   └── generate-blocks-data.ts# Aggregates blocks data and builds component map
+└── src/
+    ├── app/
+    │   ├── global.css         # Modern OKLCH variables and Tailwind v4 config
+    │   ├── layout.tsx         # Root layout with ThemeProvider and Inter font
+    │   └── (site)/
+    │       ├── page.tsx       # Grouped Category Showcase homepage
+    │       ├── [category]/
+    │       │   ├── page.tsx   # Category stream with live previews & code tabs
+    │       │   └── [name]/
+    │       │       └── page.tsx # Individual component detail & dependencies
+    │       ├── templates/
+    │       │   └── page.tsx   # Curated application templates showcase
+    │       ├── docs/
+    │       │   └── [[...slug]]/page.tsx # Documentation viewer
+    │       └── preview/
+    │           └── [name]/page.tsx      # Chromeless preview for iframes
+    ├── components/
+    │   ├── site/              # Site chrome (header, footer, copy-button, cli-command, galleries)
+    │   ├── skeletons/         # Modular wireframe skeletons
+    │   │   ├── types.ts       # Shared skeleton interfaces
+    │   │   ├── card-skeletons.tsx
+    │   │   ├── chat-skeletons.tsx
+    │   │   ├── login-skeletons.tsx
+    │   │   ├── nav-skeletons.tsx
+    │   │   ├── marketing-skeletons.tsx
+    │   │   ├── content-skeletons.tsx
+    │   │   ├── category-skeleton.tsx # Lightweight router / dispatcher
+    │   │   └── index.ts       # Barrel export
+    │   └── ui/                # Core shadcn UI primitives (button, badge, dialog, etc.)
+    └── lib/
+        ├── registry.ts        # Type definitions and registry reader utilities
+        ├── blocks-data.json   # Auto-generated static block cache
+        └── block-components.tsx # Auto-generated component map for SSR rendering
+```
+
+---
+
+## 4. Build & Workflow Commands
+
+Always execute commands through the package scripts:
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Starts Next.js Turbopack development server on port 3000. |
+| `npm run generate:registry` | Parses `content/components/` and writes `public/r/<name>.json`. |
+| `npm run generate:blocks` | Generates `src/lib/blocks-data.json` and `src/lib/block-components.tsx`. |
+| `npx tsc --noEmit` | Strict TypeScript verification (must exit 0 with 0 errors). |
+| `npm run build` | Runs prebuild generation scripts and builds all 78 static routes. |
+
+> **IMPORTANT**: Whenever you add, rename, or edit a block in `content/components/`, you **MUST** run:
+> ```bash
+> npm run generate:registry && npm run generate:blocks
+> ```
+
+---
+
+## 5. Adding New Blocks to the Registry
+
+1. Create `content/components/<category>/<name>.tsx`:
+   - Include JSDoc with `@title` and `@description`.
+   - Ensure `"use client";` is present if using React state/hooks.
+   - Use shadcn semantic tokens (`bg-card`, `border-border`, `text-foreground`, etc.).
+   - If using drop shadows, use subtle modern shadows (e.g. `shadow-xs`, `shadow-sm`) instead of artificial heavy drop shadows.
+2. Run code generators:
+   ```bash
+   npm run generate:registry && npm run generate:blocks
+   ```
+3. Add a matching wireframe skeleton in `src/components/skeletons/` under the appropriate domain module.
+4. Add the case entry to `src/components/skeletons/category-skeleton.tsx`.
+5. Verify build:
+   ```bash
+   npx tsc --noEmit && npm run build
+   ```
+
+---
+
+## 6. Golden Rules for AI Agents
+
+1. **Do Not Hallucinate Colors**: Never introduce `neutral-*`, `zinc-*`, `stone-*`, or `gray-*` classes in site chrome or skeleton components.
+2. **Do Not Use Raw `<button>`**: Always import and use shadcn's `<Button>` primitive.
+3. **Do Not Add Dividing Lines**: Never inject `border-t` or `border-b` across page headers or category titles.
+4. **No "Jump to" Bars**: Do not restore the "Jump to:" navigation bar on category pages.
+5. **Keep Skeletons Modular**: Do not place new wireframes into `category-skeleton.tsx`; place them in their respective domain files (`card-skeletons.tsx`, `chat-skeletons.tsx`, etc.).
+6. **Zero TypeScript Errors**: Every single task must leave `npx tsc --noEmit` and `npm run build` exiting with code 0.

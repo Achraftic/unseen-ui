@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-with-hover",
+  "type": "registry:block",
+  "title": "Interactive Hover Card",
+  "description": "E-commerce product card with backdrop blur price tag, specifications, and action buttons.",
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "content/components/card/card-with-hover.tsx",
+      "type": "registry:component",
+      "target": "components/card-with-hover.tsx",
+      "content": "\"use client\";\n\nimport Image from \"next/image\";\nimport { Button } from \"@/components/ui/button\";\n\nconst IMAGE_URL =\n  \"https://images.unsplash.com/photo-1488161628813-04466f872be2?ixlib=rb-4.1.0&auto=format&fit=crop&q=60&w=600\";\n\nconst cardData = {\n  title: \"Solar Explorer Backpack\",\n  subtitle: \"All-weather travel pack — 28L\",\n  price: \"$129.99\",\n  tags: [\"outdoor\", \"travel\", \"solar\"],\n  weight: \"1.35kg\",\n  warranty: \"2 years\",\n};\n\nexport default function CardWithHover() {\n  return (\n    <div className=\"relative z-0 mx-auto h-max w-80 overflow-hidden rounded bg-neutral-900 text-neutral-100 shadow-neutral-400 shadow-sm dark:shadow-neutral-700\">\n      <Image\n        src={IMAGE_URL}\n        alt={cardData.title}\n        width={320}\n        height={400}\n        className=\"absolute -z-1 size-full object-cover brightness-95\"\n      />\n      <span className=\"absolute top-4 left-4 rounded bg-neutral-900/40 px-2 py-1 text-xs backdrop-blur-2xl\">\n        {cardData.price}\n      </span>\n      <div className=\"flex h-96 w-full items-end p-4\">\n        <div className=\"flex w-full flex-col gap-2\">\n          <div className=\"flex flex-col\">\n            <h3 className=\"font-medium text-lg text-white\">{cardData.title}</h3>\n            <span className=\"text-neutral-300 text-xs\">{cardData.subtitle}</span>\n          </div>\n\n          <div className=\"flex gap-1\">\n            {cardData.tags.map((tag, i) => (\n              <span className=\"border border-white/20 px-1 text-xs opacity-75\" key={i}>\n                {tag}\n              </span>\n            ))}\n          </div>\n\n          <div className=\"flex w-full gap-1.5 pt-1\">\n            <Button\n              className=\"shrink-0 bg-transparent border border-white/20 backdrop-blur-2xl hover:bg-neutral-700\"\n              size=\"sm\"\n            >\n              Buy\n            </Button>\n            <Button variant=\"secondary\" className=\"flex-1\" size=\"sm\">\n              Add to Cart\n            </Button>\n          </div>\n\n          <div className=\"flex items-center gap-6 border-neutral-700 border-t pt-2 text-[11px] text-neutral-400\">\n            <p>\n              Weight: <span className=\"text-neutral-200\">{cardData.weight}</span>\n            </p>\n            <p>\n              Warranty: <span className=\"text-neutral-200\">{cardData.warranty}</span>\n            </p>\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "card"
+  ]
+}

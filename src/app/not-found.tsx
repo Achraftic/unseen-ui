@@ -15,7 +15,7 @@ const NotFound = () => {
   return (
     <div className="flex h-screen flex-col items-center justify-center overflow-hidden text-center">
       <Button asChild className="group my-20 size-34 rounded-full" aria-label="Go back to homepage">
-        <Link href="/doc">
+        <Link href="/">
           <ArrowUpLeft
             className="size-25 transition-transform ease-in-out group-hover:rotate-12"
             strokeWidth={1.5}

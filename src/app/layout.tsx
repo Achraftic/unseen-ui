@@ -1,26 +1,40 @@
 import "@/app/global.css";
-import { RootProvider } from "fumadocs-ui/provider/next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 
-const geistSans = Geist({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
-export default function Layout({ children }: LayoutProps<"/">) {
+export const metadata: Metadata = {
+  title: {
+    default: "ShadowUI — Free & Open Source Blocks Registry",
+    template: "%s — ShadowUI",
+  },
+  description:
+    "A clean, minimal shadcn/ui-compatible block registry inspired by blocks.so. Copy, paste, and customize beautifully crafted components.",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
-      suppressHydrationWarning>
-      <body className="flex min-h-screen flex-col overflow-x-hidden px-4">
-        <RootProvider>{children}</RootProvider>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <body className="min-h-screen bg-background text-foreground antialiased font-sans selection:bg-foreground selection:text-background">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

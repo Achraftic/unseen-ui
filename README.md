@@ -1,63 +1,69 @@
 # ShadowUI
 
-This is a Next.js application generated with
-[Create Fumadocs](https://github.com/fuma-nama/fumadocs).
-
-Run development server:
-
-```bash
-npm run dev
-# or
-pnpm dev
-# or
-yarn dev
-```
-
-Open http://localhost:3000 with your browser to see the result.
-
-## Explore
-
-In the project, you can see:
-
-- `lib/source.ts`: Code for content source adapter, [`loader()`](https://fumadocs.dev/docs/headless/source-api) provides the interface to access your content.
-- `lib/layout.shared.tsx`: Shared options for layouts, optional but preferred to keep.
-
-| Route                     | Description                                            |
-| ------------------------- | ------------------------------------------------------ |
-| `app/(home)`              | The route group for your landing page and other pages. |
-| `app/docs`                | The documentation layout and pages.                    |
-| `app/api/search/route.ts` | The Route Handler for search.                          |
-
-### Fumadocs MDX
-
-A `source.config.ts` config file has been included, you can customise different options like frontmatter schema.
-
-Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
-
-## Learn More
-
-To learn more about Next.js and Fumadocs, take a look at the following
-resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
-  features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [Fumadocs](https://fumadocs.vercel.app) - learn about Fumadocs
-
-# ShadowUI
-
-**ShadowUI** is a React UI component library built on top of [shadcn/ui](https://github.com/shadcn/ui), providing extended, customizable, and production-ready components for modern web applications. Designed with Tailwind CSS and TypeScript, ShadowUI aims to speed up development with a beautiful, accessible, and flexible design system.
-
----
+**ShadowUI** is a modern shadcn/ui-style block registry site inspired by blocks.so, providing production-ready UI blocks and components for Next.js applications.
 
 ## Features
 
-- Built on top of shadcn/ui for consistency and quality  
-- Extended and enhanced core components (Buttons, Forms, Modals, Data Tables, Notifications, etc.)  
-- Tailwind CSS utility-first styling with full customization support  
-- TypeScript-ready for type safety and better DX (Developer Experience)  
-- Accessible by default, following WAI-ARIA standards  
-- Theming support for light/dark mode and custom themes  
-- Comprehensive documentation with live examples
+- **shadcn/ui Registry Architecture**: Install blocks directly using `npx shadcn@latest add <block-name>` or custom registry URLs.
+- **Single Source of Truth**: All components are authored in `content/components/<category>/<name>.tsx` and auto-generate their corresponding registry items in `public/r/<name>.json`.
+- **Dynamic Homepage**: Skeleton gallery derived dynamically from registered block metadata.
+- **Live React Previews**: Category pages and individual block pages render genuine live previews alongside Shiki syntax-highlighted code panels and one-click copy buttons.
+- **Minimalist Neutral Design System**: High-contrast, clean typography powered by Next.js Inter font and light/dark theme support via `next-themes`.
+- **Standalone Preview Route**: `/preview/[name]` for clean, chrome-less iframe integration and external tab previews.
+- **Lightweight Prose Docs**: Minimal MDX pipeline for quick start, installation, and guides.
 
+## Getting Started
 
+### Development Server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser.
+
+### Registry & Blocks Generation
+
+```bash
+# Generate public/r/<name>.json registry items
+npm run generate:registry
+
+# Generate aggregated blocks metadata and component map
+npm run generate:blocks
+```
+
+### Production Build
+
+```bash
+npm run build
+npm run start
+```
+
+## Structure
+
+```
+content/
+  components/           # Single source of truth for all UI blocks
+    login/
+    card/
+    stats/
+    table/
+    ...
+  docs/                 # Genuine prose documentation (MDX)
+public/
+  r/                    # Generated shadcn registry items (JSON)
+scripts/
+  generate-registry.ts  # Registry generator script
+  generate-blocks-data.ts # Block metadata generator script
+src/
+  app/
+    (site)/             # Main site pages with header & footer
+      page.tsx          # Homepage skeleton gallery
+      [category]/       # Category pages & individual block pages
+      docs/             # MDX prose documentation
+    preview/[name]/     # Isolated chrome-less preview
+  components/
+    site/               # Documentation chrome UI
+    skeletons/          # Category-specific wireframe skeletons
+    ui/                 # Reusable shadcn/ui base primitives
+```
