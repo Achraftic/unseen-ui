@@ -30,7 +30,7 @@ export default function CardOrderReceipt() {
           <span className="font-medium text-base text-foreground">Order #{order.id}</span>
           <p className="text-xs text-muted-foreground">{order.timestamp}</p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+        <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-0.5 text-xs font-medium text-success">
           <CheckCircle2 className="size-3" />
           {order.status}
         </span>

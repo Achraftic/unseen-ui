@@ -38,8 +38,8 @@ export default function ContactForm01() {
       </div>
 
       {isSent ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-8 text-center">
-          <CheckCircle2 className="size-10 text-emerald-500" />
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-success/20 bg-success/10 p-8 text-center">
+          <CheckCircle2 className="size-10 text-success" />
           <h4 className="mt-3 font-medium text-foreground text-lg">Message Received</h4>
           <p className="mt-1 text-xs text-muted-foreground">
             Thank you for reaching out. We will get back to you shortly.

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, Copy, FileText, Code2 } from "lucide-react";
+import { Check, Copy, FileText, Code2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +11,7 @@ interface CodeBlockProps {
   filename?: string;
   className?: string;
   showCopyMarkdown?: boolean;
+  showCopyPrompt?: boolean;
 }
 
 export function CodeBlock({
@@ -19,9 +20,11 @@ export function CodeBlock({
   filename,
   className,
   showCopyMarkdown = true,
+  showCopyPrompt = true,
 }: CodeBlockProps) {
   const [copiedCode, setCopiedCode] = React.useState(false);
   const [copiedMarkdown, setCopiedMarkdown] = React.useState(false);
+  const [copiedPrompt, setCopiedPrompt] = React.useState(false);
 
   const handleCopyCode = React.useCallback(async () => {
     await navigator.clipboard.writeText(code);
@@ -35,6 +38,14 @@ export function CodeBlock({
     setCopiedMarkdown(true);
     setTimeout(() => setCopiedMarkdown(false), 2000);
   }, [code, language]);
+
+  const handleCopyPrompt = React.useCallback(async () => {
+    const title = filename || "Component";
+    const promptContent = `Here is the ${language.toUpperCase()} component code for \`${title}\`:\n\n\`\`\`${language}\n${code}\n\`\`\`\n\nPlease adapt, customize, or integrate this component into my project following modern React and Tailwind CSS best practices.`;
+    await navigator.clipboard.writeText(promptContent);
+    setCopiedPrompt(true);
+    setTimeout(() => setCopiedPrompt(false), 2000);
+  }, [code, language, filename]);
 
   return (
     <div
@@ -52,6 +63,27 @@ export function CodeBlock({
         </div>
 
         <div className="flex items-center gap-1.5">
+          {showCopyPrompt && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleCopyPrompt}
+              className="h-7 gap-1 px-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+              title="Copy as AI prompt">
+              {copiedPrompt ? (
+                <>
+                  <Check className="size-3 text-success" />
+                  <span className="font-medium text-success">Prompt Copied</span>
+                </>
+              ) : (
+                <>
+                  <Sparkles className="size-3 text-primary" />
+                  <span>Copy to Prompt</span>
+                </>
+              )}
+            </Button>
+          )}
+
           {showCopyMarkdown && (
             <Button
               variant="outline"
@@ -61,13 +93,13 @@ export function CodeBlock({
               title="Copy as Markdown codeblock">
               {copiedMarkdown ? (
                 <>
-                  <Check className="size-3 text-emerald-500" />
-                  <span className="font-medium text-emerald-500">MD Copied</span>
+                  <Check className="size-3 text-success" />
+                  <span className="font-medium text-success">MD Copied</span>
                 </>
               ) : (
                 <>
                   <FileText className="size-3 text-primary" />
-                  <span>Copy MD</span>
+                  <span>Copy as MD</span>
                 </>
               )}
             </Button>
@@ -81,8 +113,8 @@ export function CodeBlock({
             title="Copy raw code">
             {copiedCode ? (
               <>
-                <Check className="size-3 text-emerald-500" />
-                <span className="font-medium text-emerald-500">Copied</span>
+                <Check className="size-3 text-success" />
+                <span className="font-medium text-success">Copied</span>
               </>
             ) : (
               <>

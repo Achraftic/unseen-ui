@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Code2 } from "lucide-react";
 import { getAllBlocks, getCategories } from "@/lib/registry";
 import { CategoryGallery } from "@/components/site/category-gallery";
+import { Button } from "@/components/ui/button";
 
 export default function HomePage() {
   const blocks = getAllBlocks();
@@ -22,20 +23,25 @@ export default function HomePage() {
         </p>
 
         <div className="flex items-center gap-3 pt-2">
+          <Button size="sm" asChild>
+
+
           <Link
             href="/docs/quick-start"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground"
-          >
+            className=""
+            >
             <span>CLI Setup Guide</span>
             <ArrowRight className="size-3.5" />
           </Link>
-          <span className="text-muted-foreground/40">•</span>
+            </Button>
+   <Button size="sm" variant="ghost">
           <Link
             href="/docs"
-            className="text-xs text-muted-foreground hover:text-foreground"
+            className=""
           >
             Documentation
           </Link>
+          </Button>
         </div>
       </div>
 

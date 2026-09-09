@@ -12,7 +12,7 @@ export default function Chat02() {
   const [value, setValue] = React.useState("");
 
   return (
-    <div className="w-full max-w-2xl rounded-3xl border border-primary/20 bg-gradient-to-r from-primary/30 via-emerald-500/20 to-primary/30 p-0.5">
+    <div className="w-full max-w-2xl rounded-3xl border border-primary/20 bg-gradient-to-r from-primary/30 via-success/20 to-primary/30 p-0.5">
       <div className="w-full rounded-[calc(1.5rem-2px)] bg-card p-4 backdrop-blur-xl">
         <textarea
           value={value}

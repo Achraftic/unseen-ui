@@ -9,7 +9,6 @@ import {
   getRelatedBlocks,
 } from "@/lib/registry";
 import { BlockPreviewWrapper } from "@/components/site/block-preview-wrapper";
-import { CopyButton } from "@/components/site/copy-button";
 import { CliCommand } from "@/components/site/cli-command";
 import { CategorySkeleton } from "@/components/skeletons/category-skeleton";
 
@@ -161,7 +160,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
               <Link
                 key={rel.name}
                 href={`/${rel.category}/${rel.name}`}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200 hover:border-foreground/30"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border preview-card bg-card transition-all duration-200"
               >
                 <div className="flex aspect-4/3 w-full items-center justify-center bg-muted/40 transition-colors group-hover:bg-muted/60">
                   <CategorySkeleton name={rel.name} category={rel.category} />

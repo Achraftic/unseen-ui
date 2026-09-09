@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CopyButton } from "./copy-button";
+import { CopyButton, BlockCopyActions } from "./copy-button";
 import { CliCommand } from "./cli-command";
 import { getBlockComponent } from "@/lib/block-components";
 import type { BlockData } from "@/lib/registry";
@@ -71,15 +71,15 @@ export function BlockPreviewWrapper({
             </Link>
           </Button>
 
-          {/* Copy Code */}
-          <CopyButton value={block.code} label="Code" size="sm" variant="outline" />
+          {/* Copy Actions (Code, MD, Prompt) */}
+          <BlockCopyActions block={block} variant="outline" size="sm" />
         </div>
       </div>
 
       {/* Tabs (Preview & Code) */}
       <Tabs defaultValue="preview" className="w-full">
         <div className="flex items-center justify-between pb-2">
-          <TabsList className="h-8 bg-muted p-0.5">
+          <TabsList className="h-8  p-0.5">
             <TabsTrigger
               value="preview"
               className="h-7 px-3 text-xs font-medium data-[state=active]:bg-background data-[state=active]:text-foreground shadow-none"
@@ -97,7 +97,7 @@ export function BlockPreviewWrapper({
 
         {/* Live Preview Panel */}
         <TabsContent value="preview" className="mt-3">
-          <div className="relative min-h-[380px] w-full flex items-center justify-center rounded-2xl border border-border bg-muted/30 p-4 sm:p-8">
+          <div className="relative min-h-[380px] w-full flex items-center justify-center rounded-2xl border border-border bg-muted/30 p-4 sm:p-8 preview-card">
             {Component ? (
               <Component />
             ) : (
@@ -108,20 +108,22 @@ export function BlockPreviewWrapper({
 
         {/* Code Panel */}
         <TabsContent value="code" className="mt-3">
-          <div className="relative max-h-[500px] overflow-y-auto rounded-2xl border border-border bg-muted/40">
-            <div className="sticky top-0 right-0 z-10 flex justify-end p-2 bg-muted/90 backdrop-blur-xs">
-              <CopyButton value={block.code} variant="ghost" size="sm" />
+          <div className="relative rounded-2xl border border-border bg-muted/40 preview-card">
+            <div className="absolute top-2.5 right-5.5 z-10">
+              <CopyButton value={block.code} variant="ghost" className="bg-muted" size="icon" />
             </div>
-            {codeHtml ? (
-              <div
-                className="overflow-x-auto p-4 text-xs font-mono leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: codeHtml }}
-              />
-            ) : (
-              <pre className="overflow-x-auto p-4 text-xs font-mono text-foreground">
-                <code>{block.code}</code>
-              </pre>
-            )}
+            <div className="max-h-[500px] overflow-y-auto">
+              {codeHtml ? (
+                <div
+                  className="overflow-x-auto p-4 text-xs font-mono leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: codeHtml }}
+                />
+              ) : (
+                <pre className="overflow-x-auto p-4 text-xs font-mono text-foreground">
+                  <code>{block.code}</code>
+                </pre>
+              )}
+            </div>
           </div>
         </TabsContent>
       </Tabs>

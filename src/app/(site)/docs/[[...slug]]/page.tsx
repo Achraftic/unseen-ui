@@ -136,7 +136,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
     ),
     pre: (props: any) => (
       <pre
-        className="my-4 overflow-x-auto rounded-xl border border-border bg-card p-4 text-xs font-mono text-foreground"
+        className="my-4 overflow-x-auto rounded-xl border border-border preview-card bg-card p-4 text-xs font-mono text-foreground"
         {...props}
       />
     ),

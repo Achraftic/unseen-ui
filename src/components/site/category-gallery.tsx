@@ -33,7 +33,7 @@ export function CategoryGallery({ categories, blocks }: CategoryGalleryProps) {
       </div>
 
       {/* Grid of Main Component Groups */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
         {categories.map((cat) => {
           const primaryBlockName = cat.blocks[0] || cat.name;
           const componentNames = cat.blocks
@@ -46,7 +46,7 @@ export function CategoryGallery({ categories, blocks }: CategoryGalleryProps) {
             <Link
               key={cat.name}
               href={`/${cat.name}`}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200 hover:border-foreground/30"
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border preview-card bg-card transition-all duration-200"
             >
               {/* Representative Wireframe Skeleton Preview */}
               <div className="flex aspect-4/3 w-full items-center justify-center bg-muted/40 transition-colors group-hover:bg-muted/60">
@@ -73,7 +73,7 @@ export function CategoryGallery({ categories, blocks }: CategoryGalleryProps) {
 
                 <div className="flex items-center justify-between pt-2 text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
                   <span>View all {cat.title.toLowerCase()}</span>
-                  <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:-translate-x-0.5 -rotate-45" />
                 </div>
               </div>
             </Link>

@@ -55,7 +55,7 @@ export function SkeletonGallery({ blocks, categories }: SkeletonGalleryProps) {
           <Link
             key={block.name}
             href={`/${block.category}/${block.name}`}
-            className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200 hover:border-foreground/30"
+            className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border preview-card bg-card transition-all duration-200"
           >
             {/* Wireframe Skeleton Preview */}
             <div className="flex aspect-4/3 w-full items-center justify-center bg-muted/20 transition-colors group-hover:bg-muted/40">

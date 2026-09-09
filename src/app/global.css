@@ -23,6 +23,13 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -70,6 +77,15 @@
 
   --destructive: oklch(0.63 0.19 23.03);
   --destructive-foreground: oklch(0.9907 0.0053 95.29);
+
+  --success: oklch(0.62 0.17 148);
+  --success-foreground: oklch(0.9907 0.0053 95.29);
+
+  --warning: oklch(0.75 0.15 75);
+  --warning-foreground: oklch(0.173 0 0);
+
+  --info: oklch(0.60 0.16 245);
+  --info-foreground: oklch(0.9907 0.0053 95.29);
 
   --border: oklch(0.8937 0.0219 83.27);
   --input: oklch(0.8937 0.0219 83.27);
@@ -121,6 +137,15 @@
   --destructive: oklch(0.69 0.2 23.91);
   --destructive-foreground: oklch(0.173 0 0);
 
+  --success: oklch(0.72 0.17 148);
+  --success-foreground: oklch(0.173 0 0);
+
+  --warning: oklch(0.79 0.16 75);
+  --warning-foreground: oklch(0.173 0 0);
+
+  --info: oklch(0.70 0.16 245);
+  --info-foreground: oklch(0.173 0 0);
+
   --border: oklch(0.28 0.006 85);
   --input: oklch(0.28 0.006 85);
   --ring: oklch(0.8937 0.0219 83.27);
@@ -169,6 +194,10 @@
 
 header {
   @apply !bg-transparent backdrop-blur-md;
+}
+
+.preview-card {
+  @apply outline outline-4 outline-muted;
 }
 
 .inverted-radius {
