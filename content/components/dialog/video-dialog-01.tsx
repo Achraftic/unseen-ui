@@ -4,9 +4,8 @@
  */
 "use client";
 
-import * as React from "react";
 import Image from "next/image";
-import { Play, X } from "lucide-react";
+import { Play } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -40,16 +39,14 @@ export default function VideoDialog01() {
               </div>
 
               <div className="absolute bottom-4 left-6 text-white">
-                <span className="font-medium text-base sm:text-lg">
-                  Watch Product Demo
-                </span>
-                <p className="text-xs text-neutral-300">2 min walkthrough</p>
+                <span className="font-medium text-base sm:text-lg">Watch Product Demo</span>
+                <p className="text-neutral-300 text-xs">2 min walkthrough</p>
               </div>
             </div>
           </div>
         </DialogTrigger>
 
-        <DialogContent className="max-w-4xl border-0 bg-black p-0 overflow-hidden sm:rounded-2xl">
+        <DialogContent className="max-w-4xl overflow-hidden border-0 bg-black p-0 sm:rounded-2xl">
           <DialogHeader className="sr-only">
             <DialogTitle>Product Walkthrough Video</DialogTitle>
           </DialogHeader>

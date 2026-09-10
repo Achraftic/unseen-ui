@@ -11,7 +11,7 @@ export default function CardMaster() {
   const [showBalance, setShowBalance] = React.useState(true);
 
   return (
-    <div className="w-full py-6 flex items-center justify-center">
+    <div className="flex w-full items-center justify-center py-6">
       <div className="portfolio relative inset-shadow-neutral-400 inset-shadow-sm h-70 w-full max-w-110 overflow-hidden rounded-4xl bg-neutral-800/90 px-5 py-7 shadow-2xl sm:h-74 dark:inset-shadow-neutral-700">
         <div className="card inset-shadow-neutral-300 inset-shadow-sm h-full w-full rounded-2xl bg-linear-to-tr from-neutral-300 via-neutral-400 to-neutral-300 shadow-2xl shadow-neutral-300 transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:rotate-2 dark:to-neutral-400 dark:shadow-neutral-400">
           <div className="flex items-center justify-between px-4 py-6 text-neutral-100">
@@ -42,8 +42,7 @@ export default function CardMaster() {
                   type="button"
                   onClick={() => setShowBalance(!showBalance)}
                   className="cursor-pointer text-neutral-400 transition-colors hover:text-neutral-200"
-                  aria-label="Toggle balance visibility"
-                >
+                  aria-label="Toggle balance visibility">
                   {showBalance ? <EyeClosed size={20} /> : <Eye size={20} />}
                 </button>
               </div>

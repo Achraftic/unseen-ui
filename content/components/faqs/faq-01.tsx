@@ -50,19 +50,20 @@ export default function FAQ01() {
         {/* Intro Card */}
         <div className="flex flex-col justify-between rounded-3xl border border-border bg-card p-8 lg:col-span-5">
           <div className="space-y-4">
-            <span className="font-medium text-xs text-primary uppercase tracking-wider">
+            <span className="font-medium text-primary text-xs uppercase tracking-wider">
               Help & Support
             </span>
-            <h2 className="font-medium text-3xl tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
               Frequently Asked <span className="text-primary">Questions</span>
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Find fast answers to common questions about component usage, licensing, and customization.
+              Find fast answers to common questions about component usage, licensing, and
+              customization.
             </p>
           </div>
 
-          <div className="mt-8 border-t border-border pt-6">
-            <p className="text-xs text-muted-foreground mb-3">Still have questions?</p>
+          <div className="mt-8 border-border border-t pt-6">
+            <p className="mb-3 text-muted-foreground text-xs">Still have questions?</p>
             <Button variant="outline" className="w-full sm:w-auto">
               Contact Support
             </Button>
@@ -78,24 +79,22 @@ export default function FAQ01() {
                 key={index}
                 className={cn(
                   "overflow-hidden rounded-2xl border border-border bg-card transition-colors",
-                  isOpen ? "border-primary/40 bg-accent/30" : "hover:border-border/80"
-                )}
-              >
+                  isOpen ? "border-primary/40 bg-accent/30" : "hover:border-border/80",
+                )}>
                 <button
                   type="button"
                   onClick={() => handleToggle(index)}
-                  className="flex w-full items-center justify-between p-5 text-left font-medium text-sm text-foreground sm:text-base"
-                >
+                  className="flex w-full items-center justify-between p-5 text-left font-medium text-foreground text-sm sm:text-base">
                   <span>{faq.question}</span>
                   <Plus
                     className={cn(
                       "size-4 shrink-0 text-muted-foreground transition-transform duration-200",
-                      isOpen && "rotate-45 text-primary"
+                      isOpen && "rotate-45 text-primary",
                     )}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 text-xs text-muted-foreground sm:text-sm leading-relaxed">
+                  <div className="px-5 pb-5 text-muted-foreground text-xs leading-relaxed sm:text-sm">
                     {faq.answer}
                   </div>
                 )}

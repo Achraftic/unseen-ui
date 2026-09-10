@@ -35,13 +35,13 @@ export default function Features01() {
     <section className="w-full py-12">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
-          <span className="font-medium text-xs text-primary uppercase tracking-wider">
+          <span className="font-medium text-primary text-xs uppercase tracking-wider">
             Capabilities
           </span>
-          <h2 className="mt-2 font-medium text-3xl tracking-tight text-foreground sm:text-4xl">
+          <h2 className="mt-2 font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
             Everything You Need To Scale
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground">
+          <p className="mx-auto mt-3 max-w-2xl text-muted-foreground text-sm">
             Architected for speed, modularity, and high-conversion user experiences.
           </p>
         </div>
@@ -50,17 +50,14 @@ export default function Features01() {
           {features.map((f, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-border/80 bg-gradient-to-br from-card to-muted/40 p-1 transition-all duration-300 hover:border-neutral-400 dark:hover:border-neutral-600"
-            >
+              className="rounded-2xl border border-border/80 bg-gradient-to-br from-card to-muted/40 p-1 transition-all duration-300 hover:border-neutral-400 dark:hover:border-neutral-600">
               <Card className="h-full border-0 bg-transparent shadow-none">
                 <CardHeader className="p-5">
                   <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <f.icon className="size-6" />
                   </div>
-                  <CardTitle className="text-xl font-medium text-foreground">
-                    {f.title}
-                  </CardTitle>
-                  <CardDescription className="mt-2 text-xs text-muted-foreground leading-relaxed">
+                  <CardTitle className="font-medium text-foreground text-xl">{f.title}</CardTitle>
+                  <CardDescription className="mt-2 text-muted-foreground text-xs leading-relaxed">
                     {f.desc}
                   </CardDescription>
                 </CardHeader>

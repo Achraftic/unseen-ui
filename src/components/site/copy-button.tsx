@@ -38,14 +38,9 @@ export function CopyButton({
       variant={variant}
       size={size}
       onClick={onCopy}
-      className={cn("h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground", className)}
-      title="Copy to clipboard"
-    >
-      {copied ? (
-        <Check className="size-3.5 text-success" />
-      ) : (
-        <Copy className="size-3.5" />
-      )}
+      className={cn("h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground", className)}
+      title="Copy to clipboard">
+      {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
       {label && <span>{copied ? "Copied" : label}</span>}
     </Button>
   );
@@ -125,9 +120,8 @@ Instructions:
           variant={variant}
           size={size}
           onClick={handleCopyPrompt}
-          className="h-7 gap-1 px-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"
-          title="Copy as AI prompt"
-        >
+          className="h-7 gap-1 px-2 font-medium text-[11px] text-muted-foreground hover:text-foreground"
+          title="Copy as AI prompt">
           {copiedType === "prompt" ? (
             <>
               <Check className="size-3 text-success" />
@@ -145,9 +139,8 @@ Instructions:
           variant={variant}
           size={size}
           onClick={handleCopyMarkdown}
-          className="h-7 gap-1 px-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"
-          title="Copy as Markdown codeblock"
-        >
+          className="h-7 gap-1 px-2 font-medium text-[11px] text-muted-foreground hover:text-foreground"
+          title="Copy as Markdown codeblock">
           {copiedType === "md" ? (
             <>
               <Check className="size-3 text-success" />
@@ -165,9 +158,8 @@ Instructions:
           variant={variant}
           size={size}
           onClick={handleCopyCode}
-          className="h-7 gap-1 px-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"
-          title="Copy raw code"
-        >
+          className="h-7 gap-1 px-2 font-medium text-[11px] text-muted-foreground hover:text-foreground"
+          title="Copy raw code">
           {copiedType === "code" ? (
             <>
               <Check className="size-3 text-success" />
@@ -190,9 +182,8 @@ Instructions:
         variant={variant}
         size={size}
         onClick={handleCopyCode}
-        className="h-8 gap-1.5 rounded-r-none px-2.5 text-xs text-muted-foreground hover:text-foreground"
-        title="Copy raw code"
-      >
+        className="h-8 gap-1.5 rounded-r-none px-2.5 text-muted-foreground text-xs hover:text-foreground"
+        title="Copy raw code">
         {copiedType === "code" ? (
           <Check className="size-3.5 text-success" />
         ) : (
@@ -207,12 +198,11 @@ Instructions:
             variant={variant}
             size={size}
             className="h-8 w-7 rounded-l-none border-l-0 px-0 text-muted-foreground hover:text-foreground"
-            title="More copy options"
-          >
+            title="More copy options">
             <ChevronDown className="size-3" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent align="end" className="w-44 p-1 space-y-0.5">
+        <PopoverContent align="end" className="w-44 space-y-0.5 p-1">
           <Button
             variant="ghost"
             size="sm"
@@ -220,8 +210,7 @@ Instructions:
               handleCopyCode();
               setPopoverOpen(false);
             }}
-            className="w-full justify-start gap-2 h-7.5 px-2 text-xs font-normal text-foreground hover:bg-muted"
-          >
+            className="h-7.5 w-full justify-start gap-2 px-2 font-normal text-foreground text-xs hover:bg-muted">
             {copiedType === "code" ? (
               <Check className="size-3.5 text-success" />
             ) : (
@@ -237,8 +226,7 @@ Instructions:
               handleCopyMarkdown();
               setPopoverOpen(false);
             }}
-            className="w-full justify-start gap-2 h-7.5 px-2 text-xs font-normal text-foreground hover:bg-muted"
-          >
+            className="h-7.5 w-full justify-start gap-2 px-2 font-normal text-foreground text-xs hover:bg-muted">
             {copiedType === "md" ? (
               <Check className="size-3.5 text-success" />
             ) : (
@@ -254,8 +242,7 @@ Instructions:
               handleCopyPrompt();
               setPopoverOpen(false);
             }}
-            className="w-full justify-start gap-2 h-7.5 px-2 text-xs font-normal text-foreground hover:bg-muted"
-          >
+            className="h-7.5 w-full justify-start gap-2 px-2 font-normal text-foreground text-xs hover:bg-muted">
             {copiedType === "prompt" ? (
               <Check className="size-3.5 text-success" />
             ) : (

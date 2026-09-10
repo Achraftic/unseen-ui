@@ -16,9 +16,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({
-  params,
-}: PreviewPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PreviewPageProps): Promise<Metadata> {
   const { name } = await params;
   const block = getBlock(name);
   if (!block) return { title: "Block Not Found" };
@@ -41,7 +39,7 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
   }
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center p-4 sm:p-8 bg-background">
+    <div className="flex min-h-screen w-full items-center justify-center bg-background p-4 sm:p-8">
       <PreviewClientWrapper name={block.name} />
     </div>
   );

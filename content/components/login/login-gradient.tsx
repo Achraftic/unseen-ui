@@ -29,7 +29,7 @@ export default function LoginGradient() {
         <Input type="password" placeholder="Enter your password" className="w-full py-5" />
         <div className="flex h-6 items-center gap-2">
           <Checkbox id="remember-me" className="size-4" />
-          <Label htmlFor="remember-me" className="text-foreground/60 text-sm cursor-pointer">
+          <Label htmlFor="remember-me" className="cursor-pointer text-foreground/60 text-sm">
             Remember me
           </Label>
         </div>
@@ -38,7 +38,7 @@ export default function LoginGradient() {
         </div>
       </div>
 
-      <div className="absolute top-1/2 -bottom-80 left-1/2 -z-1 w-full -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+      <div className="pointer-events-none absolute top-1/2 -bottom-80 left-1/2 -z-1 w-full -translate-x-1/2 -translate-y-1/2">
         <div className="absolute bottom-0 left-1/2 h-24 w-10/12 -translate-x-1/2 rounded-full bg-primary/40 blur-3xl" />
         <div className="absolute bottom-10 left-1/2 h-10 w-80 -translate-x-1/2 rotate-90 rounded-full bg-primary/30 blur-3xl" />
       </div>

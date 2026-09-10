@@ -42,7 +42,11 @@ interface RegistryItem {
   categories: string[];
 }
 
-function extractMetadata(content: string, filename: string, category: string): { title: string; description: string } {
+function extractMetadata(
+  content: string,
+  filename: string,
+  category: string,
+): { title: string; description: string } {
   const jsDocMatch = content.match(/\/\*\*([\s\S]*?)\*\//);
   let title: string | undefined;
   let description: string | undefined;

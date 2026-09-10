@@ -5,13 +5,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingDown, TrendingUp } from "lucide-react";
 
 export default function Stats01() {
@@ -51,14 +45,13 @@ export default function Stats01() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat, i) => (
           <Card key={i} className="rounded-2xl border border-border bg-card">
-            <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-              <CardDescription className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardDescription className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
                 {stat.title}
               </CardDescription>
               <Badge
                 variant={stat.isPositive ? "success" : "destructive"}
-                className="gap-1 text-xs font-normal"
-              >
+                className="gap-1 font-normal text-xs">
                 {stat.isPositive ? (
                   <TrendingUp className="size-3" />
                 ) : (
@@ -68,11 +61,11 @@ export default function Stats01() {
               </Badge>
             </CardHeader>
             <div className="px-6 py-1">
-              <CardTitle className="font-medium text-2xl tracking-tight text-foreground sm:text-3xl">
+              <CardTitle className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
                 {stat.value}
               </CardTitle>
             </div>
-            <CardFooter className="pt-2 text-xs text-muted-foreground">
+            <CardFooter className="pt-2 text-muted-foreground text-xs">
               {stat.description}
             </CardFooter>
           </Card>

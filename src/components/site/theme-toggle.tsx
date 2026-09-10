@@ -26,8 +26,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className="size-8 text-muted-foreground hover:text-foreground"
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      aria-label="Toggle theme"
-    >
+      aria-label="Toggle theme">
       {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </Button>
   );

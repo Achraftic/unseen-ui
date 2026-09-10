@@ -12,7 +12,6 @@ import {
   Database,
   LayoutTemplateIcon,
   Sparkles,
-  ZapIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -37,7 +36,7 @@ export default function Chat01() {
   return (
     <div className="relative w-full max-w-3xl rounded-3xl border border-border bg-card p-6">
       <div className="mb-6 flex flex-col gap-2">
-        <h2 className="font-medium text-2xl tracking-tight text-foreground sm:text-3xl">
+        <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
           Turn your ideas into interfaces
         </h2>
         <p className="text-muted-foreground text-sm">
@@ -54,7 +53,7 @@ export default function Chat01() {
           placeholder="Describe your design or ask a question..."
         />
 
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-border/40 pt-3">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-border/40 border-t pt-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <Button size="sm" variant="outline" className="gap-1.5 text-xs">
               <ArchiveIcon className="size-3.5" />
@@ -74,7 +73,7 @@ export default function Chat01() {
       </div>
 
       <div className="mt-6 flex flex-col gap-2">
-        <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        <span className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
           Suggested Prompts
         </span>
         <div className="grid gap-2 sm:grid-cols-3">
@@ -83,10 +82,9 @@ export default function Chat01() {
               key={idx}
               type="button"
               onClick={() => setPrompt(item.text)}
-              className="flex items-start gap-2.5 rounded-xl border border-border/50 bg-card p-3 text-left transition-colors hover:border-primary/50 hover:bg-accent"
-            >
+              className="flex items-start gap-2.5 rounded-xl border border-border/50 bg-card p-3 text-left transition-colors hover:border-primary/50 hover:bg-accent">
               <span className="mt-0.5 text-primary">{item.icon}</span>
-              <span className="text-xs text-foreground leading-snug">{item.text}</span>
+              <span className="text-foreground text-xs leading-snug">{item.text}</span>
             </button>
           ))}
         </div>

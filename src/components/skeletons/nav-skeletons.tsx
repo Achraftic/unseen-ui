@@ -1,4 +1,3 @@
-import * as React from "react";
 import type { BaseSkeletonProps } from "./types";
 
 export function Sidebar01Skeleton({ className = "" }: BaseSkeletonProps) {
@@ -31,7 +30,7 @@ export function Sidebar01Skeleton({ className = "" }: BaseSkeletonProps) {
                 <div className="size-2.5 rounded-xs bg-muted-foreground/40" />
                 <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/50" />
               </div>
-              <div className="h-2 w-4 rounded-full bg-muted border border-border" />
+              <div className="h-2 w-4 rounded-full border border-border bg-muted" />
             </div>
             <div className="flex items-center justify-between rounded-lg px-2 py-1">
               <div className="flex items-center gap-1.5">
@@ -43,8 +42,8 @@ export function Sidebar01Skeleton({ className = "" }: BaseSkeletonProps) {
         </div>
 
         {/* User footer */}
-        <div className="flex items-center gap-2 border-t border-border pt-2 px-1">
-          <div className="size-5 rounded-full bg-muted border border-border" />
+        <div className="flex items-center gap-2 border-border border-t px-1 pt-2">
+          <div className="size-5 rounded-full border border-border bg-muted" />
           <div className="space-y-0.5">
             <div className="h-1.5 w-12 rounded-xs bg-foreground/80" />
             <div className="h-1 w-8 rounded-xs bg-muted-foreground/40" />
@@ -66,13 +65,13 @@ export function SidebarCompactSkeleton({ className = "" }: BaseSkeletonProps) {
         {/* Nav Icons */}
         <div className="space-y-2">
           <div className="size-6 rounded-lg bg-foreground" />
-          <div className="size-6 rounded-lg bg-muted border border-border" />
-          <div className="size-6 rounded-lg bg-muted border border-border" />
-          <div className="size-6 rounded-lg bg-muted border border-border" />
+          <div className="size-6 rounded-lg border border-border bg-muted" />
+          <div className="size-6 rounded-lg border border-border bg-muted" />
+          <div className="size-6 rounded-lg border border-border bg-muted" />
         </div>
 
         {/* User Avatar */}
-        <div className="size-5 rounded-full bg-muted border border-border" />
+        <div className="size-5 rounded-full border border-border bg-muted" />
       </div>
     </div>
   );
@@ -110,9 +109,9 @@ export function Header02Skeleton({ className = "" }: BaseSkeletonProps) {
         {/* Search bar with shortcut pill */}
         <div className="flex items-center gap-1.5 rounded-lg border border-border bg-muted/20 px-2 py-1">
           <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/40" />
-          <div className="h-2 w-4 rounded-xs bg-muted border border-border" />
+          <div className="h-2 w-4 rounded-xs border border-border bg-muted" />
         </div>
-        <div className="size-4 rounded-full bg-muted border border-border" />
+        <div className="size-4 rounded-full border border-border bg-muted" />
       </div>
     </div>
   );

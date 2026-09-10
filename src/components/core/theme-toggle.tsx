@@ -35,15 +35,18 @@ export function ThemeToggle({
         size="icon"
         className={cn("size-8 rounded-lg", className)}
         aria-label="Toggle Theme"
-        onClick={() => setTheme(isDark ? "light" : "dark")}
-      >
+        onClick={() => setTheme(isDark ? "light" : "dark")}>
         {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
       </Button>
     );
   }
 
   return (
-    <div className={cn("inline-flex items-center gap-1 rounded-full border border-border p-1", className)}>
+    <div
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full border border-border p-1",
+        className,
+      )}>
       {full.map(([key, Icon]) => (
         <Button
           key={key}
@@ -51,8 +54,7 @@ export function ThemeToggle({
           size="icon"
           className="size-7 rounded-full"
           aria-label={key}
-          onClick={() => setTheme(key)}
-        >
+          onClick={() => setTheme(key)}>
           <Icon className="size-3.5" />
         </Button>
       ))}

@@ -1,4 +1,3 @@
-import * as React from "react";
 import type { SkeletonProps } from "./types";
 import {
   CardInvertedSkeleton,
@@ -27,6 +26,7 @@ import {
 } from "./nav-skeletons";
 import {
   RainbowButton01Skeleton,
+  ButtonCollection01Skeleton,
   Cta01Skeleton,
   VideoDialog01Skeleton,
   Features01Skeleton,
@@ -45,11 +45,7 @@ import {
 
 export type { SkeletonProps };
 
-export function CategorySkeleton({
-  name,
-  category = "",
-  className = "",
-}: SkeletonProps) {
+export function CategorySkeleton({ name, category = "", className = "" }: SkeletonProps) {
   const normalizedName = (name || "").toLowerCase().trim();
   const normalizedCat = (category || "").toLowerCase().trim();
 
@@ -102,6 +98,8 @@ export function CategorySkeleton({
     // ---------------- MARKETING & DISPLAY ----------------
     case "rainbow-button-01":
       return <RainbowButton01Skeleton className={className} />;
+    case "button-collection-01":
+      return <ButtonCollection01Skeleton className={className} />;
     case "cta-01":
       return <Cta01Skeleton className={className} />;
     case "video-dialog-01":
@@ -128,7 +126,6 @@ export function CategorySkeleton({
       return <LoginDefaultSkeleton className={className} />;
     case "chat":
       return <ChatDefaultSkeleton className={className} />;
-    case "card":
     default:
       return <CardDefaultSkeleton className={className} />;
   }

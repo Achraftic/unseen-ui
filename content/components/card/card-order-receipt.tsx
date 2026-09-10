@@ -25,19 +25,19 @@ export default function CardOrderReceipt() {
 
   return (
     <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-5">
-      <div className="flex items-center justify-between border-b border-border pb-3">
+      <div className="flex items-center justify-between border-border border-b pb-3">
         <div>
           <span className="font-medium text-base text-foreground">Order #{order.id}</span>
-          <p className="text-xs text-muted-foreground">{order.timestamp}</p>
+          <p className="text-muted-foreground text-xs">{order.timestamp}</p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-0.5 text-xs font-medium text-success">
+        <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-0.5 font-medium text-success text-xs">
           <CheckCircle2 className="size-3" />
           {order.status}
         </span>
       </div>
 
       <div className="mt-4 space-y-2">
-        <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        <span className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
           Items Ordered
         </span>
         <div className="space-y-1.5">
@@ -52,7 +52,7 @@ export default function CardOrderReceipt() {
         </div>
       </div>
 
-      <div className="mt-4 space-y-1.5 border-t border-border pt-3 text-xs">
+      <div className="mt-4 space-y-1.5 border-border border-t pt-3 text-xs">
         <div className="flex justify-between text-muted-foreground">
           <span>Subtotal</span>
           <span>{order.subtotal}</span>
@@ -61,13 +61,13 @@ export default function CardOrderReceipt() {
           <span>Tax</span>
           <span>{order.tax}</span>
         </div>
-        <div className="flex justify-between border-t border-border pt-2 font-medium text-sm text-foreground">
+        <div className="flex justify-between border-border border-t pt-2 font-medium text-foreground text-sm">
           <span>Total Paid</span>
           <span>{order.total}</span>
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-2 rounded-xl bg-muted/60 p-2.5 text-xs text-muted-foreground">
+      <div className="mt-4 flex items-center gap-2 rounded-xl bg-muted/60 p-2.5 text-muted-foreground text-xs">
         <CreditCard className="size-4 text-primary" />
         <span>Paid via {order.paymentMethod}</span>
       </div>

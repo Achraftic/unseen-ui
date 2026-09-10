@@ -81,9 +81,9 @@ const PRODUCTS: ProductRow[] = [
 export default function Table01() {
   return (
     <div className="w-full overflow-hidden rounded-2xl border border-border bg-card">
-      <div className="border-b border-border p-5">
-        <h3 className="font-medium text-lg text-foreground">Recent Inventory</h3>
-        <p className="text-xs text-muted-foreground">
+      <div className="border-border border-b p-5">
+        <h3 className="font-medium text-foreground text-lg">Recent Inventory</h3>
+        <p className="text-muted-foreground text-xs">
           Monitor your catalog, warehouse availability, and unit pricing.
         </p>
       </div>
@@ -104,40 +104,30 @@ export default function Table01() {
             <TableRow key={item.id} className="hover:bg-muted/40">
               <TableCell>
                 <div className="relative size-10 overflow-hidden rounded-lg border border-border bg-muted">
-                  <Image
-                    src={item.imageUrl}
-                    alt={item.name}
-                    fill
-                    className="object-cover"
-                  />
+                  <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
                 </div>
               </TableCell>
               <TableCell className="font-medium text-foreground">
                 {item.name}
-                <span className="block font-mono text-[10px] text-muted-foreground">
-                  {item.id}
-                </span>
+                <span className="block font-mono text-[10px] text-muted-foreground">{item.id}</span>
               </TableCell>
-              <TableCell className="text-muted-foreground text-xs">
-                {item.category}
-              </TableCell>
+              <TableCell className="text-muted-foreground text-xs">{item.category}</TableCell>
               <TableCell>
                 <Badge
                   variant={
                     item.status === "In Stock"
                       ? "success"
                       : item.status === "Low Stock"
-                      ? "secondary"
-                      : "destructive"
-                  }
-                >
+                        ? "secondary"
+                        : "destructive"
+                  }>
                   {item.status}
                 </Badge>
               </TableCell>
-              <TableCell className="text-right font-mono text-xs text-foreground">
+              <TableCell className="text-right font-mono text-foreground text-xs">
                 {item.stock}
               </TableCell>
-              <TableCell className="text-right font-medium text-xs text-foreground">
+              <TableCell className="text-right font-medium text-foreground text-xs">
                 {item.price}
               </TableCell>
             </TableRow>

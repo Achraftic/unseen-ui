@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
 export const BLOCK_COMPONENTS: Record<string, ComponentType<any>> = {
+  "button-collection-01": dynamic(() => import("@content/components/buttons/button-collection-01"), { ssr: false }),
   "rainbow-button-01": dynamic(() => import("@content/components/buttons/rainbow-button-01"), { ssr: false }),
   "card-inverted": dynamic(() => import("@content/components/card/card-inverted"), { ssr: false }),
   "card-master": dynamic(() => import("@content/components/card/card-master"), { ssr: false }),

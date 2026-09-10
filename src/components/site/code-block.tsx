@@ -6,11 +6,7 @@ interface CodeBlockProps {
   className?: string;
 }
 
-export async function CodeBlock({
-  code,
-  lang = "tsx",
-  className = "",
-}: CodeBlockProps) {
+export async function CodeBlock({ code, lang = "tsx", className = "" }: CodeBlockProps) {
   const html = await codeToHtml(code.trim(), {
     lang,
     themes: {
@@ -22,7 +18,7 @@ export async function CodeBlock({
 
   return (
     <div
-      className={`overflow-x-auto p-4 text-xs font-mono leading-relaxed [&_pre]:bg-transparent! [&_code]:bg-transparent! ${className}`}
+      className={`overflow-x-auto p-4 font-mono text-xs leading-relaxed [&_code]:bg-transparent! [&_pre]:bg-transparent! ${className}`}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

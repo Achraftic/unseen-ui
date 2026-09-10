@@ -1,16 +1,20 @@
-import * as React from "react";
 import type { BaseSkeletonProps } from "./types";
 
 export function CardInvertedSkeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="relative w-full max-w-[210px] rounded-3xl border border-border bg-card p-4 overflow-hidden">
+      <div className="relative w-full max-w-[210px] overflow-hidden rounded-3xl border border-border bg-card p-4">
         {/* Ambient background glow hint */}
         <div className="absolute right-0 bottom-0 size-20 rounded-full bg-primary/10 blur-xl" />
 
         {/* Inverted circular top-right action badge */}
         <div className="absolute top-2.5 right-2.5 flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
-          <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <svg
+            className="size-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5">
             <path d="M7 17L17 7M17 7H7M17 7V17" />
           </svg>
         </div>
@@ -38,10 +42,10 @@ export function CardInvertedSkeleton({ className = "" }: BaseSkeletonProps) {
 export function CardMasterSkeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="relative w-full max-w-[210px] rounded-2xl border border-border bg-card p-4 space-y-3 overflow-hidden shadow-xs">
+      <div className="relative w-full max-w-[210px] space-y-3 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-xs">
         {/* Top row: Chip and overlapping network circles */}
         <div className="flex items-center justify-between">
-          <div className="h-4 w-5 rounded-xs bg-muted-foreground/40 border border-border" />
+          <div className="h-4 w-5 rounded-xs border border-border bg-muted-foreground/40" />
           <div className="flex -space-x-1.5">
             <div className="size-4 rounded-full bg-foreground/60" />
             <div className="size-4 rounded-full bg-foreground/30" />
@@ -70,35 +74,35 @@ export function CardMasterSkeleton({ className = "" }: BaseSkeletonProps) {
 export function CardOrderReceiptSkeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="w-full max-w-[200px] rounded-2xl border border-border bg-card p-3.5 space-y-2.5">
+      <div className="w-full max-w-[200px] space-y-2.5 rounded-2xl border border-border bg-card p-3.5">
         {/* Header: Order ID and Status Pill */}
-        <div className="flex items-center justify-between border-b border-border pb-2">
+        <div className="flex items-center justify-between border-border border-b pb-2">
           <div className="space-y-0.5">
             <div className="h-2.5 w-14 rounded-xs bg-foreground" />
             <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/40" />
           </div>
-          <div className="h-3 w-10 rounded-full bg-muted border border-border" />
+          <div className="h-3 w-10 rounded-full border border-border bg-muted" />
         </div>
 
         {/* Itemized list */}
         <div className="space-y-1.5 py-0.5">
-          <div className="flex justify-between items-center">
+          <div className="flex items-center justify-between">
             <div className="h-2 w-20 rounded-xs bg-foreground/80" />
             <div className="h-2 w-6 rounded-xs bg-muted-foreground/60" />
           </div>
-          <div className="flex justify-between items-center">
+          <div className="flex items-center justify-between">
             <div className="h-2 w-16 rounded-xs bg-foreground/80" />
             <div className="h-2 w-6 rounded-xs bg-muted-foreground/60" />
           </div>
         </div>
 
         {/* Subtotal & Total */}
-        <div className="border-t border-border pt-1.5 space-y-1">
-          <div className="flex justify-between items-center">
+        <div className="space-y-1 border-border border-t pt-1.5">
+          <div className="flex items-center justify-between">
             <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/40" />
             <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/40" />
           </div>
-          <div className="flex justify-between items-center pt-0.5">
+          <div className="flex items-center justify-between pt-0.5">
             <div className="h-2.5 w-12 rounded-xs bg-foreground" />
             <div className="h-2.5 w-10 rounded-xs bg-foreground font-medium" />
           </div>
@@ -117,11 +121,11 @@ export function CardOrderReceiptSkeleton({ className = "" }: BaseSkeletonProps) 
 export function CardWithHoverSkeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="relative w-full max-w-[200px] rounded-2xl border border-border bg-card overflow-hidden space-y-2 p-3">
+      <div className="relative w-full max-w-[200px] space-y-2 overflow-hidden rounded-2xl border border-border bg-card p-3">
         {/* Top-left backdrop blur price pill */}
-        <div className="flex justify-between items-start">
+        <div className="flex items-start justify-between">
           <div className="h-3.5 w-10 rounded-md bg-foreground text-background" />
-          <div className="size-4 rounded-full bg-muted border border-border" />
+          <div className="size-4 rounded-full border border-border bg-muted" />
         </div>
 
         {/* Main cover space */}
@@ -132,8 +136,8 @@ export function CardWithHoverSkeleton({ className = "" }: BaseSkeletonProps) {
           <div className="h-2.5 w-24 rounded-xs bg-foreground" />
           <div className="h-2 w-16 rounded-xs bg-muted-foreground/50" />
           <div className="flex gap-1 pt-0.5">
-            <div className="h-2 w-8 rounded-xs bg-muted border border-border" />
-            <div className="h-2 w-8 rounded-xs bg-muted border border-border" />
+            <div className="h-2 w-8 rounded-xs border border-border bg-muted" />
+            <div className="h-2 w-8 rounded-xs border border-border bg-muted" />
           </div>
         </div>
 
@@ -144,7 +148,7 @@ export function CardWithHoverSkeleton({ className = "" }: BaseSkeletonProps) {
         </div>
 
         {/* Specs footer */}
-        <div className="flex justify-between border-t border-border pt-1.5">
+        <div className="flex justify-between border-border border-t pt-1.5">
           <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/40" />
           <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/40" />
         </div>
@@ -159,13 +163,13 @@ export function CardDefaultSkeleton({ className = "" }: BaseSkeletonProps) {
       <div className="w-full max-w-[200px] space-y-2.5 rounded-2xl border border-border bg-card p-3.5">
         <div className="flex items-center justify-between">
           <div className="h-2.5 w-14 rounded-xs bg-foreground" />
-          <div className="size-4 rounded-full bg-muted border border-border" />
+          <div className="size-4 rounded-full border border-border bg-muted" />
         </div>
         <div className="space-y-1">
           <div className="h-2 w-full rounded-xs bg-muted-foreground/40" />
           <div className="h-2 w-3/4 rounded-xs bg-muted-foreground/30" />
         </div>
-        <div className="flex justify-between items-center pt-1 border-t border-border">
+        <div className="flex items-center justify-between border-border border-t pt-1">
           <div className="h-2 w-10 rounded-xs bg-muted-foreground/40" />
           <div className="h-4 w-12 rounded-md bg-foreground" />
         </div>

@@ -3,11 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { codeToHtml } from "shiki";
-import {
-  getAllBlocks,
-  getBlock,
-  getRelatedBlocks,
-} from "@/lib/registry";
+import { getAllBlocks, getBlock, getRelatedBlocks } from "@/lib/registry";
 import { BlockPreviewWrapper } from "@/components/site/block-preview-wrapper";
 import { CliCommand } from "@/components/site/cli-command";
 import { CategorySkeleton } from "@/components/skeletons/category-skeleton";
@@ -27,9 +23,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({
-  params,
-}: BlockPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: BlockPageProps): Promise<Metadata> {
   const { name } = await params;
   const block = getBlock(name);
   if (!block) return { title: "Block Not Found" };
@@ -64,31 +58,28 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       {/* Breadcrumbs / Back navigation */}
-      <div className="mb-6 flex items-center gap-2 text-xs text-muted-foreground">
+      <div className="mb-6 flex items-center gap-2 text-muted-foreground text-xs">
         <Link
           href={`/${block.category}`}
-          className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
-        >
+          className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">
           <ArrowLeft className="size-3.5" />
           <span className="capitalize">{block.category}</span>
         </Link>
         <span>/</span>
-        <span className="text-foreground font-medium">
-          {block.name}
-        </span>
+        <span className="font-medium text-foreground">{block.name}</span>
       </div>
 
       {/* Block Header */}
       <div className="mb-8 space-y-3">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="font-medium text-3xl tracking-tight text-foreground sm:text-4xl">
+          <h1 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
             {block.title}
           </h1>
-          <span className="rounded-md border border-border bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground capitalize">
+          <span className="rounded-md border border-border bg-muted px-2.5 py-0.5 font-medium text-muted-foreground text-xs capitalize">
             {block.category}
           </span>
         </div>
-        <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
+        <p className="max-w-2xl text-muted-foreground text-sm leading-relaxed">
           {block.description}
         </p>
 
@@ -98,17 +89,13 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
 
       {/* Main Interactive Block View */}
       <div className="mt-8">
-        <BlockPreviewWrapper
-          block={block}
-          codeHtml={highlightedCode}
-          showDetailsLink={false}
-        />
+        <BlockPreviewWrapper block={block} codeHtml={highlightedCode} showDetailsLink={false} />
       </div>
 
       {/* Dependencies and Registry Info */}
       <div className="mt-12 grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
-          <h4 className="font-medium text-xs text-foreground uppercase tracking-wider">
+          <h4 className="font-medium text-foreground text-xs uppercase tracking-wider">
             Registry Dependencies
           </h4>
           {block.registryDependencies.length > 0 ? (
@@ -116,19 +103,18 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
               {block.registryDependencies.map((dep) => (
                 <span
                   key={dep}
-                  className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-xs text-muted-foreground"
-                >
+                  className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-muted-foreground text-xs">
                   {dep}
                 </span>
               ))}
             </div>
           ) : (
-            <p className="text-xs text-muted-foreground">None (self-contained)</p>
+            <p className="text-muted-foreground text-xs">None (self-contained)</p>
           )}
         </div>
 
         <div className="space-y-2">
-          <h4 className="font-medium text-xs text-foreground uppercase tracking-wider">
+          <h4 className="font-medium text-foreground text-xs uppercase tracking-wider">
             npm Dependencies
           </h4>
           {block.dependencies.length > 0 ? (
@@ -136,14 +122,13 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
               {block.dependencies.map((dep) => (
                 <span
                   key={dep}
-                  className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-xs text-muted-foreground"
-                >
+                  className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-muted-foreground text-xs">
                   {dep}
                 </span>
               ))}
             </div>
           ) : (
-            <p className="text-xs text-muted-foreground">None</p>
+            <p className="text-muted-foreground text-xs">None</p>
           )}
         </div>
       </div>
@@ -151,22 +136,19 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
       {/* Related Blocks in the same category */}
       {related.length > 0 && (
         <div className="mt-16">
-          <h3 className="mb-6 font-medium text-lg text-foreground">
-            More in {block.category}
-          </h3>
+          <h3 className="mb-6 font-medium text-foreground text-lg">More in {block.category}</h3>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((rel) => (
               <Link
                 key={rel.name}
                 href={`/${rel.category}/${rel.name}`}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border preview-card bg-card transition-all duration-200"
-              >
+                className="group preview-card flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200">
                 <div className="flex aspect-4/3 w-full items-center justify-center bg-muted/40 transition-colors group-hover:bg-muted/60">
                   <CategorySkeleton name={rel.name} category={rel.category} />
                 </div>
                 <div className="flex items-center justify-between p-4">
-                  <span className="font-medium text-xs text-foreground group-hover:underline">
+                  <span className="font-medium text-foreground text-xs group-hover:underline">
                     {rel.title}
                   </span>
                   <span className="text-[10px] text-muted-foreground">View →</span>

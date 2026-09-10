@@ -7,7 +7,7 @@ export function PreviewClientWrapper({ name }: { name: string }) {
 
   if (!Component) {
     return (
-      <div className="text-center font-mono text-xs text-muted-foreground">
+      <div className="text-center font-mono text-muted-foreground text-xs">
         Component "{name}" could not be loaded.
       </div>
     );

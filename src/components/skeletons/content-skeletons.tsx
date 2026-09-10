@@ -1,4 +1,3 @@
-import * as React from "react";
 import type { BaseSkeletonProps } from "./types";
 
 export function Faq01Skeleton({ className = "" }: BaseSkeletonProps) {
@@ -6,13 +5,13 @@ export function Faq01Skeleton({ className = "" }: BaseSkeletonProps) {
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
       <div className="grid w-full max-w-[240px] grid-cols-2 gap-2.5">
         {/* Left side: Intro Card */}
-        <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-2.5 space-y-2">
+        <div className="flex flex-col justify-between space-y-2 rounded-2xl border border-border bg-card p-2.5">
           <div className="space-y-1">
             <div className="h-1.5 w-10 rounded-xs bg-primary/70" />
             <div className="h-3 w-16 rounded-xs bg-foreground" />
             <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
           </div>
-          <div className="pt-2 border-t border-border">
+          <div className="border-border border-t pt-2">
             <div className="h-3.5 w-full rounded-md border border-border bg-muted/40" />
           </div>
         </div>
@@ -24,14 +23,13 @@ export function Faq01Skeleton({ className = "" }: BaseSkeletonProps) {
               key={i}
               className={`rounded-xl border border-border bg-card p-2 ${
                 i === 0 ? "border-primary/40 bg-accent/20" : ""
-              }`}
-            >
+              }`}>
               <div className="flex items-center justify-between">
                 <div className="h-2 w-14 rounded-xs bg-foreground/80" />
                 <div className="size-2 rounded-xs bg-muted-foreground/50" />
               </div>
               {i === 0 && (
-                <div className="mt-1.5 space-y-1 pt-1 border-t border-border/50">
+                <div className="mt-1.5 space-y-1 border-border/50 border-t pt-1">
                   <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
                   <div className="h-1.5 w-4/5 rounded-xs bg-muted-foreground/30" />
                 </div>
@@ -55,25 +53,25 @@ export function Faq02Skeleton({ className = "" }: BaseSkeletonProps) {
             <div className="h-3 w-16 rounded-xs bg-foreground" />
             <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
           </div>
-          <div className="h-4 w-14 rounded-lg bg-foreground mt-2" />
+          <div className="mt-2 h-4 w-14 rounded-lg bg-foreground" />
         </div>
 
         {/* Right column: Question cards with chevron */}
         <div className="col-span-7 space-y-1.5">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div
-              key={i}
-              className="rounded-xl border border-border bg-card p-2 space-y-1"
-            >
+            <div key={i} className="space-y-1 rounded-xl border border-border bg-card p-2">
               <div className="flex items-center justify-between">
                 <div className="h-2 w-18 rounded-xs bg-foreground/80" />
-                <svg className="size-2.5 text-muted-foreground/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg
+                  className="size-2.5 text-muted-foreground/60"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2">
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </div>
-              {i === 0 && (
-                <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40 pt-0.5" />
-              )}
+              {i === 0 && <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40 pt-0.5" />}
             </div>
           ))}
         </div>
@@ -105,15 +103,15 @@ export function ContactForm01Skeleton({ className = "" }: BaseSkeletonProps) {
 export function Table01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full flex-col justify-center p-6 ${className}`}>
-      <div className="w-full max-w-[240px] mx-auto rounded-2xl border border-border bg-card p-3 space-y-2 shadow-xs">
+      <div className="mx-auto w-full max-w-[240px] space-y-2 rounded-2xl border border-border bg-card p-3 shadow-xs">
         {/* Table title */}
-        <div className="border-b border-border pb-1.5 space-y-0.5">
+        <div className="space-y-0.5 border-border border-b pb-1.5">
           <div className="h-2.5 w-18 rounded-xs bg-foreground" />
           <div className="h-1.5 w-24 rounded-xs bg-muted-foreground/40" />
         </div>
 
         {/* Header row */}
-        <div className="flex justify-between items-center text-xs pb-1 border-b border-border/60">
+        <div className="flex items-center justify-between border-border/60 border-b pb-1 text-xs">
           <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/50" />
           <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/50" />
           <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/50 text-right" />
@@ -123,13 +121,13 @@ export function Table01Skeleton({ className = "" }: BaseSkeletonProps) {
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="flex items-center justify-between py-1">
             <div className="flex items-center gap-1.5">
-              <div className="size-5 rounded-md bg-muted border border-border shrink-0" />
+              <div className="size-5 shrink-0 rounded-md border border-border bg-muted" />
               <div className="space-y-0.5">
                 <div className="h-2 w-14 rounded-xs bg-foreground/80" />
                 <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/40" />
               </div>
             </div>
-            <div className="h-2.5 w-8 rounded-full bg-muted border border-border" />
+            <div className="h-2.5 w-8 rounded-full border border-border bg-muted" />
             <div className="h-2 w-6 rounded-xs bg-foreground text-right" />
           </div>
         ))}
@@ -141,13 +139,12 @@ export function Table01Skeleton({ className = "" }: BaseSkeletonProps) {
 export function Team01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="grid w-full grid-cols-3 gap-1.5 max-w-[240px]">
+      <div className="grid w-full max-w-[240px] grid-cols-3 gap-1.5">
         {Array.from({ length: 3 }).map((_, i) => (
           <div
             key={i}
-            className="flex flex-col items-center space-y-1.5 rounded-xl border border-border bg-card p-2 text-center shadow-xs"
-          >
-            <div className="size-7 rounded-full bg-muted border border-border" />
+            className="flex flex-col items-center space-y-1.5 rounded-xl border border-border bg-card p-2 text-center shadow-xs">
+            <div className="size-7 rounded-full border border-border bg-muted" />
             <div className="h-2 w-10 rounded-xs bg-foreground" />
             <div className="h-1.5 w-8 rounded-full bg-muted" />
             <div className="flex gap-1 pt-0.5">
@@ -164,12 +161,11 @@ export function Team01Skeleton({ className = "" }: BaseSkeletonProps) {
 export function Testimonials01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="grid w-full grid-cols-3 gap-1.5 max-w-[240px]">
+      <div className="grid w-full max-w-[240px] grid-cols-3 gap-1.5">
         {Array.from({ length: 3 }).map((_, i) => (
           <div
             key={i}
-            className="flex flex-col justify-between space-y-2 rounded-xl border border-border bg-card p-2 shadow-xs"
-          >
+            className="flex flex-col justify-between space-y-2 rounded-xl border border-border bg-card p-2 shadow-xs">
             {/* 5 star rating */}
             <div className="flex gap-0.5">
               {Array.from({ length: 5 }).map((_, star) => (
@@ -180,8 +176,8 @@ export function Testimonials01Skeleton({ className = "" }: BaseSkeletonProps) {
               <div className="h-1.5 w-full rounded-xs bg-muted-foreground/50" />
               <div className="h-1.5 w-3/4 rounded-xs bg-muted-foreground/30" />
             </div>
-            <div className="flex items-center gap-1 pt-1 border-t border-border">
-              <div className="size-3 rounded-full bg-muted border border-border" />
+            <div className="flex items-center gap-1 border-border border-t pt-1">
+              <div className="size-3 rounded-full border border-border bg-muted" />
               <div className="h-1.5 w-8 rounded-xs bg-foreground/80" />
             </div>
           </div>

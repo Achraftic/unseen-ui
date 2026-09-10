@@ -4,16 +4,8 @@
  */
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
-import {
-  LayoutDashboard,
-  Boxes,
-  Users,
-  LineChart,
-  Settings,
-  HelpCircle,
-} from "lucide-react";
+import { LayoutDashboard, Boxes, Users, LineChart, Settings, HelpCircle } from "lucide-react";
 
 const ICONS = [
   { icon: LayoutDashboard, label: "Dashboard", active: true },
@@ -28,7 +20,7 @@ export default function SidebarCompact() {
   return (
     <div className="flex h-[440px] w-16 flex-col items-center justify-between rounded-2xl border border-border bg-card py-4">
       {/* Brand Icon */}
-      <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground font-medium text-sm">
+      <div className="flex size-9 items-center justify-center rounded-xl bg-primary font-medium text-primary-foreground text-sm">
         S
       </div>
 
@@ -43,15 +35,14 @@ export default function SidebarCompact() {
               item.active
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
-            }`}
-          >
+            }`}>
             <item.icon className="size-5" />
           </Link>
         ))}
       </nav>
 
       {/* User Avatar */}
-      <div className="flex size-8 items-center justify-center rounded-full border border-border bg-muted text-xs font-medium text-foreground">
+      <div className="flex size-8 items-center justify-center rounded-full border border-border bg-muted font-medium text-foreground text-xs">
         A
       </div>
     </div>

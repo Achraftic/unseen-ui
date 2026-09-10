@@ -1,4 +1,3 @@
-import * as React from "react";
 import type { BaseSkeletonProps } from "./types";
 
 export function Login01Skeleton({ className = "" }: BaseSkeletonProps) {
@@ -25,7 +24,7 @@ export function Login01Skeleton({ className = "" }: BaseSkeletonProps) {
         </div>
 
         {/* Submit */}
-        <div className="h-5 w-full rounded-md bg-foreground mt-1" />
+        <div className="mt-1 h-5 w-full rounded-md bg-foreground" />
       </div>
     </div>
   );
@@ -34,12 +33,12 @@ export function Login01Skeleton({ className = "" }: BaseSkeletonProps) {
 export function LoginGradientSkeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full flex-col items-center justify-center p-6 ${className}`}>
-      <div className="relative w-full max-w-[200px] text-center space-y-2.5 rounded-2xl border border-border bg-card p-4 overflow-hidden shadow-xs">
+      <div className="relative w-full max-w-[200px] space-y-2.5 overflow-hidden rounded-2xl border border-border bg-card p-4 text-center shadow-xs">
         {/* Ambient lighting glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-24 rounded-full bg-primary/15 blur-2xl pointer-events-none" />
+        <div className="pointer-events-none absolute top-1/2 left-1/2 size-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-2xl" />
 
         {/* Centered logo */}
-        <div className="relative mx-auto size-7 rounded-full bg-foreground flex items-center justify-center text-background">
+        <div className="relative mx-auto flex size-7 items-center justify-center rounded-full bg-foreground text-background">
           <div className="size-2 rounded-xs bg-background" />
         </div>
 
@@ -70,9 +69,9 @@ export function LoginGradientSkeleton({ className = "" }: BaseSkeletonProps) {
 export function LoginWithEmailSkeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="flex w-full max-w-[240px] rounded-2xl border border-border bg-card overflow-hidden shadow-xs">
+      <div className="flex w-full max-w-[240px] overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
         {/* Left column: form */}
-        <div className="w-3/5 p-3 space-y-2 border-r border-border">
+        <div className="w-3/5 space-y-2 border-border border-r p-3">
           <div className="size-4 rounded-xs bg-foreground" />
           <div className="space-y-0.5">
             <div className="h-2.5 w-16 rounded-xs bg-foreground" />
@@ -88,14 +87,14 @@ export function LoginWithEmailSkeleton({ className = "" }: BaseSkeletonProps) {
               <div className="h-px flex-1 bg-border" />
             </div>
             {/* Google button */}
-            <div className="flex items-center justify-center gap-1 h-4 w-full rounded-md border border-border bg-muted/20">
+            <div className="flex h-4 w-full items-center justify-center gap-1 rounded-md border border-border bg-muted/20">
               <div className="size-2 rounded-xs bg-muted-foreground/50" />
               <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/50" />
             </div>
           </div>
         </div>
         {/* Right column: photography with quote overlay */}
-        <div className="relative w-2/5 bg-muted/50 flex flex-col justify-end p-2 overflow-hidden">
+        <div className="relative flex w-2/5 flex-col justify-end overflow-hidden bg-muted/50 p-2">
           <div className="absolute inset-0 bg-gradient-to-t from-foreground/20 to-transparent" />
           <div className="relative space-y-1">
             <div className="h-1.5 w-full rounded-xs bg-foreground/60" />
@@ -114,7 +113,7 @@ export function LoginDefaultSkeleton({ className = "" }: BaseSkeletonProps) {
         <div className="h-3 w-14 rounded-xs bg-foreground" />
         <div className="h-5 w-full rounded-md border border-border bg-muted/20" />
         <div className="h-5 w-full rounded-md border border-border bg-muted/20" />
-        <div className="h-5 w-full rounded-md bg-foreground mt-1" />
+        <div className="mt-1 h-5 w-full rounded-md bg-foreground" />
       </div>
     </div>
   );

@@ -27,16 +27,10 @@ const REDIRECT_MAP: Record<string, string> = {
 };
 
 export async function generateStaticParams() {
-  return [
-    { slug: [] },
-    { slug: ["quick-start"] },
-    { slug: ["components"] },
-  ];
+  return [{ slug: [] }, { slug: ["quick-start"] }, { slug: ["components"] }];
 }
 
-export async function generateMetadata({
-  params,
-}: DocsPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: DocsPageProps): Promise<Metadata> {
   const { slug } = await params;
   const slugKey = slug && slug.length > 0 ? slug.join("/") : "index";
 
@@ -93,39 +87,22 @@ export default async function DocsPage({ params }: DocsPageProps) {
   const customComponents = {
     h1: (props: any) => (
       <h1
-        className="font-medium text-3xl tracking-tight text-foreground sm:text-4xl mb-4"
+        className="mb-4 font-medium text-3xl text-foreground tracking-tight sm:text-4xl"
         {...props}
       />
     ),
     h2: (props: any) => (
-      <h2
-        className="font-medium text-2xl tracking-tight text-foreground mt-10 mb-4"
-        {...props}
-      />
+      <h2 className="mt-10 mb-4 font-medium text-2xl text-foreground tracking-tight" {...props} />
     ),
-    h3: (props: any) => (
-      <h3
-        className="font-medium text-lg text-foreground mt-6 mb-2"
-        {...props}
-      />
-    ),
+    h3: (props: any) => <h3 className="mt-6 mb-2 font-medium text-foreground text-lg" {...props} />,
     p: (props: any) => (
-      <p
-        className="text-sm text-muted-foreground leading-relaxed mb-4"
-        {...props}
-      />
+      <p className="mb-4 text-muted-foreground text-sm leading-relaxed" {...props} />
     ),
     ul: (props: any) => (
-      <ul
-        className="list-disc pl-5 space-y-1.5 text-sm text-muted-foreground mb-4"
-        {...props}
-      />
+      <ul className="mb-4 list-disc space-y-1.5 pl-5 text-muted-foreground text-sm" {...props} />
     ),
     ol: (props: any) => (
-      <ol
-        className="list-decimal pl-5 space-y-1.5 text-sm text-muted-foreground mb-4"
-        {...props}
-      />
+      <ol className="mb-4 list-decimal space-y-1.5 pl-5 text-muted-foreground text-sm" {...props} />
     ),
     li: (props: any) => <li className="leading-relaxed" {...props} />,
     a: (props: any) => (
@@ -136,13 +113,13 @@ export default async function DocsPage({ params }: DocsPageProps) {
     ),
     pre: (props: any) => (
       <pre
-        className="my-4 overflow-x-auto rounded-xl border border-border preview-card bg-card p-4 text-xs font-mono text-foreground"
+        className="preview-card my-4 overflow-x-auto rounded-xl border border-border bg-card p-4 font-mono text-foreground text-xs"
         {...props}
       />
     ),
     code: (props: any) => (
       <code
-        className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-xs text-foreground"
+        className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-foreground text-xs"
         {...props}
       />
     ),
@@ -155,7 +132,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
         <aside className="lg:col-span-3">
           <div className="sticky top-20 space-y-6">
             <div>
-              <h4 className="font-medium text-xs text-foreground uppercase tracking-wider mb-2">
+              <h4 className="mb-2 font-medium text-foreground text-xs uppercase tracking-wider">
                 Getting Started
               </h4>
               <nav className="space-y-1 text-xs">
@@ -165,8 +142,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
                     fileName === "index.mdx"
                       ? "bg-muted font-medium text-foreground"
                       : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
+                  }`}>
                   Introduction
                 </Link>
                 <Link
@@ -175,8 +151,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
                     fileName === "quick-start.mdx"
                       ? "bg-muted font-medium text-foreground"
                       : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
+                  }`}>
                   Quick Start
                 </Link>
                 <Link
@@ -185,24 +160,22 @@ export default async function DocsPage({ params }: DocsPageProps) {
                     fileName === "components.mdx"
                       ? "bg-muted font-medium text-foreground"
                       : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
+                  }`}>
                   Architecture
                 </Link>
               </nav>
             </div>
 
             <div>
-              <h4 className="font-medium text-xs text-foreground uppercase tracking-wider mb-2">
+              <h4 className="mb-2 font-medium text-foreground text-xs uppercase tracking-wider">
                 Registry Categories
               </h4>
-              <nav className="max-h-[360px] space-y-1 overflow-y-auto text-xs pr-2">
+              <nav className="max-h-[360px] space-y-1 overflow-y-auto pr-2 text-xs">
                 {categories.map((cat) => (
                   <Link
                     key={cat.name}
                     href={`/${cat.name}`}
-                    className="flex items-center justify-between rounded-lg px-3 py-1.5 text-muted-foreground hover:text-foreground transition-colors capitalize"
-                  >
+                    className="flex items-center justify-between rounded-lg px-3 py-1.5 text-muted-foreground capitalize transition-colors hover:text-foreground">
                     <span>{cat.title}</span>
                     <span className="font-mono text-[10px] text-muted-foreground/60">
                       {cat.count}
@@ -215,7 +188,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
         </aside>
 
         {/* Prose Content */}
-        <article className="lg:col-span-9 max-w-3xl">
+        <article className="max-w-3xl lg:col-span-9">
           <MDXRemote source={content} components={customComponents} />
         </article>
       </div>

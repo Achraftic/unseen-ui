@@ -8,7 +8,6 @@ import * as React from "react";
 import Link from "next/link";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 export default function Header01() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -32,8 +31,10 @@ export default function Header01() {
         <div className="flex items-center justify-between gap-4">
           {/* Brand Pill */}
           <div className="flex h-14 items-center justify-between gap-4 rounded-full border border-border bg-card/80 px-5 backdrop-blur-md">
-            <Link href="/" className="flex items-center gap-2 font-medium text-base text-foreground">
-              <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-xs font-medium text-primary-foreground">
+            <Link
+              href="/"
+              className="flex items-center gap-2 font-medium text-base text-foreground">
+              <span className="flex size-7 items-center justify-center rounded-lg bg-primary font-medium text-primary-foreground text-xs">
                 S
               </span>
               <span>ShadowUI</span>
@@ -43,21 +44,19 @@ export default function Header01() {
               type="button"
               onClick={() => setIsOpen(!isOpen)}
               className="p-1 text-muted-foreground transition-colors hover:text-foreground md:hidden"
-              aria-label="Toggle navigation menu"
-            >
+              aria-label="Toggle navigation menu">
               {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
           </div>
 
           {/* Nav Items Pill */}
           <div className="hidden h-14 items-center gap-6 rounded-full border border-border bg-card/80 px-6 backdrop-blur-md md:flex">
-            <nav className="flex items-center gap-5 text-sm font-medium text-muted-foreground">
+            <nav className="flex items-center gap-5 font-medium text-muted-foreground text-sm">
               {navItems.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="transition-colors hover:text-foreground"
-                >
+                  className="transition-colors hover:text-foreground">
                   {item.name}
                 </Link>
               ))}
@@ -70,8 +69,7 @@ export default function Header01() {
                 type="button"
                 onClick={toggleTheme}
                 className="flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
-                aria-label="Toggle theme"
-              >
+                aria-label="Toggle theme">
                 {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
               </button>
 
@@ -91,12 +89,11 @@ export default function Header01() {
                   key={item.name}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="px-2 py-1 text-sm font-medium text-foreground hover:text-primary"
-                >
+                  className="px-2 py-1 font-medium text-foreground text-sm hover:text-primary">
                   {item.name}
                 </Link>
               ))}
-              <div className="border-t border-border pt-3">
+              <div className="border-border border-t pt-3">
                 <Button className="w-full rounded-xl">Get Started</Button>
               </div>
             </nav>

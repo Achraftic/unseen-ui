@@ -4,14 +4,12 @@
  */
 "use client";
 
-import * as React from "react";
 import {
   ArchiveIcon,
   ArrowRight,
   AudioLinesIcon,
   Code,
   Database,
-  LayoutTemplateIcon,
   Sparkles,
   ZapIcon,
 } from "lucide-react";
@@ -49,18 +47,24 @@ export default function PromptInput01() {
             placeholder="Type here your prompt..."
           />
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/50">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-border/50 border-t pt-2">
             <div className="flex items-center gap-1.5">
-              <Button size="sm" variant="outline" className="h-8 rounded-lg text-xs font-medium">
+              <Button size="sm" variant="outline" className="h-8 rounded-lg font-medium text-xs">
                 Design Style
               </Button>
-              <Button size="sm" variant="outline" className="h-8 rounded-lg text-xs font-medium gap-1">
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-8 gap-1 rounded-lg font-medium text-xs">
                 <ArchiveIcon className="size-3.5" />
                 <span>Ideas</span>
               </Button>
             </div>
             <div className="flex items-center gap-1.5">
-              <Button size="sm" variant="outline" className="h-8 rounded-lg text-xs font-medium gap-1">
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-8 gap-1 rounded-lg font-medium text-xs">
                 <ZapIcon className="size-3.5" />
                 <span>Framer AI</span>
               </Button>
@@ -76,8 +80,7 @@ export default function PromptInput01() {
             {suggestions.map(({ icon, text }, index) => (
               <div
                 key={index}
-                className="group flex cursor-pointer items-center gap-3 rounded-xl p-3 text-xs text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground"
-              >
+                className="group flex cursor-pointer items-center gap-3 rounded-xl p-3 text-muted-foreground text-xs transition-colors hover:bg-muted/80 hover:text-foreground">
                 {icon}
                 <span className="flex-1 font-medium">{text}</span>
                 <ArrowRight className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />

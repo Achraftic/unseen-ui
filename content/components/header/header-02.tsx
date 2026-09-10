@@ -20,11 +20,11 @@ export default function Header02() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-border border-b bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-8">
-          <Link href="/" className="flex items-center gap-2 font-bold text-lg text-foreground">
-            <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
+          <Link href="/" className="flex items-center gap-2 font-bold text-foreground text-lg">
+            <span className="flex size-7 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground text-xs">
               S
             </span>
             <span>ShadowUI</span>
@@ -35,8 +35,7 @@ export default function Header02() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
+                className="font-medium text-muted-foreground text-sm transition-colors hover:text-foreground">
                 {link.label}
               </Link>
             ))}
@@ -49,7 +48,7 @@ export default function Header02() {
             <input
               type="text"
               placeholder="Search components..."
-              className="h-9 w-56 rounded-full border border-border bg-muted/50 pl-9 pr-4 text-xs text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
+              className="h-9 w-56 rounded-full border border-border bg-muted/50 pr-4 pl-9 text-foreground text-xs placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
             />
           </div>
 
@@ -63,26 +62,24 @@ export default function Header02() {
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           className="p-2 text-muted-foreground hover:text-foreground md:hidden"
-          aria-label="Toggle navigation"
-        >
+          aria-label="Toggle navigation">
           {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
 
       {isOpen && (
-        <div className="border-t border-border bg-background p-4 md:hidden">
+        <div className="border-border border-t bg-background p-4 md:hidden">
           <nav className="flex flex-col space-y-3">
             {links.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground"
-              >
+                className="font-medium text-muted-foreground text-sm hover:text-foreground">
                 {link.label}
               </Link>
             ))}
-            <div className="flex flex-col gap-2 pt-2 border-t border-border">
+            <div className="flex flex-col gap-2 border-border border-t pt-2">
               <Button variant="outline" className="w-full">
                 Sign In
               </Button>

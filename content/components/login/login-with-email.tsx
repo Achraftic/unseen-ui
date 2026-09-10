@@ -21,7 +21,7 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function LoginWithEmail() {
   return (
     <div className="flex w-full items-center justify-center">
-      <div className="flex min-h-[500px] w-full max-w-[800px] flex-wrap rounded-2xl overflow-hidden border border-border *:flex-1">
+      <div className="flex min-h-[500px] w-full max-w-[800px] flex-wrap overflow-hidden rounded-2xl border border-border *:flex-1">
         <div className="z-0 flex flex-col justify-center overflow-hidden bg-card p-8 sm:p-10">
           <Logo className="size-10 text-foreground" />
           <div className="mt-6 mb-8 space-y-2">
@@ -38,14 +38,10 @@ export default function LoginWithEmail() {
             <Input type="email" placeholder="Your email" className="w-full" />
             <div className="flex flex-col gap-3">
               <Button className="w-full font-medium">Sign in</Button>
-              <div className="relative flex justify-center text-xs uppercase text-muted-foreground my-1">
+              <div className="relative my-1 flex justify-center text-muted-foreground text-xs uppercase">
                 <span>or continue with</span>
               </div>
-              <Button
-                variant="outline"
-                className="w-full gap-2 font-medium text-xs"
-                type="button"
-              >
+              <Button variant="outline" className="w-full gap-2 font-medium text-xs" type="button">
                 <GoogleIcon className="size-4" />
                 <span>Sign in with Google</span>
               </Button>
@@ -54,13 +50,8 @@ export default function LoginWithEmail() {
         </div>
 
         <div className="relative hidden min-h-[300px] overflow-hidden bg-muted md:block">
-          <Image
-            src={IMAGE_URL}
-            alt="Login Showcase"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-x-0 bottom-0 p-4 text-stone-200 bg-gradient-to-t from-black/80 to-transparent">
+          <Image src={IMAGE_URL} alt="Login Showcase" fill className="object-cover" />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-stone-200">
             <p className="text-sm italic">
               "The journey of a thousand miles begins with a single step."
             </p>

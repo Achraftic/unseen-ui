@@ -15,14 +15,15 @@ export default function Cta01() {
       </div>
 
       <div className="mx-auto max-w-2xl space-y-4">
-        <span className="font-medium text-xs text-primary uppercase tracking-wider">
+        <span className="font-medium text-primary text-xs uppercase tracking-wider">
           Start Building Now
         </span>
-        <h2 className="font-medium text-3xl tracking-tight text-foreground sm:text-4xl">
+        <h2 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
           Ready to elevate your user interface?
         </h2>
-        <p className="text-sm text-muted-foreground leading-relaxed sm:text-base">
-          Join thousands of developers using ShadowUI components to deliver high-quality, accessible interfaces in record time.
+        <p className="text-muted-foreground text-sm leading-relaxed sm:text-base">
+          Join thousands of developers using ShadowUI components to deliver high-quality, accessible
+          interfaces in record time.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 pt-2">

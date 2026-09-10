@@ -57,9 +57,7 @@ export function CodeBlock({
       <div className="flex items-center justify-between border-border border-b bg-muted/50 px-4 py-2 text-muted-foreground text-xs">
         <div className="flex items-center gap-2 font-mono">
           <Code2 className="size-3.5 text-primary" />
-          <span className="font-medium text-foreground">
-            {filename || language}
-          </span>
+          <span className="font-medium text-foreground">{filename || language}</span>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -68,7 +66,7 @@ export function CodeBlock({
               variant="outline"
               size="sm"
               onClick={handleCopyPrompt}
-              className="h-7 gap-1 px-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+              className="h-7 gap-1 px-2 font-medium text-[11px] text-muted-foreground hover:text-foreground"
               title="Copy as AI prompt">
               {copiedPrompt ? (
                 <>
@@ -89,7 +87,7 @@ export function CodeBlock({
               variant="outline"
               size="sm"
               onClick={handleCopyMarkdown}
-              className="h-7 gap-1 px-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+              className="h-7 gap-1 px-2 font-medium text-[11px] text-muted-foreground hover:text-foreground"
               title="Copy as Markdown codeblock">
               {copiedMarkdown ? (
                 <>
@@ -109,7 +107,7 @@ export function CodeBlock({
             variant="outline"
             size="sm"
             onClick={handleCopyCode}
-            className="h-7 gap-1 px-2 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+            className="h-7 gap-1 px-2 font-medium text-[11px] text-muted-foreground hover:text-foreground"
             title="Copy raw code">
             {copiedCode ? (
               <>

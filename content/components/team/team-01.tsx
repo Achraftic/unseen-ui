@@ -42,13 +42,13 @@ export default function Team01() {
     <section className="w-full py-12">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
-          <span className="font-medium text-xs text-primary uppercase tracking-wider">
+          <span className="font-medium text-primary text-xs uppercase tracking-wider">
             Our People
           </span>
-          <h2 className="mt-2 font-medium text-3xl tracking-tight text-foreground sm:text-4xl">
+          <h2 className="mt-2 font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
             Meet the Builders
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
+          <p className="mx-auto mt-3 max-w-xl text-muted-foreground text-sm">
             A distributed team of passionate designers and engineers building the future of the web.
           </p>
         </div>
@@ -57,8 +57,7 @@ export default function Team01() {
           {TEAM.map((member) => (
             <div
               key={member.name}
-              className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:border-neutral-400 dark:hover:border-neutral-600"
-            >
+              className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:border-neutral-400 dark:hover:border-neutral-600">
               <div className="relative h-60 w-full overflow-hidden bg-muted">
                 <Image
                   src={member.imageUrl}
@@ -70,10 +69,8 @@ export default function Team01() {
 
               <div className="p-4">
                 <h4 className="font-medium text-base text-foreground">{member.name}</h4>
-                <p className="font-medium text-xs text-primary">{member.role}</p>
-                <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                  {member.bio}
-                </p>
+                <p className="font-medium text-primary text-xs">{member.role}</p>
+                <p className="mt-2 text-muted-foreground text-xs leading-relaxed">{member.bio}</p>
               </div>
             </div>
           ))}

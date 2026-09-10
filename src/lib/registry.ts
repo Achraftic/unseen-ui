@@ -31,21 +31,17 @@ export function getCategories(): CategorySummary[] {
 }
 
 export function getCategory(name: string): CategorySummary | undefined {
-  return blocksManifest.categories.find(
-    (cat) => cat.name.toLowerCase() === name.toLowerCase()
-  );
+  return blocksManifest.categories.find((cat) => cat.name.toLowerCase() === name.toLowerCase());
 }
 
 export function getBlocksByCategory(category: string): BlockData[] {
-  return getAllBlocks().filter(
-    (block) => block.category.toLowerCase() === category.toLowerCase()
-  );
+  return getAllBlocks().filter((block) => block.category.toLowerCase() === category.toLowerCase());
 }
 
 export function getRelatedBlocks(
   category: string,
   currentBlockName: string,
-  limit = 3
+  limit = 3,
 ): BlockData[] {
   return getBlocksByCategory(category)
     .filter((b) => b.name !== currentBlockName)

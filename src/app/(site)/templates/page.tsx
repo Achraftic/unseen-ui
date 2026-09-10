@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NextJs, React, TailwindCSS, FramerDark, ShadcnUI, Supabase } from "developer-icons";
-import { cn } from "@/lib/utils";
 
 interface Template {
   title: string;
@@ -19,8 +18,7 @@ const templates: Template[] = [
     title: "Admin Dashboard",
     description:
       "Interactive admin dashboard with real-time charts, data tables, analytics widgets, and user management. Built for monitoring and managing your applications.",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop",
     techStack: ["nextjs", "tailwindcss", "framer-motion", "shadcn-ui"],
     githubUrl: "https://github.com/example/admin-dashboard",
     previewUrl: "https://admin-dashboard-demo.vercel.app",
@@ -29,8 +27,7 @@ const templates: Template[] = [
     title: "Authentication Pages",
     description:
       "Complete authentication suite including sign in, sign up, password recovery, and multi-factor authentication flows.",
-    image:
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&h=500&fit=crop",
+    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&h=500&fit=crop",
     techStack: ["nextjs", "tailwindcss", "shadcn-ui", "supabase"],
     githubUrl: "https://github.com/example/auth-pages",
     previewUrl: "https://auth-pages-demo.vercel.app",
@@ -39,8 +36,7 @@ const templates: Template[] = [
     title: "Startup Landing Page",
     description:
       "High-converting landing page template designed for SaaS startups with hero section, feature showcases, pricing tables, and testimonials.",
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=500&fit=crop",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=500&fit=crop",
     techStack: ["nextjs", "tailwindcss", "framer-motion", "shadcn-ui"],
     githubUrl: "https://github.com/example/startup-landing",
     previewUrl: "https://startup-landing-demo.vercel.app",
@@ -69,12 +65,10 @@ export default function TemplatesPage() {
     <main className="min-h-screen">
       <section className="px-6 py-16 md:py-24">
         <div className="mx-auto max-w-5xl text-center">
-          <h1 className="font-medium text-4xl tracking-tight md:text-5xl lg:text-6xl">
-            Templates
-          </h1>
+          <h1 className="font-medium text-4xl tracking-tight md:text-5xl lg:text-6xl">Templates</h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            Production-ready UI templates for your next project. Landing pages,
-            dashboards, authentication flows, and more.
+            Production-ready UI templates for your next project. Landing pages, dashboards,
+            authentication flows, and more.
           </p>
         </div>
       </section>
@@ -91,16 +85,11 @@ export default function TemplatesPage() {
             return (
               <div
                 key={`template-${index}`}
-                className="overflow-hidden rounded-xl border bg-card shadow-sm"
-              >
+                className="overflow-hidden rounded-xl border bg-card shadow-sm">
                 <div className="grid gap-6 p-6 md:grid-cols-2 md:gap-8">
                   <div className="flex flex-col justify-center space-y-4">
-                    <h3 className="font-medium text-2xl tracking-tight">
-                      {title}
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {description}
-                    </p>
+                    <h3 className="font-medium text-2xl tracking-tight">{title}</h3>
+                    <p className="text-muted-foreground leading-relaxed">{description}</p>
 
                     <div className="flex flex-wrap gap-2">
                       {techStack.map((tech) => {
@@ -108,8 +97,7 @@ export default function TemplatesPage() {
                         return (
                           <div
                             key={tech}
-                            className="flex items-center gap-1.5 rounded-md border bg-muted/50 px-2.5 py-1 text-xs font-medium text-foreground"
-                          >
+                            className="flex items-center gap-1.5 rounded-md border bg-muted/50 px-2.5 py-1 font-medium text-foreground text-xs">
                             {IconComponent && <IconComponent className="size-3.5" />}
                             <span>{tech}</span>
                           </div>
@@ -123,8 +111,7 @@ export default function TemplatesPage() {
                           href={previewUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="gap-1.5"
-                        >
+                          className="gap-1.5">
                           Live Preview
                           <ExternalLink className="size-3.5" />
                         </Link>

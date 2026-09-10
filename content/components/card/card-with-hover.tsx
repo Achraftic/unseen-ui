@@ -49,9 +49,8 @@ export default function CardWithHover() {
 
           <div className="flex w-full gap-1.5 pt-1">
             <Button
-              className="shrink-0 bg-transparent border border-white/20 backdrop-blur-2xl hover:bg-neutral-700"
-              size="sm"
-            >
+              className="shrink-0 border border-white/20 bg-transparent backdrop-blur-2xl hover:bg-neutral-700"
+              size="sm">
               Buy
             </Button>
             <Button variant="secondary" className="flex-1" size="sm">

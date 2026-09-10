@@ -29,11 +29,12 @@ export default function ContactForm01() {
   return (
     <div className="mx-auto w-full max-w-xl rounded-3xl border border-border bg-card p-6 sm:p-8">
       <div className="mb-6 space-y-1.5">
-        <h3 className="font-medium text-2xl tracking-tight text-foreground sm:text-3xl">
+        <h3 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
           Get in Touch
         </h3>
-        <p className="text-xs text-muted-foreground sm:text-sm">
-          Have questions or want to collaborate? Send us a message and we will respond within 24 hours.
+        <p className="text-muted-foreground text-xs sm:text-sm">
+          Have questions or want to collaborate? Send us a message and we will respond within 24
+          hours.
         </p>
       </div>
 
@@ -41,15 +42,14 @@ export default function ContactForm01() {
         <div className="flex flex-col items-center justify-center rounded-2xl border border-success/20 bg-success/10 p-8 text-center">
           <CheckCircle2 className="size-10 text-success" />
           <h4 className="mt-3 font-medium text-foreground text-lg">Message Received</h4>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-muted-foreground text-xs">
             Thank you for reaching out. We will get back to you shortly.
           </p>
           <Button
             variant="outline"
             size="sm"
             onClick={() => setIsSent(false)}
-            className="mt-6 rounded-xl"
-          >
+            className="mt-6 rounded-xl">
             Send Another Message
           </Button>
         </div>
@@ -58,32 +58,17 @@ export default function ContactForm01() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="contact-name">Full Name</Label>
-              <Input
-                id="contact-name"
-                type="text"
-                placeholder="Alex Morgan"
-                required
-              />
+              <Input id="contact-name" type="text" placeholder="Alex Morgan" required />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="contact-email">Email Address</Label>
-              <Input
-                id="contact-email"
-                type="email"
-                placeholder="alex@company.com"
-                required
-              />
+              <Input id="contact-email" type="email" placeholder="alex@company.com" required />
             </div>
           </div>
 
           <div className="space-y-1.5">
             <Label htmlFor="contact-subject">Subject</Label>
-            <Input
-              id="contact-subject"
-              type="text"
-              placeholder="How can we help you?"
-              required
-            />
+            <Input id="contact-subject" type="text" placeholder="How can we help you?" required />
           </div>
 
           <div className="space-y-1.5">
@@ -96,11 +81,7 @@ export default function ContactForm01() {
             />
           </div>
 
-          <Button
-            type="submit"
-            className="w-full gap-2 rounded-xl"
-            disabled={loading}
-          >
+          <Button type="submit" className="w-full gap-2 rounded-xl" disabled={loading}>
             <Send className="size-4" />
             <span>{loading ? "Sending..." : "Send Message"}</span>
           </Button>

@@ -4,7 +4,6 @@
  */
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
 import {
   Home,
@@ -34,18 +33,18 @@ export default function Sidebar01() {
       <div className="space-y-6">
         {/* Brand Header */}
         <div className="flex items-center gap-2.5 px-2">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-medium text-sm">
+          <div className="flex size-8 items-center justify-center rounded-lg bg-primary font-medium text-primary-foreground text-sm">
             S
           </div>
           <div>
-            <h4 className="font-medium text-sm text-foreground">ShadowUI Cloud</h4>
+            <h4 className="font-medium text-foreground text-sm">ShadowUI Cloud</h4>
             <span className="text-[11px] text-muted-foreground">Workspace v2.4</span>
           </div>
         </div>
 
         {/* Navigation Section */}
         <div className="space-y-1">
-          <span className="px-2 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+          <span className="px-2 font-medium text-[10px] text-muted-foreground uppercase tracking-wider">
             Platform
           </span>
           <nav className="mt-1 space-y-1">
@@ -53,12 +52,11 @@ export default function Sidebar01() {
               <Link
                 key={item.title}
                 href={item.href}
-                className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
+                className={`flex items-center justify-between rounded-xl px-3 py-2 font-medium text-xs transition-colors ${
                   item.active
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
-              >
+                }`}>
                 <div className="flex items-center gap-2.5">
                   <item.icon className="size-4" />
                   <span>{item.title}</span>
@@ -66,8 +64,7 @@ export default function Sidebar01() {
                 {item.badge && (
                   <Badge
                     variant={item.active ? "secondary" : "outline"}
-                    className="h-4 px-1.5 text-[10px]"
-                  >
+                    className="h-4 px-1.5 text-[10px]">
                     {item.badge}
                   </Badge>
                 )}
@@ -78,22 +75,21 @@ export default function Sidebar01() {
       </div>
 
       {/* User Footer */}
-      <div className="border-t border-border pt-3">
+      <div className="border-border border-t pt-3">
         <div className="flex items-center justify-between rounded-xl p-2 hover:bg-muted/50">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-full bg-muted font-medium text-xs text-foreground">
+            <div className="flex size-8 items-center justify-center rounded-full bg-muted font-medium text-foreground text-xs">
               JD
             </div>
             <div className="text-left">
-              <span className="block text-xs font-medium text-foreground">Jane Doe</span>
+              <span className="block font-medium text-foreground text-xs">Jane Doe</span>
               <span className="block text-[10px] text-muted-foreground">jane@acme.inc</span>
             </div>
           </div>
           <button
             type="button"
             className="text-muted-foreground transition-colors hover:text-foreground"
-            title="Log out"
-          >
+            title="Log out">
             <LogOut className="size-4" />
           </button>
         </div>

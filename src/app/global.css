@@ -84,7 +84,7 @@
   --warning: oklch(0.75 0.15 75);
   --warning-foreground: oklch(0.173 0 0);
 
-  --info: oklch(0.60 0.16 245);
+  --info: oklch(0.6 0.16 245);
   --info-foreground: oklch(0.9907 0.0053 95.29);
 
   --border: oklch(0.8937 0.0219 83.27);
@@ -143,7 +143,7 @@
   --warning: oklch(0.79 0.16 75);
   --warning-foreground: oklch(0.173 0 0);
 
-  --info: oklch(0.70 0.16 245);
+  --info: oklch(0.7 0.16 245);
   --info-foreground: oklch(0.173 0 0);
 
   --border: oklch(0.28 0.006 85);
@@ -183,8 +183,8 @@
   kbd,
   samp {
     font-family:
-      var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-      "Liberation Mono", "Courier New", monospace;
+      var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
   }
 
   header {
@@ -197,7 +197,7 @@ header {
 }
 
 .preview-card {
-  @apply outline outline-4 outline-muted;
+  @apply outline! outline-4! outline-muted!;
 }
 
 .inverted-radius {
@@ -258,28 +258,26 @@ a {
 
 /* Shiki Dual-Theme Syntax Highlighting */
 .shiki {
-  background-color: transparent !important;
+  background-color: transparent;
 }
 
 .shiki code {
-  background-color: transparent !important;
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  background-color: transparent;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 html.dark .shiki,
 html.dark .shiki span {
-  color: var(--shiki-dark) !important;
-  font-style: var(--shiki-dark-font-style, inherit) !important;
-  font-weight: var(--shiki-dark-font-weight, inherit) !important;
-  text-decoration: var(--shiki-dark-text-decoration, inherit) !important;
+  color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style, inherit);
+  font-weight: var(--shiki-dark-font-weight, inherit);
+  text-decoration: var(--shiki-dark-text-decoration, inherit);
 }
 
 html:not(.dark) .shiki,
 html:not(.dark) .shiki span {
-  color: var(--shiki-light) !important;
-  font-style: var(--shiki-light-font-style, inherit) !important;
-  font-weight: var(--shiki-light-font-weight, inherit) !important;
-  text-decoration: var(--shiki-light-text-decoration, inherit) !important;
+  color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+  text-decoration: var(--shiki-light-text-decoration, inherit);
 }
-
-

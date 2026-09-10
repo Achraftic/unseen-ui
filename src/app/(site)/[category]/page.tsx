@@ -19,9 +19,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({
-  params,
-}: CategoryPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { category } = await params;
   const cat = getCategory(category);
   if (!cat) return { title: "Category Not Found" };
@@ -53,7 +51,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         defaultColor: false,
       });
       return { block, html };
-    })
+    }),
   );
 
   return (
@@ -62,8 +60,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <div className="mb-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
-        >
+          className="inline-flex items-center gap-1.5 text-muted-foreground text-xs transition-colors hover:text-foreground">
           <ArrowLeft className="size-3.5" />
           <span>Back to all component groups</span>
         </Link>
@@ -72,27 +69,24 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       {/* Category Header */}
       <div className="mb-10">
         <div className="flex items-center gap-3">
-          <h1 className="font-medium text-3xl tracking-tight text-foreground sm:text-4xl capitalize">
+          <h1 className="font-medium text-3xl text-foreground capitalize tracking-tight sm:text-4xl">
             {cat.title}
           </h1>
-          <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
+          <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 font-mono text-muted-foreground text-xs">
             {cat.count} {cat.count === 1 ? "block" : "blocks"}
           </span>
         </div>
-        <p className="mt-2 text-sm text-muted-foreground max-w-xl">
-          Pre-built, responsive {cat.title.toLowerCase()} components for your application. Includes live preview, source code, and shadcn CLI install commands.
+        <p className="mt-2 max-w-xl text-muted-foreground text-sm">
+          Pre-built, responsive {cat.title.toLowerCase()} components for your application. Includes
+          live preview, source code, and shadcn CLI install commands.
         </p>
       </div>
 
       {/* Category Blocks Stream */}
       <div className="space-y-20">
         {highlightedBlocks.map(({ block, html }) => (
-          <div key={block.name} className="space-y-4 scroll-mt-20" id={block.name}>
-            <BlockPreviewWrapper
-              block={block}
-              codeHtml={html}
-              showDetailsLink={true}
-            />
+          <div key={block.name} className="scroll-mt-20 space-y-4" id={block.name}>
+            <BlockPreviewWrapper block={block} codeHtml={html} showDetailsLink={true} />
           </div>
         ))}
       </div>
