@@ -8,8 +8,9 @@ import {
   CardDefaultSkeleton,
 } from "./card-skeletons";
 import {
-  Chat01Skeleton,
   Chat02Skeleton,
+  ChatAssistant01Skeleton,
+  ChatDemo01Skeleton,
   PromptInput01Skeleton,
   ChatDefaultSkeleton,
 } from "./chat-skeletons";
@@ -75,10 +76,12 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <TemplateCard01Skeleton className={className} />;
 
     // ---------------- CHAT CATEGORY ----------------
-    case "chat-01":
-      return <Chat01Skeleton className={className} />;
     case "chat-02":
       return <Chat02Skeleton className={className} />;
+    case "chat-assistant-01":
+      return <ChatAssistant01Skeleton className={className} />;
+    case "chat-demo-01":
+      return <ChatDemo01Skeleton className={className} />;
     case "prompt-input-01":
       return <PromptInput01Skeleton className={className} />;
 

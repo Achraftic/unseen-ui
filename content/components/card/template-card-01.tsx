@@ -1,10 +1,11 @@
 /**
- * @title "Template Action Card"
- * @description "Interactive template showcase card with quick preview eye trigger and metadata badges."
+ * @title "Template Preview Card"
+ * @description "Interactive template showcase cards with rich image previews, metadata details, and direct action triggers."
  */
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { Eye, FileText, Calendar, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -14,99 +15,80 @@ interface TemplateItem {
   category: string;
   updatedAt: string;
   description: string;
+  image: string;
 }
 
-const TEMPLATES: TemplateItem[] = [
-  {
-    id: "executive-suite",
-    name: "Executive Minimal",
-    category: "Corporate",
-    updatedAt: "Sep 10, 2026",
-    description: "High-density clean typographic layout tailored for senior leadership.",
-  },
-  {
-    id: "tech-compact",
-    name: "Tech Compact",
-    category: "Engineering",
-    updatedAt: "Sep 08, 2026",
-    description: "Single-page condensed template optimized for software engineers.",
-  },
-];
+const TEMPLATE: TemplateItem = {
+  id: "executive-suite",
+  name: "Executive Minimal",
+  category: "Corporate",
+  updatedAt: "Sep 10, 2026",
+  description: "High-density clean typographic layout tailored for senior leadership.",
+  image:
+    "https://images.unsplash.com/photo-1698327615546-7f30183aa4e3?w=800&h=500&fit=crop&auto=format&q=80",
+};
 
-export default function TemplateCard01() {
-  const [_selectedId, setSelectedId] = React.useState<string | null>(null);
+export default function TemplatePreviewCard() {
+  const [_isSelected, setIsSelected] = React.useState(false);
 
   return (
-    <div className="w-full max-w-3xl p-4 sm:p-6">
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {TEMPLATES.map((tpl) => (
-          <div
-            key={tpl.id}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/70 bg-card transition-all duration-200 hover:border-[#0055FF]/40 hover:shadow-[#0055FF]/10 hover:shadow-xs">
-            {/* Preview Sheet Area */}
-            <div className="relative aspect-4/3 w-full overflow-hidden bg-muted/40 p-6 transition-colors group-hover:bg-muted/60">
-              {/* Document Skeleton Preview */}
-              <div className="flex h-full w-full flex-col gap-2 rounded-lg border border-border/80 bg-background p-4 shadow-xs">
-                <div className="flex items-center justify-between border-border/60 border-b pb-2">
-                  <div className="h-2.5 w-24 rounded-xs bg-foreground/80" />
-                  <div className="h-2 w-12 rounded-xs bg-muted-foreground/50" />
-                </div>
-                <div className="space-y-1.5 pt-1">
-                  <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
-                  <div className="h-1.5 w-5/6 rounded-xs bg-muted-foreground/30" />
-                  <div className="h-1.5 w-4/6 rounded-xs bg-muted-foreground/30" />
-                </div>
-                <div className="mt-auto flex items-center gap-1.5 pt-2">
-                  <div className="h-3.5 w-12 rounded-xs bg-muted" />
-                  <div className="h-3.5 w-14 rounded-xs bg-muted" />
-                </div>
+    <div className="flex w-full items-center justify-center p-4 sm:p-6">
+      <div className="relative flex w-full max-w-sm flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card">
+        {/* Image Thumbnail Preview */}
+        <div className="p-3 pb-0">
+          <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl border border-border/40 bg-muted/40">
+            <Image
+              src={TEMPLATE.image}
+              alt={TEMPLATE.name}
+              fill
+              sizes="(max-width: 768px) 100vw, 400px"
+              className="object-cover object-center"
+            />
+          </div>
+        </div>
+
+        {/* Bottom Actions & Meta */}
+        <div className="flex flex-col space-y-3.5 p-4 pt-3.5 sm:p-5 sm:pt-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between">
+              <h3 className="font-medium text-foreground text-sm tracking-tight">
+                {TEMPLATE.name}
+              </h3>
+              <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                <Calendar className="size-3" />
+                <span>{TEMPLATE.updatedAt}</span>
               </div>
             </div>
+            <p className="line-clamp-2 text-muted-foreground text-xs leading-relaxed">
+              {TEMPLATE.description}
+            </p>
+          </div>
 
-            {/* Bottom Actions & Meta */}
-            <div className="flex flex-col space-y-3 p-4">
-              <div className="space-y-1">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-medium text-foreground text-sm tracking-tight transition-colors group-hover:text-[#0055FF]">
-                    {tpl.name}
-                  </h3>
-                  <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                    <Calendar className="size-3" />
-                    <span>{tpl.updatedAt}</span>
-                  </div>
-                </div>
-                <p className="line-clamp-1 text-muted-foreground text-xs leading-relaxed">
-                  {tpl.description}
-                </p>
-              </div>
+          <div className="flex items-center justify-between gap-2 pt-1">
+            <div className="flex items-center gap-1 text-muted-foreground text-xs">
+              <FileText className="size-3.5 text-muted-foreground/70" />
+              <span>{TEMPLATE.category}</span>
+            </div>
 
-              <div className="flex items-center justify-between gap-2 border-border border-t pt-1">
-                <div className="flex items-center gap-1 text-muted-foreground text-xs">
-                  <FileText className="size-3.5 text-muted-foreground/70" />
-                  <span>{tpl.category}</span>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="size-7 p-0 text-muted-foreground hover:text-foreground"
-                    onClick={() => setSelectedId(tpl.id)}
-                    title="Quick Preview">
-                    <Eye className="size-3.5" />
-                  </Button>
-                  <Button
-                    size="sm"
-                    className="inset-shadow-[#e9e8e5] inset-shadow-xs h-7 gap-1 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] px-2.5 font-medium text-[11px] text-white shadow-2xs hover:bg-[#004BD9] active:translate-y-px"
-                    onClick={() => setSelectedId(tpl.id)}>
-                    <span>Use Template</span>
-                    <ArrowRight className="size-3" />
-                  </Button>
-                </div>
-              </div>
+            <div className="flex items-center gap-1.5">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="size-7 p-0 text-muted-foreground hover:text-foreground"
+                onClick={() => setIsSelected(true)}
+                title="Quick Preview">
+                <Eye className="size-3.5" />
+              </Button>
+              <Button
+                size="sm"
+                className="inset-shadow-[#e9e8e5] inset-shadow-xs h-7 gap-1 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] px-2.5 font-medium text-[11px] text-white shadow-2xs hover:bg-[#004BD9] active:translate-y-px"
+                onClick={() => setIsSelected(true)}>
+                <span>Use Template</span>
+                <ArrowRight className="size-3" />
+              </Button>
             </div>
           </div>
-        ))}
+        </div>
       </div>
     </div>
   );

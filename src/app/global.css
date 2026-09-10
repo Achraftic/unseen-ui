@@ -1,5 +1,22 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./typeset.css";
+
+.typeset-docs {
+  --typeset-font-body: var(--font-sans), system-ui, sans-serif;
+  --typeset-font-heading: var(--font-sans), system-ui, sans-serif;
+  --typeset-font-mono: var(--font-mono), monospace;
+  --typeset-size: 14px;
+  --typeset-leading: 1.6;
+  --typeset-flow: 1.15em;
+  font-size: var(--typeset-size);
+}
+
+@media (max-width: 48rem) {
+  .typeset.typeset-docs {
+    font-size: var(--typeset-size);
+  }
+}
 
 @custom-variant dark (&:is(.dark *));
 

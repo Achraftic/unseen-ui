@@ -181,6 +181,7 @@ Always execute commands through the package scripts:
 8. **Clean Favicon Organization**: Never dump loose favicon/PWA binary files into `src/app/` or keep temporary generator folders (`favicon-for-*`). All favicon and web app manifest assets must be placed inside `public/favicon/` (with a root `public/favicon.ico` fallback) and linked in `src/app/layout.tsx`.
 9. **Conversion-Driven Copywriting**: Follow `copywriting` skill principles: use clear, benefit-driven headlines and specific action verbs in CTAs (`Explore All Blocks`, `Browse Components`, `View Documentation`) rather than vague placeholders (`Get Started`, `Click Here`).
 10. **External Block Extraction**: Strictly follow Section 7 when extracting blocks from external codebases. Always use clean HEX color values rather than verbose `oklch(...)` syntax, preserve button gradients/insets, and ensure the block never depends on host theme variables.
+11. **Clean UI and UX**: do not add shadow , or banner , or some icon that no request to add them , read skills of ia slop 
 
 ---
 

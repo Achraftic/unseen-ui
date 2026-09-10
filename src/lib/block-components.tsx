@@ -24,8 +24,11 @@ export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
   "template-card-01": dynamic(() => import("@content/components/card/template-card-01"), {
     ssr: false,
   }),
-  "chat-01": dynamic(() => import("@content/components/chat/chat-01"), { ssr: false }),
   "chat-02": dynamic(() => import("@content/components/chat/chat-02"), { ssr: false }),
+  "chat-assistant-01": dynamic(() => import("@content/components/chat/chat-assistant-01"), {
+    ssr: false,
+  }),
+  "chat-demo-01": dynamic(() => import("@content/components/chat/chat-demo-01"), { ssr: false }),
   "prompt-input-01": dynamic(() => import("@content/components/chat/prompt-input-01"), {
     ssr: false,
   }),

@@ -144,6 +144,7 @@ export function generateRegistry() {
   });
 
   let totalBlocks = 0;
+  const allItems: RegistryItem[] = [];
 
   for (const category of categories) {
     const catDir = path.join(COMPONENTS_DIR, category);
@@ -183,11 +184,25 @@ export function generateRegistry() {
 
       const outPath = path.join(PUBLIC_R_DIR, `${name}.json`);
       fs.writeFileSync(outPath, JSON.stringify(registryItem, null, 2), "utf-8");
+      allItems.push(registryItem);
       totalBlocks++;
     }
   }
 
-  console.log(`Generated ${totalBlocks} registry items in public/r/`);
+  // Generate official shadcn registry catalog manifest
+  const catalog = {
+    $schema: "https://ui.shadcn.com/schema/registry.json",
+    name: "shadow-ui",
+    homepage: "https://shadow-ui.com",
+    items: allItems,
+  };
+  fs.writeFileSync(
+    path.join(PUBLIC_R_DIR, "registry.json"),
+    JSON.stringify(catalog, null, 2),
+    "utf-8",
+  );
+
+  console.log(`Generated ${totalBlocks} registry items and registry.json catalog in public/r/`);
 }
 
 generateRegistry();
