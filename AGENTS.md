@@ -1,4 +1,4 @@
-# AGENTS.md — Developer & AI Agent Guidelines for ShadowUI
+# AGENTS.md | Developer & AI Agent Guidelines for ShadowUI
 
 Welcome to **ShadowUI**. This document contains essential architectural rules, design standards, and development conventions for any AI coding assistant or human engineer working on this codebase.
 
@@ -68,6 +68,11 @@ Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). Th
 - Next.js Inter font (`var(--font-sans)`).
 - Maximum font weight across site chrome is `font-medium`. Avoid `font-bold` or `font-semibold` in site chrome navigation and labels.
 
+### F. Editorial & Copywriting Standards
+- **Zero Em Dashes (`—`)**: Never use em dashes anywhere in metadata titles, descriptions, page headlines, or component captions. Use pipes (`|`), commas, colons, or parentheses instead.
+- **Clarity Over Cleverness**: State benefits directly rather than using vague tech buzzwords (e.g. "Production-Ready Component Blocks for Next.js & React" instead of generic names).
+- **Action-Oriented CTAs**: Use strong verb + outcome pairings (e.g. `Explore All Blocks`, `Browse Components`, `View Documentation`) instead of weak default placeholders like `Get Started` or `Click Here`.
+
 ---
 
 ## 3. Project Structure & Code Organization
@@ -82,6 +87,8 @@ ShadowUI/
 │   │   └── ... (17 categories total)
 │   └── docs/                  # Markdown / MDX documentation files
 ├── public/
+│   ├── favicon/               # Dedicated directory for favicon & PWA manifest assets
+│   ├── favicon.ico            # Root browser fallback icon
 │   └── r/                     # Generated shadcn registry item JSON files
 ├── scripts/
 │   ├── generate-registry.ts   # Scans content/components -> builds public/r/*.json
@@ -89,7 +96,7 @@ ShadowUI/
 └── src/
     ├── app/
     │   ├── global.css         # Modern OKLCH variables and Tailwind v4 config
-    │   ├── layout.tsx         # Root layout with ThemeProvider and Inter font
+    │   ├── layout.tsx         # Root layout with ThemeProvider, metadata, and Inter font
     │   └── (site)/
     │       ├── page.tsx       # Grouped Category Showcase homepage
     │       ├── [category]/
@@ -133,7 +140,7 @@ Always execute commands through the package scripts:
 | `npm run generate:registry` | Parses `content/components/` and writes `public/r/<name>.json`. |
 | `npm run generate:blocks` | Generates `src/lib/blocks-data.json` and `src/lib/block-components.tsx`. |
 | `npx tsc --noEmit` | Strict TypeScript verification (must exit 0 with 0 errors). |
-| `npm run build` | Runs prebuild generation scripts and builds all 78 static routes. |
+| `npm run build` | Runs prebuild generation scripts and builds all 80 static routes. |
 
 > **IMPORTANT**: Whenever you add, rename, or edit a block in `content/components/`, you **MUST** run:
 > ```bash
@@ -170,3 +177,6 @@ Always execute commands through the package scripts:
 4. **No "Jump to" Bars**: Do not restore the "Jump to:" navigation bar on category pages.
 5. **Keep Skeletons Modular**: Do not place new wireframes into `category-skeleton.tsx`; place them in their respective domain files (`card-skeletons.tsx`, `chat-skeletons.tsx`, etc.).
 6. **Zero TypeScript Errors**: Every single task must leave `npx tsc --noEmit` and `npm run build` exiting with code 0.
+7. **No Em Dashes (`—`)**: Never use em dashes anywhere in metadata titles, descriptions, page headlines, or component subtitles. Use pipes (`|`), commas, colons, or parentheses.
+8. **Clean Favicon Organization**: Never dump loose favicon/PWA binary files into `src/app/` or keep temporary generator folders (`favicon-for-*`). All favicon and web app manifest assets must be placed inside `public/favicon/` (with a root `public/favicon.ico` fallback) and linked in `src/app/layout.tsx`.
+9. **Conversion-Driven Copywriting**: Follow `copywriting` skill principles: use clear, benefit-driven headlines and specific action verbs in CTAs (`Explore All Blocks`, `Browse Components`, `View Documentation`) rather than vague placeholders (`Get Started`, `Click Here`).

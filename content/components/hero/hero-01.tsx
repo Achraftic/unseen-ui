@@ -24,7 +24,7 @@ export default function Hero01() {
 
         {/* Hero Title */}
         <h1 className="mt-8 font-bold text-4xl text-foreground tracking-tight sm:text-6xl lg:text-7xl">
-          Build polished applications{" "}
+          Build polished applications
           <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
             at lightning speed
           </span>

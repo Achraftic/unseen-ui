@@ -17,7 +17,7 @@ export default function LoginGradient() {
       <div className="mt-10 mb-8 space-y-2 text-center">
         <h2 className="font-medium text-3xl text-foreground">Welcome back!</h2>
         <p className="text-foreground/40 text-sm">
-          First time here?{" "}
+          First time here?
           <a href="#" className="text-foreground hover:underline">
             Sign up for free
           </a>

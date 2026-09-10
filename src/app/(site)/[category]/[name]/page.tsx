@@ -4,9 +4,10 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { codeToHtml } from "shiki";
 import { getAllBlocks, getBlock, getRelatedBlocks } from "@/lib/registry";
-import { BlockPreviewWrapper } from "@/components/site/block-preview-wrapper";
+
 import { CliCommand } from "@/components/site/cli-command";
 import { CategorySkeleton } from "@/components/skeletons/category-skeleton";
+import { BlockPreviewWrapper } from "@/components/site/block-preview-wrapper";
 
 interface BlockPageProps {
   params: Promise<{
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: BlockPageProps): Promise<Meta
   if (!block) return { title: "Block Not Found" };
 
   return {
-    title: `${block.title} — ${block.category}`,
+    title: `${block.title} | ${block.category}`,
     description: block.description,
   };
 }

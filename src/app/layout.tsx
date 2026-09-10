@@ -12,11 +12,20 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "ShadowUI — Free & Open Source Blocks Registry",
-    template: "%s — ShadowUI",
+    default: "ShadowUI | Production-Ready shadcn/ui Blocks Registry",
+    template: "%s | ShadowUI",
   },
   description:
-    "A clean, minimal shadcn/ui-compatible block registry inspired by blocks.so. Copy, paste, and customize beautifully crafted components.",
+    "Free, open-source React 19 and Next.js 16 component blocks. Inspect live previews, copy TypeScript source, and install directly via the shadcn CLI.",
+  icons: {
+    icon: [
+      { url: "/favicon/favicon.ico" },
+      { url: "/favicon/icon0.svg", type: "image/svg+xml" },
+      { url: "/favicon/icon1.png", type: "image/png" },
+    ],
+    apple: "/favicon/apple-icon.png",
+  },
+  manifest: "/favicon/manifest.json",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

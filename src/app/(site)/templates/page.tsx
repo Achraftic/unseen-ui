@@ -44,9 +44,9 @@ const templates: Template[] = [
 ];
 
 export const metadata = {
-  title: "Templates - ShadowUI",
+  title: "Application Templates | ShadowUI",
   description:
-    "Production-ready UI templates for your next project. Landing pages, dashboards, authentication flows, and more.",
+    "Fully assembled layouts and flows built with Next.js, Tailwind CSS, and shadcn/ui. Launch dashboards, auth suites, and SaaS landing pages in minutes.",
 };
 
 export default function TemplatesPage() {
@@ -65,10 +65,12 @@ export default function TemplatesPage() {
     <main className="min-h-screen">
       <section className="px-6 py-16 md:py-24">
         <div className="mx-auto max-w-5xl text-center">
-          <h1 className="font-medium text-4xl tracking-tight md:text-5xl lg:text-6xl">Templates</h1>
+          <h1 className="font-medium text-4xl tracking-tight md:text-5xl lg:text-6xl">
+            Application Templates
+          </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            Production-ready UI templates for your next project. Landing pages, dashboards,
-            authentication flows, and more.
+            Fully assembled layouts and complete application flows. Built with Next.js, Tailwind
+            CSS, and shadcn/ui to help you ship modern web apps in minutes.
           </p>
         </div>
       </section>

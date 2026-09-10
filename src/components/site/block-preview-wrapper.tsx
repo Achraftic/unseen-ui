@@ -40,15 +40,15 @@ export function BlockPreviewWrapper({
       {/* Row below title: Tabs on left, action buttons on right with space between */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Tabs List (Preview & Code) */}
-        <TabsList className="h-8 p-0.5 bg-muted">
+        <TabsList className="h-8 bg-muted p-0.5">
           <TabsTrigger
             value="preview"
-            className="h-7 px-3 text-xs font-medium border-none shadow-none after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground">
+            className="h-7 border-none px-3 font-medium text-xs shadow-none after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground">
             Preview
           </TabsTrigger>
           <TabsTrigger
             value="code"
-            className="h-7 px-3 text-xs font-medium border-none shadow-none after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground">
+            className="h-7 border-none px-3 font-medium text-xs shadow-none after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground">
             Code
           </TabsTrigger>
         </TabsList>
@@ -75,37 +75,37 @@ export function BlockPreviewWrapper({
         </div>
       </div>
 
-        {/* Live Preview Panel */}
-        <TabsContent value="preview" className="mt-3">
-          <div className="preview-card relative flex min-h-[380px] w-full items-center justify-center rounded-2xl border border-border bg-muted/30 p-4 sm:p-8">
-            {Component ? (
-              <Component />
+      {/* Live Preview Panel */}
+      <TabsContent value="preview" className="mt-3">
+        <div className="preview-card relative flex min-h-[380px] w-full items-center justify-center rounded-2xl border border-border bg-muted/30 p-4 sm:p-8">
+          {Component ? (
+            <Component />
+          ) : (
+            <div className="text-muted-foreground text-xs">Component loading...</div>
+          )}
+        </div>
+      </TabsContent>
+
+      {/* Code Panel */}
+      <TabsContent value="code" className="mt-3">
+        <div className="preview-card relative rounded-2xl border border-border bg-muted/40">
+          <div className="absolute top-2.5 right-5.5 z-10">
+            <CopyButton value={block.code} variant="ghost" className="bg-muted" size="icon" />
+          </div>
+          <div className="max-h-[500px] overflow-y-auto">
+            {codeHtml ? (
+              <div
+                className="overflow-x-auto p-4 font-mono text-xs leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: codeHtml }}
+              />
             ) : (
-              <div className="text-muted-foreground text-xs">Component loading...</div>
+              <pre className="overflow-x-auto p-4 font-mono text-foreground text-xs">
+                <code>{block.code}</code>
+              </pre>
             )}
           </div>
-        </TabsContent>
-
-        {/* Code Panel */}
-        <TabsContent value="code" className="mt-3">
-          <div className="preview-card relative rounded-2xl border border-border bg-muted/40">
-            <div className="absolute top-2.5 right-5.5 z-10">
-              <CopyButton value={block.code} variant="ghost" className="bg-muted" size="icon" />
-            </div>
-            <div className="max-h-[500px] overflow-y-auto">
-              {codeHtml ? (
-                <div
-                  className="overflow-x-auto p-4 font-mono text-xs leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: codeHtml }}
-                />
-              ) : (
-                <pre className="overflow-x-auto p-4 font-mono text-foreground text-xs">
-                  <code>{block.code}</code>
-                </pre>
-              )}
-            </div>
-          </div>
-        </TabsContent>
-      </Tabs>
+        </div>
+      </TabsContent>
+    </Tabs>
   );
 }

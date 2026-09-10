@@ -36,7 +36,7 @@ export default function PromptInput01() {
       <div className="flex flex-col gap-4">
         <div className="flex items-end rounded-3xl border border-border bg-card/60 p-6">
           <h2 className="font-medium text-2xl text-foreground">
-            Turn your <span className="text-primary">ideas</span> into{" "}
+            Turn your <span className="text-primary">ideas</span> into
             <span className="text-primary">interfaces</span>
           </h2>
         </div>

@@ -27,7 +27,7 @@ export default function LoginWithEmail() {
           <div className="mt-6 mb-8 space-y-2">
             <h2 className="font-medium text-2xl text-foreground">Welcome back!</h2>
             <p className="text-muted-foreground text-xs">
-              First time here?{" "}
+              First time here?
               <a href="#" className="text-foreground hover:underline">
                 Sign up for free
               </a>

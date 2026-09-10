@@ -36,20 +36,22 @@ export async function generateMetadata({ params }: DocsPageProps): Promise<Metad
 
   if (slugKey === "quick-start") {
     return {
-      title: "Quick Start — ShadowUI",
-      description: "Get up and running with ShadowUI in minutes.",
+      title: "Quick Start | ShadowUI",
+      description: "Start building faster with ShadowUI components and blocks in minutes.",
     };
   }
   if (slugKey === "components") {
     return {
-      title: "Architecture & Blocks Overview — ShadowUI",
-      description: "Overview of components, blocks, and templates.",
+      title: "Architecture & Blocks Overview | ShadowUI",
+      description:
+        "Detailed overview of component primitives, block layouts, and full-page templates.",
     };
   }
 
   return {
-    title: "Documentation — ShadowUI",
-    description: "Re-usable components and blocks built with Radix UI and Tailwind CSS.",
+    title: "Documentation | ShadowUI",
+    description:
+      "Production-ready, accessible UI components and blocks built with Radix UI and Tailwind CSS.",
   };
 }
 
@@ -113,13 +115,13 @@ export default async function DocsPage({ params }: DocsPageProps) {
     ),
     pre: (props: any) => (
       <pre
-        className="preview-card my-4 overflow-x-auto rounded-xl border border-border bg-card p-4 font-mono text-foreground text-xs"
+        className="preview-card my-4 overflow-x-auto rounded-xl border border-border bg-card p-4 font-mono text-foreground text-sm"
         {...props}
       />
     ),
     code: (props: any) => (
       <code
-        className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-foreground text-xs"
+        className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-foreground text-sm"
         {...props}
       />
     ),
@@ -132,10 +134,10 @@ export default async function DocsPage({ params }: DocsPageProps) {
         <aside className="lg:col-span-3">
           <div className="sticky top-20 space-y-6">
             <div>
-              <h4 className="mb-2 font-medium text-foreground text-xs uppercase tracking-wider">
+              <h4 className="mb-2 font-medium text-foreground text-sm uppercase tracking-wider">
                 Getting Started
               </h4>
-              <nav className="space-y-1 text-xs">
+              <nav className="space-y-1 text-sm">
                 <Link
                   href="/docs"
                   className={`block rounded-lg px-3 py-1.5 transition-colors ${
@@ -167,19 +169,17 @@ export default async function DocsPage({ params }: DocsPageProps) {
             </div>
 
             <div>
-              <h4 className="mb-2 font-medium text-foreground text-xs uppercase tracking-wider">
+              <h4 className="mb-2 font-medium text-foreground text-sm uppercase tracking-wider">
                 Registry Categories
               </h4>
-              <nav className="max-h-[360px] space-y-1 overflow-y-auto pr-2 text-xs">
+              <nav className="max-h-[360px] space-y-1 overflow-y-auto pr-2 text-sm">
                 {categories.map((cat) => (
                   <Link
                     key={cat.name}
                     href={`/${cat.name}`}
                     className="flex items-center justify-between rounded-lg px-3 py-1.5 text-muted-foreground capitalize transition-colors hover:text-foreground">
                     <span>{cat.title}</span>
-                    <span className="font-mono text-[10px] text-muted-foreground/60">
-                      {cat.count}
-                    </span>
+                    <span className="font-mono text-muted-foreground/60">{cat.count}</span>
                   </Link>
                 ))}
               </nav>

@@ -28,7 +28,7 @@ export interface CardRecord {
 export const cardOne: CardRecord = {
   id: "card_001",
   title: "Solar Explorer Backpack",
-  subtitle: "All-weather travel pack — 28L",
+  subtitle: "All-weather travel pack (28L)",
   description:
     "Rugged, water-resistant backpack with integrated solar panel pocket and laptop sleeve. Ideal for day hikes and remote work.",
   image: image[0],
@@ -100,14 +100,14 @@ const WithHoverCard = () => {
           <div className="flex items-center gap-6 border-neutral-700 border-t text-[11px] text-neutral-400">
             {"weightKg" in (cardOne.metadata || {}) && (
               <p>
-                Weight:{" "}
+                Weight:
                 <span className="text-neutral-200">{cardOne.metadata?.weightKg as number}kg</span>
               </p>
             )}
 
             {"warrantyYears" in (cardOne.metadata || {}) && (
               <p>
-                Warranty:{" "}
+                Warranty:
                 <span className="text-neutral-200">
                   {cardOne?.metadata?.warrantyYears as number} years
                 </span>

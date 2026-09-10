@@ -1,27 +1,31 @@
+import * as React from "react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Button } from "../ui/button";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
-type PrimaryBtnProps = React.ComponentProps<typeof Button>;
+export interface PrimaryButtonProps extends React.ComponentProps<typeof Button> {}
 
-const PrimaryBtn = ({ className, ...props }: PrimaryBtnProps) => {
-  return (
-    <Button
-      {...props}
-      size="lg"
-      asChild
-      className={cn(
-        "relative inset-shadow-sm inset-shadow-stone-100/80 overflow-hidden rounded-lg shadow shadow-primary/70",
-        className,
-      )}>
-      <Link href="/docs">
-        <span className="absolute bottom-0 h-2 w-full rotate-8 bg-white blur" />
-        <p>Browse Components</p>
-        <ArrowUpRight />
-      </Link>
-    </Button>
-  );
-};
+export const PrimaryButton = React.forwardRef<HTMLButtonElement, PrimaryButtonProps>(
+  ({ className, variant = "default", size = "default", ...props }, ref) => {
+    return (
+      <Button
+        ref={ref}
+        variant={variant}
+        size={size}
+        className={cn(
+      
+          "text-shadow-md text-shadow-primary-foreground/10",
+          "inset-shadow-sm inset-shadow-primary-foreground/60 dark:inset-shadow-primary-foreground/40",
+          "ring-1 ring-primary/80",
+          "shadow-xl dark:shadow-md",
+          className,
+        )}
+        {...props}
+      />
+    );
+  },
+);
 
-export default PrimaryBtn;
+PrimaryButton.displayName = "PrimaryButton";
+
+export const PrimaryBtn = PrimaryButton;
+export default PrimaryButton;
