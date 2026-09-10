@@ -1,0 +1,59 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import type { SearchCategoryItem } from "@/lib/registry";
+import { cn } from "@/lib/utils";
+
+export interface CategoryDropdownProps {
+  readonly categories: SearchCategoryItem[];
+}
+
+export function CategoryDropdown({ categories }: CategoryDropdownProps) {
+  const pathname = usePathname();
+
+  const isCategoryActive = categories.some(
+    (cat) => pathname === `/${cat.name}` || pathname.startsWith(`/${cat.name}/`),
+  );
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          variant="ghost"
+          size="sm"
+          className={cn(
+            "h-auto px-2.5 py-1 font-normal text-sm hover:bg-transparent transition-colors",
+            isCategoryActive
+              ? "font-medium text-foreground"
+              : "text-muted-foreground hover:text-foreground",
+          )}>
+          <span>Categories</span>
+          <ChevronDown className="size-3.5 opacity-60" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="start"
+        className="grid w-[320px] grid-cols-2 gap-0.5 p-2">
+        {categories.map((cat) => (
+          <DropdownMenuItem key={cat.name} asChild className="cursor-pointer">
+            <Link
+              href={`/${cat.name}`}
+              className="flex items-center justify-between rounded-md px-2 py-1.5 text-xs text-foreground hover:bg-accent">
+              <span className="truncate">{cat.title}</span>
+              <span className="text-[10px] text-muted-foreground">{cat.count}</span>
+            </Link>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

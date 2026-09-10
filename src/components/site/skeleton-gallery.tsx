@@ -6,10 +6,11 @@ import { Button } from "@/components/ui/button";
 import { CategorySkeleton } from "@/components/skeletons/category-skeleton";
 import type { BlockData, CategorySummary } from "@/lib/registry";
 
-interface SkeletonGalleryProps {
-  blocks: BlockData[];
-  categories: CategorySummary[];
+export interface SkeletonGalleryProps {
+  readonly blocks: readonly BlockData[];
+  readonly categories: readonly CategorySummary[];
 }
+
 
 export function SkeletonGallery({ blocks, categories }: SkeletonGalleryProps) {
   const [selectedCategory, setSelectedCategory] = React.useState<string>("all");

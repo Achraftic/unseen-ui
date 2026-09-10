@@ -1,10 +1,12 @@
 import type * as React from "react";
 
-type Props = {
-  className?: string;
-  fill?: string;
-} & React.SVGProps<SVGSVGElement>;
-const Logo = ({ className, ...props }: Props) => (
+export interface LogoProps extends React.SVGProps<SVGSVGElement> {
+  readonly className?: string;
+  readonly fill?: string;
+}
+
+const Logo = ({ className, ...props }: LogoProps) => (
+
   <svg
     id="Layer_2"
     data-name="Layer 2"

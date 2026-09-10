@@ -2,16 +2,17 @@
 
 import * as React from "react";
 import { Check, Copy, ChevronDown, FileText, Sparkles } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
-interface CopyButtonProps {
-  value: string;
-  className?: string;
-  label?: string;
-  variant?: "outline" | "default" | "ghost";
-  size?: "sm" | "icon";
+export interface CopyButtonProps {
+  readonly value: string;
+  readonly className?: string;
+  readonly label?: string;
+  readonly variant?: "outline" | "default" | "ghost";
+  readonly size?: "sm" | "icon";
 }
 
 export function CopyButton({
@@ -27,6 +28,7 @@ export function CopyButton({
     try {
       await navigator.clipboard.writeText(value);
       setCopied(true);
+      toast.success("Copied to clipboard");
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error("Failed to copy:", err);
@@ -47,16 +49,16 @@ export function CopyButton({
 }
 
 export interface BlockCopyActionsProps {
-  block: {
-    name: string;
-    title: string;
-    code: string;
-    category?: string;
+  readonly block: {
+    readonly name: string;
+    readonly title: string;
+    readonly code: string;
+    readonly category?: string;
   };
-  variant?: "outline" | "ghost" | "default";
-  size?: "sm" | "icon";
-  className?: string;
-  showAllButtons?: boolean;
+  readonly variant?: "outline" | "ghost" | "default";
+  readonly size?: "sm" | "icon";
+  readonly className?: string;
+  readonly showAllButtons?: boolean;
 }
 
 export function BlockCopyActions({
@@ -73,6 +75,7 @@ export function BlockCopyActions({
     try {
       await navigator.clipboard.writeText(block.code);
       setCopiedType("code");
+      toast.success("Component code copied");
       setTimeout(() => setCopiedType(null), 2000);
     } catch (err) {
       console.error("Failed to copy code:", err);
@@ -84,6 +87,7 @@ export function BlockCopyActions({
       const mdContent = `\`\`\`tsx\n${block.code}\n\`\`\``;
       await navigator.clipboard.writeText(mdContent);
       setCopiedType("md");
+      toast.success("Markdown snippet copied");
       setTimeout(() => setCopiedType(null), 2000);
     } catch (err) {
       console.error("Failed to copy markdown:", err);
@@ -107,6 +111,7 @@ Instructions:
 
       await navigator.clipboard.writeText(promptContent);
       setCopiedType("prompt");
+      toast.success("AI Prompt copied to clipboard");
       setTimeout(() => setCopiedType(null), 2000);
     } catch (err) {
       console.error("Failed to copy prompt:", err);

@@ -47,3 +47,32 @@ export function getRelatedBlocks(
     .filter((b) => b.name !== currentBlockName)
     .slice(0, limit);
 }
+
+export interface SearchCategoryItem {
+  name: string;
+  title: string;
+  count: number;
+}
+
+export interface SearchBlockItem {
+  name: string;
+  title: string;
+  category: string;
+}
+
+export function getSearchData(): {
+  categories: SearchCategoryItem[];
+  blocks: SearchBlockItem[];
+} {
+  const categories = blocksManifest.categories.map((c) => ({
+    name: c.name,
+    title: c.title,
+    count: c.count,
+  }));
+  const blocks = Object.values(blocksManifest.blocks).map((b) => ({
+    name: b.name,
+    title: b.title,
+    category: b.category,
+  }));
+  return { categories, blocks };
+}

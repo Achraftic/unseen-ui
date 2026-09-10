@@ -80,25 +80,6 @@ export function Faq02Skeleton({ className = "" }: BaseSkeletonProps) {
   );
 }
 
-export function ContactForm01Skeleton({ className = "" }: BaseSkeletonProps) {
-  return (
-    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="w-full max-w-[210px] space-y-2 rounded-2xl border border-border bg-card p-3.5 shadow-xs">
-        <div className="space-y-0.5">
-          <div className="h-3 w-18 rounded-xs bg-foreground" />
-          <div className="h-1.5 w-24 rounded-xs bg-muted-foreground/40" />
-        </div>
-        <div className="grid grid-cols-2 gap-1.5 pt-1">
-          <div className="h-5 rounded-md border border-border bg-muted/20" />
-          <div className="h-5 rounded-md border border-border bg-muted/20" />
-        </div>
-        <div className="h-5 w-full rounded-md border border-border bg-muted/20" />
-        <div className="h-8 w-full rounded-md border border-border bg-muted/20" />
-        <div className="h-5 w-full rounded-md bg-foreground" />
-      </div>
-    </div>
-  );
-}
 
 export function Table01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
@@ -228,27 +209,3 @@ export function Timeline01Skeleton({ className = "" }: BaseSkeletonProps) {
   );
 }
 
-export function MultiSelect01Skeleton({ className = "" }: BaseSkeletonProps) {
-  return (
-    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="w-full max-w-[210px] space-y-2 rounded-2xl border border-border bg-card p-3 shadow-xs">
-        <div className="flex items-center justify-between">
-          <div className="h-2.5 w-18 rounded-xs bg-foreground" />
-          <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/40" />
-        </div>
-        <div className="flex min-h-8 flex-wrap items-center gap-1 rounded-xl border border-border bg-background p-1.5">
-          <div className="flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5">
-            <div className="h-2 w-7 rounded-xs bg-foreground/80" />
-            <div className="size-1.5 rounded-xs bg-muted-foreground/60" />
-          </div>
-          <div className="flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5">
-            <div className="h-2 w-9 rounded-xs bg-foreground/80" />
-            <div className="size-1.5 rounded-xs bg-muted-foreground/60" />
-          </div>
-          <div className="h-3 w-5 rounded-md border border-border bg-card" />
-        </div>
-        <div className="h-1.5 w-3/4 rounded-xs bg-muted-foreground/40" />
-      </div>
-    </div>
-  );
-}

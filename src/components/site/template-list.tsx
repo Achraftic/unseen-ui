@@ -2,9 +2,9 @@ import { TemplateCard } from "./template-card";
 import { templatesData, type TemplateProject } from "@/data/templates-data";
 import { cn } from "@/lib/utils";
 
-interface TemplateListProps {
-  templates?: TemplateProject[];
-  className?: string;
+export interface TemplateListProps {
+  readonly templates?: readonly TemplateProject[];
+  readonly className?: string;
 }
 
 export function TemplateList({ templates = templatesData, className }: TemplateListProps) {
@@ -18,3 +18,4 @@ export function TemplateList({ templates = templatesData, className }: TemplateL
 }
 
 export default TemplateList;
+

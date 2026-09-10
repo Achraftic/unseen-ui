@@ -1,18 +1,25 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Monitor, Tablet, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
+} from "@/components/ui/resizable";
 import { CopyButton, BlockCopyActions } from "./copy-button";
 import { CliCommand } from "./cli-command";
 import { getBlockComponent } from "@/lib/block-components";
 import type { BlockData } from "@/lib/registry";
+import { cn } from "@/lib/utils";
 
-interface BlockPreviewWrapperProps {
-  block: BlockData;
-  codeHtml?: string;
-  showDetailsLink?: boolean;
+export interface BlockPreviewWrapperProps {
+  readonly block: BlockData;
+  readonly codeHtml?: string;
+  readonly showDetailsLink?: boolean;
 }
 
 export function BlockPreviewWrapper({
@@ -21,6 +28,13 @@ export function BlockPreviewWrapper({
   showDetailsLink = true,
 }: BlockPreviewWrapperProps) {
   const Component = getBlockComponent(block.name);
+  const panelRef = React.useRef<any>(null);
+  const [activeSize, setActiveSize] = React.useState<number>(100);
+
+  const handleResizePreset = (sizeStr: string, sizePercent: number) => {
+    setActiveSize(sizePercent);
+    panelRef.current?.resize(sizeStr);
+  };
 
   return (
     <Tabs defaultValue="preview" className="w-full space-y-4">
@@ -37,17 +51,62 @@ export function BlockPreviewWrapper({
         )}
       </div>
 
-      {/* Row below title: Tabs on left, action buttons on right with space between */}
+      {/* Row below title: Tabs & Viewport toggles on left, action buttons on right */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        {/* Tabs List (Preview & Code) */}
-        <TabsList variant="default">
-          <TabsTrigger className="border-none data-[state=active]:bg-background" value="preview">
-            Preview
-          </TabsTrigger>
-          <TabsTrigger className="border-none data-[state=active]:bg-background" value="code">
-            Code
-          </TabsTrigger>
-        </TabsList>
+        <div className="flex items-center gap-2">
+          {/* Tabs List (Preview & Code) */}
+          <TabsList variant="default">
+            <TabsTrigger className="border-none data-[state=active]:bg-background" value="preview">
+              Preview
+            </TabsTrigger>
+            <TabsTrigger className="border-none data-[state=active]:bg-background" value="code">
+              Code
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Viewport size toggles for responsive testing */}
+          <div className="hidden items-center rounded-lg border border-border bg-muted/40 p-0.5 sm:flex">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => handleResizePreset("100%", 100)}
+              className={cn(
+                "size-7 rounded-md",
+                activeSize >= 90 && "bg-background text-foreground shadow-xs",
+              )}
+              title="Desktop (100%)">
+              <Monitor className="size-3.5" />
+              <span className="sr-only">Desktop (100%)</span>
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => handleResizePreset("65%", 65)}
+              className={cn(
+                "size-7 rounded-md",
+                activeSize >= 50 && activeSize < 90 && "bg-background text-foreground shadow-xs",
+              )}
+              title="Tablet (65%)">
+              <Tablet className="size-3.5" />
+              <span className="sr-only">Tablet (65%)</span>
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => handleResizePreset("35%", 35)}
+              className={cn(
+                "size-7 rounded-md",
+                activeSize < 50 && "bg-background text-foreground shadow-xs",
+              )}
+              title="Mobile (35%)">
+              <Smartphone className="size-3.5" />
+              <span className="sr-only">Mobile (35%)</span>
+            </Button>
+          </div>
+        </div>
 
         <div className="flex items-center gap-2">
           {/* CLI Command Copy */}
@@ -71,15 +130,31 @@ export function BlockPreviewWrapper({
         </div>
       </div>
 
-      {/* Live Preview Panel */}
+      {/* Live Preview Panel with Resizable Canvas */}
       <TabsContent value="preview" className="mt-3">
-        <div className="preview-card relative flex min-h-[380px] w-full items-center justify-center rounded-2xl border border-border bg-muted/30 p-4 sm:p-8">
-          {Component ? (
-            <Component />
-          ) : (
-            <div className="text-muted-foreground text-xs">Component loading...</div>
-          )}
-        </div>
+        <ResizablePanelGroup
+          orientation="horizontal"
+          className="relative min-h-[380px] w-full rounded-2xl border border-border bg-muted/20">
+          <ResizablePanel
+            panelRef={panelRef}
+            defaultSize="100%"
+            minSize="30%"
+            onResize={(size) => {
+              if (size?.asPercentage) {
+                setActiveSize(Math.round(size.asPercentage));
+              }
+            }}>
+            <div className="flex min-h-[380px] w-full items-center justify-center overflow-x-auto p-4 sm:p-8">
+              {Component ? (
+                <Component />
+              ) : (
+                <div className="text-muted-foreground text-xs">Component loading...</div>
+              )}
+            </div>
+          </ResizablePanel>
+          <ResizableHandle withHandle className="hover:bg-primary/20" />
+          <ResizablePanel defaultSize="0%" minSize="0%" />
+        </ResizablePanelGroup>
       </TabsContent>
 
       {/* Code Panel */}

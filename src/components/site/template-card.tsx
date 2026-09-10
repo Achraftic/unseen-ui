@@ -27,10 +27,11 @@ const icons = {
 
 type TechKey = keyof typeof icons;
 
-interface TemplateCardProps {
-  template: TemplateProject;
-  className?: string;
+export interface TemplateCardProps {
+  readonly template: TemplateProject;
+  readonly className?: string;
 }
+
 
 export function TemplateCard({ template, className }: TemplateCardProps) {
   const { title, description, image, techStack, previewUrl, githubUrl } = template;

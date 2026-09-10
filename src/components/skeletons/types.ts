@@ -1,8 +1,9 @@
 export interface BaseSkeletonProps {
-  className?: string;
+  readonly className?: string;
 }
 
 export interface SkeletonProps extends BaseSkeletonProps {
-  name?: string;
-  category?: string;
+  readonly name?: string;
+  readonly category?: string;
 }
+

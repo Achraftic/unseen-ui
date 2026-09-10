@@ -2,14 +2,16 @@
 
 import * as React from "react";
 import { Check, Copy, SquareTerminal } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
-interface CliCommandProps {
-  name: string;
-  command?: string;
-  variant?: "button" | "box";
-  className?: string;
+export interface CliCommandProps {
+  readonly name: string;
+  readonly command?: string;
+  readonly variant?: "button" | "box";
+  readonly className?: string;
 }
+
 
 export function CliCommand({ name, command, variant = "button", className = "" }: CliCommandProps) {
   const [copied, setCopied] = React.useState(false);
@@ -22,6 +24,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
     try {
       await navigator.clipboard.writeText(fullCommand);
       setCopied(true);
+      toast.success("Copied CLI command to clipboard");
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error("Failed to copy CLI command:", err);

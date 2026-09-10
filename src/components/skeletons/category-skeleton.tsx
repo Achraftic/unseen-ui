@@ -31,6 +31,12 @@ import {
 import {
   RainbowButton01Skeleton,
   ButtonCollection01Skeleton,
+} from "./button-skeletons";
+import {
+  ContactForm01Skeleton,
+  MultiSelect01Skeleton,
+} from "./form-skeletons";
+import {
   Cta01Skeleton,
   CtaBanner01Skeleton,
   VideoDialog01Skeleton,
@@ -47,8 +53,6 @@ import {
 import {
   Faq01Skeleton,
   Faq02Skeleton,
-  ContactForm01Skeleton,
-  MultiSelect01Skeleton,
   Table01Skeleton,
   Team01Skeleton,
   Testimonials01Skeleton,

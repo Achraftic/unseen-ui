@@ -6,10 +6,11 @@ import { ArrowRight, Layers } from "lucide-react";
 import { CategorySkeleton } from "@/components/skeletons/category-skeleton";
 import type { BlockData, CategorySummary } from "@/lib/registry";
 
-interface CategoryGalleryProps {
-  categories: CategorySummary[];
-  blocks: BlockData[];
+export interface CategoryGalleryProps {
+  readonly categories: readonly CategorySummary[];
+  readonly blocks: readonly BlockData[];
 }
+
 
 export function CategoryGallery({ categories, blocks }: CategoryGalleryProps) {
   // Map block names to titles for quick preview names

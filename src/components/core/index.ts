@@ -1,6 +1,13 @@
-// Shared utilities exports
-export { default as Logo } from "@/components/core/logo";
-export { ThemeToggle } from "@/components/core/theme-toggle";
-export { PrimaryButton, PrimaryBtn } from "@/components/core/primary-btn";
-export { SecondaryButton, SecondaryBtn } from "@/components/core/secondary-btn";
-export * from "@/components/core/icons";
+// Core brand primitives
+export { default as Logo, type LogoProps } from "@/components/core/logo";
+export {
+  PrimaryButton,
+  PrimaryBtn,
+  type PrimaryButtonProps,
+} from "@/components/core/primary-btn";
+export {
+  SecondaryButton,
+  SecondaryBtn,
+  type SecondaryButtonProps,
+} from "@/components/core/secondary-btn";
+
