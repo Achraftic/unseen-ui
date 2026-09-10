@@ -11,6 +11,7 @@ import {
   getOrganizationSchema,
   getRegistryApplicationSchema,
 } from "@/components/site/json-ld";
+import { DotGrid } from "@/components/site/dot-grid-background";
 
 const icons = [ShadcnUI, NextJs, React, TailwindCSS];
 
@@ -30,8 +31,17 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homeStructuredData} />
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
-        {/* Gallery Header */}
+      <div className="relative min-h-screen overflow-hidden">
+        {/* Architectural interactive DotGrid background */}
+        <DotGrid
+          gap={26}
+          dotSize={2}
+          proximity={130}
+          className="absolute inset-x-0 -top-14 h-full w-full"
+        />
+
+        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+          {/* Gallery Header */}
         <div className="mb-12 space-y-4">
           <div className="flex gap-1.5">
             {icons.map((Icon, i) => (
@@ -65,6 +75,7 @@ export default function HomePage() {
 
         {/* Grouped Category Showcase */}
         <CategoryGallery categories={categories} blocks={blocks} />
+        </div>
       </div>
     </>
   );
