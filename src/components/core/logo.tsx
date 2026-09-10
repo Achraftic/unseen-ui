@@ -2,6 +2,8 @@ import type * as React from "react";
 
 type Props = {
   className?: string;
+  fill?: string;
+  
 } & React.SVGProps<SVGSVGElement>;
 const Logo = ({ className, ...props }: Props) => (
   <svg
@@ -10,6 +12,7 @@ const Logo = ({ className, ...props }: Props) => (
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 100.21 108.89"
     className={className}
+
     {...props}>
     <defs>
       <style>

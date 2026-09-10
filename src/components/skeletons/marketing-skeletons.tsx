@@ -159,24 +159,6 @@ export function Stats01Skeleton({ className = "" }: BaseSkeletonProps) {
   );
 }
 
-export function ButtonFilter01Skeleton({ className = "" }: BaseSkeletonProps) {
-  return (
-    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="flex w-full max-w-[240px] flex-col gap-2 rounded-2xl border border-border bg-card p-3 shadow-xs">
-        <div className="flex items-center justify-between">
-          <div className="h-2 w-12 rounded-xs bg-muted-foreground/50" />
-          <div className="h-2 w-8 rounded-xs bg-muted-foreground/30" />
-        </div>
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          <div className="h-5 w-14 rounded-md bg-primary" />
-          <div className="h-5 w-12 rounded-md border border-border bg-muted/40" />
-          <div className="h-5 w-12 rounded-md border border-border bg-muted/40" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function SkyGlow01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>

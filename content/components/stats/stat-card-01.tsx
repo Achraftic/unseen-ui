@@ -1,6 +1,6 @@
 /**
  * @title "Analytical Stat Card"
- * @description "Dashboard metric card with icon indicator, percentage badge, and large typographic display."
+ * @description "Dashboard metric card with icon indicator, percentage badge, and large typographic display with subtle blue hover glow."
  */
 "use client";
 
@@ -49,23 +49,23 @@ export default function StatCard01() {
           return (
             <div
               key={idx}
-              className="group relative flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-xs transition-all duration-200 hover:border-primary/40 hover:shadow-sm">
+              className="group relative flex flex-col justify-between rounded-xl border border-border/70 bg-card p-6 shadow-xs transition-all duration-200 hover:border-[oklch(0.55_0.22_256)]/40 hover:shadow-[oklch(0.55_0.22_256)]/10 hover:shadow-sm">
               <div className="flex items-center justify-between">
-                <span className="font-medium text-muted-foreground text-xs">{stat.title}</span>
-                <div className="flex size-8 items-center justify-center rounded-lg border border-border bg-muted/40 text-muted-foreground group-hover:text-foreground">
+                <span className="font-normal text-muted-foreground text-xs">{stat.title}</span>
+                <div className="flex size-8 items-center justify-center rounded-lg border border-border/70 bg-muted/40 text-muted-foreground transition-colors group-hover:border-[oklch(0.55_0.22_256)]/40 group-hover:text-[oklch(0.55_0.22_256)]">
                   <Icon className="size-4" />
                 </div>
               </div>
 
               <div className="mt-4 flex items-baseline justify-between">
-                <span className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+                <span className="font-normal text-3xl text-foreground tracking-tight sm:text-4xl">
                   {stat.value}
                 </span>
                 <span
                   className={cn(
                     "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium text-xs",
                     stat.isPositive
-                      ? "bg-success/15 text-success dark:bg-success/20"
+                      ? "bg-emerald-500/15 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400"
                       : "bg-destructive/15 text-destructive dark:bg-destructive/20",
                   )}>
                   {stat.isPositive && <TrendingUp className="size-3" />}

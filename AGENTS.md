@@ -180,3 +180,51 @@ Always execute commands through the package scripts:
 7. **No Em Dashes (`—`)**: Never use em dashes anywhere in metadata titles, descriptions, page headlines, or component subtitles. Use pipes (`|`), commas, colons, or parentheses.
 8. **Clean Favicon Organization**: Never dump loose favicon/PWA binary files into `src/app/` or keep temporary generator folders (`favicon-for-*`). All favicon and web app manifest assets must be placed inside `public/favicon/` (with a root `public/favicon.ico` fallback) and linked in `src/app/layout.tsx`.
 9. **Conversion-Driven Copywriting**: Follow `copywriting` skill principles: use clear, benefit-driven headlines and specific action verbs in CTAs (`Explore All Blocks`, `Browse Components`, `View Documentation`) rather than vague placeholders (`Get Started`, `Click Here`).
+10. **External Block Extraction**: Strictly follow Section 7 when extracting blocks from external codebases. Always use clean HEX color values rather than verbose `oklch(...)` syntax, preserve button gradients/insets, and ensure the block never depends on host theme variables.
+
+---
+
+## 7. Migration & Extraction Protocol for External Components
+
+When migrating or extracting reusable UI blocks, buttons, or full page sections from an external/previous project (e.g., another repository or design system) into ShadowUI, follow this protocol to guarantee visual fidelity and self-containment.
+
+### Principle 1: Visual Fidelity Over Host Theme Inheritance
+- **Preserve the Original Visual Design**: An extracted block must keep the exact look and feel of the original source project.
+- **Do Not Blindly Inherit Host Theme**: If the source project uses a specific color (such as an electric blue `--primary: #0055FF` or `#3171C6`), do NOT leave `bg-primary` if ShadowUI's host theme would turn it black (`#101010`).
+- **Use HEX Values (Not OKLCH)**: When hardcoding colors from an external project, always convert and use clean **HEX color notation** (e.g., `#0055FF`, `#3171C6`, `#1E293B`, `#FFFFFF`, `#F8FAFC`, `#E2E8F0`) rather than verbose `oklch(...)` syntax.
+
+### Principle 2: Inspection & Theme Resolution
+1. **Inspect the Source Project**:
+   - Locate the component file, all internal components it imports, and any local CSS/Tailwind utilities.
+   - Inspect the source project's global theme file (e.g., `globals.css` or Tailwind config) to find the concrete color values for `:root` and `.dark`.
+2. **Resolve Theme-Dependent Variables**:
+   - Replace source-specific variables (`--primary`, `--primary-foreground`, `--accent`, ambient glows, etc.) with their concrete HEX values.
+   - Ensure light and dark mode appearances are preserved using standard Tailwind `dark:` variants if the component changes between themes.
+3. **Preserve Tactile Styling & Gradients**:
+   - Preserve exact gradient directions, stops, opacities, and hover/active transitions.
+   - Preserve tactile Tailwind utilities (e.g. `inset-shadow-xs`, `inset-shadow-[#e9e8e5]`, `backdrop-blur`, `shadow-sm`).
+
+### Principle 3: Button Extraction Protocol
+When extracting custom buttons:
+1. **Extract Exact Classes**: Extract the exact variant classes (default/primary gradient, outline, secondary, soft destructive) from the source project's `button.tsx`.
+2. **Standardize on shadcn `<Button>`**: Always render via shadcn's `<Button>` primitive (`import { Button } from "@/components/ui/button"`), applying the extracted classes to `className`.
+3. **Add to Button Collections**: Whenever a distinctive button style is extracted, add a showcased variant to [`content/components/buttons/button-collection-01.tsx`](file:///c:/Users/hp/Desktop/projet/ShadowUI/content/components/buttons/button-collection-01.tsx) so developers can easily preview and copy the classes.
+
+### Principle 4: Self-Containment & Isolation
+- **No External State or Routers**: Strip out proprietary routers (`@tanstack/react-router`, custom hooks), replacing navigation triggers with standard `<Button asChild><Link href="...">` or local demo state.
+- **Icons**: Replace proprietary or external icon sets with standard `lucide-react` equivalents.
+- **Do NOT Alter ShadowUI's Host Theme**: Never alter `src/app/global.css` or the host site's core variables just to make an extracted block look right. The block itself must encapsulate its design.
+
+### Principle 5: Standard Verification Workflow
+After extracting or updating any component:
+1. Run registry and block generators:
+   ```bash
+   npm run generate:registry && npm run generate:blocks
+   ```
+2. Add a matching wireframe skeleton in `src/components/skeletons/<domain>-skeletons.tsx` and register it in `category-skeleton.tsx`.
+3. Verify zero errors:
+   ```bash
+   npx tsc --noEmit && npm run build
+   ```
+4. Confirm with the user before performing any remote git operations (`git push`).
+

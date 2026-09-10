@@ -5,14 +5,14 @@
 "use client";
 
 import { Sparkles, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export default function RainbowButton01() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-6 p-8">
       {/* Primary Rainbow Glow */}
-      <button
-        type="button"
+      <Button
         className={cn(
           "group relative inline-flex h-11 items-center justify-center gap-2 rounded-xl px-6 font-medium text-foreground text-sm transition-all duration-300",
           "border border-transparent bg-background shadow-lg",
@@ -20,20 +20,19 @@ export default function RainbowButton01() {
         )}>
         <Sparkles className="size-4 text-purple-400 transition-transform group-hover:rotate-12" />
         <span>Generate with AI</span>
-      </button>
+      </Button>
 
       {/* Dark Theme Accent Rainbow */}
-      <button
-        type="button"
+      <Button
         className={cn(
           "group relative inline-flex h-11 items-center justify-center gap-2 rounded-xl px-6 font-medium text-sm text-white transition-all duration-300",
-          "border border-neutral-800 bg-neutral-900 shadow-md",
+          "border border-border bg-card shadow-md",
           "hover:border-transparent hover:shadow-purple-500/20",
           "before:absolute before:-inset-px before:-z-10 before:rounded-xl before:bg-gradient-to-r before:from-cyan-400 before:via-blue-500 before:to-indigo-500 before:opacity-0 before:transition-opacity group-hover:before:opacity-100",
         )}>
         <span>Explore Collection</span>
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-      </button>
+      </Button>
     </div>
   );
 }

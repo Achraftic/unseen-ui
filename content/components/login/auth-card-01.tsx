@@ -19,14 +19,12 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function AuthCard01() {
   return (
     <div className="relative flex w-full items-center justify-center p-4 sm:p-8">
-      {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute -top-10 h-64 w-80 rounded-full bg-primary/15 blur-3xl" />
-
+  
       {/* Glassmorphic Shell Card */}
-      <div className="relative z-10 w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card/75 p-6 shadow-lg backdrop-blur-xl sm:p-8">
+      <div className="relative z-10 w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card/75 px-6 py-14  sm:px-8">
         <div className="flex flex-col items-center gap-2 pb-6 text-center">
-          <div className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
-            <Logo className="size-6 text-primary-foreground" />
+          <div className="inset-shadow-[#e9e8e5] inset-shadow-xs flex size-10 items-center justify-center rounded-xl border border-[oklch(0.55_0.22_256)] bg-[oklch(0.55_0.22_256)] bg-linear-to-b from-[oklch(0.55_0.22_256)] to-[oklch(0.55_0.22_256)]/80 text-white shadow-xs">
+            <Logo className="size-6 text-white!" />
           </div>
 
           <h2 className="mt-2 font-medium text-foreground text-xl tracking-tight sm:text-2xl">
@@ -51,7 +49,9 @@ export default function AuthCard01() {
             />
           </div>
 
-          <Button className="h-9 w-full font-medium shadow-sm">Continue with Email</Button>
+          <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-9 w-full rounded-lg border border-[oklch(0.55_0.22_256)] bg-[oklch(0.55_0.22_256)] bg-linear-to-b from-[oklch(0.55_0.22_256)] to-[oklch(0.55_0.22_256)]/80 font-medium text-white shadow-xs hover:bg-[oklch(0.55_0.22_256)]/85 active:translate-y-px">
+            Continue with Email
+          </Button>
 
           <div className="relative my-3 flex items-center justify-center">
             <div className="absolute inset-0 flex items-center">
@@ -62,23 +62,16 @@ export default function AuthCard01() {
             </span>
           </div>
 
-          <Button variant="outline" className="h-9 w-full gap-2 font-medium text-xs" type="button">
+          <Button
+            variant="outline"
+            className="inset-shadow-white inset-shadow-xs h-9 w-full gap-2 rounded-lg border border-border/80 bg-background bg-linear-to-b from-background to-muted/25 font-medium text-foreground text-xs shadow-xs hover:border-border hover:bg-muted/70 hover:text-foreground active:translate-y-px dark:inset-shadow-white/10 dark:border-border/60 dark:bg-card/40 dark:from-card/60 dark:to-card/20 dark:hover:bg-card/80"
+            type="button">
             <GoogleIcon className="size-3.5" />
             <span>Continue with Google</span>
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-[11px] text-muted-foreground leading-relaxed">
-          By signing in, you agree to our{" "}
-          <a href="#" className="underline underline-offset-4 hover:text-foreground">
-            Terms of Service
-          </a>{" "}
-          and{" "}
-          <a href="#" className="underline underline-offset-4 hover:text-foreground">
-            Privacy Policy
-          </a>
-          .
-        </p>
+       
       </div>
     </div>
   );

@@ -26,12 +26,12 @@ const FEATURES: Feature[] = [
     linkText: "Learn more",
   },
   {
-    title: "Strict OKLCH Design",
+    title: "Proven Architecture",
     description:
-      "Curated warm editorial OKLCH palette avoiding pure black or harsh borders for modern luxury aesthetics.",
+      "Curated layouts and typography tested to pass applicant tracking systems and recruiter scans with ease.",
     icon: ShieldCheck,
     glowClass: "-top-10 -right-10",
-    linkText: "View palette",
+    linkText: "View guidelines",
   },
   {
     title: "One-Command CLI",
@@ -52,18 +52,18 @@ export default function FeatureGrid01() {
           return (
             <div
               key={idx}
-              className="group/card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-xs transition-all duration-300 hover:border-primary/40 hover:shadow-sm">
+              className="group/card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/70 bg-card p-6 shadow-xs transition-all duration-300 hover:border-[oklch(0.55_0.22_256)]/40 hover:shadow-[oklch(0.55_0.22_256)]/10 hover:shadow-sm">
               {/* Corner Ambient Glow on hover */}
               <div
                 className={cn(
-                  "pointer-events-none absolute h-36 w-36 rounded-full bg-primary/15 opacity-0 blur-[45px] transition-opacity duration-500 group-hover/card:opacity-100",
+                  "pointer-events-none absolute h-36 w-36 rounded-full bg-[oklch(0.55_0.22_256)]/25 opacity-20 blur-[50px] transition-opacity duration-500 group-hover/card:opacity-85",
                   feature.glowClass,
                 )}
               />
 
               <div className="relative z-10 flex h-full flex-col">
-                {/* Tactile Inset Shadow Icon Badge */}
-                <div className="inset-shadow-sm inset-shadow-white/20 mb-4 flex size-10 items-center justify-center rounded-xl border border-primary/20 bg-primary text-primary-foreground shadow-xs">
+                {/* Tactile Inset Shadow Icon Badge from Resume Builder */}
+                <div className="inset-shadow-[#e9e8e5] inset-shadow-xs mb-4 flex size-10 items-center justify-center rounded-xl border border-[oklch(0.55_0.22_256)] bg-[oklch(0.55_0.22_256)] bg-linear-to-b from-[oklch(0.55_0.22_256)] to-[oklch(0.55_0.22_256)]/80 text-white shadow-xs">
                   <Icon className="size-5" />
                 </div>
 
@@ -75,7 +75,7 @@ export default function FeatureGrid01() {
                   {feature.description}
                 </p>
 
-                <div className="mt-6 flex cursor-pointer items-center gap-1 font-medium text-foreground text-xs transition-colors group-hover/card:text-primary">
+                <div className="mt-6 flex cursor-pointer items-center gap-1 font-medium text-foreground text-xs transition-colors group-hover/card:text-[oklch(0.55_0.22_256)]">
                   <span>{feature.linkText}</span>
                   <ChevronRight className="size-3.5 transition-transform group-hover/card:translate-x-1" />
                 </div>

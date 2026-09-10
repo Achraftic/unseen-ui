@@ -29,7 +29,6 @@ import {
 import {
   RainbowButton01Skeleton,
   ButtonCollection01Skeleton,
-  ButtonFilter01Skeleton,
   Cta01Skeleton,
   CtaBanner01Skeleton,
   VideoDialog01Skeleton,
@@ -111,8 +110,6 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <RainbowButton01Skeleton className={className} />;
     case "button-collection-01":
       return <ButtonCollection01Skeleton className={className} />;
-    case "button-filter-01":
-      return <ButtonFilter01Skeleton className={className} />;
     case "cta-01":
       return <Cta01Skeleton className={className} />;
     case "cta-banner-01":
