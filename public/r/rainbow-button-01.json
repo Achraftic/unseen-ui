@@ -4,15 +4,23 @@
   "type": "registry:block",
   "title": "Rainbow Glow Button",
   "description": "Interactive CTA buttons with multi-color animated rainbow border effects and glowing highlights.",
-  "registryDependencies": ["button"],
-  "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
   "files": [
     {
       "path": "content/components/buttons/rainbow-button-01.tsx",
       "type": "registry:component",
       "target": "components/rainbow-button-01.tsx",
-      "content": "\"use client\";\n\nimport { Sparkles, ArrowRight } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport { cn } from \"@/lib/utils\";\n\nexport default function RainbowButton01() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-6 p-8\">\n      {/* Primary Rainbow Glow */}\n      <Button\n        className={cn(\n          \"group relative inline-flex h-11 items-center justify-center gap-2 rounded-xl px-6 font-medium text-foreground text-sm transition-all duration-300\",\n          \"border border-transparent bg-background shadow-lg\",\n          \"before:absolute before:-inset-0.5 before:-z-10 before:rounded-xl before:bg-gradient-to-r before:from-indigo-500 before:via-purple-500 before:to-pink-500 before:opacity-75 before:blur-xs before:transition-all before:duration-300 group-hover:before:opacity-100 group-hover:before:blur-sm\",\n        )}>\n        <Sparkles className=\"size-4 text-purple-400 transition-transform group-hover:rotate-12\" />\n        <span>Generate with AI</span>\n      </Button>\n\n      {/* Dark Theme Accent Rainbow */}\n      <Button\n        className={cn(\n          \"group relative inline-flex h-11 items-center justify-center gap-2 rounded-xl px-6 font-medium text-sm text-white transition-all duration-300\",\n          \"border border-border bg-card shadow-md\",\n          \"hover:border-transparent hover:shadow-purple-500/20\",\n          \"before:absolute before:-inset-px before:-z-10 before:rounded-xl before:bg-gradient-to-r before:from-cyan-400 before:via-blue-500 before:to-indigo-500 before:opacity-0 before:transition-opacity group-hover:before:opacity-100\",\n        )}>\n        <span>Explore Collection</span>\n        <ArrowRight className=\"size-4 transition-transform group-hover:translate-x-0.5\" />\n      </Button>\n    </div>\n  );\n}\n"
+      "content": "\"use client\";\r\n\r\nimport { Sparkles, ArrowRight } from \"lucide-react\";\r\nimport { Button } from \"@/components/ui/button\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nexport default function RainbowButton01() {\r\n  return (\r\n    <div className=\"flex flex-wrap items-center justify-center gap-6 p-8\">\r\n      {/* Primary Rainbow Glow */}\r\n      <Button\r\n        className={cn(\r\n          \"group relative inline-flex h-11 items-center justify-center gap-2 rounded-xl px-6 font-medium text-foreground text-sm transition-all duration-300\",\r\n          \"border border-transparent bg-background shadow-lg\",\r\n          \"before:absolute before:-inset-0.5 before:-z-10 before:rounded-xl before:bg-gradient-to-r before:from-indigo-500 before:via-purple-500 before:to-pink-500 before:opacity-75 before:blur-xs before:transition-all before:duration-300 group-hover:before:opacity-100 group-hover:before:blur-sm\",\r\n        )}>\r\n        <Sparkles className=\"size-4 text-purple-400 transition-transform group-hover:rotate-12\" />\r\n        <span>Generate with AI</span>\r\n      </Button>\r\n\r\n      {/* Dark Theme Accent Rainbow */}\r\n      <Button\r\n        className={cn(\r\n          \"group relative inline-flex h-11 items-center justify-center gap-2 rounded-xl px-6 font-medium text-sm text-white transition-all duration-300\",\r\n          \"border border-border bg-card shadow-md\",\r\n          \"hover:border-transparent hover:shadow-purple-500/20\",\r\n          \"before:absolute before:-inset-px before:-z-10 before:rounded-xl before:bg-gradient-to-r before:from-cyan-400 before:via-blue-500 before:to-indigo-500 before:opacity-0 before:transition-opacity group-hover:before:opacity-100\",\r\n        )}>\r\n        <span>Explore Collection</span>\r\n        <ArrowRight className=\"size-4 transition-transform group-hover:translate-x-0.5\" />\r\n      </Button>\r\n    </div>\r\n  );\r\n}\r\n"
     }
   ],
-  "categories": ["buttons"]
+  "categories": [
+    "buttons"
+  ]
 }

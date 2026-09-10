@@ -1,0 +1,58 @@
+# ShadowUI
+
+> Open-source shadcn/ui block registry for Next.js 16 (App Router) and React 19.
+
+ShadowUI provides production-ready, beautifully designed React 19 and Next.js 16 App Router component blocks. Developers can preview components live, inspect TypeScript source code, and install blocks directly into any project using the shadcn CLI.
+
+- Website: https://shadow-ui.com
+- CLI Prefix: @shadow-ui/<component-name>
+- Stack: Next.js 16, React 19, Tailwind CSS v4, Radix UI Primitives, Lucide Icons
+
+## Quick Start & Installation
+
+Install any ShadowUI block directly using the official shadcn CLI:
+
+```bash
+npx shadcn@latest add @shadow-ui/<block-name>
+```
+
+Example (Login Card with gradient):
+```bash
+npx shadcn@latest add @shadow-ui/login-gradient
+```
+
+Example (Rainbow Button):
+```bash
+npx shadcn@latest add @shadow-ui/rainbow-button-01
+```
+
+## Documentation
+
+- [Introduction](https://shadow-ui.com/docs): Overview of ShadowUI and architecture principles.
+- [Quick Start](https://shadow-ui.com/docs/quick-start): Step-by-step setup guide for Next.js 16 App Router.
+- [Architecture & Components](https://shadow-ui.com/docs/components): Component taxonomy and registry dependencies.
+- [Application Templates](https://shadow-ui.com/templates): Curated full-page application templates and flows.
+
+## Component Categories
+
+- [Buttons](https://shadow-ui.com/buttons): Animated, glowing, and tactile button collections.
+- [Card](https://shadow-ui.com/card): Inverted cards, master cards, hover cards, and order receipts.
+- [Chat](https://shadow-ui.com/chat): Modern AI chat interfaces, prompt inputs, and assistant flows.
+- [CTA](https://shadow-ui.com/cta): High-converting call-to-action sections and announcement banners.
+- [Dialog](https://shadow-ui.com/dialog): Accessible modal dialogs and video lightbox flows.
+- [FAQs](https://shadow-ui.com/faqs): Accordion-style frequently asked questions sections.
+- [Features](https://shadow-ui.com/features): Feature grids, timelines, and interactive tech marquees.
+- [Forms](https://shadow-ui.com/forms): Contact forms and multi-select input primitives.
+- [Header](https://shadow-ui.com/header): Responsive site headers and navigation menus.
+- [Hero](https://shadow-ui.com/hero): Visual hero sections with headline typography and badge callouts.
+- [Interactive](https://shadow-ui.com/interactive): Interactive background grids and cursor-tracking elements.
+- [Login](https://shadow-ui.com/login): Authentication cards, email login, and password flows.
+- [Marketing](https://shadow-ui.com/marketing): Showcase grids and promotional marketing blocks.
+- [Nav](https://shadow-ui.com/nav): Sidebars, bottom navigation, and top bars.
+- [Pricing](https://shadow-ui.com/pricing): Tiered subscription pricing tables and toggle switches.
+- [Stats](https://shadow-ui.com/stats): Numeric metrics, KPI cards, and stat callouts.
+- [Testimonials](https://shadow-ui.com/testimonials): Customer reviews, quotes, and social proof grids.
+
+## Pricing & License
+
+ShadowUI is 100% free and open-source under the MIT license. There are no paid tiers or paywalls.

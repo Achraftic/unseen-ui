@@ -6,82 +6,46 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
 export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
-  "button-collection-01": dynamic(
-    () => import("@content/components/buttons/button-collection-01"),
-    { ssr: false },
-  ),
-  "rainbow-button-01": dynamic(() => import("@content/components/buttons/rainbow-button-01"), {
-    ssr: false,
-  }),
+  "button-collection-01": dynamic(() => import("@content/components/buttons/button-collection-01"), { ssr: false }),
+  "rainbow-button-01": dynamic(() => import("@content/components/buttons/rainbow-button-01"), { ssr: false }),
   "card-inverted": dynamic(() => import("@content/components/card/card-inverted"), { ssr: false }),
   "card-master": dynamic(() => import("@content/components/card/card-master"), { ssr: false }),
-  "card-order-receipt": dynamic(() => import("@content/components/card/card-order-receipt"), {
-    ssr: false,
-  }),
-  "card-with-hover": dynamic(() => import("@content/components/card/card-with-hover"), {
-    ssr: false,
-  }),
-  "template-card-01": dynamic(() => import("@content/components/card/template-card-01"), {
-    ssr: false,
-  }),
+  "card-order-receipt": dynamic(() => import("@content/components/card/card-order-receipt"), { ssr: false }),
+  "card-with-hover": dynamic(() => import("@content/components/card/card-with-hover"), { ssr: false }),
+  "template-card-01": dynamic(() => import("@content/components/card/template-card-01"), { ssr: false }),
   "chat-02": dynamic(() => import("@content/components/chat/chat-02"), { ssr: false }),
-  "chat-assistant-01": dynamic(() => import("@content/components/chat/chat-assistant-01"), {
-    ssr: false,
-  }),
+  "chat-assistant-01": dynamic(() => import("@content/components/chat/chat-assistant-01"), { ssr: false }),
   "chat-demo-01": dynamic(() => import("@content/components/chat/chat-demo-01"), { ssr: false }),
-  "prompt-input-01": dynamic(() => import("@content/components/chat/prompt-input-01"), {
-    ssr: false,
-  }),
+  "prompt-input-01": dynamic(() => import("@content/components/chat/prompt-input-01"), { ssr: false }),
   "cta-01": dynamic(() => import("@content/components/cta/cta-01"), { ssr: false }),
   "cta-banner-01": dynamic(() => import("@content/components/cta/cta-banner-01"), { ssr: false }),
-  "video-dialog-01": dynamic(() => import("@content/components/dialog/video-dialog-01"), {
-    ssr: false,
-  }),
+  "video-dialog-01": dynamic(() => import("@content/components/dialog/video-dialog-01"), { ssr: false }),
   "faq-01": dynamic(() => import("@content/components/faqs/faq-01"), { ssr: false }),
   "faq-02": dynamic(() => import("@content/components/faqs/faq-02"), { ssr: false }),
-  "feature-grid-01": dynamic(() => import("@content/components/features/feature-grid-01"), {
-    ssr: false,
-  }),
+  "feature-grid-01": dynamic(() => import("@content/components/features/feature-grid-01"), { ssr: false }),
   "features-01": dynamic(() => import("@content/components/features/features-01"), { ssr: false }),
-  "tech-marquee-01": dynamic(() => import("@content/components/features/tech-marquee-01"), {
-    ssr: false,
-  }),
+  "tech-marquee-01": dynamic(() => import("@content/components/features/tech-marquee-01"), { ssr: false }),
   "timeline-01": dynamic(() => import("@content/components/features/timeline-01"), { ssr: false }),
-  "contact-form-01": dynamic(() => import("@content/components/forms/contact-form-01"), {
-    ssr: false,
-  }),
-  "multi-select-01": dynamic(() => import("@content/components/forms/multi-select-01"), {
-    ssr: false,
-  }),
+  "contact-form-01": dynamic(() => import("@content/components/forms/contact-form-01"), { ssr: false }),
+  "multi-select-01": dynamic(() => import("@content/components/forms/multi-select-01"), { ssr: false }),
   "header-01": dynamic(() => import("@content/components/header/header-01"), { ssr: false }),
   "header-02": dynamic(() => import("@content/components/header/header-02"), { ssr: false }),
-  "header-notifications-01": dynamic(
-    () => import("@content/components/header/header-notifications-01"),
-    { ssr: false },
-  ),
+  "header-notifications-01": dynamic(() => import("@content/components/header/header-notifications-01"), { ssr: false }),
   "hero-01": dynamic(() => import("@content/components/hero/hero-01"), { ssr: false }),
   "sky-glow-01": dynamic(() => import("@content/components/hero/sky-glow-01"), { ssr: false }),
   "auth-card-01": dynamic(() => import("@content/components/login/auth-card-01"), { ssr: false }),
   "login-01": dynamic(() => import("@content/components/login/login-01"), { ssr: false }),
-  "login-gradient": dynamic(() => import("@content/components/login/login-gradient"), {
-    ssr: false,
-  }),
-  "login-with-email": dynamic(() => import("@content/components/login/login-with-email"), {
-    ssr: false,
-  }),
+  "login-gradient": dynamic(() => import("@content/components/login/login-gradient"), { ssr: false }),
+  "login-with-email": dynamic(() => import("@content/components/login/login-with-email"), { ssr: false }),
   "pricing-01": dynamic(() => import("@content/components/pricing/pricing-01"), { ssr: false }),
   "pricing-02": dynamic(() => import("@content/components/pricing/pricing-02"), { ssr: false }),
   "sidebar-01": dynamic(() => import("@content/components/sidebar/sidebar-01"), { ssr: false }),
-  "sidebar-compact": dynamic(() => import("@content/components/sidebar/sidebar-compact"), {
-    ssr: false,
-  }),
+  "sidebar-compact": dynamic(() => import("@content/components/sidebar/sidebar-compact"), { ssr: false }),
   "stat-card-01": dynamic(() => import("@content/components/stats/stat-card-01"), { ssr: false }),
   "stats-01": dynamic(() => import("@content/components/stats/stats-01"), { ssr: false }),
   "table-01": dynamic(() => import("@content/components/table/table-01"), { ssr: false }),
   "team-01": dynamic(() => import("@content/components/team/team-01"), { ssr: false }),
-  "testimonials-01": dynamic(() => import("@content/components/testimonials/testimonials-01"), {
-    ssr: false,
-  }),
+  "testimonials-01": dynamic(() => import("@content/components/testimonials/testimonials-01"), { ssr: false }),
 };
 
 export function getBlockComponent(name: string): ComponentType | undefined {

@@ -6,6 +6,8 @@ import Link from "next/link";
 import type * as React from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getCategories } from "@/lib/registry";
+import { JsonLd, getBreadcrumbSchema } from "@/components/site/json-ld";
+import { siteConfig } from "@/lib/site";
 
 interface DocsPageProps {
   params: Promise<{
@@ -35,24 +37,55 @@ export async function generateMetadata({ params }: DocsPageProps): Promise<Metad
   const { slug } = await params;
   const slugKey = slug && slug.length > 0 ? slug.join("/") : "index";
 
+  let title = "Documentation | ShadowUI";
+  let description =
+    "Production-ready, accessible UI components and blocks built with Radix UI and Tailwind CSS.";
+  let pathSlug = "/docs";
+
   if (slugKey === "quick-start") {
-    return {
-      title: "Quick Start | ShadowUI",
-      description: "Start building faster with ShadowUI components and blocks in minutes.",
-    };
-  }
-  if (slugKey === "components") {
-    return {
-      title: "Architecture & Blocks Overview | ShadowUI",
-      description:
-        "Detailed overview of component primitives, block layouts, and full-page templates.",
-    };
+    title = "Quick Start | ShadowUI";
+    description = "Start building faster with ShadowUI components and blocks in minutes.";
+    pathSlug = "/docs/quick-start";
+  } else if (slugKey === "components") {
+    title = "Architecture & Blocks Overview | ShadowUI";
+    description =
+      "Detailed overview of component primitives, block layouts, and full-page templates.";
+    pathSlug = "/docs/components";
   }
 
   return {
-    title: "Documentation | ShadowUI",
-    description:
-      "Production-ready, accessible UI components and blocks built with Radix UI and Tailwind CSS.",
+    title,
+    description,
+    keywords: [
+      "shadowui documentation",
+      "shadcn blocks setup",
+      "nextjs 16 ui tutorial",
+      "react 19 component registry",
+      "tailwind v4 setup",
+    ],
+    alternates: {
+      canonical: pathSlug,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `${siteConfig.url}${pathSlug}`,
+      type: "article",
+      images: [
+        {
+          url: `${siteConfig.url}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [`${siteConfig.url}/opengraph-image`],
+    },
   };
 }
 
@@ -67,10 +100,17 @@ export default async function DocsPage({ params }: DocsPageProps) {
 
   // Determine which prose markdown file to read
   let fileName = "index.mdx";
+  let docTitle = "Introduction";
+  let docPath = "/docs";
+
   if (slugFirst === "quick-start") {
     fileName = "quick-start.mdx";
+    docTitle = "Quick Start";
+    docPath = "/docs/quick-start";
   } else if (slugFirst === "components") {
     fileName = "components.mdx";
+    docTitle = "Architecture & Blocks Overview";
+    docPath = "/docs/components";
   } else if (slug && slug.length > 0) {
     notFound();
   }
@@ -131,71 +171,100 @@ export default async function DocsPage({ params }: DocsPageProps) {
     ),
   };
 
+  const docsStructuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      getBreadcrumbSchema([
+        { name: "Home", url: "/" },
+        { name: "Documentation", url: "/docs" },
+        ...(docPath !== "/docs" ? [{ name: docTitle, url: docPath }] : []),
+      ]),
+      {
+        "@type": "TechArticle",
+        headline: docTitle,
+        url: `${siteConfig.url}${docPath}`,
+        publisher: {
+          "@type": "Organization",
+          name: siteConfig.name,
+          url: siteConfig.url,
+        },
+        author: {
+          "@type": "Person",
+          name: siteConfig.author.name,
+          url: siteConfig.author.url,
+        },
+      },
+    ],
+  };
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        {/* Docs Sidebar */}
-        <aside className="lg:col-span-3">
-          <div className="sticky top-20 space-y-6">
-            <div>
-              <h4 className="mb-2 font-medium text-foreground text-sm uppercase tracking-wider">
-                Getting Started
-              </h4>
-              <nav className="space-y-1 text-sm">
-                <Link
-                  href="/docs"
-                  className={`block rounded-lg px-3 py-1.5 transition-colors ${
-                    fileName === "index.mdx"
-                      ? "bg-muted font-medium text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}>
-                  Introduction
-                </Link>
-                <Link
-                  href="/docs/quick-start"
-                  className={`block rounded-lg px-3 py-1.5 transition-colors ${
-                    fileName === "quick-start.mdx"
-                      ? "bg-muted font-medium text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}>
-                  Quick Start
-                </Link>
-                <Link
-                  href="/docs/components"
-                  className={`block rounded-lg px-3 py-1.5 transition-colors ${
-                    fileName === "components.mdx"
-                      ? "bg-muted font-medium text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}>
-                  Architecture
-                </Link>
-              </nav>
-            </div>
-
-            <div>
-              <h4 className="mb-2 font-medium text-foreground text-sm uppercase tracking-wider">
-                Registry Categories
-              </h4>
-              <nav className="max-h-[360px] space-y-1 overflow-y-auto pr-2 text-sm">
-                {categories.map((cat) => (
+    <>
+      <JsonLd data={docsStructuredData} />
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {/* Docs Sidebar */}
+          <aside className="lg:col-span-3">
+            <div className="sticky top-20 space-y-6">
+              <div>
+                <h4 className="mb-2 font-medium text-foreground text-sm uppercase tracking-wider">
+                  Getting Started
+                </h4>
+                <nav className="space-y-1 text-sm">
                   <Link
-                    key={cat.name}
-                    href={`/${cat.name}`}
-                    className="flex items-center justify-between rounded-lg px-3 py-1.5 text-muted-foreground capitalize transition-colors hover:text-foreground">
-                    <span>{cat.title}</span>
-                    <span className="font-mono text-muted-foreground/60">{cat.count}</span>
+                    href="/docs"
+                    className={`block rounded-lg px-3 py-1.5 transition-colors ${
+                      fileName === "index.mdx"
+                        ? "bg-muted font-medium text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}>
+                    Introduction
                   </Link>
-                ))}
-              </nav>
-            </div>
-          </div>
-        </aside>
+                  <Link
+                    href="/docs/quick-start"
+                    className={`block rounded-lg px-3 py-1.5 transition-colors ${
+                      fileName === "quick-start.mdx"
+                        ? "bg-muted font-medium text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}>
+                    Quick Start
+                  </Link>
+                  <Link
+                    href="/docs/components"
+                    className={`block rounded-lg px-3 py-1.5 transition-colors ${
+                      fileName === "components.mdx"
+                        ? "bg-muted font-medium text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}>
+                    Architecture
+                  </Link>
+                </nav>
+              </div>
 
-        {/* Prose Content */}
-        <article className="max-w-3xl lg:col-span-9">
-          <MDXRemote source={content} components={customComponents} />
-        </article>
+              <div>
+                <h4 className="mb-2 font-medium text-foreground text-sm uppercase tracking-wider">
+                  Registry Categories
+                </h4>
+                <nav className="max-h-[360px] space-y-1 overflow-y-auto pr-2 text-sm">
+                  {categories.map((cat) => (
+                    <Link
+                      key={cat.name}
+                      href={`/${cat.name}`}
+                      className="flex items-center justify-between rounded-lg px-3 py-1.5 text-muted-foreground capitalize transition-colors hover:text-foreground">
+                      <span>{cat.title}</span>
+                      <span className="font-mono text-muted-foreground/60">{cat.count}</span>
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+            </div>
+          </aside>
+
+          {/* Prose Content */}
+          <article className="max-w-3xl lg:col-span-9">
+            <MDXRemote source={content} components={customComponents} />
+          </article>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
