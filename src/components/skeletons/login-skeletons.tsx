@@ -106,6 +106,21 @@ export function LoginWithEmailSkeleton({ className = "" }: BaseSkeletonProps) {
   );
 }
 
+export function AuthCard01Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full flex-col items-center justify-center p-6 ${className}`}>
+      <div className="w-full max-w-[200px] space-y-2.5 rounded-2xl border border-border bg-card/80 p-4 text-center shadow-sm backdrop-blur-md">
+        <div className="mx-auto size-6 rounded-lg bg-primary" />
+        <div className="mx-auto h-2.5 w-20 rounded-xs bg-foreground" />
+        <div className="space-y-1.5 pt-1">
+          <div className="h-4 w-full rounded-md border border-border bg-muted/30" />
+          <div className="h-4 w-full rounded-md bg-primary" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function LoginDefaultSkeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full flex-col items-center justify-center p-6 ${className}`}>

@@ -158,3 +158,98 @@ export function Stats01Skeleton({ className = "" }: BaseSkeletonProps) {
     </div>
   );
 }
+
+export function ButtonFilter01Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="flex w-full max-w-[240px] flex-col gap-2 rounded-2xl border border-border bg-card p-3 shadow-xs">
+        <div className="flex items-center justify-between">
+          <div className="h-2 w-12 rounded-xs bg-muted-foreground/50" />
+          <div className="h-2 w-8 rounded-xs bg-muted-foreground/30" />
+        </div>
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          <div className="h-5 w-14 rounded-md bg-primary" />
+          <div className="h-5 w-12 rounded-md border border-border bg-muted/40" />
+          <div className="h-5 w-12 rounded-md border border-border bg-muted/40" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function SkyGlow01Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="relative flex w-full max-w-[240px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-border bg-background p-4 text-center">
+        <div className="absolute top-0 h-16 w-32 rounded-full bg-primary/20 blur-xl" />
+        <div className="h-2 w-16 rounded-full border border-border bg-card" />
+        <div className="mt-2 h-3.5 w-28 rounded-xs bg-foreground" />
+        <div className="mt-1 h-2 w-36 rounded-xs bg-muted-foreground/40" />
+        <div className="mt-3 flex gap-2">
+          <div className="h-4 w-12 rounded-md bg-primary" />
+          <div className="h-4 w-12 rounded-md border border-border bg-muted/30" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function StatCard01Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="grid w-full max-w-[240px] grid-cols-2 gap-2">
+        <div className="space-y-2 rounded-xl border border-border bg-card p-3">
+          <div className="flex items-center justify-between">
+            <div className="h-2 w-10 rounded-xs bg-muted-foreground/50" />
+            <div className="size-3.5 rounded-xs bg-muted" />
+          </div>
+          <div className="h-4 w-14 rounded-xs bg-foreground" />
+          <div className="h-2 w-8 rounded-full bg-success/20" />
+        </div>
+        <div className="space-y-2 rounded-xl border border-border bg-card p-3">
+          <div className="flex items-center justify-between">
+            <div className="h-2 w-10 rounded-xs bg-muted-foreground/50" />
+            <div className="size-3.5 rounded-xs bg-muted" />
+          </div>
+          <div className="h-4 w-14 rounded-xs bg-foreground" />
+          <div className="h-2 w-8 rounded-full bg-success/20" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function CtaBanner01Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="relative w-full max-w-[240px] overflow-hidden rounded-2xl border border-border bg-card p-4 text-center">
+        <div className="absolute inset-0 bg-radial from-primary/10 to-transparent" />
+        <div className="relative space-y-2">
+          <div className="mx-auto h-2 w-14 rounded-full border border-border bg-muted/40" />
+          <div className="mx-auto h-3 w-28 rounded-xs bg-foreground" />
+          <div className="mx-auto h-2 w-36 rounded-xs bg-muted-foreground/40" />
+          <div className="mx-auto mt-2 h-5 w-20 rounded-md bg-primary" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function FeatureGrid01Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="grid w-full max-w-[240px] grid-cols-2 gap-2">
+        <div className="space-y-2 rounded-xl border border-border bg-card p-2.5">
+          <div className="size-5 rounded-lg bg-primary" />
+          <div className="h-2.5 w-14 rounded-xs bg-foreground" />
+          <div className="h-2 w-16 rounded-xs bg-muted-foreground/40" />
+        </div>
+        <div className="space-y-2 rounded-xl border border-border bg-card p-2.5">
+          <div className="size-5 rounded-lg bg-primary" />
+          <div className="h-2.5 w-14 rounded-xs bg-foreground" />
+          <div className="h-2 w-16 rounded-xs bg-muted-foreground/40" />
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -4,6 +4,7 @@ import {
   CardMasterSkeleton,
   CardOrderReceiptSkeleton,
   CardWithHoverSkeleton,
+  TemplateCard01Skeleton,
   CardDefaultSkeleton,
 } from "./card-skeletons";
 import {
@@ -16,6 +17,7 @@ import {
   Login01Skeleton,
   LoginGradientSkeleton,
   LoginWithEmailSkeleton,
+  AuthCard01Skeleton,
   LoginDefaultSkeleton,
 } from "./login-skeletons";
 import {
@@ -27,12 +29,17 @@ import {
 import {
   RainbowButton01Skeleton,
   ButtonCollection01Skeleton,
+  ButtonFilter01Skeleton,
   Cta01Skeleton,
+  CtaBanner01Skeleton,
   VideoDialog01Skeleton,
   Features01Skeleton,
+  FeatureGrid01Skeleton,
   Hero01Skeleton,
+  SkyGlow01Skeleton,
   Pricing01Skeleton,
   Stats01Skeleton,
+  StatCard01Skeleton,
 } from "./marketing-skeletons";
 import {
   Faq01Skeleton,
@@ -60,6 +67,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <CardOrderReceiptSkeleton className={className} />;
     case "card-with-hover":
       return <CardWithHoverSkeleton className={className} />;
+    case "template-card-01":
+      return <TemplateCard01Skeleton className={className} />;
 
     // ---------------- CHAT CATEGORY ----------------
     case "chat-01":
@@ -76,6 +85,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <LoginGradientSkeleton className={className} />;
     case "login-with-email":
       return <LoginWithEmailSkeleton className={className} />;
+    case "auth-card-01":
+      return <AuthCard01Skeleton className={className} />;
 
     // ---------------- NAVIGATION CATEGORY ----------------
     case "sidebar-01":
@@ -100,18 +111,28 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <RainbowButton01Skeleton className={className} />;
     case "button-collection-01":
       return <ButtonCollection01Skeleton className={className} />;
+    case "button-filter-01":
+      return <ButtonFilter01Skeleton className={className} />;
     case "cta-01":
       return <Cta01Skeleton className={className} />;
+    case "cta-banner-01":
+      return <CtaBanner01Skeleton className={className} />;
     case "video-dialog-01":
       return <VideoDialog01Skeleton className={className} />;
     case "features-01":
       return <Features01Skeleton className={className} />;
+    case "feature-grid-01":
+      return <FeatureGrid01Skeleton className={className} />;
     case "hero-01":
       return <Hero01Skeleton className={className} />;
+    case "sky-glow-01":
+      return <SkyGlow01Skeleton className={className} />;
     case "pricing-01":
       return <Pricing01Skeleton className={className} />;
     case "stats-01":
       return <Stats01Skeleton className={className} />;
+    case "stat-card-01":
+      return <StatCard01Skeleton className={className} />;
     case "table-01":
       return <Table01Skeleton className={className} />;
     case "team-01":

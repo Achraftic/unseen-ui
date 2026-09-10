@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-card-01",
+  "type": "registry:block",
+  "title": "Glassmorphic Auth Shell",
+  "description": "Frosted glass authentication container with centered brand mark, social sign-in, and divider.",
+  "registryDependencies": [
+    "button",
+    "input",
+    "label"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "content/components/login/auth-card-01.tsx",
+      "type": "registry:component",
+      "target": "components/auth-card-01.tsx",
+      "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Input } from \"@/components/ui/input\";\nimport { Label } from \"@/components/ui/label\";\nimport Logo from \"@/components/core/logo\";\n\nconst GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (\n  <svg fill=\"currentColor\" viewBox=\"0 0 24 24\" {...props}>\n    <path d=\"M3.06364 7.50914C4.70909 4.24092 8.09084 2 12 2C14.6954 2 16.959 2.99095 18.6909 4.60455L15.8227 7.47274C14.7864 6.48185 13.4681 5.97727 12 5.97727C9.39542 5.97727 7.19084 7.73637 6.40455 10.1C6.2045 10.7 6.09086 11.3409 6.09086 12C6.09086 12.6591 6.2045 13.3 6.40455 13.9C7.19084 16.2636 9.39542 18.0227 12 18.0227C13.3454 18.0227 14.4909 17.6682 15.3864 17.0682C16.4454 16.3591 17.15 15.3 17.3818 14.05H12V10.1818H21.4181C21.5364 10.8363 21.6 11.5182 21.6 12.2273C21.6 15.2727 20.5091 17.8363 18.6181 19.5773C16.9636 21.1046 14.7 22 12 22C8.09084 22 4.70909 19.7591 3.06364 16.4909C2.38638 15.1409 2 13.6136 2 12C2 10.3864 2.38638 8.85911 3.06364 7.50914Z\" />\n  </svg>\n);\n\nexport default function AuthCard01() {\n  return (\n    <div className=\"relative flex w-full items-center justify-center p-4 sm:p-8\">\n      {/* Background ambient lighting */}\n      <div className=\"pointer-events-none absolute -top-10 h-64 w-80 rounded-full bg-primary/15 blur-3xl\" />\n\n      {/* Glassmorphic Shell Card */}\n      <div className=\"relative z-10 w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card/75 p-6 shadow-lg backdrop-blur-xl sm:p-8\">\n        <div className=\"flex flex-col items-center gap-2 pb-6 text-center\">\n          <div className=\"flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs\">\n            <Logo className=\"size-6 text-primary-foreground\" />\n          </div>\n\n          <h2 className=\"mt-2 font-medium text-foreground text-xl tracking-tight sm:text-2xl\">\n            Welcome to ShadowUI\n          </h2>\n          <p className=\"text-muted-foreground text-xs\">\n            Sign in to start creating and previewing blocks\n          </p>\n        </div>\n\n        <form onSubmit={(e) => e.preventDefault()} className=\"space-y-4\">\n          <div className=\"space-y-1.5\">\n            <Label htmlFor=\"auth-shell-email\" className=\"text-xs\">\n              Email Address\n            </Label>\n            <Input\n              id=\"auth-shell-email\"\n              type=\"email\"\n              placeholder=\"name@example.com\"\n              className=\"h-9\"\n              required\n            />\n          </div>\n\n          <Button className=\"h-9 w-full font-medium shadow-sm\">Continue with Email</Button>\n\n          <div className=\"relative my-3 flex items-center justify-center\">\n            <div className=\"absolute inset-0 flex items-center\">\n              <div className=\"w-full border-border border-t\" />\n            </div>\n            <span className=\"relative bg-card px-2 text-[11px] text-muted-foreground uppercase tracking-wider\">\n              or\n            </span>\n          </div>\n\n          <Button variant=\"outline\" className=\"h-9 w-full gap-2 font-medium text-xs\" type=\"button\">\n            <GoogleIcon className=\"size-3.5\" />\n            <span>Continue with Google</span>\n          </Button>\n        </form>\n\n        <p className=\"mt-6 text-center text-[11px] text-muted-foreground leading-relaxed\">\n          By signing in, you agree to our{\" \"}\n          <a href=\"#\" className=\"underline underline-offset-4 hover:text-foreground\">\n            Terms of Service\n          </a>{\" \"}\n          and{\" \"}\n          <a href=\"#\" className=\"underline underline-offset-4 hover:text-foreground\">\n            Privacy Policy\n          </a>\n          .\n        </p>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "login"
+  ]
+}

@@ -157,6 +157,32 @@ export function CardWithHoverSkeleton({ className = "" }: BaseSkeletonProps) {
   );
 }
 
+export function TemplateCard01Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="w-full max-w-[210px] overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+        <div className="bg-muted/40 p-3">
+          <div className="space-y-1.5 rounded-lg border border-border/70 bg-background p-2">
+            <div className="h-2 w-12 rounded-xs bg-foreground" />
+            <div className="h-1.5 w-full rounded-xs bg-muted-foreground/30" />
+            <div className="h-1.5 w-3/4 rounded-xs bg-muted-foreground/20" />
+          </div>
+        </div>
+        <div className="space-y-2 p-3">
+          <div className="flex items-center justify-between">
+            <div className="h-2.5 w-16 rounded-xs bg-foreground" />
+            <div className="h-2 w-8 rounded-xs bg-muted-foreground/40" />
+          </div>
+          <div className="flex items-center justify-between border-border border-t pt-2">
+            <div className="size-4 rounded-xs bg-muted" />
+            <div className="h-4 w-12 rounded-md bg-primary" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function CardDefaultSkeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
