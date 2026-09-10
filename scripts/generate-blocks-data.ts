@@ -181,7 +181,7 @@ export function generateBlocksData() {
     'import dynamic from "next/dynamic";',
     'import type { ComponentType } from "react";',
     "",
-    "export const BLOCK_COMPONENTS: Record<string, ComponentType<any>> = {",
+    "export const BLOCK_COMPONENTS: Record<string, ComponentType> = {",
   ];
 
   for (const [name, block] of Object.entries(blocks)) {
@@ -191,9 +191,7 @@ export function generateBlocksData() {
 
   importLines.push("};");
   importLines.push("");
-  importLines.push(
-    "export function getBlockComponent(name: string): ComponentType<any> | undefined {",
-  );
+  importLines.push("export function getBlockComponent(name: string): ComponentType | undefined {");
   importLines.push("  return BLOCK_COMPONENTS[name];");
   importLines.push("}");
   importLines.push("");

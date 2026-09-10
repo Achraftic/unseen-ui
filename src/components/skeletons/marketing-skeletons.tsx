@@ -3,25 +3,11 @@ import type { BaseSkeletonProps } from "./types";
 export function RainbowButton01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        {/* Primary Glow Button */}
-        <div className="relative rounded-xl bg-gradient-to-r from-primary/40 via-muted-foreground/40 to-primary/40 p-px">
-          <div className="flex items-center gap-2 rounded-[11px] border border-border/50 bg-background px-4 py-2 text-foreground">
-            <div className="size-3.5 rounded-xs bg-primary/60" />
-            <div className="h-2.5 w-16 rounded-xs bg-foreground" />
-          </div>
-        </div>
-        {/* Secondary Outline Button */}
-        <div className="flex items-center gap-2 rounded-xl border border-border bg-muted/40 px-4 py-2">
-          <div className="h-2.5 w-14 rounded-xs bg-muted-foreground/60" />
-          <svg
-            className="size-3 text-muted-foreground"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
+      {/* Single Glow Button */}
+      <div className="relative rounded-xl bg-gradient-to-r from-primary via-foreground/40 to-primary p-[1.5px] shadow-sm">
+        <div className="flex items-center gap-2.5 rounded-[10px] border border-border bg-card px-5 py-2.5">
+          <div className="size-3.5 rounded-xs bg-primary" />
+          <div className="h-2.5 w-20 rounded-xs bg-foreground" />
         </div>
       </div>
     </div>
@@ -31,15 +17,10 @@ export function RainbowButton01Skeleton({ className = "" }: BaseSkeletonProps) {
 export function ButtonCollection01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="grid w-full max-w-sm grid-cols-3 gap-2.5">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <div
-            key={i}
-            className="flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card/50 p-2.5">
-            <div className="h-1.5 w-8 rounded-xs bg-muted" />
-            <div className="h-5 w-full rounded-md bg-muted/60" />
-          </div>
-        ))}
+      {/* Single Tactile Primary Button */}
+      <div className="flex items-center gap-2.5 rounded-lg bg-primary px-5 py-2.5 shadow-sm ring-1 ring-primary/80">
+        <div className="size-3.5 rounded-xs bg-primary-foreground/80" />
+        <div className="h-2.5 w-20 rounded-xs bg-primary-foreground" />
       </div>
     </div>
   );

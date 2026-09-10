@@ -22,6 +22,9 @@ export function SiteHeader() {
             <Link href="/card" className="transition-colors hover:text-foreground">
               Cards
             </Link>
+            <Link href="/templates" className="transition-colors hover:text-foreground">
+              Templates
+            </Link>
             <Link href="/docs" className="transition-colors hover:text-foreground">
               Docs
             </Link>

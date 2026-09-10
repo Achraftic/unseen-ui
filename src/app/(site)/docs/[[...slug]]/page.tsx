@@ -3,6 +3,7 @@ import path from "node:path";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import type * as React from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getCategories } from "@/lib/registry";
 
@@ -87,39 +88,42 @@ export default async function DocsPage({ params }: DocsPageProps) {
   const categories = getCategories();
 
   const customComponents = {
-    h1: (props: any) => (
+    h1: (props: React.ComponentProps<"h1">) => (
       <h1
         className="mb-4 font-medium text-3xl text-foreground tracking-tight sm:text-4xl"
         {...props}
       />
     ),
-    h2: (props: any) => (
+    h2: (props: React.ComponentProps<"h2">) => (
       <h2 className="mt-10 mb-4 font-medium text-2xl text-foreground tracking-tight" {...props} />
     ),
-    h3: (props: any) => <h3 className="mt-6 mb-2 font-medium text-foreground text-lg" {...props} />,
-    p: (props: any) => (
+    h3: (props: React.ComponentProps<"h3">) => (
+      <h3 className="mt-6 mb-2 font-medium text-foreground text-lg" {...props} />
+    ),
+    p: (props: React.ComponentProps<"p">) => (
       <p className="mb-4 text-muted-foreground text-sm leading-relaxed" {...props} />
     ),
-    ul: (props: any) => (
+    ul: (props: React.ComponentProps<"ul">) => (
       <ul className="mb-4 list-disc space-y-1.5 pl-5 text-muted-foreground text-sm" {...props} />
     ),
-    ol: (props: any) => (
+    ol: (props: React.ComponentProps<"ol">) => (
       <ol className="mb-4 list-decimal space-y-1.5 pl-5 text-muted-foreground text-sm" {...props} />
     ),
-    li: (props: any) => <li className="leading-relaxed" {...props} />,
-    a: (props: any) => (
+    li: (props: React.ComponentProps<"li">) => <li className="leading-relaxed" {...props} />,
+    a: ({ href = "#", ...props }: React.ComponentProps<"a">) => (
       <Link
+        href={href}
         className="font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground"
         {...props}
       />
     ),
-    pre: (props: any) => (
+    pre: (props: React.ComponentProps<"pre">) => (
       <pre
         className="preview-card my-4 overflow-x-auto rounded-xl border border-border bg-card p-4 font-mono text-foreground text-sm"
         {...props}
       />
     ),
-    code: (props: any) => (
+    code: (props: React.ComponentProps<"code">) => (
       <code
         className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-foreground text-sm"
         {...props}

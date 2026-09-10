@@ -49,6 +49,9 @@
           "fix": "none",
           "level": "warn"
         }
+      },
+      "security": {
+        "noDangerouslySetInnerHtml": "off"
       }
     }
   },

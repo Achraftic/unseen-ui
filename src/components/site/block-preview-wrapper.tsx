@@ -40,15 +40,15 @@ export function BlockPreviewWrapper({
       {/* Row below title: Tabs on left, action buttons on right with space between */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Tabs List (Preview & Code) */}
-        <TabsList className="h-8 bg-muted p-0.5">
+        <TabsList className="h-8 rounded-lg border border-border/40 bg-muted/70 p-0.5">
           <TabsTrigger
             value="preview"
-            className="h-7 border-none px-3 font-medium text-xs shadow-none after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground">
+            className="h-7 rounded-md px-3 font-medium text-muted-foreground text-xs transition-all after:hidden hover:text-foreground data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs dark:data-[state=active]:bg-primary dark:data-[state=active]:text-primary-foreground dark:data-[state=active]:shadow-sm">
             Preview
           </TabsTrigger>
           <TabsTrigger
             value="code"
-            className="h-7 border-none px-3 font-medium text-xs shadow-none after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground">
+            className="h-7 rounded-md px-3 font-medium text-muted-foreground text-xs transition-all after:hidden hover:text-foreground data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs dark:data-[state=active]:bg-primary dark:data-[state=active]:text-primary-foreground dark:data-[state=active]:shadow-sm">
             Code
           </TabsTrigger>
         </TabsList>

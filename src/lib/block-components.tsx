@@ -5,7 +5,7 @@
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
-export const BLOCK_COMPONENTS: Record<string, ComponentType<any>> = {
+export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
   "button-collection-01": dynamic(() => import("@content/components/buttons/button-collection-01"), { ssr: false }),
   "rainbow-button-01": dynamic(() => import("@content/components/buttons/rainbow-button-01"), { ssr: false }),
   "card-inverted": dynamic(() => import("@content/components/card/card-inverted"), { ssr: false }),
@@ -36,6 +36,6 @@ export const BLOCK_COMPONENTS: Record<string, ComponentType<any>> = {
   "testimonials-01": dynamic(() => import("@content/components/testimonials/testimonials-01"), { ssr: false }),
 };
 
-export function getBlockComponent(name: string): ComponentType<any> | undefined {
+export function getBlockComponent(name: string): ComponentType | undefined {
   return BLOCK_COMPONENTS[name];
 }
