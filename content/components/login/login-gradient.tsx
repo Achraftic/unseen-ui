@@ -12,36 +12,44 @@ import { Label } from "@/components/ui/label";
 
 export default function LoginGradient() {
   return (
-    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded bg-card px-6 py-14 pt-14">
+    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded-2xl border border-border/80 bg-card px-6 py-12 shadow-xs">
       <Logo className="mx-auto size-12" />
-      <div className="mt-10 mb-8 space-y-2 text-center">
-        <h2 className="font-medium text-3xl text-foreground">Welcome back!</h2>
-        <p className="text-foreground/40 text-sm">
-          First time here?
-          <a href="#" className="text-foreground hover:underline">
+      <div className="mt-8 mb-6 space-y-1.5 text-center">
+        <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
+          Welcome back!
+        </h2>
+        <p className="text-muted-foreground text-xs">
+          First time here?{" "}
+          <a href="#" className="font-medium text-[#0055FF] hover:underline">
             Sign up for free
           </a>
         </p>
       </div>
 
       <div className="w-full space-y-4">
-        <Input type="email" placeholder="Your email" className="w-full py-5" />
-        <Input type="password" placeholder="Enter your password" className="w-full py-5" />
+        <div className="space-y-1.5">
+          <Label className="text-xs">Email</Label>
+          <Input type="email" placeholder="name@example.com" className="h-9" />
+        </div>
+        <div className="space-y-1.5">
+          <Label className="text-xs">Password</Label>
+          <Input type="password" placeholder="Enter your password" className="h-9" />
+        </div>
         <div className="flex h-6 items-center gap-2">
           <Checkbox id="remember-me" className="size-4" />
-          <Label htmlFor="remember-me" className="cursor-pointer text-foreground/60 text-sm">
+          <Label htmlFor="remember-me" className="cursor-pointer text-muted-foreground text-xs">
             Remember me
           </Label>
         </div>
-        <div className="flex flex-col gap-2 pt-2">
-          <Button className="w-full py-5 font-medium">Sign in</Button>
+        <div className="pt-2">
+          <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-9 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
+            Sign in
+          </Button>
         </div>
       </div>
 
-      <div className="pointer-events-none absolute top-1/2 -bottom-80 left-1/2 -z-1 w-full -translate-x-1/2 -translate-y-1/2">
-        <div className="absolute bottom-0 left-1/2 h-24 w-10/12 -translate-x-1/2 rounded-full bg-primary/40 blur-3xl" />
-        <div className="absolute bottom-10 left-1/2 h-10 w-80 -translate-x-1/2 rotate-90 rounded-full bg-primary/30 blur-3xl" />
-      </div>
+      {/* Ambient gradient glow with hardcoded HEX colors */}
+      <div className="pointer-events-none absolute -bottom-16 left-1/2 -z-10 h-36 w-11/12 -translate-x-1/2 rounded-full bg-gradient-to-r from-[#0055FF]/45 via-[#3171C6]/30 to-[#0055FF]/20 blur-3xl" />
     </div>
   );
 }

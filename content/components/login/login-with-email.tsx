@@ -51,7 +51,7 @@ export default function LoginWithEmail() {
 
         <div className="relative hidden min-h-[300px] overflow-hidden bg-muted md:block">
           <Image src={IMAGE_URL} alt="Login Showcase" fill className="object-cover" />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-stone-200">
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white/80">
             <p className="text-sm italic">
               "The journey of a thousand miles begins with a single step."
             </p>

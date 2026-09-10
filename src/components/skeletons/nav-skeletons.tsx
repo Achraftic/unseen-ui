@@ -116,3 +116,35 @@ export function Header02Skeleton({ className = "" }: BaseSkeletonProps) {
     </div>
   );
 }
+
+export function HeaderNotifications01Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="w-full max-w-[210px] space-y-2 rounded-2xl border border-border bg-card p-3 shadow-xs">
+        <div className="flex items-center justify-between border-border/60 border-b pb-2">
+          <div className="flex items-center gap-1.5">
+            <div className="h-2.5 w-14 rounded-xs bg-foreground" />
+            <div className="size-2 rounded-full bg-[#0055FF]" />
+          </div>
+          <div className="h-2 w-8 rounded-xs bg-muted-foreground/40" />
+        </div>
+        <div className="space-y-1.5">
+          <div className="flex items-start gap-1.5 rounded-lg bg-muted/40 p-1.5">
+            <div className="size-4 shrink-0 rounded-xs bg-[#0055FF]/20" />
+            <div className="flex-1 space-y-1">
+              <div className="h-2 w-16 rounded-xs bg-foreground/80" />
+              <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
+            </div>
+          </div>
+          <div className="flex items-start gap-1.5 rounded-lg p-1.5">
+            <div className="size-4 shrink-0 rounded-xs bg-muted" />
+            <div className="flex-1 space-y-1">
+              <div className="h-2 w-14 rounded-xs bg-foreground/70" />
+              <div className="h-1.5 w-4/5 rounded-xs bg-muted-foreground/30" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

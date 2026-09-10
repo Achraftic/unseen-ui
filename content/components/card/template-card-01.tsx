@@ -42,7 +42,7 @@ export default function TemplateCard01() {
         {TEMPLATES.map((tpl) => (
           <div
             key={tpl.id}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-border/70 bg-card transition-all duration-200 hover:border-[oklch(0.55_0.22_256)]/40 hover:shadow-[oklch(0.55_0.22_256)]/10 hover:shadow-xs">
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/70 bg-card transition-all duration-200 hover:border-[#0055FF]/40 hover:shadow-[#0055FF]/10 hover:shadow-xs">
             {/* Preview Sheet Area */}
             <div className="relative aspect-4/3 w-full overflow-hidden bg-muted/40 p-6 transition-colors group-hover:bg-muted/60">
               {/* Document Skeleton Preview */}
@@ -67,7 +67,7 @@ export default function TemplateCard01() {
             <div className="flex flex-col space-y-3 p-4">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-medium text-foreground text-sm tracking-tight transition-colors group-hover:text-[oklch(0.55_0.22_256)]">
+                  <h3 className="font-medium text-foreground text-sm tracking-tight transition-colors group-hover:text-[#0055FF]">
                     {tpl.name}
                   </h3>
                   <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
@@ -97,7 +97,7 @@ export default function TemplateCard01() {
                   </Button>
                   <Button
                     size="sm"
-                    className="inset-shadow-[#e9e8e5] inset-shadow-xs h-7 gap-1 rounded-lg border border-[oklch(0.55_0.22_256)] bg-[oklch(0.55_0.22_256)] bg-linear-to-b from-[oklch(0.55_0.22_256)] to-[oklch(0.55_0.22_256)]/80 px-2.5 font-medium text-[11px] text-white shadow-2xs hover:bg-[oklch(0.55_0.22_256)]/85 active:translate-y-px"
+                    className="inset-shadow-[#e9e8e5] inset-shadow-xs h-7 gap-1 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] px-2.5 font-medium text-[11px] text-white shadow-2xs hover:bg-[#004BD9] active:translate-y-px"
                     onClick={() => setSelectedId(tpl.id)}>
                     <span>Use Template</span>
                     <ArrowRight className="size-3" />

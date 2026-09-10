@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Hero01() {
@@ -16,14 +16,8 @@ export default function Hero01() {
       </div>
 
       <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-        {/* Top Badge */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3.5 py-1 font-medium text-foreground text-xs backdrop-blur-xs">
-          <Sparkles className="size-3.5 text-primary" />
-          <span>Next-gen shadcn/ui block registry</span>
-        </div>
-
         {/* Hero Title */}
-        <h1 className="mt-8 font-bold text-4xl text-foreground tracking-tight sm:text-6xl lg:text-7xl">
+        <h1 className="font-bold text-4xl text-foreground tracking-tight sm:text-6xl lg:text-7xl">
           Build polished applications
           <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
             at lightning speed

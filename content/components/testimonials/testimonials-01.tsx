@@ -47,7 +47,7 @@ export default function Testimonials01() {
           {TESTIMONIALS.map((item, idx) => (
             <div
               key={idx}
-              className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:border-neutral-400 dark:hover:border-neutral-600">
+              className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:border-foreground/30">
               <div>
                 <div className="mb-4 flex items-center gap-1">
                   {Array.from({ length: item.rating }).map((_, i) => (

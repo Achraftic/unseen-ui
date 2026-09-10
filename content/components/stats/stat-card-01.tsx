@@ -49,10 +49,10 @@ export default function StatCard01() {
           return (
             <div
               key={idx}
-              className="group relative flex flex-col justify-between rounded-xl border border-border/70 bg-card p-6 shadow-xs transition-all duration-200 hover:border-[oklch(0.55_0.22_256)]/40 hover:shadow-[oklch(0.55_0.22_256)]/10 hover:shadow-sm">
+              className="group relative flex flex-col justify-between rounded-2xl border border-border/70 bg-card p-6 shadow-xs transition-all duration-200 hover:border-[#0055FF]/40 hover:shadow-[#0055FF]/10 hover:shadow-sm">
               <div className="flex items-center justify-between">
                 <span className="font-normal text-muted-foreground text-xs">{stat.title}</span>
-                <div className="flex size-8 items-center justify-center rounded-lg border border-border/70 bg-muted/40 text-muted-foreground transition-colors group-hover:border-[oklch(0.55_0.22_256)]/40 group-hover:text-[oklch(0.55_0.22_256)]">
+                <div className="flex size-8 items-center justify-center rounded-lg border border-border/70 bg-muted/40 text-muted-foreground transition-colors group-hover:border-[#0055FF]/40 group-hover:text-[#0055FF]">
                   <Icon className="size-4" />
                 </div>
               </div>

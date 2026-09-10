@@ -81,10 +81,11 @@ export default function FAQ01() {
                   "overflow-hidden rounded-2xl border border-border bg-card transition-colors",
                   isOpen ? "border-primary/40 bg-accent/30" : "hover:border-border/80",
                 )}>
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
                   onClick={() => handleToggle(index)}
-                  className="flex w-full items-center justify-between p-5 text-left font-medium text-foreground text-sm sm:text-base">
+                  className="flex h-auto w-full items-center justify-between p-5 text-left font-medium text-foreground text-sm hover:bg-transparent sm:text-base">
                   <span>{faq.question}</span>
                   <Plus
                     className={cn(
@@ -92,7 +93,7 @@ export default function FAQ01() {
                       isOpen && "rotate-45 text-primary",
                     )}
                   />
-                </button>
+                </Button>
                 {isOpen && (
                   <div className="px-5 pb-5 text-muted-foreground text-xs leading-relaxed sm:text-sm">
                     {faq.answer}

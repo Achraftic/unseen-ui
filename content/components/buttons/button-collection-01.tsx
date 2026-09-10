@@ -14,7 +14,7 @@ export default function ButtonCollection01() {
         {/* Resume Builder Electric Blue Primary */}
         <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-6 text-center">
           <span className="font-mono text-muted-foreground text-xs">Resume Builder Primary</span>
-          <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-9 gap-1.5 rounded-lg border border-[oklch(0.55_0.22_256)] bg-[oklch(0.55_0.22_256)] bg-linear-to-b from-[oklch(0.55_0.22_256)] to-[oklch(0.55_0.22_256)]/80 px-4 font-medium text-white shadow-xs hover:bg-[oklch(0.55_0.22_256)]/85 active:translate-y-px">
+          <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-9 gap-1.5 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] px-4 font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
             <Sparkles className="size-4" />
             <span>Start Building</span>
           </Button>

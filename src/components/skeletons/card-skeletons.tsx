@@ -5,10 +5,10 @@ export function CardInvertedSkeleton({ className = "" }: BaseSkeletonProps) {
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
       <div className="relative w-full max-w-[210px] overflow-hidden rounded-3xl border border-border bg-card p-4">
         {/* Ambient background glow hint */}
-        <div className="absolute right-0 bottom-0 size-20 rounded-full bg-primary/10 blur-xl" />
+        <div className="absolute right-0 bottom-0 size-20 rounded-full bg-gradient-to-tl from-[#0055FF]/40 to-transparent blur-xl" />
 
         {/* Inverted circular top-right action badge */}
-        <div className="absolute top-2.5 right-2.5 flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
+        <div className="absolute top-2.5 right-2.5 flex size-8 items-center justify-center rounded-full bg-[#0055FF] text-white shadow-sm">
           <svg
             className="size-4"
             viewBox="0 0 24 24"

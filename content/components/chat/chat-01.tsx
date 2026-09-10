@@ -78,14 +78,15 @@ export default function Chat01() {
         </span>
         <div className="grid gap-2 sm:grid-cols-3">
           {suggestions.map((item, idx) => (
-            <button
+            <Button
               key={idx}
               type="button"
+              variant="outline"
               onClick={() => setPrompt(item.text)}
-              className="flex items-start gap-2.5 rounded-xl border border-border/50 bg-card p-3 text-left transition-colors hover:border-primary/50 hover:bg-accent">
-              <span className="mt-0.5 text-primary">{item.icon}</span>
+              className="flex h-auto items-start justify-start gap-2.5 rounded-xl border-border/50 bg-card p-3 text-left font-normal hover:border-primary/50 hover:bg-accent">
+              <span className="mt-0.5 shrink-0 text-primary">{item.icon}</span>
               <span className="text-foreground text-xs leading-snug">{item.text}</span>
-            </button>
+            </Button>
           ))}
         </div>
       </div>

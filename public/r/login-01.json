@@ -3,23 +3,16 @@
   "name": "login-01",
   "type": "registry:block",
   "title": "Simple Login",
-  "description": "A minimal card login form with email and password fields.",
-  "registryDependencies": [
-    "button",
-    "input",
-    "label",
-    "card"
-  ],
+  "description": "A modern, clean authentication card with email, password fields, and tactile primary button.",
+  "registryDependencies": ["button", "input", "label"],
   "dependencies": [],
   "files": [
     {
       "path": "content/components/login/login-01.tsx",
       "type": "registry:component",
       "target": "components/login-01.tsx",
-      "content": "\"use client\";\n\nimport { Button } from \"@/components/ui/button\";\nimport { Input } from \"@/components/ui/input\";\nimport { Label } from \"@/components/ui/label\";\nimport {\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\";\n\nexport default function Login01() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle className=\"text-2xl\">Login</CardTitle>\n        <CardDescription>Enter your email below to login to your account.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"grid gap-4\">\n        <div className=\"grid gap-2\">\n          <Label htmlFor=\"email\">Email</Label>\n          <Input id=\"email\" type=\"email\" placeholder=\"m@example.com\" required />\n        </div>\n        <div className=\"grid gap-2\">\n          <Label htmlFor=\"password\">Password</Label>\n          <Input id=\"password\" type=\"password\" required />\n        </div>\n      </CardContent>\n      <CardFooter>\n        <Button className=\"w-full\">Sign in</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+      "content": "\"use client\";\n\nimport Link from \"next/link\";\nimport { Button } from \"@/components/ui/button\";\nimport { Input } from \"@/components/ui/input\";\nimport { Label } from \"@/components/ui/label\";\n\nexport default function Login01() {\n  return (\n    <div className=\"w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8\">\n      <div className=\"space-y-1.5 pb-6 text-left\">\n        <h2 className=\"font-medium text-2xl text-foreground tracking-tight sm:text-3xl\">\n          Welcome back\n        </h2>\n        <p className=\"text-muted-foreground text-xs leading-relaxed\">\n          Enter your credentials to access your account\n        </p>\n      </div>\n\n      <form onSubmit={(e) => e.preventDefault()} className=\"space-y-4\">\n        <div className=\"space-y-1.5\">\n          <Label htmlFor=\"login-email\" className=\"font-medium text-foreground text-xs\">\n            Email Address\n          </Label>\n          <Input\n            id=\"login-email\"\n            type=\"email\"\n            placeholder=\"name@company.com\"\n            className=\"h-10 rounded-lg border-border/80 bg-background text-sm\"\n            required\n          />\n        </div>\n\n        <div className=\"space-y-1.5\">\n          <div className=\"flex items-center justify-between\">\n            <Label htmlFor=\"login-password\" className=\"font-medium text-foreground text-xs\">\n              Password\n            </Label>\n            <Link\n              href=\"#\"\n              className=\"text-muted-foreground text-xs transition-colors hover:text-foreground\">\n              Forgot password?\n            </Link>\n          </div>\n          <Input\n            id=\"login-password\"\n            type=\"password\"\n            placeholder=\"Enter your password\"\n            className=\"h-10 rounded-lg border-border/80 bg-background text-sm\"\n            required\n          />\n        </div>\n\n        <div className=\"pt-2\">\n          <Button\n            type=\"submit\"\n            className=\"inset-shadow-[#e9e8e5] inset-shadow-xs h-10 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-sm text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px\">\n            Sign In\n          </Button>\n        </div>\n      </form>\n\n      <div className=\"mt-6 text-center text-muted-foreground text-xs\">\n        Don&apos;t have an account?{\" \"}\n        <Link\n          href=\"#\"\n          className=\"font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground\">\n          Sign up\n        </Link>\n      </div>\n    </div>\n  );\n}\n"
     }
   ],
-  "categories": [
-    "login"
-  ]
+  "categories": ["login"]
 }

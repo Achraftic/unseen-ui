@@ -40,13 +40,15 @@ export default function Header01() {
               <span>ShadowUI</span>
             </Link>
 
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-1 text-muted-foreground transition-colors hover:text-foreground md:hidden"
+              className="size-8 text-muted-foreground hover:text-foreground md:hidden"
               aria-label="Toggle navigation menu">
               {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-            </button>
+            </Button>
           </div>
 
           {/* Nav Items Pill */}
@@ -65,16 +67,18 @@ export default function Header01() {
             <div className="h-4 w-px bg-border" />
 
             <div className="flex items-center gap-3">
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon"
                 onClick={toggleTheme}
-                className="flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
+                className="size-8 rounded-full text-muted-foreground hover:text-foreground"
                 aria-label="Toggle theme">
                 {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-              </button>
+              </Button>
 
               <Button size="sm" className="rounded-full px-4">
-                Get Started
+                Explore Components
               </Button>
             </div>
           </div>

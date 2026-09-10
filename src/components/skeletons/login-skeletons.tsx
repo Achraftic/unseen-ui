@@ -4,27 +4,29 @@ export function Login01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full flex-col items-center justify-center p-6 ${className}`}>
       <div className="w-full max-w-[200px] space-y-2.5 rounded-2xl border border-border bg-card p-4 shadow-xs">
-        {/* Brand mark & title */}
+        {/* Title */}
         <div className="space-y-1">
-          <div className="size-5 rounded-md bg-foreground" />
-          <div className="h-3 w-16 rounded-xs bg-foreground" />
+          <div className="h-3 w-20 rounded-xs bg-foreground" />
           <div className="h-1.5 w-24 rounded-xs bg-muted-foreground/40" />
         </div>
 
         {/* Inputs */}
         <div className="space-y-2 pt-1">
           <div className="space-y-1">
-            <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/40" />
+            <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/40" />
             <div className="h-5 w-full rounded-md border border-border bg-muted/20" />
           </div>
           <div className="space-y-1">
-            <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/40" />
+            <div className="flex justify-between">
+              <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/40" />
+              <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/30" />
+            </div>
             <div className="h-5 w-full rounded-md border border-border bg-muted/20" />
           </div>
         </div>
 
         {/* Submit */}
-        <div className="mt-1 h-5 w-full rounded-md bg-foreground" />
+        <div className="mt-1 h-5 w-full rounded-md bg-[#0055FF]" />
       </div>
     </div>
   );
@@ -35,7 +37,7 @@ export function LoginGradientSkeleton({ className = "" }: BaseSkeletonProps) {
     <div className={`flex w-full flex-col items-center justify-center p-6 ${className}`}>
       <div className="relative w-full max-w-[200px] space-y-2.5 overflow-hidden rounded-2xl border border-border bg-card p-4 text-center shadow-xs">
         {/* Ambient lighting glow */}
-        <div className="pointer-events-none absolute top-1/2 left-1/2 size-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-2xl" />
+        <div className="pointer-events-none absolute top-1/2 left-1/2 size-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#0055FF]/30 to-[#3171C6]/20 blur-xl" />
 
         {/* Centered logo */}
         <div className="relative mx-auto flex size-7 items-center justify-center rounded-full bg-foreground text-background">
@@ -60,7 +62,7 @@ export function LoginGradientSkeleton({ className = "" }: BaseSkeletonProps) {
         </div>
 
         {/* Action button */}
-        <div className="relative h-5 w-full rounded-md bg-foreground" />
+        <div className="relative h-5 w-full rounded-md bg-[#0055FF]" />
       </div>
     </div>
   );

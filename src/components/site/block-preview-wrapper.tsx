@@ -40,11 +40,13 @@ export function BlockPreviewWrapper({
       {/* Row below title: Tabs on left, action buttons on right with space between */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Tabs List (Preview & Code) */}
-        <TabsList
-          variant="default"
-          className="h-8 rounded-lg border border-border/40 bg-muted/70 p-0.5">
-          <TabsTrigger value="preview">Preview</TabsTrigger>
-          <TabsTrigger value="code">Code</TabsTrigger>
+        <TabsList variant="default">
+          <TabsTrigger className="border-none data-[state=active]:bg-background" value="preview">
+            Preview
+          </TabsTrigger>
+          <TabsTrigger className="border-none data-[state=active]:bg-background" value="code">
+            Code
+          </TabsTrigger>
         </TabsList>
 
         <div className="flex items-center gap-2">

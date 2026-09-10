@@ -70,10 +70,11 @@ export default function FAQ02() {
                 <div
                   key={faq.id}
                   className="rounded-2xl border border-border bg-card p-5 transition-all">
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
                     onClick={() => setOpenItem(isOpen ? null : faq.id)}
-                    className="flex w-full items-center justify-between text-left font-medium text-foreground text-sm sm:text-base">
+                    className="flex h-auto w-full items-center justify-between p-0 text-left font-medium text-foreground text-sm hover:bg-transparent sm:text-base">
                     <span>{faq.question}</span>
                     <ChevronDown
                       className={cn(
@@ -81,7 +82,7 @@ export default function FAQ02() {
                         isOpen && "rotate-180 text-primary",
                       )}
                     />
-                  </button>
+                  </Button>
                   {isOpen && (
                     <p className="mt-3 text-muted-foreground text-xs leading-relaxed sm:text-sm">
                       {faq.answer}

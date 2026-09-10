@@ -40,7 +40,7 @@ export default function VideoDialog01() {
 
               <div className="absolute bottom-4 left-6 text-white">
                 <span className="font-medium text-base sm:text-lg">Watch Product Demo</span>
-                <p className="text-neutral-300 text-xs">2 min walkthrough</p>
+                <p className="text-white/80 text-xs">2 min walkthrough</p>
               </div>
             </div>
           </div>

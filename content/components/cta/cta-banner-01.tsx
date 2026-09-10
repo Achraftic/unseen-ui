@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function CtaBanner01() {
@@ -18,11 +18,6 @@ export default function CtaBanner01() {
         </div>
 
         <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center space-y-4">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1 font-medium text-muted-foreground text-xs shadow-xs">
-            <Sparkles className="size-3.5 text-[#3171C6] dark:text-[#38bdf8]" />
-            <span>Need Custom Layouts?</span>
-          </div>
-
           <h2 className="font-medium text-2xl text-foreground leading-[1.2] tracking-tight sm:text-3xl md:text-4xl">
             Can't find the exact block you need?
           </h2>
@@ -35,7 +30,7 @@ export default function CtaBanner01() {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Button
               size="default"
-              className="inset-shadow-[#e9e8e5] inset-shadow-xs gap-2 rounded-lg border border-[oklch(0.55_0.22_256)] bg-[oklch(0.55_0.22_256)] bg-linear-to-b from-[oklch(0.55_0.22_256)] to-[oklch(0.55_0.22_256)]/80 text-white shadow-xs hover:bg-[oklch(0.55_0.22_256)]/85 active:translate-y-px">
+              className="inset-shadow-[#e9e8e5] inset-shadow-xs gap-2 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
               <span>Start Building Now</span>
               <ArrowRight className="size-4" />
             </Button>

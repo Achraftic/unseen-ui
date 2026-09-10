@@ -18,12 +18,11 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function AuthCard01() {
   return (
-    <div className="relative flex w-full items-center justify-center p-4 sm:p-8">
-  
+    <div className="relative flex w-full items-center justify-center overflow-hidden p-4 sm:p-8">
       {/* Glassmorphic Shell Card */}
-      <div className="relative z-10 w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card/75 px-6 py-14  sm:px-8">
+      <div className="relative z-10 w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card/75 px-6 py-14 backdrop-blur-md sm:px-8">
         <div className="flex flex-col items-center gap-2 pb-6 text-center">
-          <div className="inset-shadow-[#e9e8e5] inset-shadow-xs flex size-10 items-center justify-center rounded-xl border border-[oklch(0.55_0.22_256)] bg-[oklch(0.55_0.22_256)] bg-linear-to-b from-[oklch(0.55_0.22_256)] to-[oklch(0.55_0.22_256)]/80 text-white shadow-xs">
+          <div className="inset-shadow-[#e9e8e5] inset-shadow-xs flex size-10 items-center justify-center rounded-xl border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs">
             <Logo className="size-6 text-white!" />
           </div>
 
@@ -49,7 +48,7 @@ export default function AuthCard01() {
             />
           </div>
 
-          <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-9 w-full rounded-lg border border-[oklch(0.55_0.22_256)] bg-[oklch(0.55_0.22_256)] bg-linear-to-b from-[oklch(0.55_0.22_256)] to-[oklch(0.55_0.22_256)]/80 font-medium text-white shadow-xs hover:bg-[oklch(0.55_0.22_256)]/85 active:translate-y-px">
+          <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-9 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
             Continue with Email
           </Button>
 
@@ -70,8 +69,6 @@ export default function AuthCard01() {
             <span>Continue with Google</span>
           </Button>
         </form>
-
-       
       </div>
     </div>
   );

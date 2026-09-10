@@ -50,7 +50,7 @@ export default function Features01() {
           {features.map((f, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-border/80 bg-gradient-to-br from-card to-muted/40 p-1 transition-all duration-300 hover:border-neutral-400 dark:hover:border-neutral-600">
+              className="rounded-2xl border border-border/80 bg-gradient-to-br from-card to-muted/40 p-1 transition-all duration-300 hover:border-foreground/30">
               <Card className="h-full border-0 bg-transparent shadow-none">
                 <CardHeader className="p-5">
                   <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">

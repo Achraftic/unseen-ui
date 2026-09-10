@@ -55,16 +55,18 @@ export default function Header02() {
           <Button variant="outline" size="sm">
             Sign In
           </Button>
-          <Button size="sm">Get Started</Button>
+          <Button size="sm">Explore Library</Button>
         </div>
 
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={() => setIsOpen(!isOpen)}
-          className="p-2 text-muted-foreground hover:text-foreground md:hidden"
+          className="size-8 text-muted-foreground hover:text-foreground md:hidden"
           aria-label="Toggle navigation">
           {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        </Button>
       </div>
 
       {isOpen && (

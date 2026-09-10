@@ -186,3 +186,69 @@ export function Testimonials01Skeleton({ className = "" }: BaseSkeletonProps) {
     </div>
   );
 }
+
+export function Timeline01Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full flex-col items-center justify-center p-6 ${className}`}>
+      <div className="w-full max-w-[240px] space-y-3">
+        {/* Filter pill chips */}
+        <div className="flex justify-center gap-1">
+          <div className="h-3.5 w-9 rounded-full bg-foreground" />
+          <div className="h-3.5 w-11 rounded-full border border-border bg-card" />
+          <div className="h-3.5 w-12 rounded-full border border-border bg-card" />
+        </div>
+
+        {/* Timeline item list */}
+        <div className="relative space-y-2.5 border-border/80 border-l pl-4">
+          {Array.from({ length: 2 }).map((_, i) => (
+            <div
+              key={i}
+              className="relative space-y-1 rounded-xl border border-border bg-card p-2 shadow-xs">
+              {/* Node dot on the left line */}
+              <div
+                className={`absolute top-2 -left-[21px] size-2 rounded-full ring-2 ring-background ${
+                  i === 0 ? "bg-[#0055FF]" : "bg-muted-foreground/40"
+                }`}
+              />
+              <div className="flex items-center justify-between gap-1">
+                <div className="h-2 w-14 rounded-xs bg-foreground/80" />
+                <div className="h-1.5 w-8 rounded-full bg-muted" />
+              </div>
+              <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/60" />
+              <div className="h-1.5 w-full rounded-xs bg-muted-foreground/30" />
+              <div className="flex gap-1 pt-1">
+                <div className="h-2 w-6 rounded-xs bg-muted" />
+                <div className="h-2 w-8 rounded-xs bg-muted" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function MultiSelect01Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="w-full max-w-[210px] space-y-2 rounded-2xl border border-border bg-card p-3 shadow-xs">
+        <div className="flex items-center justify-between">
+          <div className="h-2.5 w-18 rounded-xs bg-foreground" />
+          <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/40" />
+        </div>
+        <div className="flex min-h-8 flex-wrap items-center gap-1 rounded-xl border border-border bg-background p-1.5">
+          <div className="flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5">
+            <div className="h-2 w-7 rounded-xs bg-foreground/80" />
+            <div className="size-1.5 rounded-xs bg-muted-foreground/60" />
+          </div>
+          <div className="flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5">
+            <div className="h-2 w-9 rounded-xs bg-foreground/80" />
+            <div className="size-1.5 rounded-xs bg-muted-foreground/60" />
+          </div>
+          <div className="h-3 w-5 rounded-md border border-border bg-card" />
+        </div>
+        <div className="h-1.5 w-3/4 rounded-xs bg-muted-foreground/40" />
+      </div>
+    </div>
+  );
+}

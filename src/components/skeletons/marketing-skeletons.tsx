@@ -84,7 +84,6 @@ export function Hero01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full flex-col items-center justify-center p-6 ${className}`}>
       <div className="w-full max-w-[220px] space-y-2 text-center">
-        <div className="mx-auto h-2.5 w-16 rounded-full border border-border bg-muted" />
         <div className="mx-auto h-4 w-32 rounded-xs bg-foreground" />
         <div className="mx-auto h-2 w-28 rounded-xs bg-muted-foreground/40" />
         <div className="flex justify-center gap-1.5 pt-1">
@@ -164,7 +163,6 @@ export function SkyGlow01Skeleton({ className = "" }: BaseSkeletonProps) {
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
       <div className="relative flex w-full max-w-[240px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-border bg-background p-4 text-center">
         <div className="absolute top-0 h-16 w-32 rounded-full bg-primary/20 blur-xl" />
-        <div className="h-2 w-16 rounded-full border border-border bg-card" />
         <div className="mt-2 h-3.5 w-28 rounded-xs bg-foreground" />
         <div className="mt-1 h-2 w-36 rounded-xs bg-muted-foreground/40" />
         <div className="mt-3 flex gap-2">
@@ -207,7 +205,6 @@ export function CtaBanner01Skeleton({ className = "" }: BaseSkeletonProps) {
       <div className="relative w-full max-w-[240px] overflow-hidden rounded-2xl border border-border bg-card p-4 text-center">
         <div className="absolute inset-0 bg-radial from-primary/10 to-transparent" />
         <div className="relative space-y-2">
-          <div className="mx-auto h-2 w-14 rounded-full border border-border bg-muted/40" />
           <div className="mx-auto h-3 w-28 rounded-xs bg-foreground" />
           <div className="mx-auto h-2 w-36 rounded-xs bg-muted-foreground/40" />
           <div className="mx-auto mt-2 h-5 w-20 rounded-md bg-primary" />
@@ -230,6 +227,80 @@ export function FeatureGrid01Skeleton({ className = "" }: BaseSkeletonProps) {
           <div className="size-5 rounded-lg bg-primary" />
           <div className="h-2.5 w-14 rounded-xs bg-foreground" />
           <div className="h-2 w-16 rounded-xs bg-muted-foreground/40" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Pricing02Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full flex-col items-center justify-center p-6 ${className}`}>
+      {/* Mini Toggle */}
+      <div className="mb-2 flex h-4 w-20 items-center justify-center rounded-full border border-border bg-muted/50 p-0.5">
+        <div className="h-full w-1/2 rounded-full bg-card shadow-xs" />
+      </div>
+
+      <div className="flex w-full max-w-[240px] items-stretch gap-1.5">
+        {/* Starter */}
+        <div className="flex-1 space-y-1 rounded-xl border border-border bg-card p-2">
+          <div className="h-2 w-7 rounded-xs bg-muted-foreground/50" />
+          <div className="h-3 w-8 rounded-xs bg-foreground" />
+          <div className="mt-1 h-3 w-full rounded-md border border-border bg-muted/40" />
+        </div>
+        {/* Pro (Highlighted with Blue) */}
+        <div className="relative flex-1 space-y-1 rounded-xl border border-[#0055FF] bg-card p-2 ring-1 ring-[#0055FF]/25">
+          <div className="flex items-center justify-between">
+            <div className="h-2 w-7 rounded-xs bg-[#0055FF]" />
+            <div className="size-1.5 rounded-full bg-[#0055FF]" />
+          </div>
+          <div className="h-3.5 w-10 rounded-xs bg-foreground" />
+          <div className="mt-1 h-3.5 w-full rounded-md bg-[#0055FF]" />
+        </div>
+        {/* Enterprise */}
+        <div className="flex-1 space-y-1 rounded-xl border border-border bg-card p-2">
+          <div className="h-2 w-7 rounded-xs bg-muted-foreground/50" />
+          <div className="h-3 w-8 rounded-xs bg-foreground" />
+          <div className="mt-1 h-3 w-full rounded-md border border-border bg-muted/40" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function TechMarquee01Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full flex-col items-center justify-center p-6 ${className}`}>
+      <div className="w-full max-w-[240px] space-y-2">
+        {/* Top scrolling strip */}
+        <div className="flex gap-1.5 overflow-hidden">
+          <div className="flex shrink-0 items-center gap-1 rounded-lg border border-border bg-card px-2 py-1">
+            <div className="size-3 rounded-xs bg-muted" />
+            <div className="h-2 w-8 rounded-xs bg-foreground/80" />
+          </div>
+          <div className="flex shrink-0 items-center gap-1 rounded-lg border border-border bg-card px-2 py-1">
+            <div className="size-3 rounded-xs bg-muted" />
+            <div className="h-2 w-9 rounded-xs bg-foreground/80" />
+          </div>
+          <div className="flex shrink-0 items-center gap-1 rounded-lg border border-border bg-card px-2 py-1">
+            <div className="size-3 rounded-xs bg-muted" />
+            <div className="h-2 w-7 rounded-xs bg-foreground/80" />
+          </div>
+        </div>
+        {/* Bottom scrolling strip */}
+        <div className="flex gap-1.5 overflow-hidden pl-4">
+          <div className="flex shrink-0 items-center gap-1 rounded-lg border border-border bg-card px-2 py-1">
+            <div className="size-3 rounded-xs bg-muted" />
+            <div className="h-2 w-8 rounded-xs bg-foreground/80" />
+          </div>
+          <div className="flex shrink-0 items-center gap-1 rounded-lg border border-border bg-card px-2 py-1">
+            <div className="size-3 rounded-xs bg-muted" />
+            <div className="h-2 w-10 rounded-xs bg-foreground/80" />
+          </div>
+          <div className="flex shrink-0 items-center gap-1 rounded-lg border border-border bg-card px-2 py-1">
+            <div className="size-3 rounded-xs bg-muted" />
+            <div className="h-2 w-6 rounded-xs bg-foreground/80" />
+          </div>
         </div>
       </div>
     </div>

@@ -5,7 +5,7 @@ import { GitHubDark } from "developer-icons";
 
 export function SiteHeader() {
   return (
-    <header className="b sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-6 md:gap-8">
           <Link

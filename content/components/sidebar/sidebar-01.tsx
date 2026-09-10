@@ -16,6 +16,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 const NAV_ITEMS = [
   { title: "Overview", href: "#", icon: Home, active: true },
@@ -86,12 +87,14 @@ export default function Sidebar01() {
               <span className="block text-[10px] text-muted-foreground">jane@acme.inc</span>
             </div>
           </div>
-          <button
+          <Button
             type="button"
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            variant="ghost"
+            size="icon"
+            className="size-7 text-muted-foreground hover:text-foreground"
             title="Log out">
             <LogOut className="size-4" />
-          </button>
+          </Button>
         </div>
       </div>
     </div>

@@ -13,13 +13,13 @@ const cardData = {
 };
 export default function CardWithHover() {
   return (
-    <div className="relative mx-auto h-96 w-80 overflow-hidden rounded text-zinc-100">
+    <div className="relative mx-auto h-96 w-80 overflow-hidden rounded-2xl border border-border/40 text-white">
       {/* Image */}
       <Image src={IMAGE_URL} alt={cardData.title} fill className="z-0 object-cover brightness-95" />
       {/* Bottom gradient overlay */}
       <div className="absolute inset-x-0 bottom-0 z-10 h-48 bg-gradient-to-t from-black via-black/60 to-transparent" />
       {/* Price */}
-      <span className="absolute top-4 left-4 z-20 rounded bg-zinc-900/40 px-2 py-1 text-xs backdrop-blur-2xl">
+      <span className="absolute top-4 left-4 z-20 rounded-md border border-white/20 bg-black/40 px-2 py-1 font-mono text-white text-xs backdrop-blur-md">
         {cardData.price}
       </span>
       {/* Content */}
@@ -27,31 +27,34 @@ export default function CardWithHover() {
         <div className="flex w-full flex-col gap-2">
           <div className="flex flex-col">
             <h3 className="font-medium text-lg text-white"> {cardData.title} </h3>
-            <span className="text-xs text-zinc-200"> {cardData.subtitle} </span>
+            <span className="text-white/80 text-xs"> {cardData.subtitle} </span>
           </div>
           <div className="flex gap-1">
             {cardData.tags.map((tag, i) => (
-              <span className="border border-white/20 px-1 text-xs opacity-75" key={i}>
+              <span
+                className="rounded-xs border border-white/20 px-1.5 py-0.5 text-white/80 text-xs"
+                key={i}>
                 {tag}
               </span>
             ))}
           </div>
           <div className="flex w-full gap-1.5 pt-1">
-            <Button variant="outline" className="backdrop-blur-3xl" size="sm">
+            <Button
+              variant="outline"
+              className="border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
+              size="sm">
               Buy
             </Button>
-            <Button
-              className="flex-1 bg-white text-black hover:bg-white/80 dark:bg-white dark:hover:bg-white/80"
-              size="sm">
+            <Button className="flex-1 bg-white font-medium text-black hover:bg-white/90" size="sm">
               Add to Cart
             </Button>
           </div>
-          <div className="flex items-center gap-6 pt-2 font-medium text-xs text-zinc-100">
+          <div className="flex items-center gap-6 pt-2 font-medium text-white/90 text-xs">
             <p>
-              Weight: <span className="font-medium text-zinc-200">{cardData.weight}</span>
+              Weight: <span className="font-medium text-white">{cardData.weight}</span>
             </p>
             <p>
-              Warranty: <span className="font-medium text-zinc-200">{cardData.warranty}</span>
+              Warranty: <span className="font-medium text-white">{cardData.warranty}</span>
             </p>
           </div>
         </div>

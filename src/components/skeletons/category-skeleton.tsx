@@ -25,6 +25,7 @@ import {
   SidebarCompactSkeleton,
   Header01Skeleton,
   Header02Skeleton,
+  HeaderNotifications01Skeleton,
 } from "./nav-skeletons";
 import {
   RainbowButton01Skeleton,
@@ -37,6 +38,8 @@ import {
   Hero01Skeleton,
   SkyGlow01Skeleton,
   Pricing01Skeleton,
+  Pricing02Skeleton,
+  TechMarquee01Skeleton,
   Stats01Skeleton,
   StatCard01Skeleton,
 } from "./marketing-skeletons";
@@ -44,9 +47,11 @@ import {
   Faq01Skeleton,
   Faq02Skeleton,
   ContactForm01Skeleton,
+  MultiSelect01Skeleton,
   Table01Skeleton,
   Team01Skeleton,
   Testimonials01Skeleton,
+  Timeline01Skeleton,
 } from "./content-skeletons";
 
 export type { SkeletonProps };
@@ -96,6 +101,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <Header01Skeleton className={className} />;
     case "header-02":
       return <Header02Skeleton className={className} />;
+    case "header-notifications-01":
+      return <HeaderNotifications01Skeleton className={className} />;
 
     // ---------------- FAQS & FORMS CATEGORY ----------------
     case "faq-01":
@@ -104,6 +111,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <Faq02Skeleton className={className} />;
     case "contact-form-01":
       return <ContactForm01Skeleton className={className} />;
+    case "multi-select-01":
+      return <MultiSelect01Skeleton className={className} />;
 
     // ---------------- MARKETING & DISPLAY ----------------
     case "rainbow-button-01":
@@ -126,6 +135,12 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <SkyGlow01Skeleton className={className} />;
     case "pricing-01":
       return <Pricing01Skeleton className={className} />;
+    case "pricing-02":
+      return <Pricing02Skeleton className={className} />;
+    case "tech-marquee-01":
+      return <TechMarquee01Skeleton className={className} />;
+    case "timeline-01":
+      return <Timeline01Skeleton className={className} />;
     case "stats-01":
       return <Stats01Skeleton className={className} />;
     case "stat-card-01":
