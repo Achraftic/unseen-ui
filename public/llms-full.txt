@@ -5,7 +5,7 @@
 Website: https://shadow-ui.com
 CLI Installation: npx shadcn@latest add @shadow-ui/<block-name>
 
-Total Blocks Available: 40
+Total Blocks Available: 43
 
 ## All Component Blocks
 
@@ -220,6 +220,27 @@ Total Blocks Available: 40
 - Install Command: `npx shadcn@latest add @shadow-ui/login-with-email`
 - URL: https://shadow-ui.com/login/login-with-email
 - Registry Dependencies: button, input
+
+### Slanted Typography 404 (`not-found-01`)
+- Category: not-found
+- Description: Creative 404 page featuring rotated repetition of 'page not found' text and a focal circular back navigation button.
+- Install Command: `npx shadcn@latest add @shadow-ui/not-found-01`
+- URL: https://shadow-ui.com/not-found/not-found-01
+- Registry Dependencies: button
+
+### Dashboard Empty State 404 (`not-found-02`)
+- Category: not-found
+- Description: Clean and structured 404 not found block with search icon badge, explanatory text, and return to dashboard action.
+- Install Command: `npx shadcn@latest add @shadow-ui/not-found-02`
+- URL: https://shadow-ui.com/not-found/not-found-02
+- Registry Dependencies: button
+
+### Atmospheric Sky Glow 404 (`not-found-03`)
+- Category: not-found
+- Description: High-impact 404 layout with ambient electric blue radial sky glow, giant numeric display, logo mark, and dual action buttons.
+- Install Command: `npx shadcn@latest add @shadow-ui/not-found-03`
+- URL: https://shadow-ui.com/not-found/not-found-03
+- Registry Dependencies: button
 
 ### Subscription Pricing Cards (`pricing-01`)
 - Category: pricing

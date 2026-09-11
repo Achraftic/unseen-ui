@@ -52,6 +52,13 @@ import {
   Testimonials01Skeleton,
   Timeline01Skeleton,
 } from "./content-skeletons";
+import {
+  NotFound01Skeleton,
+  NotFound02Skeleton,
+  NotFound03Skeleton,
+  NotFound04Skeleton,
+  NotFoundDefaultSkeleton,
+} from "./not-found-skeletons";
 
 export type { SkeletonProps };
 
@@ -152,6 +159,16 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <Team01Skeleton className={className} />;
     case "testimonials-01":
       return <Testimonials01Skeleton className={className} />;
+
+    // ---------------- NOT FOUND CATEGORY ----------------
+    case "not-found-01":
+      return <NotFound01Skeleton className={className} />;
+    case "not-found-02":
+      return <NotFound02Skeleton className={className} />;
+    case "not-found-03":
+      return <NotFound03Skeleton className={className} />;
+    case "not-found-04":
+      return <NotFound04Skeleton className={className} />;
   }
 
   // 2. Fallback by Category if block name wasn't matched
@@ -160,6 +177,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <LoginDefaultSkeleton className={className} />;
     case "chat":
       return <ChatDefaultSkeleton className={className} />;
+    case "not-found":
+      return <NotFoundDefaultSkeleton className={className} />;
     default:
       return <CardDefaultSkeleton className={className} />;
   }

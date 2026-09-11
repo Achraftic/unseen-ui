@@ -1,0 +1,116 @@
+/**
+ * @title "Dashboard Empty State 404"
+ * @description "Clean and structured 404 not found block with search icon badge, explanatory text, and return to dashboard action."
+ */
+"use client";
+
+import type * as React from "react";
+import Link from "next/link";
+import { MoveLeft, Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+function Empty({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="empty"
+      className={cn(
+        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 text-balance rounded-lg p-8 text-center sm:p-12",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="empty-header"
+      className={cn("flex max-w-sm flex-col items-center gap-2", className)}
+      {...props}
+    />
+  );
+}
+
+function EmptyMedia({
+  className,
+  variant = "default",
+  ...props
+}: React.ComponentProps<"div"> & { variant?: "default" | "icon" }) {
+  return (
+    <div
+      data-slot="empty-icon"
+      data-variant={variant}
+      className={cn(
+        "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        variant === "icon" &&
+          "flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground [&_svg]:size-6",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="empty-title"
+      className={cn("font-medium text-foreground text-xl tracking-tight sm:text-2xl", className)}
+      {...props}
+    />
+  );
+}
+
+function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
+  return (
+    <div
+      data-slot="empty-description"
+      className={cn(
+        "text-muted-foreground text-sm/relaxed leading-relaxed [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="empty-content"
+      className={cn(
+        "flex w-full min-w-0 max-w-sm flex-col items-center gap-4 text-balance text-sm",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export default function NotFound02() {
+  return (
+    <div className="relative flex min-h-[460px] w-full flex-col items-center justify-center rounded-2xl border border-border bg-card p-6 text-center shadow-xs">
+      <Empty className="h-full">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <Search className="size-6 text-foreground" />
+          </EmptyMedia>
+          <EmptyTitle className="text-2xl sm:text-3xl">Page Not Found</EmptyTitle>
+          <EmptyDescription className="max-w-xs text-pretty text-sm sm:text-base">
+            The dashboard page you are looking for doesn&apos;t exist or has been moved.
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button variant="outline" asChild className="gap-2">
+            <Link href="/">
+              <MoveLeft className="size-4" />
+              <span>Back to Dashboard</span>
+            </Link>
+          </Button>
+        </EmptyContent>
+      </Empty>
+    </div>
+  );
+}

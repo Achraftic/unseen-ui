@@ -765,6 +765,104 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "not-found-01",
+      "type": "registry:block",
+      "title": "Slanted Typography 404",
+      "description": "Creative 404 page featuring rotated repetition of 'page not found' text and a focal circular back navigation button.",
+      "registryDependencies": [
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "content/components/not-found/not-found-01.tsx",
+          "type": "registry:component",
+          "target": "components/not-found-01.tsx",
+          "content": "\"use client\";\n\nimport Link from \"next/link\";\nimport { ArrowUpLeft } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\n\nexport default function NotFound01() {\n  const repeatCount = 3;\n  const message = \"page not found\";\n\n  return (\n    <div className=\"relative flex min-h-[520px] w-full select-none flex-col items-center justify-center overflow-hidden rounded-2xl border border-border bg-background p-4 text-center lg:min-h-[620px]\">\n      <Button\n        asChild\n        className=\"group my-14 flex size-28 items-center justify-center rounded-full bg-primary p-0 text-primary-foreground shadow-lg shadow-primary/20 ring-2 ring-primary/20 transition-all hover:bg-primary/90 active:scale-95 sm:my-20 sm:size-32\"\n        aria-label=\"Go back to homepage\">\n        <Link href=\"/\">\n          <ArrowUpLeft\n            className=\"size-16 transition-transform duration-300 ease-in-out group-hover:rotate-12 sm:size-20\"\n            strokeWidth={1.5}\n          />\n        </Link>\n      </Button>\n\n      <div className=\"grid place-content-end gap-4 lg:flex-1 lg:gap-5\">\n        {Array.from({ length: repeatCount }).map((_, idx) => (\n          <div\n            key={idx}\n            className=\"flex rotate-10 gap-2 font-medium text-6xl text-foreground/80 capitalize tracking-tight md:-translate-x-14 md:text-8xl lg:gap-6 lg:text-9xl xl:gap-14 xl:text-[130px] xl:leading-tight\">\n            {Array.from({ length: 5 }).map((_, innerIdx) => (\n              <span key={innerIdx} className=\"text-nowrap\">\n                {message}\n              </span>\n            ))}\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+        }
+      ],
+      "categories": [
+        "not-found"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "not-found-02",
+      "type": "registry:block",
+      "title": "Dashboard Empty State 404",
+      "description": "Clean and structured 404 not found block with search icon badge, explanatory text, and return to dashboard action.",
+      "registryDependencies": [
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "content/components/not-found/not-found-02.tsx",
+          "type": "registry:component",
+          "target": "components/not-found-02.tsx",
+          "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport Link from \"next/link\";\nimport { MoveLeft, Search } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Empty({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"empty\"\n      className={cn(\n        \"flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 text-balance rounded-lg p-8 text-center sm:p-12\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"empty-header\"\n      className={cn(\"flex max-w-sm flex-col items-center gap-2\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyMedia({\n  className,\n  variant = \"default\",\n  ...props\n}: React.ComponentProps<\"div\"> & { variant?: \"default\" | \"icon\" }) {\n  return (\n    <div\n      data-slot=\"empty-icon\"\n      data-variant={variant}\n      className={cn(\n        \"mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n        variant === \"icon\" &&\n          \"flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground [&_svg]:size-6\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyTitle({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"empty-title\"\n      className={cn(\"font-medium text-foreground text-xl tracking-tight sm:text-2xl\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyDescription({ className, ...props }: React.ComponentProps<\"p\">) {\n  return (\n    <div\n      data-slot=\"empty-description\"\n      className={cn(\n        \"text-muted-foreground text-sm/relaxed leading-relaxed [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"empty-content\"\n      className={cn(\n        \"flex w-full min-w-0 max-w-sm flex-col items-center gap-4 text-balance text-sm\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport default function NotFound02() {\n  return (\n    <div className=\"relative flex min-h-[460px] w-full flex-col items-center justify-center rounded-2xl border border-border bg-card p-6 text-center shadow-xs\">\n      <Empty className=\"h-full\">\n        <EmptyHeader>\n          <EmptyMedia variant=\"icon\">\n            <Search className=\"size-6 text-foreground\" />\n          </EmptyMedia>\n          <EmptyTitle className=\"text-2xl sm:text-3xl\">Page Not Found</EmptyTitle>\n          <EmptyDescription className=\"max-w-xs text-pretty text-sm sm:text-base\">\n            The dashboard page you are looking for doesn&apos;t exist or has been moved.\n          </EmptyDescription>\n        </EmptyHeader>\n        <EmptyContent>\n          <Button variant=\"outline\" asChild className=\"gap-2\">\n            <Link href=\"/\">\n              <MoveLeft className=\"size-4\" />\n              <span>Back to Dashboard</span>\n            </Link>\n          </Button>\n        </EmptyContent>\n      </Empty>\n    </div>\n  );\n}\n"
+        }
+      ],
+      "categories": [
+        "not-found"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "not-found-03",
+      "type": "registry:block",
+      "title": "Atmospheric Sky Glow 404",
+      "description": "High-impact 404 layout with ambient electric blue radial sky glow, giant numeric display, logo mark, and dual action buttons.",
+      "registryDependencies": [
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "content/components/not-found/not-found-03.tsx",
+          "type": "registry:component",
+          "target": "components/not-found-03.tsx",
+          "content": "\"use client\";\n\nimport Link from \"next/link\";\nimport { ArrowLeft, House } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\n\nfunction SkyGlow() {\n  return (\n    <div className=\"pointer-events-none absolute inset-0 -z-10 overflow-hidden\">\n      {/* Top Fade */}\n      <div className=\"absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-background via-background/60 to-transparent\" />\n\n      {/* Radial Sky Glow using authentic Resume Builder electric blue tones */}\n      <div className=\"absolute top-1/2 left-1/2 h-[360px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-[100%] bg-radial from-[#3171C6]/35 via-[#0055FF]/15 to-transparent opacity-75 blur-3xl sm:w-[950px]\" />\n      <div className=\"absolute top-1/2 -left-16 h-[300px] w-[460px] -translate-y-1/2 rounded-full bg-[#3171C6]/20 opacity-55 blur-[100px]\" />\n      <div className=\"absolute top-1/2 -right-16 h-[320px] w-[480px] -translate-y-1/2 rounded-full bg-[#0055FF]/25 opacity-65 blur-[110px]\" />\n\n      {/* Horizon Line */}\n      <div className=\"absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-[#0055FF]/40 to-transparent\" />\n    </div>\n  );\n}\n\nfunction LogoIcon({ className }: { className?: string }) {\n  return (\n    <svg className={className} xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"none\">\n      <path\n        d=\"M 100 136 C 111.046 136 120 144.954 120 156 L 120 256 L 100 256 C 44.772 256 0 211.228 0 156 L 0 136 Z M 256 256 L 136 256 L 136 156 C 136 144.954 144.954 136 156 136 L 256 136 Z M 120 100 C 120 111.046 111.046 120 100 120 L 0 120 L 0 100 C 0 44.772 44.772 0 100 0 L 120 0 Z M 156 0 C 211.228 0 256 44.772 256 100 L 256 120 L 156 120 C 144.954 120 136 111.046 136 100 L 136 0 Z\"\n        fill=\"currentColor\"\n      />\n    </svg>\n  );\n}\n\nexport default function NotFound03() {\n  return (\n    <div className=\"relative flex min-h-[540px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background p-6 sm:p-12 md:p-16 lg:min-h-[640px]\">\n      <SkyGlow />\n\n      <div className=\"pointer-events-none flex w-full select-none justify-end\">\n        <span className=\"font-light text-[120px] text-foreground/15 leading-none sm:text-[180px] md:text-[240px] lg:text-[280px]\">\n          404\n        </span>\n      </div>\n\n      <div className=\"relative z-10 flex w-full flex-col gap-5 text-start\">\n        <LogoIcon className=\"size-8 shrink-0 text-foreground\" />\n        <p className=\"max-w-md font-normal text-2xl text-foreground leading-tight tracking-tight sm:max-w-2xl sm:text-3xl md:text-4xl\">\n          We looked everywhere, but couldn&apos;t find the page you&apos;re looking for.\n        </p>\n\n        <div className=\"flex flex-wrap items-center gap-3 pt-2\">\n          <Button\n            size=\"lg\"\n            variant=\"outline\"\n            onClick={() => {\n              if (typeof window !== \"undefined\") window.history.back();\n            }}\n            className=\"inset-shadow-white inset-shadow-xs gap-2 rounded-lg border border-border/80 bg-background bg-linear-to-b from-background to-muted/25 font-medium text-foreground shadow-xs hover:border-border hover:bg-muted/70 hover:text-foreground active:translate-y-px dark:inset-shadow-white/10 dark:border-border/60 dark:bg-card/40 dark:from-card/60 dark:to-card/20 dark:hover:bg-card/80\">\n            <ArrowLeft className=\"size-4\" />\n            <span>Go Back</span>\n          </Button>\n\n          <Button\n            size=\"lg\"\n            asChild\n            className=\"inset-shadow-[#e9e8e5] inset-shadow-xs gap-2 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px\">\n            <Link href=\"/\">\n              <House className=\"size-4\" />\n              <span>Back to Dashboard</span>\n            </Link>\n          </Button>\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+        }
+      ],
+      "categories": [
+        "not-found"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "not-found-04",
+      "type": "registry:block",
+      "title": "Outlined Stroke 404",
+      "description": "Bold architectural 404 block with giant stroked typography, contextual status labels, and quick action bar.",
+      "registryDependencies": [
+        "button"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "content/components/not-found/not-found-04.tsx",
+          "type": "registry:component",
+          "target": "components/not-found-04.tsx",
+          "content": "\"use client\";\n\nimport Link from \"next/link\";\nimport { ArrowUpRight } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\n\nexport default function NotFound04() {\n  return (\n    <div className=\"relative flex min-h-[540px] w-full select-none flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background p-6 sm:p-10 md:p-14 lg:min-h-[620px]\">\n      <div className=\"space-y-2 text-start\">\n        <h1 className=\"font-medium text-3xl text-foreground tracking-tight sm:text-5xl md:text-6xl lg:text-7xl\">\n          The page you&apos;re looking for doesn&apos;t exist\n        </h1>\n        <p className=\"font-normal text-muted-foreground text-sm capitalize sm:text-base\">\n          Error 404 | Page not found\n        </p>\n      </div>\n\n      <div\n        className=\"my-4 font-bold text-7xl leading-none sm:text-9xl md:text-[14rem] lg:text-[18rem]\"\n        style={{\n          color: \"transparent\",\n          WebkitTextStroke: \"2px var(--foreground)\",\n          textShadow: \"none\",\n        }}>\n        404\n      </div>\n\n      <div className=\"flex flex-col justify-between gap-4 pt-4 sm:flex-row sm:items-center\">\n        <p className=\"max-w-md text-muted-foreground text-xs leading-relaxed sm:text-sm\">\n          If you think this is a mistake, please reach out to our team and we will fix it as soon as\n          possible.\n        </p>\n        <Button asChild size=\"lg\" className=\"gap-2 self-start font-medium sm:self-auto\">\n          <Link href=\"/\" className=\"inline-flex items-center\">\n            <span>Go Home</span>\n            <span className=\"ml-1.5 flex size-5 items-center justify-center rounded-sm bg-primary-foreground text-primary\">\n              <ArrowUpRight className=\"size-3.5\" />\n            </span>\n          </Link>\n        </Button>\n      </div>\n    </div>\n  );\n}\n"
+        }
+      ],
+      "categories": [
+        "not-found"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "pricing-01",
       "type": "registry:block",
       "title": "Subscription Pricing Cards",
