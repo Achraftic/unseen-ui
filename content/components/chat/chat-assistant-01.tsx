@@ -370,12 +370,26 @@ export default function ChatAssistant01() {
   };
 
   return (
-    <div className="relative mx-auto flex h-[680px] w-full max-w-5xl overflow-hidden rounded-3xl border border-border/80 bg-background">
+    <div className="relative mx-auto flex h-[600px] max-h-[85vh] w-full max-w-5xl overflow-hidden rounded-3xl border border-border/80 bg-background sm:h-[680px]">
+      {/* Mobile Drawer Backdrop */}
+      {isSidebarOpen && (
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => setIsSidebarOpen(false)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setIsSidebarOpen(false);
+          }}
+          className="fixed inset-0 z-20 bg-black/40 backdrop-blur-xs md:hidden"
+          aria-label="Close conversation sidebar"
+        />
+      )}
+
       {/* ── Left Sidebar (Desktop & Mobile Drawer) ── */}
       <aside
         className={cn(
-          "absolute inset-y-0 left-0 z-30 flex w-72 flex-col border-border/60 border-r bg-muted/40 p-3 backdrop-blur-xl transition-transform duration-300 md:static md:translate-x-0",
-          isSidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0",
+          "absolute inset-y-0 left-0 z-30 flex w-72 max-w-[85vw] flex-col border-border/60 border-r bg-muted/40 p-3 backdrop-blur-xl transition-transform duration-300 md:static md:translate-x-0",
+          isSidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0",
         )}>
         {/* Sidebar Header */}
         <div className="flex items-center justify-between pb-3">

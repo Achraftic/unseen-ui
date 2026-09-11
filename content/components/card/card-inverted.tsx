@@ -10,8 +10,8 @@ export default function CardInverted() {
   const tags = ["Accessible", "Customizable", "Open Source"];
 
   return (
-    <div className="relative z-0 overflow-hidden rounded-3xl">
-      <div className="inverted-radius min-h-60 min-w-70 border border-border bg-card" />
+    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded-3xl">
+      <div className="inverted-radius min-h-60 w-full border border-border bg-card" />
       {/* Ambient hardcoded glowing gradients */}
       <div className="absolute right-0 bottom-0 size-32 rounded-full bg-gradient-to-tl from-[#0055FF]/70 via-[#3171C6]/40 to-transparent blur-2xl" />
       <div className="absolute top-36 right-0 size-28 rounded-full bg-gradient-to-bl from-[#0055FF]/30 to-[#3171C6]/20 blur-2xl" />
@@ -29,8 +29,8 @@ export default function CardInverted() {
           Discover Why People Love Us
         </h2>
         <div className="flex flex-wrap gap-2 text-muted-foreground text-xs">
-          {tags.map((tag, i) => (
-            <span key={i} className="rounded-md bg-muted/30 px-2 py-0.5">
+          {tags.map((tag) => (
+            <span key={tag} className="rounded-md bg-muted/30 px-2 py-0.5">
               {tag}
             </span>
           ))}

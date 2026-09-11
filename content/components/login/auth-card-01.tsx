@@ -20,7 +20,7 @@ export default function AuthCard01() {
   return (
     <div className="relative flex w-full items-center justify-center overflow-hidden p-4 sm:p-8">
       {/* Glassmorphic Shell Card */}
-      <div className="relative z-10 w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card/75 px-6 py-14 backdrop-blur-md sm:px-8">
+      <div className="relative z-10 w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card/75 px-5 py-8 backdrop-blur-md sm:px-8 sm:py-12">
         <div className="flex flex-col items-center gap-2 pb-6 text-center">
           <div className="inset-shadow-[#e9e8e5] inset-shadow-xs flex size-10 items-center justify-center rounded-xl border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs">
             <Logo className="size-6 text-white!" />

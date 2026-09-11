@@ -23,8 +23,8 @@ export default function Header02() {
     <header className="sticky top-0 z-40 w-full border-border border-b bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-8">
-          <Link href="/" className="flex items-center gap-2 font-bold text-foreground text-lg">
-            <span className="flex size-7 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground text-xs">
+          <Link href="/" className="flex items-center gap-2 font-medium text-foreground text-lg">
+            <span className="flex size-7 items-center justify-center rounded-lg bg-primary font-medium text-primary-foreground text-xs">
               S
             </span>
             <span>ShadowUI</span>
@@ -70,7 +70,15 @@ export default function Header02() {
       </div>
 
       {isOpen && (
-        <div className="border-border border-t bg-background p-4 md:hidden">
+        <div className="border-border border-t bg-background p-4 shadow-lg md:hidden">
+          <div className="relative mb-3 flex items-center">
+            <Search className="absolute left-3 size-4 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder="Search components..."
+              className="h-9 w-full rounded-full border border-border bg-muted/50 pr-4 pl-9 text-foreground text-xs placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
+            />
+          </div>
           <nav className="flex flex-col space-y-3">
             {links.map((link) => (
               <Link
@@ -81,7 +89,7 @@ export default function Header02() {
                 {link.label}
               </Link>
             ))}
-            <div className="flex flex-col gap-2 border-border border-t pt-2">
+            <div className="flex flex-col gap-2 border-border border-t pt-3">
               <Button variant="outline" className="w-full">
                 Sign In
               </Button>

@@ -79,7 +79,7 @@ export default function Timeline01() {
         </div>
 
         {/* Filter Pills */}
-        <div className="flex items-center rounded-lg border border-border bg-muted/40 p-1 text-xs">
+        <div className="flex w-full items-center justify-center rounded-lg border border-border bg-muted/40 p-1 text-xs sm:w-auto sm:justify-start">
           {(["all", "work", "education"] as const).map((key) => (
             <Button
               key={key}
@@ -88,7 +88,7 @@ export default function Timeline01() {
               size="sm"
               onClick={() => setFilter(key)}
               className={cn(
-                "h-7 rounded-md px-2.5 py-1 font-medium text-xs capitalize transition-colors",
+                "h-7 flex-1 rounded-md px-2.5 py-1 font-medium text-xs capitalize transition-colors sm:flex-initial",
                 filter === key
                   ? "bg-card text-foreground shadow-xs hover:bg-card hover:text-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -118,7 +118,7 @@ export default function Timeline01() {
               </div>
 
               {/* Timeline Card */}
-              <div className="rounded-2xl border border-border bg-card p-5 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:shadow-sm">
+              <div className="rounded-2xl border border-border bg-card p-4 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:shadow-sm sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-base text-foreground tracking-tight">

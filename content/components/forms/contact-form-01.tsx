@@ -27,7 +27,7 @@ export default function ContactForm01() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-xl rounded-3xl border border-border bg-card p-6 sm:p-8">
+    <div className="mx-auto w-full max-w-xl rounded-3xl border border-border bg-card p-4 sm:p-8">
       <div className="mb-6 space-y-1.5">
         <h3 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
           Get in Touch

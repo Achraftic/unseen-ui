@@ -46,13 +46,13 @@ export default function Features01() {
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((f, i) => (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+          {features.map((f) => (
             <div
-              key={i}
+              key={f.title}
               className="rounded-2xl border border-border/80 bg-gradient-to-br from-card to-muted/40 p-1 transition-all duration-300 hover:border-foreground/30">
               <Card className="h-full border-0 bg-transparent shadow-none">
-                <CardHeader className="p-5">
+                <CardHeader className="p-4 sm:p-5">
                   <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <f.icon className="size-6" />
                   </div>

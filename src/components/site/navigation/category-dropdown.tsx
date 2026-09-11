@@ -31,7 +31,7 @@ export function CategoryDropdown({ categories }: CategoryDropdownProps) {
           variant="ghost"
           size="sm"
           className={cn(
-            "h-auto px-2.5 py-1 font-normal text-sm transition-colors hover:bg-transparent",
+            "h-auto cursor-pointer   py-1 font-normal text-sm transition-colors hover:bg-transparent",
             isCategoryActive
               ? "font-medium text-foreground"
               : "text-muted-foreground hover:text-foreground",
@@ -40,7 +40,9 @@ export function CategoryDropdown({ categories }: CategoryDropdownProps) {
           <ChevronDown className="size-3.5 opacity-60" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="grid w-[320px] grid-cols-2 gap-0.5 p-2">
+      <DropdownMenuContent
+        align="start"
+        className="grid w-[320px] grid-cols-2 gap-0.5 rounded-lg p-2">
         {categories.map((cat) => (
           <DropdownMenuItem key={cat.name} asChild className="cursor-pointer">
             <Link

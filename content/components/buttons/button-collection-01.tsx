@@ -12,7 +12,7 @@ export default function ButtonCollection01() {
     <div className="w-full max-w-4xl p-4 sm:p-8">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {/* Resume Builder Electric Blue Primary */}
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-6 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-4 text-center sm:p-6">
           <span className="font-mono text-muted-foreground text-xs">Resume Builder Primary</span>
           <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-9 gap-1.5 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] px-4 font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
             <Sparkles className="size-4" />
@@ -21,7 +21,7 @@ export default function ButtonCollection01() {
         </div>
 
         {/* Resume Builder Glass Outline */}
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-6 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-4 text-center sm:p-6">
           <span className="font-mono text-muted-foreground text-xs">Resume Builder Outline</span>
           <Button
             variant="outline"
@@ -32,7 +32,7 @@ export default function ButtonCollection01() {
         </div>
 
         {/* Resume Builder Secondary */}
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-6 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-4 text-center sm:p-6">
           <span className="font-mono text-muted-foreground text-xs">Resume Builder Secondary</span>
           <Button
             variant="secondary"
@@ -43,7 +43,7 @@ export default function ButtonCollection01() {
         </div>
 
         {/* Fancy Inset (Obsidian) */}
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-6 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-4 text-center sm:p-6">
           <span className="font-mono text-muted-foreground text-xs">Fancy Inset</span>
           <Button className="inset-shadow-background/90 inset-shadow-sm h-9 gap-1.5 rounded-lg bg-gradient-to-b from-foreground to-foreground/90 px-4 font-medium text-background shadow-md shadow-muted-foreground/40 hover:from-foreground/95 hover:to-foreground dark:inset-shadow-background/40">
             <Sparkles className="size-4" />
@@ -52,7 +52,7 @@ export default function ButtonCollection01() {
         </div>
 
         {/* Glass Tech */}
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-6 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-4 text-center sm:p-6">
           <span className="font-mono text-muted-foreground text-xs">Glass Tech</span>
           <Button
             variant="ghost"
@@ -63,7 +63,7 @@ export default function ButtonCollection01() {
         </div>
 
         {/* Gradient Tri-Color Glow */}
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-6 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-4 text-center sm:p-6">
           <span className="font-mono text-muted-foreground text-xs">Gradient Glow</span>
           <Button className="relative h-9 gap-1.5 overflow-hidden rounded-lg bg-gradient-to-tr from-accent/90 via-primary to-accent/70 px-4 font-medium text-primary-foreground shadow-md shadow-primary/20 ring-1 ring-primary/30 hover:from-accent hover:to-accent/90 hover:shadow-lg hover:shadow-primary/30 active:scale-[0.98]">
             <Flame className="size-4" />
@@ -72,7 +72,7 @@ export default function ButtonCollection01() {
         </div>
 
         {/* Inset Pill Link */}
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-6 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-4 text-center sm:p-6">
           <span className="font-mono text-muted-foreground text-xs">Inset Pill</span>
           <Button className="inset-shadow-background inset-shadow-sm h-9 gap-1.5 rounded-full bg-gradient-to-b from-foreground/65 to-foreground px-5 font-light text-background shadow-md shadow-muted-foreground/50 focus:scale-100 active:scale-95 active:shadow-inner">
             <span>Inset Pill</span>
@@ -81,7 +81,7 @@ export default function ButtonCollection01() {
         </div>
 
         {/* Card Pill */}
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-6 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-4 text-center sm:p-6">
           <span className="font-mono text-muted-foreground text-xs">Card Pill</span>
           <Button className="h-9 gap-1.5 rounded-full border border-border/40 bg-primary/90 px-4 font-medium text-primary-foreground shadow hover:bg-primary">
             <CreditCard className="size-4" />
@@ -90,7 +90,7 @@ export default function ButtonCollection01() {
         </div>
 
         {/* Soft Destructive */}
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-6 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-4 text-center sm:p-6">
           <span className="font-mono text-muted-foreground text-xs">Destructive Soft</span>
           <Button
             variant="destructive"

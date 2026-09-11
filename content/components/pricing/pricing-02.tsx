@@ -84,14 +84,14 @@ export default function Pricing02() {
         </p>
 
         {/* Billing Switcher */}
-        <div className="mt-6 inline-flex items-center rounded-xl border border-border bg-muted/50 p-1 text-xs">
+        <div className="mt-6 inline-flex max-w-full items-center overflow-x-auto rounded-xl border border-border bg-muted/50 p-1 text-xs">
           <Button
             type="button"
             variant="ghost"
             size="sm"
             onClick={() => setBillingCycle("monthly")}
             className={cn(
-              "h-7 rounded-lg px-3 font-medium transition-all",
+              "h-7 shrink-0 rounded-lg px-3 font-medium transition-all",
               billingCycle === "monthly"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground",
@@ -104,7 +104,7 @@ export default function Pricing02() {
             size="sm"
             onClick={() => setBillingCycle("annual")}
             className={cn(
-              "h-7 gap-1.5 rounded-lg px-3 font-medium transition-all",
+              "h-7 shrink-0 gap-1.5 rounded-lg px-3 font-medium transition-all",
               billingCycle === "annual"
                 ? "bg-card text-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground",
@@ -126,7 +126,7 @@ export default function Pricing02() {
             <div
               key={plan.id}
               className={cn(
-                "relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card p-6 shadow-xs transition-all duration-300",
+                "relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card p-5 shadow-xs transition-all duration-300 sm:p-6",
                 plan.popular
                   ? "border-[#0055FF]/50 shadow-[#0055FF]/5 shadow-md ring-1 ring-[#0055FF]/30"
                   : "border-border hover:border-foreground/20",
@@ -149,7 +149,7 @@ export default function Pricing02() {
                   )}
                 </div>
 
-                <p className="mt-2 min-h-10 text-muted-foreground text-xs leading-relaxed">
+                <p className="mt-2 min-h-0 text-muted-foreground text-xs leading-relaxed md:min-h-10">
                   {plan.tagline}
                 </p>
 
@@ -171,8 +171,8 @@ export default function Pricing02() {
                 <div className="mt-6 space-y-2.5">
                   <span className="font-medium text-foreground text-xs">Included features:</span>
                   <ul className="space-y-2 text-xs">
-                    {plan.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-muted-foreground">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2 text-muted-foreground">
                         <div className="mt-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                           <Check className="size-2.5 stroke-[2.5]" />
                         </div>

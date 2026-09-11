@@ -64,7 +64,7 @@ export default function MultiSelect01() {
   const selectedOptions = AVAILABLE_OPTIONS.filter((opt) => selectedIds.includes(opt.id));
 
   return (
-    <div className="mx-auto w-full max-w-md space-y-2 rounded-2xl border border-border bg-card p-6 shadow-xs">
+    <div className="mx-auto w-full max-w-md space-y-2 rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-6">
       <div className="flex items-center justify-between">
         <span className="font-medium text-foreground text-sm">Select Technologies</span>
         {selectedIds.length > 0 && (
@@ -128,7 +128,7 @@ export default function MultiSelect01() {
         </PopoverTrigger>
 
         <PopoverContent
-          className="w-80 rounded-xl border-border bg-card p-2 shadow-lg"
+          className="w-[calc(100vw-2.5rem)] max-w-xs rounded-xl border-border bg-card p-2 shadow-lg sm:w-80"
           align="start">
           {/* Search Input */}
           <div className="mb-2 flex items-center gap-2 rounded-lg border border-border/60 bg-muted/40 px-2.5 py-1.5">

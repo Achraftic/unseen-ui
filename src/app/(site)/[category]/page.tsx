@@ -125,7 +125,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             <h1 className="font-medium text-3xl text-foreground capitalize tracking-tight sm:text-4xl">
               {cat.title}
             </h1>
-            <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 font-mono text-muted-foreground text-xs">
+            <span className="rounded-md border border-border bg-muted px-2.5 py-0.5 font-mono text-muted-foreground text-xs">
               {cat.count} {cat.count === 1 ? "block" : "blocks"}
             </span>
           </div>

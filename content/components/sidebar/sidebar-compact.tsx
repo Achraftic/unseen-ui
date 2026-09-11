@@ -31,6 +31,7 @@ export default function SidebarCompact() {
             key={item.label}
             href="#"
             title={item.label}
+            aria-label={item.label}
             className={`flex size-10 items-center justify-center rounded-xl transition-colors ${
               item.active
                 ? "bg-primary text-primary-foreground"

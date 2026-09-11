@@ -43,9 +43,9 @@ export default function Stats01() {
   return (
     <div className="w-full py-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {stats.map((stat, i) => (
-          <Card key={i} className="rounded-2xl border border-border bg-card">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        {stats.map((stat) => (
+          <Card key={stat.title} className="rounded-2xl border border-border bg-card">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 p-4 pb-2 sm:p-6">
               <CardDescription className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
                 {stat.title}
               </CardDescription>
@@ -60,12 +60,12 @@ export default function Stats01() {
                 <span>{stat.change}</span>
               </Badge>
             </CardHeader>
-            <div className="px-6 py-1">
+            <div className="px-4 py-1 sm:px-6">
               <CardTitle className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
                 {stat.value}
               </CardTitle>
             </div>
-            <CardFooter className="pt-2 text-muted-foreground text-xs">
+            <CardFooter className="p-4 pt-2 text-muted-foreground text-xs sm:p-6">
               {stat.description}
             </CardFooter>
           </Card>

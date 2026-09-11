@@ -48,7 +48,7 @@ export default function FAQ01() {
     <section className="w-full py-8">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12">
         {/* Intro Card */}
-        <div className="flex flex-col justify-between rounded-3xl border border-border bg-card p-8 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-3xl border border-border bg-card p-5 sm:p-8 lg:col-span-5">
           <div className="space-y-4">
             <span className="font-medium text-primary text-xs uppercase tracking-wider">
               Help & Support
@@ -76,7 +76,7 @@ export default function FAQ01() {
             const isOpen = activeIndex === index;
             return (
               <div
-                key={index}
+                key={faq.question}
                 className={cn(
                   "overflow-hidden rounded-2xl border border-border bg-card transition-colors",
                   isOpen ? "border-primary/40 bg-accent/30" : "hover:border-border/80",
@@ -85,7 +85,7 @@ export default function FAQ01() {
                   type="button"
                   variant="ghost"
                   onClick={() => handleToggle(index)}
-                  className="flex h-auto w-full items-center justify-between p-5 text-left font-medium text-foreground text-sm hover:bg-transparent sm:text-base">
+                  className="flex h-auto w-full items-center justify-between gap-3 whitespace-normal p-4 text-left font-medium text-foreground text-sm hover:bg-transparent sm:p-5 sm:text-base">
                   <span>{faq.question}</span>
                   <Plus
                     className={cn(
@@ -95,7 +95,7 @@ export default function FAQ01() {
                   />
                 </Button>
                 {isOpen && (
-                  <div className="px-5 pb-5 text-muted-foreground text-xs leading-relaxed sm:text-sm">
+                  <div className="px-4 pb-4 text-muted-foreground text-xs leading-relaxed sm:px-5 sm:pb-5 sm:text-sm">
                     {faq.answer}
                   </div>
                 )}

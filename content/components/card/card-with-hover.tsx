@@ -13,7 +13,7 @@ const cardData = {
 };
 export default function CardWithHover() {
   return (
-    <div className="relative mx-auto h-96 w-80 overflow-hidden rounded-2xl border border-border/40 text-white">
+    <div className="relative mx-auto h-96 w-full max-w-[320px] overflow-hidden rounded-2xl border border-border/40 text-white">
       {/* Image */}
       <Image src={IMAGE_URL} alt={cardData.title} fill className="z-0 object-cover brightness-95" />
       {/* Bottom gradient overlay */}
@@ -29,11 +29,11 @@ export default function CardWithHover() {
             <h3 className="font-medium text-lg text-white"> {cardData.title} </h3>
             <span className="text-white/80 text-xs"> {cardData.subtitle} </span>
           </div>
-          <div className="flex gap-1">
-            {cardData.tags.map((tag, i) => (
+          <div className="flex flex-wrap gap-1">
+            {cardData.tags.map((tag) => (
               <span
                 className="rounded-xs border border-white/20 px-1.5 py-0.5 text-white/80 text-xs"
-                key={i}>
+                key={tag}>
                 {tag}
               </span>
             ))}
@@ -49,7 +49,7 @@ export default function CardWithHover() {
               Add to Cart
             </Button>
           </div>
-          <div className="flex items-center gap-6 pt-2 font-medium text-white/90 text-xs">
+          <div className="flex items-center justify-between pt-2 font-medium text-white/90 text-xs">
             <p>
               Weight: <span className="font-medium text-white">{cardData.weight}</span>
             </p>

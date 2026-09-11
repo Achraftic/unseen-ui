@@ -23,12 +23,13 @@ export default function Chat02() {
         />
 
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-border/40 border-t pt-2">
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <Button
               variant="outline"
               size="icon"
               className="size-8 rounded-lg"
-              title="Add attachment">
+              title="Add attachment"
+              aria-label="Add attachment">
               <Plus className="size-4" strokeWidth={1.5} />
             </Button>
             <Button variant="outline" size="sm" className="h-8 rounded-lg text-xs">
@@ -40,7 +41,7 @@ export default function Chat02() {
             </Button>
           </div>
 
-          <Button size="icon-sm">
+          <Button size="icon-sm" aria-label="Send prompt" title="Send prompt">
             <SendHorizonal className="size-4" />
           </Button>
         </div>

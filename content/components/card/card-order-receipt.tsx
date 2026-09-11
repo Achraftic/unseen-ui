@@ -24,7 +24,7 @@ export default function CardOrderReceipt() {
   };
 
   return (
-    <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-5">
+    <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-4 sm:p-5">
       <div className="flex items-center justify-between border-border border-b pb-3">
         <div>
           <span className="font-medium text-base text-foreground">Order #{order.id}</span>
@@ -41,8 +41,8 @@ export default function CardOrderReceipt() {
           Items Ordered
         </span>
         <div className="space-y-1.5">
-          {order.items.map((item, i) => (
-            <div key={i} className="flex items-center justify-between text-xs">
+          {order.items.map((item) => (
+            <div key={item.name} className="flex items-center justify-between text-xs">
               <span className="text-foreground">
                 {item.qty}x {item.name}
               </span>

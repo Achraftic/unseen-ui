@@ -56,7 +56,7 @@ export default function FAQ02() {
               and customization.
             </p>
             <div>
-              <Button size="lg" className="rounded-xl">
+              <Button size="lg" className="w-full rounded-xl sm:w-auto">
                 Get In Touch
               </Button>
             </div>
@@ -69,12 +69,12 @@ export default function FAQ02() {
               return (
                 <div
                   key={faq.id}
-                  className="rounded-2xl border border-border bg-card p-5 transition-all">
+                  className="rounded-2xl border border-border bg-card p-4 transition-all sm:p-5">
                   <Button
                     type="button"
                     variant="ghost"
                     onClick={() => setOpenItem(isOpen ? null : faq.id)}
-                    className="flex h-auto w-full items-center justify-between p-0 text-left font-medium text-foreground text-sm hover:bg-transparent sm:text-base">
+                    className="flex h-auto w-full items-center justify-between gap-3 whitespace-normal p-0 text-left font-medium text-foreground text-sm hover:bg-transparent sm:text-base">
                     <span>{faq.question}</span>
                     <ChevronDown
                       className={cn(

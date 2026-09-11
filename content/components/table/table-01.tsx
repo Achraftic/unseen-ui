@@ -81,7 +81,7 @@ const PRODUCTS: ProductRow[] = [
 export default function Table01() {
   return (
     <div className="w-full overflow-hidden rounded-2xl border border-border bg-card">
-      <div className="border-border border-b p-5">
+      <div className="border-border border-b p-4 sm:p-5">
         <h3 className="font-medium text-foreground text-lg">Recent Inventory</h3>
         <p className="text-muted-foreground text-xs">
           Monitor your catalog, warehouse availability, and unit pricing.
@@ -107,7 +107,7 @@ export default function Table01() {
                   <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
                 </div>
               </TableCell>
-              <TableCell className="font-medium text-foreground">
+              <TableCell className="min-w-[140px] whitespace-normal font-medium text-foreground sm:min-w-0">
                 {item.name}
                 <span className="block font-mono text-[10px] text-muted-foreground">{item.id}</span>
               </TableCell>

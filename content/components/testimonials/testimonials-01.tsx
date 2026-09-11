@@ -38,16 +38,16 @@ export default function Testimonials01() {
           <span className="font-medium text-primary text-xs uppercase tracking-wider">
             User Feedback
           </span>
-          <h2 className="mt-2 font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+          <h2 className="mt-2 font-medium text-2xl text-foreground tracking-tight sm:text-3xl lg:text-4xl">
             Trusted By Modern Product Teams
           </h2>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((item, idx) => (
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
+          {TESTIMONIALS.map((item) => (
             <div
-              key={idx}
-              className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:border-foreground/30">
+              key={item.author}
+              className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-foreground/30 sm:p-6">
               <div>
                 <div className="mb-4 flex items-center gap-1">
                   {Array.from({ length: item.rating }).map((_, i) => (

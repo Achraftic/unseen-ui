@@ -72,11 +72,11 @@ export default function Pricing01() {
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {TIERS.map((tier) => (
             <div
               key={tier.name}
-              className={`relative flex flex-col justify-between rounded-3xl border p-8 transition-all duration-300 ${
+              className={`relative flex flex-col justify-between rounded-3xl border p-6 transition-all duration-300 sm:p-8 ${
                 tier.highlighted
                   ? "border-primary bg-card ring-1 ring-primary"
                   : "border-border bg-card/60 hover:border-border/80"
@@ -105,9 +105,9 @@ export default function Pricing01() {
                     Included Features:
                   </span>
                   <ul className="space-y-2.5">
-                    {tier.features.map((f, i) => (
+                    {tier.features.map((f) => (
                       <li
-                        key={i}
+                        key={f}
                         className="flex items-center gap-2.5 text-muted-foreground text-xs">
                         <Check className="size-4 shrink-0 text-primary" />
                         <span>{f}</span>

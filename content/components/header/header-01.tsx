@@ -30,7 +30,7 @@ export default function Header01() {
       <div className="mx-auto max-w-6xl">
         <div className="flex items-center justify-between gap-4">
           {/* Brand Pill */}
-          <div className="flex h-14 items-center justify-between gap-4 rounded-full border border-border bg-card/80 px-5 backdrop-blur-md">
+          <div className="flex h-14 w-full items-center justify-between gap-4 rounded-full border border-border bg-card/80 px-5 backdrop-blur-md md:w-auto">
             <Link
               href="/"
               className="flex items-center gap-2 font-medium text-base text-foreground">
@@ -86,7 +86,7 @@ export default function Header01() {
 
         {/* Mobile Dropdown */}
         {isOpen && (
-          <div className="mt-2 rounded-2xl border border-border bg-card p-4 md:hidden">
+          <div className="mt-2 rounded-2xl border border-border bg-card p-4 shadow-lg md:hidden">
             <nav className="flex flex-col space-y-3">
               {navItems.map((item) => (
                 <Link
@@ -97,8 +97,19 @@ export default function Header01() {
                   {item.name}
                 </Link>
               ))}
-              <div className="border-border border-t pt-3">
-                <Button className="w-full rounded-xl">Get Started</Button>
+              <div className="flex items-center justify-between border-border border-t pt-3">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={toggleTheme}
+                  className="h-8 gap-2 px-2 text-muted-foreground hover:text-foreground">
+                  {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+                  <span className="text-xs">{dark ? "Light Mode" : "Dark Mode"}</span>
+                </Button>
+                <Button size="sm" className="rounded-xl px-4">
+                  Explore Components
+                </Button>
               </div>
             </nav>
           </div>

@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 
 export default function LoginGradient() {
   return (
-    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded-2xl border border-border/80 bg-card px-6 py-12 shadow-xs">
+    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded-2xl border border-border/80 bg-card p-5 py-8 shadow-xs sm:px-6 sm:py-12">
       <Logo className="mx-auto size-12" />
       <div className="mt-8 mb-6 space-y-1.5 text-center">
         <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
@@ -28,12 +28,26 @@ export default function LoginGradient() {
 
       <div className="w-full space-y-4">
         <div className="space-y-1.5">
-          <Label className="text-xs">Email</Label>
-          <Input type="email" placeholder="name@example.com" className="h-9" />
+          <Label htmlFor="login-grad-email" className="text-xs">
+            Email
+          </Label>
+          <Input
+            id="login-grad-email"
+            type="email"
+            placeholder="name@example.com"
+            className="h-9"
+          />
         </div>
         <div className="space-y-1.5">
-          <Label className="text-xs">Password</Label>
-          <Input type="password" placeholder="Enter your password" className="h-9" />
+          <Label htmlFor="login-grad-password" className="text-xs">
+            Password
+          </Label>
+          <Input
+            id="login-grad-password"
+            type="password"
+            placeholder="Enter your password"
+            className="h-9"
+          />
         </div>
         <div className="flex h-6 items-center gap-2">
           <Checkbox id="remember-me" className="size-4" />

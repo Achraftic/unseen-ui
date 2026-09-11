@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 
 export default function Login01() {
   return (
-    <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8">
+    <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-5 shadow-xs sm:p-8">
       <div className="space-y-1.5 pb-6 text-left">
         <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
           Welcome back

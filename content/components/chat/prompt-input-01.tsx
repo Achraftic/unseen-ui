@@ -34,9 +34,9 @@ export default function PromptInput01() {
   return (
     <div className="relative w-full max-w-2xl bg-background">
       <div className="flex flex-col gap-4">
-        <div className="flex items-end rounded-3xl border border-border bg-card/60 p-6">
-          <h2 className="font-medium text-2xl text-foreground">
-            Turn your <span className="text-primary">ideas</span> into
+        <div className="flex items-end rounded-3xl border border-border bg-card/60 p-4 sm:p-6">
+          <h2 className="font-medium text-foreground text-xl sm:text-2xl">
+            Turn your <span className="text-primary">ideas</span> into{" "}
             <span className="text-primary">interfaces</span>
           </h2>
         </div>
@@ -48,7 +48,7 @@ export default function PromptInput01() {
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-border/50 border-t pt-2">
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <Button size="sm" variant="outline" className="h-8 rounded-lg font-medium text-xs">
                 Design Style
               </Button>
@@ -77,9 +77,9 @@ export default function PromptInput01() {
 
         <div className="flex flex-col gap-3 rounded-3xl border border-border bg-card/60 p-4">
           <div className="flex flex-col gap-1.5">
-            {suggestions.map(({ icon, text }, index) => (
+            {suggestions.map(({ icon, text }) => (
               <div
-                key={index}
+                key={text}
                 className="group flex cursor-pointer items-center gap-3 rounded-xl p-3 text-muted-foreground text-xs transition-colors hover:bg-muted/80 hover:text-foreground">
                 {icon}
                 <span className="flex-1 font-medium">{text}</span>

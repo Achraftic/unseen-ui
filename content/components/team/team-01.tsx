@@ -45,7 +45,7 @@ export default function Team01() {
           <span className="font-medium text-primary text-xs uppercase tracking-wider">
             Our People
           </span>
-          <h2 className="mt-2 font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+          <h2 className="mt-2 font-medium text-2xl text-foreground tracking-tight sm:text-3xl lg:text-4xl">
             Meet the Builders
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-muted-foreground text-sm">
@@ -53,7 +53,7 @@ export default function Team01() {
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {TEAM.map((member) => (
             <div
               key={member.name}

@@ -112,7 +112,7 @@ export default function HeaderNotifications01() {
         </PopoverTrigger>
 
         <PopoverContent
-          className="w-88 rounded-2xl border-border bg-card p-0 shadow-xl sm:w-96"
+          className="w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-border bg-card p-0 shadow-xl sm:w-96"
           align="end"
           sideOffset={8}>
           {/* Header */}

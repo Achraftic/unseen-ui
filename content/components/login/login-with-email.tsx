@@ -21,13 +21,13 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function LoginWithEmail() {
   return (
     <div className="flex w-full items-center justify-center">
-      <div className="flex min-h-[500px] w-full max-w-[800px] flex-wrap overflow-hidden rounded-2xl border border-border *:flex-1">
-        <div className="z-0 flex flex-col justify-center overflow-hidden bg-card p-8 sm:p-10">
+      <div className="flex min-h-auto w-full max-w-[800px] flex-wrap overflow-hidden rounded-2xl border border-border *:flex-1 md:min-h-[500px]">
+        <div className="z-0 flex flex-col justify-center overflow-hidden bg-card p-5 sm:p-8 md:p-10">
           <Logo className="size-10 text-foreground" />
           <div className="mt-6 mb-8 space-y-2">
             <h2 className="font-medium text-2xl text-foreground">Welcome back!</h2>
             <p className="text-muted-foreground text-xs">
-              First time here?
+              First time here?{" "}
               <a href="#" className="text-foreground hover:underline">
                 Sign up for free
               </a>

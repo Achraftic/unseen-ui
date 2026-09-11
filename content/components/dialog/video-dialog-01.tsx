@@ -33,20 +33,22 @@ export default function VideoDialog01() {
               <div className="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/30" />
 
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex size-16 items-center justify-center rounded-full bg-primary/90 text-primary-foreground backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
-                  <Play className="ml-1 size-7 fill-current" />
+                <div className="flex size-12 items-center justify-center rounded-full bg-primary/90 text-primary-foreground backdrop-blur-md transition-transform duration-300 group-hover:scale-110 sm:size-16">
+                  <Play className="ml-1 size-5 fill-current sm:size-7" />
                 </div>
               </div>
 
-              <div className="absolute bottom-4 left-6 text-white">
-                <span className="font-medium text-base sm:text-lg">Watch Product Demo</span>
-                <p className="text-white/80 text-xs">2 min walkthrough</p>
+              <div className="absolute bottom-3 left-4 text-white sm:bottom-4 sm:left-6">
+                <span className="font-medium text-sm sm:text-base md:text-lg">
+                  Watch Product Demo
+                </span>
+                <p className="text-[11px] text-white/80 sm:text-xs">2 min walkthrough</p>
               </div>
             </div>
           </div>
         </DialogTrigger>
 
-        <DialogContent className="max-w-4xl overflow-hidden border-0 bg-black p-0 sm:rounded-2xl">
+        <DialogContent className="w-[95vw] max-w-4xl overflow-hidden border-0 bg-black p-0 sm:rounded-2xl">
           <DialogHeader className="sr-only">
             <DialogTitle>Product Walkthrough Video</DialogTitle>
           </DialogHeader>

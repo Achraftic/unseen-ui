@@ -56,7 +56,7 @@ function MarqueeRow({ items, reverse = false }: { items: TechItem[]; reverse?: b
     <div className="group relative flex overflow-hidden py-3">
       <div
         className={cn(
-          "flex shrink-0 items-center gap-12 group-hover:[animation-play-state:paused]",
+          "flex shrink-0 items-center gap-6 sm:gap-12 group-hover:[animation-play-state:paused]",
           reverse ? "animate-marquee-scroll-reverse" : "animate-marquee-scroll",
         )}>
         {duplicated.map((tech, idx) => {
@@ -81,7 +81,7 @@ function MarqueeRow({ items, reverse = false }: { items: TechItem[]; reverse?: b
 
 export default function TechMarquee01() {
   return (
-    <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-background p-6 sm:p-10">
+    <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-background p-4 sm:p-8 md:p-10">
       {/* Header */}
       <div className="mb-8 text-center">
         <h3 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
@@ -95,10 +95,10 @@ export default function TechMarquee01() {
       {/* Marquee Container with Gradient Side Masks */}
       <div className="relative space-y-6 overflow-hidden py-4">
         {/* Left Gradient Edge Fade */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-background to-transparent sm:w-32" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-background to-transparent sm:w-24 md:w-32" />
 
         {/* Right Gradient Edge Fade */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-background to-transparent sm:w-32" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-background to-transparent sm:w-24 md:w-32" />
 
         {/* First Row: Leftward Continuous Flow */}
         <MarqueeRow items={ROW_ONE} reverse={false} />

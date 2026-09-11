@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 export default function CtaBanner01() {
   return (
     <div className="w-full max-w-4xl p-4 sm:p-6">
-      <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-b from-card via-card/90 to-card px-6 py-12 text-center shadow-xs sm:px-12 sm:py-16">
+      <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-b from-card via-card/90 to-card px-4 py-8 text-center shadow-xs sm:px-12 sm:py-16">
         {/* Ambient Backdrop Glows in Resume Builder tones */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -top-24 left-1/2 size-80 -translate-x-1/2 rounded-full bg-[#3171C6]/15 blur-[90px]" />
@@ -27,17 +27,17 @@ export default function CtaBanner01() {
             with standard Tailwind and shadcn/ui primitives.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="flex w-full flex-col items-center justify-center gap-3 pt-2 sm:w-auto sm:flex-row">
             <Button
               size="default"
-              className="inset-shadow-[#e9e8e5] inset-shadow-xs gap-2 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
+              className="inset-shadow-[#e9e8e5] inset-shadow-xs w-full gap-2 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px sm:w-auto">
               <span>Start Building Now</span>
               <ArrowRight className="size-4" />
             </Button>
             <Button
               variant="outline"
               size="default"
-              className="inset-shadow-white inset-shadow-xs rounded-lg border border-border/80 bg-background bg-linear-to-b from-background to-muted/25 font-medium text-foreground shadow-xs hover:border-border hover:bg-muted/70 hover:text-foreground active:translate-y-px dark:inset-shadow-white/10 dark:border-border/60 dark:bg-card/40 dark:from-card/60 dark:to-card/20 dark:hover:bg-card/80">
+              className="inset-shadow-white inset-shadow-xs w-full rounded-lg border border-border/80 bg-background bg-linear-to-b from-background to-muted/25 font-medium text-foreground shadow-xs hover:border-border hover:bg-muted/70 hover:text-foreground active:translate-y-px sm:w-auto dark:inset-shadow-white/10 dark:border-border/60 dark:bg-card/40 dark:from-card/60 dark:to-card/20 dark:hover:bg-card/80">
               Browse All Categories
             </Button>
           </div>

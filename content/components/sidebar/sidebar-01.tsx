@@ -30,7 +30,7 @@ const NAV_ITEMS = [
 
 export default function Sidebar01() {
   return (
-    <div className="flex h-[520px] w-64 flex-col justify-between rounded-2xl border border-border bg-card p-4">
+    <div className="flex h-[520px] w-full max-w-[280px] flex-col justify-between rounded-2xl border border-border bg-card p-4 sm:w-64">
       <div className="space-y-6">
         {/* Brand Header */}
         <div className="flex items-center gap-2.5 px-2">
@@ -92,6 +92,7 @@ export default function Sidebar01() {
             variant="ghost"
             size="icon"
             className="size-7 text-muted-foreground hover:text-foreground"
+            aria-label="Log out"
             title="Log out">
             <LogOut className="size-4" />
           </Button>

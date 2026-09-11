@@ -62,7 +62,7 @@ export default function ChatDemo01() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="pointer-events-none absolute z-20 flex flex-col items-start">
+          className="pointer-events-none absolute z-20 hidden flex-col items-start sm:flex">
           <MousePointer2 className="size-5 fill-secondary text-secondary drop-shadow-md" />
           <div className="-mt-1 ml-3 rounded-full rounded-tl-none bg-secondary px-2 py-0.5 font-semibold text-[10px] text-secondary-foreground tracking-wide shadow-xs">
             Guest
