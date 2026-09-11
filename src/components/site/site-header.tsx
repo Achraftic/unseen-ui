@@ -18,11 +18,7 @@ export interface SiteHeaderProps {
 
 export function SiteHeader({ className, searchData }: SiteHeaderProps) {
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md",
-        className,
-      )}>
+    <header className={cn("sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md", className)}>
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-1.5 md:gap-0">
           <MobileNav categories={searchData?.categories} />
@@ -31,10 +27,7 @@ export function SiteHeader({ className, searchData }: SiteHeaderProps) {
 
         <div className="flex items-center gap-2 sm:gap-3">
           {searchData && (
-            <SearchDialog
-              categories={searchData.categories}
-              blocks={searchData.blocks}
-            />
+            <SearchDialog categories={searchData.categories} blocks={searchData.blocks} />
           )}
 
           <Link

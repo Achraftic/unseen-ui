@@ -3,19 +3,14 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Layers, Box, FileText, LayoutTemplate, ExternalLink } from "lucide-react";
+import { Menu, Box, FileText, LayoutTemplate, ExternalLink } from "lucide-react";
 import Logo from "@/components/core/logo";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { siteConfig } from "@/lib/site";
 import type { SearchCategoryItem } from "@/lib/registry";
 import { cn } from "@/lib/utils";
+import { navItems } from "@/lib/nav";
 
 export interface MobileNavProps {
   readonly categories?: SearchCategoryItem[];
@@ -45,7 +40,7 @@ export function MobileNav({ categories }: MobileNavProps) {
 
       <SheetContent side="left" className="flex flex-col gap-0 p-0 sm:max-w-xs">
         {/* Header with Logo */}
-        <SheetHeader className="border-b border-border p-4 text-left">
+        <SheetHeader className="border-border border-b p-4 text-left">
           <SheetTitle asChild>
             <Link
               href="/"
@@ -58,53 +53,49 @@ export function MobileNav({ categories }: MobileNavProps) {
         </SheetHeader>
 
         {/* Scrollable Nav Items */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-6">
+        <div className="flex-1 space-y-6 overflow-y-auto p-4">
           {/* Main Links */}
           <div className="space-y-1">
-            <Link
-              href="/"
-              onClick={() => setOpen(false)}
-              className={cn(
-                "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                pathname === "/"
-                  ? "bg-accent text-foreground"
-                  : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-              )}>
-              <Box className="size-4" />
-              <span>Blocks</span>
-            </Link>
+            {navItems.map((item) => {
+              const isActive =
+                item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
 
-            <Link
-              href="/templates"
-              onClick={() => setOpen(false)}
-              className={cn(
-                "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                pathname.startsWith("/templates")
-                  ? "bg-accent text-foreground"
-                  : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-              )}>
-              <LayoutTemplate className="size-4" />
-              <span>Templates</span>
-            </Link>
+              const Icon =
+                item.href === "/"
+                  ? Box
+                  : item.href.startsWith("/templates")
+                    ? LayoutTemplate
+                    : FileText;
 
-            <Link
-              href="/docs"
-              onClick={() => setOpen(false)}
-              className={cn(
-                "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                pathname.startsWith("/docs")
-                  ? "bg-accent text-foreground"
-                  : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-              )}>
-              <FileText className="size-4" />
-              <span>Documentation</span>
-            </Link>
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "flex items-center justify-between rounded-lg px-3 py-2 font-medium text-sm transition-colors",
+                    isActive
+                      ? "bg-accent text-foreground"
+                      : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
+                  )}>
+                  <div className="flex items-center gap-2.5">
+                    <Icon className="size-4" />
+                    <span>{item.name}</span>
+                  </div>
+                  {item.status && (
+                    <span className="inline-flex items-center rounded-md border border-border bg-accent px-1.5 py-0.5 font-medium text-[10px] text-muted-foreground leading-none dark:border-primary dark:bg-primary dark:text-primary-foreground">
+                      {item.status}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Categories Section */}
           {categories && categories.length > 0 && (
             <div className="space-y-2">
-              <div className="px-3 text-[11px] font-medium tracking-wider uppercase text-muted-foreground">
+              <div className="px-3 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
                 Categories
               </div>
               <div className="grid grid-cols-2 gap-1">
@@ -134,13 +125,13 @@ export function MobileNav({ categories }: MobileNavProps) {
         </div>
 
         {/* Footer */}
-        <div className="border-t border-border p-4">
+        <div className="border-border border-t p-4">
           <div className="flex items-center justify-between">
             <Link
               href={siteConfig.links.github}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
+              className="flex items-center gap-1.5 text-muted-foreground text-xs hover:text-foreground">
               <span>GitHub</span>
               <ExternalLink className="size-3" />
             </Link>
@@ -148,7 +139,7 @@ export function MobileNav({ categories }: MobileNavProps) {
               href={siteConfig.links.shadcn}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
+              className="flex items-center gap-1.5 text-muted-foreground text-xs hover:text-foreground">
               <span>shadcn/ui</span>
               <ExternalLink className="size-3" />
             </Link>

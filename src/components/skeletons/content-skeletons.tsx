@@ -80,7 +80,6 @@ export function Faq02Skeleton({ className = "" }: BaseSkeletonProps) {
   );
 }
 
-
 export function Table01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full flex-col justify-center p-6 ${className}`}>
@@ -208,4 +207,3 @@ export function Timeline01Skeleton({ className = "" }: BaseSkeletonProps) {
     </div>
   );
 }
-

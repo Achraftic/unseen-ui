@@ -5,11 +5,7 @@ import Link from "next/link";
 import { ExternalLink, Monitor, Tablet, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  ResizablePanelGroup,
-  ResizablePanel,
-  ResizableHandle,
-} from "@/components/ui/resizable";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable";
 import { CopyButton, BlockCopyActions } from "./copy-button";
 import { CliCommand } from "./cli-command";
 import { getBlockComponent } from "@/lib/block-components";

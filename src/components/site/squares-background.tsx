@@ -165,17 +165,11 @@ export function Squares({
   return (
     <div
       ref={containerRef}
-      className={cn(
-        "pointer-events-none absolute inset-0 overflow-hidden",
-        className,
-      )}
+      className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
       style={{
-        maskImage:
-          "radial-gradient(ellipse 70% 60% at 50% 15%, black 40%, transparent 85%)",
-        WebkitMaskImage:
-          "radial-gradient(ellipse 70% 60% at 50% 15%, black 40%, transparent 85%)",
-      }}
-    >
+        maskImage: "radial-gradient(ellipse 70% 60% at 50% 15%, black 40%, transparent 85%)",
+        WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 15%, black 40%, transparent 85%)",
+      }}>
       <canvas ref={canvasRef} className="size-full" />
     </div>
   );

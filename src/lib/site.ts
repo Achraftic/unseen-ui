@@ -1,8 +1,6 @@
-export interface NavItem {
-  readonly label: string;
-  readonly href: string;
-  readonly external?: boolean;
-}
+import { type NavItem, navItems } from "./nav";
+
+export type { NavItem };
 
 export const siteConfig = {
   name: "ShadowUI",
@@ -20,11 +18,7 @@ export const siteConfig = {
     github: "https://github.com/Achraftic/ShadowUI",
     shadcn: "https://ui.shadcn.com",
   },
-  navItems: [
-    { label: "Blocks", href: "/" },
-    { label: "Templates", href: "/templates" },
-    { label: "Docs", href: "/docs" },
-  ] as const satisfies readonly NavItem[],
+  navItems,
   keywords: [
     "shadcn",
     "shadcn ui",
@@ -42,4 +36,3 @@ export const siteConfig = {
     "design system",
   ],
 };
-

@@ -131,4 +131,3 @@ export function ChatDefaultSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
-

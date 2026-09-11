@@ -6,4 +6,3 @@ export interface SkeletonProps extends BaseSkeletonProps {
   readonly name?: string;
   readonly category?: string;
 }
-

@@ -10,4 +10,3 @@ export {
   SecondaryBtn,
   type SecondaryButtonProps,
 } from "@/components/core/secondary-btn";
-

@@ -1,11 +1,9 @@
-import React from "react";
 import { siteConfig } from "@/lib/site";
 
 export interface JsonLdProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly data: Record<string, any> | ReadonlyArray<Record<string, any>>;
 }
-
 
 /**
  * Type-safe, safe JSON-LD structured data script renderer.

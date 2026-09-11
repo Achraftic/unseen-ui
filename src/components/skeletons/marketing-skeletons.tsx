@@ -1,7 +1,5 @@
 import type { BaseSkeletonProps } from "./types";
 
-
-
 export function Cta01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>

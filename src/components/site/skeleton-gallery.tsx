@@ -11,7 +11,6 @@ export interface SkeletonGalleryProps {
   readonly categories: readonly CategorySummary[];
 }
 
-
 export function SkeletonGallery({ blocks, categories }: SkeletonGalleryProps) {
   const [selectedCategory, setSelectedCategory] = React.useState<string>("all");
 

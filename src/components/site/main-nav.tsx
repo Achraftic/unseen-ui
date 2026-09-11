@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/core/logo";
@@ -8,11 +9,17 @@ import { siteConfig } from "@/lib/site";
 import type { SearchCategoryItem } from "@/lib/registry";
 import { cn } from "@/lib/utils";
 
+import { type NavItem, navItems } from "@/lib/nav";
+
+export type { NavItem };
+export { navItems };
+
 export interface MainNavProps {
   readonly categories?: SearchCategoryItem[];
+  readonly items?: readonly NavItem[];
 }
 
-export function MainNav({ categories }: MainNavProps) {
+export function MainNav({ categories, items = navItems }: MainNavProps) {
   const pathname = usePathname();
 
   return (
@@ -24,43 +31,37 @@ export function MainNav({ categories }: MainNavProps) {
         <span>{siteConfig.name}</span>
       </Link>
 
-      <nav className="hidden md:flex items-center gap-1 sm:gap-1.5 text-sm">
-        <Link
-          href="/"
-          className={cn(
-            "px-2.5 py-1 rounded-md transition-colors",
-            pathname === "/"
-              ? "font-medium text-foreground"
-              : "text-muted-foreground hover:text-foreground",
-          )}>
-          Blocks
-        </Link>
+      <nav className="hidden items-center gap-1 text-sm sm:gap-1.5 md:flex">
+        {items.map((item) => {
+          const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
 
-        {categories && categories.length > 0 && (
-          <CategoryDropdown categories={categories} />
-        )}
+          return (
+            <React.Fragment key={item.href}>
+              <Link
+                href={item.href}
+                {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                className={cn(
+                  "relative inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm transition-colors",
+                  isActive
+                    ? "font-medium text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}>
+                <span>{item.name}</span>
+                {item.status && (
+                  <span
+                    data-disabled="true"
+                    className="absolute -top-2 -right-2 inline-flex items-center rounded-md border border-border bg-accent px-1.5 py-0.5 font-medium text-[10px] text-muted-foreground leading-none dark:border-primary dark:bg-primary dark:text-primary-foreground">
+                    {item.status}
+                  </span>
+                )}
+              </Link>
 
-        <Link
-          href="/templates"
-          className={cn(
-            "px-2.5 py-1 rounded-md transition-colors",
-            pathname.startsWith("/templates")
-              ? "font-medium text-foreground"
-              : "text-muted-foreground hover:text-foreground",
-          )}>
-          Templates
-        </Link>
-
-        <Link
-          href="/docs"
-          className={cn(
-            "px-2.5 py-1 rounded-md transition-colors",
-            pathname.startsWith("/docs")
-              ? "font-medium text-foreground"
-              : "text-muted-foreground hover:text-foreground",
-          )}>
-          Docs
-        </Link>
+              {item.href === "/" && categories && categories.length > 0 && (
+                <CategoryDropdown categories={categories} />
+              )}
+            </React.Fragment>
+          );
+        })}
       </nav>
     </div>
   );

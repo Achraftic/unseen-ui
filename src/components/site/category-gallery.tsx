@@ -11,7 +11,6 @@ export interface CategoryGalleryProps {
   readonly blocks: readonly BlockData[];
 }
 
-
 export function CategoryGallery({ categories, blocks }: CategoryGalleryProps) {
   // Map block names to titles for quick preview names
   const blockTitleMap = React.useMemo(() => {

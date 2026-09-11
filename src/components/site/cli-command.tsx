@@ -12,7 +12,6 @@ export interface CliCommandProps {
   readonly className?: string;
 }
 
-
 export function CliCommand({ name, command, variant = "button", className = "" }: CliCommandProps) {
   const [copied, setCopied] = React.useState(false);
 

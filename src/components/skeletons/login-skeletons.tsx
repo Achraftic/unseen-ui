@@ -132,4 +132,3 @@ export function LoginDefaultSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
-

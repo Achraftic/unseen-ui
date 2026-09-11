@@ -49,11 +49,11 @@ export function SearchDialog({ categories, blocks }: SearchDialogProps) {
         variant="outline"
         size="sm"
         onClick={() => setOpen(true)}
-        className="h-8 gap-2 px-2.5 text-xs text-muted-foreground hover:text-foreground border-border/80 bg-background/50">
+        className="h-8 gap-2 border-border/80 bg-background/50 px-2.5 text-muted-foreground text-xs hover:text-foreground">
         <Search className="size-3.5" />
         <span className="hidden sm:inline">Search blocks...</span>
         <span className="sm:hidden">Search</span>
-        <kbd className="pointer-events-none hidden h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium opacity-100 sm:flex">
+        <kbd className="pointer-events-none hidden h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-medium font-mono text-[10px] opacity-100 sm:flex">
           <span className="text-xs">⌘</span>K
         </kbd>
       </Button>
@@ -74,7 +74,7 @@ export function SearchDialog({ categories, blocks }: SearchDialogProps) {
                   <Layers className="size-4 text-muted-foreground" />
                   <span>{cat.title}</span>
                 </div>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-muted-foreground text-xs">
                   {cat.count} {cat.count === 1 ? "block" : "blocks"}
                 </span>
               </CommandItem>

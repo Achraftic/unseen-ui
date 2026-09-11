@@ -28,14 +28,8 @@ import {
   Header02Skeleton,
   HeaderNotifications01Skeleton,
 } from "./nav-skeletons";
-import {
-  RainbowButton01Skeleton,
-  ButtonCollection01Skeleton,
-} from "./button-skeletons";
-import {
-  ContactForm01Skeleton,
-  MultiSelect01Skeleton,
-} from "./form-skeletons";
+import { RainbowButton01Skeleton, ButtonCollection01Skeleton } from "./button-skeletons";
+import { ContactForm01Skeleton, MultiSelect01Skeleton } from "./form-skeletons";
 import {
   Cta01Skeleton,
   CtaBanner01Skeleton,

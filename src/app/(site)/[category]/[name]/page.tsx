@@ -8,11 +8,7 @@ import { getAllBlocks, getBlock, getRelatedBlocks } from "@/lib/registry";
 import { CliCommand } from "@/components/site/cli-command";
 import { CategorySkeleton } from "@/components/skeletons/category-skeleton";
 import { BlockPreviewWrapper } from "@/components/site/block-preview-wrapper";
-import {
-  JsonLd,
-  getBreadcrumbSchema,
-  getComponentBlockSchema,
-} from "@/components/site/json-ld";
+import { JsonLd, getBreadcrumbSchema, getComponentBlockSchema } from "@/components/site/json-ld";
 import { siteConfig } from "@/lib/site";
 
 interface BlockPageProps {

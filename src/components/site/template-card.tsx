@@ -32,7 +32,6 @@ export interface TemplateCardProps {
   readonly className?: string;
 }
 
-
 export function TemplateCard({ template, className }: TemplateCardProps) {
   const { title, description, image, techStack, previewUrl, githubUrl } = template;
 

@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import { TemplateList } from "@/components/site/template-list";
+import { ComingSoon } from "@/components/site/coming-soon";
+import { isRouteSoon } from "@/lib/nav";
 import { JsonLd, getBreadcrumbSchema } from "@/components/site/json-ld";
 import { siteConfig } from "@/lib/site";
 
+const isTemplatesSoon = isRouteSoon("/templates");
+
 export const metadata: Metadata = {
-  title: "Application Templates | ShadowUI",
+  title: isTemplatesSoon
+    ? "Application Templates | Coming Soon | ShadowUI"
+    : "Application Templates | ShadowUI",
   description:
     "Fully assembled layouts and flows built with Next.js, Tailwind CSS, and shadcn/ui. Launch dashboards, auth suites, and SaaS landing pages in minutes.",
   keywords: [
@@ -61,13 +67,32 @@ export default function TemplatesPage() {
     ],
   };
 
+  if (isTemplatesSoon) {
+    return (
+      <>
+        <JsonLd data={templatesStructuredData} />
+        <main className="flex min-h-[calc(100vh-14rem)] items-center justify-center">
+          <ComingSoon
+            title="Application Templates"
+            badge="Coming Soon"
+            description="Curated application templates and ready-to-deploy starter layouts built with Next.js, Tailwind CSS, and shadcn/ui are currently in active development."
+            backHref="/"
+            backLabel="Browse Blocks"
+          />
+        </main>
+      </>
+    );
+  }
+
   return (
     <>
       <JsonLd data={templatesStructuredData} />
       <main className="min-h-screen">
         <section className="px-6 py-16 md:py-24">
           <div className="mx-auto max-w-5xl text-center">
-            <h1 className="font-medium text-4xl tracking-tight sm:text-5xl">Application Templates</h1>
+            <h1 className="font-medium text-4xl tracking-tight sm:text-5xl">
+              Application Templates
+            </h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
               Fully assembled layouts and complete application flows. Built with Next.js, Tailwind
               CSS, and shadcn/ui to help you ship modern web apps in minutes.

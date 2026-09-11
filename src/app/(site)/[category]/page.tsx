@@ -130,8 +130,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             </span>
           </div>
           <p className="mt-2 max-w-xl text-muted-foreground text-sm">
-            Pre-built, responsive {cat.title.toLowerCase()} components for your application. Includes
-            live preview, source code, and shadcn CLI install commands.
+            Pre-built, responsive {cat.title.toLowerCase()} components for your application.
+            Includes live preview, source code, and shadcn CLI install commands.
           </p>
         </div>
 

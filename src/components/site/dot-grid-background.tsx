@@ -11,12 +11,7 @@ export interface DotGridProps {
   className?: string;
 }
 
-export function DotGrid({
-  dotSize = 2,
-  gap = 24,
-  proximity = 140,
-  className,
-}: DotGridProps) {
+export function DotGrid({ dotSize = 2, gap = 24, proximity = 140, className }: DotGridProps) {
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
   const containerRef = React.useRef<HTMLDivElement | null>(null);
   const { resolvedTheme } = useTheme();
@@ -119,9 +114,7 @@ export function DotGrid({
 
           ctx.beginPath();
           ctx.arc(x, y, (dotSize * scale) / 2, 0, Math.PI * 2);
-          ctx.fillStyle = isDark
-            ? `rgba(253, 252, 248, ${alpha})`
-            : `rgba(16, 16, 16, ${alpha})`;
+          ctx.fillStyle = isDark ? `rgba(253, 252, 248, ${alpha})` : `rgba(16, 16, 16, ${alpha})`;
           ctx.fill();
         }
       }
@@ -152,17 +145,11 @@ export function DotGrid({
   return (
     <div
       ref={containerRef}
-      className={cn(
-        "pointer-events-none absolute inset-0 overflow-hidden",
-        className,
-      )}
+      className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
       style={{
-        maskImage:
-          "radial-gradient(ellipse 75% 65% at 50% 12%, black 35%, transparent 85%)",
-        WebkitMaskImage:
-          "radial-gradient(ellipse 75% 65% at 50% 12%, black 35%, transparent 85%)",
-      }}
-    >
+        maskImage: "radial-gradient(ellipse 75% 65% at 50% 12%, black 35%, transparent 85%)",
+        WebkitMaskImage: "radial-gradient(ellipse 75% 65% at 50% 12%, black 35%, transparent 85%)",
+      }}>
       <canvas ref={canvasRef} className="size-full" />
     </div>
   );

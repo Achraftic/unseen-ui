@@ -18,4 +18,3 @@ export function TemplateList({ templates = templatesData, className }: TemplateL
 }
 
 export default TemplateList;
-

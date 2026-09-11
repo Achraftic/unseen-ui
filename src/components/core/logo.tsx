@@ -6,7 +6,6 @@ export interface LogoProps extends React.SVGProps<SVGSVGElement> {
 }
 
 const Logo = ({ className, ...props }: LogoProps) => (
-
   <svg
     id="Layer_2"
     data-name="Layer 2"

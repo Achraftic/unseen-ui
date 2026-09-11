@@ -152,10 +152,7 @@ export function CardWithHoverSkeleton({ className }: BaseSkeletonProps) {
 
 export function TemplateCard01Skeleton({ className }: BaseSkeletonProps) {
   return (
-    <SkeletonLayout
-      className={className}
-      maxWidth="max-w-[210px]"
-      cardClassName="p-0">
+    <SkeletonLayout className={className} maxWidth="max-w-[210px]" cardClassName="p-0">
       <div className="bg-muted/40 p-3">
         <div className="space-y-1.5 rounded-lg border border-border/70 bg-background p-2">
           <div className="h-2 w-12 rounded-xs bg-foreground" />
@@ -198,4 +195,3 @@ export function CardDefaultSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
-
