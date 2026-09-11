@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { TemplateList } from "@/components/site/template-list";
-import { ComingSoon } from "@/components/site/coming-soon";
+import { TemplateList, ComingSoon, JsonLd, getBreadcrumbSchema } from "@/components/site";
 import { isRouteSoon } from "@/lib/nav";
-import { JsonLd, getBreadcrumbSchema } from "@/components/site/json-ld";
 import { siteConfig } from "@/lib/site";
 
 const isTemplatesSoon = isRouteSoon("/templates");

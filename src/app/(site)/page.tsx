@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { getAllBlocks, getCategories } from "@/lib/registry";
-import { CategoryGallery } from "@/components/site/category-gallery";
 import { Button } from "@/components/ui/button";
 import { PrimaryButton } from "@/components/core/primary-btn";
 import { React, ShadcnUI, TailwindCSS, NextJs } from "developer-icons";
 import { cn } from "cn";
 import {
+  CategoryGallery,
+  DotGrid,
   JsonLd,
   getWebSiteSchema,
   getOrganizationSchema,
   getRegistryApplicationSchema,
-} from "@/components/site/json-ld";
-import { DotGrid } from "@/components/site/dot-grid-background";
+} from "@/components/site";
 
 const icons = [ShadcnUI, NextJs, React, TailwindCSS];
 

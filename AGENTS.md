@@ -18,7 +18,7 @@ ShadowUI is a modern, open-source **shadcn/ui block registry** inspired by `bloc
 
 ## 2. Design System & Aesthetics Guidelines
 
-### A. Modern OKLCH Color System (`src/app/global.css`)
+### A. Modern OKLCH Color System (`src/app/styles/global.css`)
 Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). The project uses a curated warm, editorial OKLCH palette:
 | Name | HEX | OKLCH | Primary Semantic Usage |
 |---|---|---|---|
@@ -95,7 +95,10 @@ ShadowUI/
 │   └── generate-blocks-data.ts# Aggregates blocks data and builds component map
 └── src/
     ├── app/
-    │   ├── global.css         # Modern OKLCH variables and Tailwind v4 config
+    │   ├── styles/
+    │   │   ├── global.css     # Modern OKLCH variables and Tailwind v4 config
+    │   │   ├── typeset.css    # Typography styles for documentation
+    │   │   └── dotmatrix-loader.css # Dot Matrix loader animation styles
     │   ├── layout.tsx         # Root layout with ThemeProvider, metadata, and Inter font
     │   └── (site)/
     │       ├── page.tsx       # Grouped Category Showcase homepage
@@ -110,7 +113,14 @@ ShadowUI/
     │       └── preview/
     │           └── [name]/page.tsx      # Chromeless preview for iframes
     ├── components/
-    │   ├── site/              # Site chrome (header, footer, copy-button, cli-command, galleries)
+    │   ├── site/              # Modular site chrome & shared components
+    │   │   ├── navigation/    # Header, footer, main-nav, mobile-nav, theme-toggle, search
+    │   │   ├── preview/       # Block previews, galleries, cli-command, copy-button
+    │   │   ├── backgrounds/   # Dot grid and squares background canvas
+    │   │   ├── templates/     # Template cards and showcase list
+    │   │   ├── feedback/      # Global loading provider, coming-soon placeholders
+    │   │   ├── seo/           # JsonLd structured data schemas
+    │   │   └── index.ts       # Unified barrel export
     │   ├── skeletons/         # Modular wireframe skeletons
     │   │   ├── types.ts       # Shared skeleton interfaces
     │   │   ├── card-skeletons.tsx
@@ -214,7 +224,7 @@ When extracting custom buttons:
 ### Principle 4: Self-Containment & Isolation
 - **No External State or Routers**: Strip out proprietary routers (`@tanstack/react-router`, custom hooks), replacing navigation triggers with standard `<Button asChild><Link href="...">` or local demo state.
 - **Icons**: Replace proprietary or external icon sets with standard `lucide-react` equivalents.
-- **Do NOT Alter ShadowUI's Host Theme**: Never alter `src/app/global.css` or the host site's core variables just to make an extracted block look right. The block itself must encapsulate its design.
+- **Do NOT Alter ShadowUI's Host Theme**: Never alter `src/app/styles/global.css` or the host site's core variables just to make an extracted block look right. The block itself must encapsulate its design.
 
 ### Principle 5: Standard Verification Workflow
 After extracting or updating any component:

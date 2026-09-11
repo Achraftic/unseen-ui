@@ -6,7 +6,7 @@ import Link from "next/link";
 import type * as React from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getCategories } from "@/lib/registry";
-import { JsonLd, getBreadcrumbSchema } from "@/components/site/json-ld";
+import { JsonLd, getBreadcrumbSchema } from "@/components/site";
 import { siteConfig } from "@/lib/site";
 
 interface DocsPageProps {

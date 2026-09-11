@@ -5,10 +5,14 @@ import { ArrowLeft } from "lucide-react";
 import { codeToHtml } from "shiki";
 import { getAllBlocks, getBlock, getRelatedBlocks } from "@/lib/registry";
 
-import { CliCommand } from "@/components/site/cli-command";
+import {
+  CliCommand,
+  BlockPreviewWrapper,
+  JsonLd,
+  getBreadcrumbSchema,
+  getComponentBlockSchema,
+} from "@/components/site";
 import { CategorySkeleton } from "@/components/skeletons/category-skeleton";
-import { BlockPreviewWrapper } from "@/components/site/block-preview-wrapper";
-import { JsonLd, getBreadcrumbSchema, getComponentBlockSchema } from "@/components/site/json-ld";
 import { siteConfig } from "@/lib/site";
 
 interface BlockPageProps {

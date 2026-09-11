@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./typeset.css";
+@import "./dotmatrix-loader.css";
 
 .typeset-docs {
   --typeset-font-body: var(--font-sans), system-ui, sans-serif;

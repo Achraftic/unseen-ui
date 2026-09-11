@@ -97,7 +97,6 @@ export default function MultiSelect01() {
                     variant="secondary"
                     className="gap-1 rounded-md py-0.5 pr-1 pl-2 font-medium text-xs">
                     <span>{item.name}</span>
-                    {/* biome-ignore lint/a11y/useSemanticElements: nested interactive element inside popover trigger button */}
                     <span
                       role="button"
                       tabIndex={0}

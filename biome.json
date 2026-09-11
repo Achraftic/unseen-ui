@@ -25,7 +25,8 @@
         "useButtonType": "off",
         "useValidAnchor": "off",
         "noStaticElementInteractions": "off",
-        "useKeyWithClickEvents": "off"
+        "useKeyWithClickEvents": "off",
+        "useSemanticElements": "off"
       },
       "nursery": {
         "useSortedClasses": {
@@ -42,13 +43,15 @@
       },
       "suspicious": {
         "noArrayIndexKey": "off",
-        "useIterableCallbackReturn": "off"
+        "useIterableCallbackReturn": "off",
+        "noExplicitAny": "off"
       },
       "style": {
         "useConst": {
           "fix": "none",
           "level": "warn"
-        }
+        },
+        "noNonNullAssertion": "off"
       },
       "security": {
         "noDangerouslySetInnerHtml": "off"

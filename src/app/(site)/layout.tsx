@@ -1,5 +1,4 @@
-import { SiteHeader } from "@/components/site/site-header";
-import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader, SiteFooter } from "@/components/site";
 import { getSearchData } from "@/lib/registry";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {

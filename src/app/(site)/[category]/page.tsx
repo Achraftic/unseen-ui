@@ -4,12 +4,12 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { codeToHtml } from "shiki";
 import { getCategories, getCategory, getBlocksByCategory } from "@/lib/registry";
-import { BlockPreviewWrapper } from "@/components/site/block-preview-wrapper";
 import {
+  BlockPreviewWrapper,
   JsonLd,
   getBreadcrumbSchema,
   getCategoryCollectionSchema,
-} from "@/components/site/json-ld";
+} from "@/components/site";
 import { siteConfig } from "@/lib/site";
 
 interface CategoryPageProps {

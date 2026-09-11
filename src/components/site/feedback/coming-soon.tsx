@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { PrimaryBtn, SecondaryBtn } from "@/components/core";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { DotGrid } from "./dot-grid-background";
+import { DotGrid } from "@/components/site/backgrounds/dot-grid-background";
 
 export interface ComingSoonProps {
   /** Title of the upcoming section or page */
@@ -44,17 +44,11 @@ export function ComingSoon({
   return (
     <div
       className={cn(
-        "relative mx-auto flex min-h-[50vh] max-w-6xl w-full  flex-col items-center justify-center px-4 py-16 text-center sm:py-24",
+        "relative mx-auto flex min-h-[50vh] w-full max-w-6xl flex-col items-center justify-center px-4 py-16 text-center sm:py-24",
         className,
       )}>
-     
       {showDotPattern && (
-        <DotGrid
-          gap={26}
-          dotSize={2}
-          proximity={130}
-          className="absolute inset-0  h-full w-full"
-        />
+        <DotGrid gap={26} dotSize={2} proximity={130} className="absolute inset-0 h-full w-full" />
       )}
 
       {/* Status indicator badge */}
@@ -64,12 +58,12 @@ export function ComingSoon({
       </div>
 
       {/* Title */}
-      <h1 className="mt-5 font-medium text-3xl text-foreground tracking-tight sm:text-4xl ">
+      <h1 className="mt-5 font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
         {title}
       </h1>
 
       {/* Description */}
-      <p className="mx-auto mt-4 max-w-lg text-base text-muted-foreground leading-relaxed ">
+      <p className="mx-auto mt-4 max-w-lg text-base text-muted-foreground leading-relaxed">
         {description}
       </p>
 
@@ -78,7 +72,7 @@ export function ComingSoon({
 
       {/* Actions */}
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <PrimaryBtn  size="sm" asChild>
+        <PrimaryBtn size="sm" asChild>
           <Link href={backHref}>
             <span>{backLabel}</span>
             <ArrowRight className="size-4" />

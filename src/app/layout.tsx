@@ -1,8 +1,9 @@
-import "@/app/global.css";
+import "@/app/styles/global.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
+import { GlobalLoadingProvider } from "@/components/site";
 import { siteConfig } from "@/lib/site";
 
 const inter = Inter({
@@ -80,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange>
-          {children}
+          <GlobalLoadingProvider>{children}</GlobalLoadingProvider>
           <Toaster />
         </ThemeProvider>
       </body>
