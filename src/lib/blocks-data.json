@@ -4,6 +4,7 @@
     {
       "name": "buttons",
       "title": "Buttons",
+      "description": "Interactive triggers, button collections, and animated actions.",
       "count": 2,
       "blocks": [
         "button-collection-01",
@@ -13,6 +14,7 @@
     {
       "name": "card",
       "title": "Card",
+      "description": "Versatile content cards, order receipts, and hover surfaces.",
       "count": 5,
       "blocks": [
         "card-inverted",
@@ -25,6 +27,7 @@
     {
       "name": "chat",
       "title": "Chat",
+      "description": "AI chat interfaces, message streams, and prompt inputs.",
       "count": 4,
       "blocks": [
         "chat-02",
@@ -36,6 +39,7 @@
     {
       "name": "cta",
       "title": "Cta",
+      "description": "Call-to-action sections and conversion banners.",
       "count": 2,
       "blocks": [
         "cta-01",
@@ -45,6 +49,7 @@
     {
       "name": "dialog",
       "title": "Dialog",
+      "description": "Modal dialogs, confirmations, and video overlays.",
       "count": 1,
       "blocks": [
         "video-dialog-01"
@@ -53,6 +58,7 @@
     {
       "name": "faqs",
       "title": "Faqs",
+      "description": "Expandable question-and-answer accordion blocks.",
       "count": 2,
       "blocks": [
         "faq-01",
@@ -62,6 +68,7 @@
     {
       "name": "features",
       "title": "Features",
+      "description": "Feature grids, bento layouts, and service lists.",
       "count": 4,
       "blocks": [
         "feature-grid-01",
@@ -73,6 +80,7 @@
     {
       "name": "forms",
       "title": "Forms",
+      "description": "Input fields, multi-select tags, and contact forms.",
       "count": 2,
       "blocks": [
         "contact-form-01",
@@ -82,6 +90,7 @@
     {
       "name": "header",
       "title": "Header",
+      "description": "Site navigation bars and responsive top menus.",
       "count": 3,
       "blocks": [
         "header-01",
@@ -92,6 +101,7 @@
     {
       "name": "hero",
       "title": "Hero",
+      "description": "High-impact hero banners and landing page headers.",
       "count": 2,
       "blocks": [
         "hero-01",
@@ -101,6 +111,7 @@
     {
       "name": "login",
       "title": "Login",
+      "description": "Authentication cards and email sign-in forms.",
       "count": 4,
       "blocks": [
         "auth-card-01",
@@ -112,6 +123,7 @@
     {
       "name": "pricing",
       "title": "Pricing",
+      "description": "Tier comparison tables and subscription cards.",
       "count": 2,
       "blocks": [
         "pricing-01",
@@ -121,6 +133,7 @@
     {
       "name": "sidebar",
       "title": "Sidebar",
+      "description": "Collapsible sidebars and compact navigation rails.",
       "count": 2,
       "blocks": [
         "sidebar-01",
@@ -130,6 +143,7 @@
     {
       "name": "stats",
       "title": "Stats",
+      "description": "KPI indicators, metric cards, and stat counters.",
       "count": 2,
       "blocks": [
         "stat-card-01",
@@ -139,6 +153,7 @@
     {
       "name": "table",
       "title": "Table",
+      "description": "Data tables, record listings, and structured views.",
       "count": 1,
       "blocks": [
         "table-01"
@@ -147,6 +162,7 @@
     {
       "name": "team",
       "title": "Team",
+      "description": "Team member profiles and company rosters.",
       "count": 1,
       "blocks": [
         "team-01"
@@ -155,6 +171,7 @@
     {
       "name": "testimonials",
       "title": "Testimonials",
+      "description": "Customer reviews, feedback quotes, and social proof.",
       "count": 1,
       "blocks": [
         "testimonials-01"
