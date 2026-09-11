@@ -31,7 +31,7 @@ export function CategoryDropdown({ categories }: CategoryDropdownProps) {
           variant="ghost"
           size="sm"
           className={cn(
-            "h-auto cursor-pointer   py-1 font-normal text-sm transition-colors hover:bg-transparent",
+            "h-auto cursor-pointer py-1 font-normal text-sm transition-colors hover:bg-transparent",
             isCategoryActive
               ? "font-medium text-foreground"
               : "text-muted-foreground hover:text-foreground",

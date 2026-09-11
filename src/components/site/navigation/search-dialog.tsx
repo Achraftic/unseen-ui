@@ -53,7 +53,7 @@ export function SearchDialog({ categories, blocks }: SearchDialogProps) {
         <Search className="size-3.5" />
         <span className="hidden sm:inline">Search blocks...</span>
         <span className="sm:hidden">Search</span>
-        <kbd className="pointer-events-none hidden h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-medium font-mono text-[10px] opacity-100 sm:flex">
+        <kbd className="pointer-events-none hidden h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-medium text-[10px] opacity-100 sm:flex">
           <span className="text-xs">⌘</span>K
         </kbd>
       </Button>

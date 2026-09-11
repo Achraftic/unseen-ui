@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ExternalLink, Monitor, Tablet, Smartphone } from "lucide-react";
+import { Monitor, Tablet, Smartphone, Fullscreen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable";
@@ -11,6 +11,7 @@ import { CliCommand } from "./cli-command";
 import { getBlockComponent } from "@/lib/block-components";
 import type { BlockData } from "@/lib/registry";
 import { cn } from "@/lib/utils";
+import { Separator } from "@/components/ui/separator";
 
 export interface BlockPreviewWrapperProps {
   readonly block: BlockData;
@@ -101,25 +102,24 @@ export function BlockPreviewWrapper({
               <Smartphone className="size-3.5" />
               <span className="sr-only">Mobile (35%)</span>
             </Button>
+            <Separator orientation="vertical" className="mx-1 data-[orientation=vertical]:h-4" />
+            <Button
+              asChild
+              variant="ghost"
+              size="icon"
+              className="size-7 rounded-md text-muted-foreground hover:text-foreground"
+              title="Open fullscreen preview">
+              <Link href={`/preview/${block.name}`} target="_blank" rel="noreferrer">
+                <Fullscreen className="size-3.5" />
+                <span className="sr-only">Open fullscreen preview</span>
+              </Link>
+            </Button>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
           {/* CLI Command Copy */}
           <CliCommand name={block.name} variant="button" className="hidden sm:inline-flex" />
-
-          {/* Open in new tab link with shadcn Button */}
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="h-8 gap-1.5 px-2.5 text-muted-foreground text-xs hover:text-foreground"
-            title="Open preview in new tab">
-            <Link href={`/preview/${block.name}`} target="_blank" rel="noreferrer">
-              <ExternalLink className="size-3.5" />
-              <span className="hidden sm:inline">Preview</span>
-            </Link>
-          </Button>
 
           {/* Copy Actions (Code, MD, Prompt) */}
           <BlockCopyActions block={block} variant="outline" size="sm" />
@@ -130,7 +130,7 @@ export function BlockPreviewWrapper({
       <TabsContent value="preview" className="mt-3">
         <ResizablePanelGroup
           orientation="horizontal"
-          className="relative min-h-[380px] w-full rounded-2xl border border-border bg-muted/20">
+          className="preview-card relative min-h-[380px] w-full rounded-2xl border bg-muted/20">
           <ResizablePanel
             panelRef={panelRef}
             defaultSize="100%"
@@ -155,18 +155,18 @@ export function BlockPreviewWrapper({
 
       {/* Code Panel */}
       <TabsContent value="code" className="mt-3">
-        <div className="preview-card relative rounded-2xl border border-border bg-muted/40">
+        <div className="preview-card relative rounded-2xl border border-border bg-muted/20">
           <div className="absolute top-2.5 right-5.5 z-10">
             <CopyButton value={block.code} variant="ghost" className="bg-muted" size="icon" />
           </div>
           <div className="max-h-[500px] overflow-y-auto">
             {codeHtml ? (
               <div
-                className="overflow-x-auto p-4 font-mono text-xs leading-relaxed"
+                className="overflow-x-auto p-4 text-xs leading-relaxed"
                 dangerouslySetInnerHTML={{ __html: codeHtml }}
               />
             ) : (
-              <pre className="overflow-x-auto p-4 font-mono text-foreground text-xs">
+              <pre className="overflow-x-auto p-4 text-foreground text-xs">
                 <code>{block.code}</code>
               </pre>
             )}

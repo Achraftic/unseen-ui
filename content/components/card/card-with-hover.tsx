@@ -19,7 +19,7 @@ export default function CardWithHover() {
       {/* Bottom gradient overlay */}
       <div className="absolute inset-x-0 bottom-0 z-10 h-48 bg-gradient-to-t from-black via-black/60 to-transparent" />
       {/* Price */}
-      <span className="absolute top-4 left-4 z-20 rounded-md border border-white/20 bg-black/40 px-2 py-1 font-mono text-white text-xs backdrop-blur-md">
+      <span className="absolute top-4 left-4 z-20 rounded-md border border-white/20 bg-black/40 px-2 py-1 text-white text-xs backdrop-blur-md">
         {cardData.price}
       </span>
       {/* Content */}

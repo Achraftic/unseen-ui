@@ -41,7 +41,7 @@ export function MainNav({ categories, items = navItems }: MainNavProps) {
                 href={item.href}
                 {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
                 className={cn(
-                  "relative inline-flex items-center gap-1.5 rounded-md px-2.5  py-1 text-sm transition-colors",
+                  "relative inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm transition-colors",
                   isActive
                     ? "font-medium text-foreground"
                     : "text-muted-foreground hover:text-foreground",

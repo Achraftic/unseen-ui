@@ -165,7 +165,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
                 {block.registryDependencies.map((dep) => (
                   <span
                     key={dep}
-                    className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-muted-foreground text-xs">
+                    className="rounded-md border border-border bg-muted/50 px-2 py-0.5 text-muted-foreground text-xs">
                     {dep}
                   </span>
                 ))}
@@ -184,7 +184,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
                 {block.dependencies.map((dep) => (
                   <span
                     key={dep}
-                    className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-muted-foreground text-xs">
+                    className="rounded-md border border-border bg-muted/50 px-2 py-0.5 text-muted-foreground text-xs">
                     {dep}
                   </span>
                 ))}

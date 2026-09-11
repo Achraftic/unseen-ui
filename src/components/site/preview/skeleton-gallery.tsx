@@ -68,7 +68,7 @@ export function SkeletonGallery({ blocks, categories }: SkeletonGalleryProps) {
                 </span>
               </div>
 
-              <span className="font-mono text-[10px] text-muted-foreground/60">View →</span>
+              <span className="text-[10px] text-muted-foreground/60">View →</span>
             </div>
           </Link>
         ))}

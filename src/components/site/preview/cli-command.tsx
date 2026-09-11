@@ -55,18 +55,13 @@ export function CliCommand({ name, command, variant = "button", className = "" }
 
   return (
     <div
-      className={`flex w-full max-w-md items-center justify-between rounded-xl border border-border bg-muted/60 px-3.5 py-2 transition-colors ${className}`}>
-      <div className="flex items-center gap-2 overflow-hidden font-mono text-foreground text-xs">
+      className={`flex w-full max-w-md items-center justify-between gap-1.5 rounded-md border border-border bg-muted/60 px-3.5 py-1 transition-colors ${className}`}>
+      <div className="flex items-center gap-2 overflow-hidden text-foreground text-xs">
         <SquareTerminal className="size-3.5 shrink-0 text-muted-foreground" />
         <span className="truncate">{fullCommand}</span>
       </div>
 
-      <Button
-        variant="outline"
-        size="icon"
-        onClick={onCopy}
-        className="ml-2 size-7 shrink-0 text-muted-foreground hover:border-foreground/30 hover:text-foreground"
-        title="Copy CLI command">
+      <Button variant="ghost" size="icon-xs" onClick={onCopy} title="Copy CLI command">
         {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
       </Button>
     </div>

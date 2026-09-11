@@ -159,13 +159,13 @@ export default async function DocsPage({ params }: DocsPageProps) {
     ),
     pre: (props: React.ComponentProps<"pre">) => (
       <pre
-        className="preview-card my-4 overflow-x-auto rounded-xl border border-border bg-card p-4 font-mono text-foreground text-sm"
+        className="preview-card my-4 overflow-x-auto rounded-xl border border-border bg-card p-4 text-foreground text-sm"
         {...props}
       />
     ),
     code: (props: React.ComponentProps<"code">) => (
       <code
-        className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-foreground text-sm"
+        className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5 text-foreground text-sm"
         {...props}
       />
     ),
@@ -251,7 +251,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
                       href={`/${cat.name}`}
                       className="flex items-center justify-between rounded-lg px-3 py-1.5 text-muted-foreground capitalize transition-colors hover:text-foreground">
                       <span>{cat.title}</span>
-                      <span className="font-mono text-muted-foreground/60">{cat.count}</span>
+                      <span className="text-muted-foreground/60">{cat.count}</span>
                     </Link>
                   ))}
                 </nav>

@@ -130,7 +130,7 @@ export default function Timeline01() {
                       </span>
                     )}
                   </div>
-                  <span className="font-mono text-muted-foreground text-xs">{item.period}</span>
+                  <span className="text-muted-foreground text-xs">{item.period}</span>
                 </div>
 
                 <div className="mt-1 flex items-center gap-1.5 text-muted-foreground text-xs">

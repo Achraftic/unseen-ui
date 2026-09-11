@@ -110,7 +110,7 @@ export default function Pricing02() {
                 : "text-muted-foreground hover:text-foreground",
             )}>
             <span>Annual billing</span>
-            <span className="rounded-md border border-[#0055FF]/30 bg-[#0055FF]/10 px-1.5 py-0.2 font-mono text-[#0055FF] text-[10px] dark:text-[#38bdf8]">
+            <span className="rounded-md border border-[#0055FF]/30 bg-[#0055FF]/10 px-1.5 py-0.2 text-[#0055FF] text-[10px] dark:text-[#38bdf8]">
               -25%
             </span>
           </Button>

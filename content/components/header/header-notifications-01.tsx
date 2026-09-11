@@ -122,7 +122,7 @@ export default function HeaderNotifications01() {
               {unreadCount > 0 && (
                 <Badge
                   variant="secondary"
-                  className="rounded-full bg-[#0055FF]/15 px-2 py-0.2 font-mono text-[#0055FF] text-[11px] dark:bg-[#0055FF]/25">
+                  className="rounded-full bg-[#0055FF]/15 px-2 py-0.2 text-[#0055FF] text-[11px] dark:bg-[#0055FF]/25">
                   {unreadCount} new
                 </Badge>
               )}
@@ -209,7 +209,7 @@ export default function HeaderNotifications01() {
                         )}>
                         {notif.title}
                       </h4>
-                      <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
+                      <span className="shrink-0 text-[10px] text-muted-foreground">
                         {notif.timestamp}
                       </span>
                     </div>

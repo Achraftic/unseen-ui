@@ -46,7 +46,7 @@ export default function CardOrderReceipt() {
               <span className="text-foreground">
                 {item.qty}x {item.name}
               </span>
-              <span className="font-mono text-muted-foreground">{item.price}</span>
+              <span className="text-muted-foreground">{item.price}</span>
             </div>
           ))}
         </div>

@@ -109,7 +109,7 @@ export default function Table01() {
               </TableCell>
               <TableCell className="min-w-[140px] whitespace-normal font-medium text-foreground sm:min-w-0">
                 {item.name}
-                <span className="block font-mono text-[10px] text-muted-foreground">{item.id}</span>
+                <span className="block text-[10px] text-muted-foreground">{item.id}</span>
               </TableCell>
               <TableCell className="text-muted-foreground text-xs">{item.category}</TableCell>
               <TableCell>
@@ -124,9 +124,7 @@ export default function Table01() {
                   {item.status}
                 </Badge>
               </TableCell>
-              <TableCell className="text-right font-mono text-foreground text-xs">
-                {item.stock}
-              </TableCell>
+              <TableCell className="text-right text-foreground text-xs">{item.stock}</TableCell>
               <TableCell className="text-right font-medium text-foreground text-xs">
                 {item.price}
               </TableCell>
