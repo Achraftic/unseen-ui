@@ -15,7 +15,7 @@ export default function CardWithHover() {
   return (
     <div className="relative mx-auto h-96 w-full max-w-[320px] overflow-hidden rounded-2xl border border-border/40 text-white">
       {/* Image */}
-      <Image src={IMAGE_URL} alt={cardData.title} fill className="z-0 object-cover brightness-95" />
+      <Image src={IMAGE_URL} alt={cardData.title} fill sizes="320px" className="z-0 object-cover brightness-95" />
       {/* Bottom gradient overlay */}
       <div className="absolute inset-x-0 bottom-0 z-10 h-48 bg-gradient-to-t from-black via-black/60 to-transparent" />
       {/* Price */}

@@ -50,7 +50,7 @@ export default function LoginWithEmail() {
         </div>
 
         <div className="relative hidden min-h-[300px] overflow-hidden bg-muted md:block">
-          <Image src={IMAGE_URL} alt="Login Showcase" fill className="object-cover" />
+          <Image src={IMAGE_URL} alt="Login Showcase" fill sizes="(max-width: 768px) 0px, 50vw" className="object-cover" />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white/80">
             <p className="text-sm italic">
               "The journey of a thousand miles begins with a single step."

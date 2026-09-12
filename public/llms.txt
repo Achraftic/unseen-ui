@@ -45,12 +45,13 @@ npx shadcn@latest add @shadow-ui/rainbow-button-01
 - [Forms](https://shadow-ui.com/forms): Contact forms and multi-select input primitives.
 - [Header](https://shadow-ui.com/header): Responsive site headers and navigation menus.
 - [Hero](https://shadow-ui.com/hero): Visual hero sections with headline typography and badge callouts.
-- [Interactive](https://shadow-ui.com/interactive): Interactive background grids and cursor-tracking elements.
 - [Login](https://shadow-ui.com/login): Authentication cards, email login, and password flows.
-- [Marketing](https://shadow-ui.com/marketing): Showcase grids and promotional marketing blocks.
-- [Nav](https://shadow-ui.com/nav): Sidebars, bottom navigation, and top bars.
+- [Not Found](https://shadow-ui.com/not-found): Creative 404 error pages and page-not-found screens.
 - [Pricing](https://shadow-ui.com/pricing): Tiered subscription pricing tables and toggle switches.
+- [Sidebar](https://shadow-ui.com/sidebar): Collapsible sidebar navigation and app shell layouts.
 - [Stats](https://shadow-ui.com/stats): Numeric metrics, KPI cards, and stat callouts.
+- [Table](https://shadow-ui.com/table): Data tables with sorting, filtering, and pagination.
+- [Team](https://shadow-ui.com/team): Team member grids and personnel showcase sections.
 - [Testimonials](https://shadow-ui.com/testimonials): Customer reviews, quotes, and social proof grids.
 
 ## Pricing & License

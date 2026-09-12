@@ -104,7 +104,7 @@ export default function Table01() {
             <TableRow key={item.id} className="hover:bg-muted/40">
               <TableCell>
                 <div className="relative size-10 overflow-hidden rounded-lg border border-border bg-muted">
-                  <Image src={item.imageUrl} alt={item.name} fill className="object-cover" />
+                  <Image src={item.imageUrl} alt={item.name} fill sizes="40px" className="object-cover" />
                 </div>
               </TableCell>
               <TableCell className="min-w-[140px] whitespace-normal font-medium text-foreground sm:min-w-0">

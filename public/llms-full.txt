@@ -5,7 +5,7 @@
 Website: https://shadow-ui.com
 CLI Installation: npx shadcn@latest add @shadow-ui/<block-name>
 
-Total Blocks Available: 43
+Total Blocks Available: 44
 
 ## All Component Blocks
 
@@ -240,6 +240,13 @@ Total Blocks Available: 43
 - Description: High-impact 404 layout with ambient electric blue radial sky glow, giant numeric display, logo mark, and dual action buttons.
 - Install Command: `npx shadcn@latest add @shadow-ui/not-found-03`
 - URL: https://shadow-ui.com/not-found/not-found-03
+- Registry Dependencies: button
+
+### Outlined Stroke 404 (`not-found-04`)
+- Category: not-found
+- Description: Bold architectural 404 block with giant stroked typography, contextual status labels, and quick action bar.
+- Install Command: `npx shadcn@latest add @shadow-ui/not-found-04`
+- URL: https://shadow-ui.com/not-found/not-found-04
 - Registry Dependencies: button
 
 ### Subscription Pricing Cards (`pricing-01`)
