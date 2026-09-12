@@ -5,13 +5,13 @@
 Website: https://shadow-ui.com
 CLI Installation: npx shadcn@latest add @shadow-ui/<block-name>
 
-Total Blocks Available: 44
+Total Blocks Available: 48
 
 ## All Component Blocks
 
 ### Button Styles Collection (`button-collection-01`)
 - Category: buttons
-- Description: Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, electric blue gradients, glass depth, and glowing rings.
+- Description: Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, aurora refraction beams, electric gradients, glass depth, and glowing rings.
 - Install Command: `npx shadcn@latest add @shadow-ui/button-collection-01`
 - URL: https://shadow-ui.com/buttons/button-collection-01
 - Registry Dependencies: button
@@ -133,6 +133,14 @@ Total Blocks Available: 44
 - Registry Dependencies: button
 - npm Dependencies: lucide-react
 
+### Gradient Border Feature Cards (`feature-cards-02`)
+- Category: features
+- Description: Modern 4-column feature grid with glowing gradient hairline borders, tactile icon badges, and subtle depth.
+- Install Command: `npx shadcn@latest add @shadow-ui/feature-cards-02`
+- URL: https://shadow-ui.com/features/feature-cards-02
+- Registry Dependencies: card
+- npm Dependencies: lucide-react
+
 ### Glow Feature Grid (`feature-grid-01`)
 - Category: features
 - Description: Grid of feature cards with tactile inset shadow icon badges and ambient corner glow on hover.
@@ -194,6 +202,14 @@ Total Blocks Available: 44
 - URL: https://shadow-ui.com/header/header-02
 - Registry Dependencies: button
 - npm Dependencies: lucide-react
+
+### Floating Dual-Capsule Header (`header-03`)
+- Category: header
+- Description: Modern floating dual-capsule navigation header with rounded pill pods, responsive mobile drawer, and CTA.
+- Install Command: `npx shadcn@latest add @shadow-ui/header-03`
+- URL: https://shadow-ui.com/header/header-03
+- Registry Dependencies: button
+- npm Dependencies: lucide-react, next-themes
 
 ### Interactive Notification Center (`header-notifications-01`)
 - Category: header
@@ -295,6 +311,14 @@ Total Blocks Available: 44
 - Registry Dependencies: button
 - npm Dependencies: lucide-react
 
+### Hardware & POS Equipment Packages (`pricing-03`)
+- Category: pricing
+- Description: Modern 2-tier equipment package pricing cards with tactile checklists, hardware diagrams, and glowing beam CTA.
+- Install Command: `npx shadcn@latest add @shadow-ui/pricing-03`
+- URL: https://shadow-ui.com/pricing/pricing-03
+- Registry Dependencies: button
+- npm Dependencies: lucide-react
+
 ### Application Dashboard Sidebar (`sidebar-01`)
 - Category: sidebar
 - Description: Full modern application dashboard sidebar with navigation items, badge alerts, and user footer.
@@ -344,4 +368,10 @@ Total Blocks Available: 44
 - Install Command: `npx shadcn@latest add @shadow-ui/testimonials-01`
 - URL: https://shadow-ui.com/testimonials/testimonials-01
 - npm Dependencies: lucide-react
+
+### Masonry Quote Testimonials (`testimonials-02`)
+- Category: testimonials
+- Description: Multi-column masonry testimonial cards with watermark quotation marks, subtle gradient frames, and author avatars.
+- Install Command: `npx shadcn@latest add @shadow-ui/testimonials-02`
+- URL: https://shadow-ui.com/testimonials/testimonials-02
 

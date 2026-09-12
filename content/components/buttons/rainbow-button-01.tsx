@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +18,6 @@ export default function RainbowButton01() {
           "border border-transparent bg-background shadow-lg",
           "before:absolute before:-inset-0.5 before:-z-10 before:rounded-xl before:bg-gradient-to-r before:from-indigo-500 before:via-purple-500 before:to-pink-500 before:opacity-75 before:blur-xs before:transition-all before:duration-300 group-hover:before:opacity-100 group-hover:before:blur-sm",
         )}>
-        <Sparkles className="size-4 text-purple-400 transition-transform group-hover:rotate-12" />
         <span>Generate with AI</span>
       </Button>
 

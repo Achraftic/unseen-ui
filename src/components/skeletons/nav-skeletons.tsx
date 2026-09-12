@@ -148,3 +148,23 @@ export function HeaderNotifications01Skeleton({ className = "" }: BaseSkeletonPr
     </div>
   );
 }
+
+export function Header03Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      {/* Floating dual capsule header wireframe */}
+      <div className="flex w-full max-w-[240px] items-center justify-between gap-2">
+        {/* Left capsule */}
+        <div className="flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1.5 shadow-xs">
+          <div className="size-3.5 rounded-md bg-muted" />
+          <div className="h-2 w-10 rounded-xs bg-foreground" />
+        </div>
+        {/* Right capsule */}
+        <div className="flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1.5 shadow-xs">
+          <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/50" />
+          <div className="h-3 w-12 rounded-full bg-foreground" />
+        </div>
+      </div>
+    </div>
+  );
+}

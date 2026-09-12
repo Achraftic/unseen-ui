@@ -26,6 +26,7 @@ import {
   SidebarCompactSkeleton,
   Header01Skeleton,
   Header02Skeleton,
+  Header03Skeleton,
   HeaderNotifications01Skeleton,
 } from "./nav-skeletons";
 import { RainbowButton01Skeleton, ButtonCollection01Skeleton } from "./button-skeletons";
@@ -36,10 +37,12 @@ import {
   VideoDialog01Skeleton,
   Features01Skeleton,
   FeatureGrid01Skeleton,
+  FeatureCards02Skeleton,
   Hero01Skeleton,
   SkyGlow01Skeleton,
   Pricing01Skeleton,
   Pricing02Skeleton,
+  Pricing03Skeleton,
   TechMarquee01Skeleton,
   Stats01Skeleton,
   StatCard01Skeleton,
@@ -50,6 +53,7 @@ import {
   Table01Skeleton,
   Team01Skeleton,
   Testimonials01Skeleton,
+  Testimonials02Skeleton,
   Timeline01Skeleton,
 } from "./content-skeletons";
 import {
@@ -109,6 +113,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <Header01Skeleton className={className} />;
     case "header-02":
       return <Header02Skeleton className={className} />;
+    case "header-03":
+      return <Header03Skeleton className={className} />;
     case "header-notifications-01":
       return <HeaderNotifications01Skeleton className={className} />;
 
@@ -137,6 +143,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <Features01Skeleton className={className} />;
     case "feature-grid-01":
       return <FeatureGrid01Skeleton className={className} />;
+    case "feature-cards-02":
+      return <FeatureCards02Skeleton className={className} />;
     case "hero-01":
       return <Hero01Skeleton className={className} />;
     case "sky-glow-01":
@@ -145,6 +153,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <Pricing01Skeleton className={className} />;
     case "pricing-02":
       return <Pricing02Skeleton className={className} />;
+    case "pricing-03":
+      return <Pricing03Skeleton className={className} />;
     case "tech-marquee-01":
       return <TechMarquee01Skeleton className={className} />;
     case "timeline-01":
@@ -159,6 +169,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <Team01Skeleton className={className} />;
     case "testimonials-01":
       return <Testimonials01Skeleton className={className} />;
+    case "testimonials-02":
+      return <Testimonials02Skeleton className={className} />;
 
     // ---------------- NOT FOUND CATEGORY ----------------
     case "not-found-01":

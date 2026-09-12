@@ -283,3 +283,50 @@ export function TechMarquee01Skeleton({ className = "" }: BaseSkeletonProps) {
     </div>
   );
 }
+
+export function FeatureCards02Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="grid w-full max-w-[240px] grid-cols-2 gap-2">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div
+            key={i}
+            className="space-y-1.5 rounded-2xl border border-border bg-card p-2 shadow-xs">
+            <div className="size-5 rounded-lg bg-muted" />
+            <div className="h-2 w-14 rounded-xs bg-foreground/80" />
+            <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function Pricing03Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="grid w-full max-w-[240px] grid-cols-2 gap-2">
+        {/* Starter Pack */}
+        <div className="space-y-1.5 rounded-2xl border border-border bg-card p-2.5 shadow-xs">
+          <div className="h-2 w-12 rounded-xs bg-foreground/80" />
+          <div className="h-4 w-10 rounded-xs bg-foreground" />
+          <div className="space-y-1 border-border/60 border-t pt-1">
+            <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
+            <div className="h-1.5 w-4/5 rounded-xs bg-muted-foreground/30" />
+          </div>
+          <div className="h-3 w-full rounded-full bg-secondary" />
+        </div>
+        {/* Pro Pack */}
+        <div className="space-y-1.5 rounded-2xl border border-foreground/30 bg-card p-2.5 shadow-xs ring-1 ring-foreground/10">
+          <div className="h-2 w-12 rounded-xs bg-foreground" />
+          <div className="h-4 w-12 rounded-xs bg-foreground" />
+          <div className="space-y-1 border-border/60 border-t pt-1">
+            <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
+            <div className="h-1.5 w-4/5 rounded-xs bg-muted-foreground/30" />
+          </div>
+          <div className="h-3 w-full rounded-full bg-foreground" />
+        </div>
+      </div>
+    </div>
+  );
+}

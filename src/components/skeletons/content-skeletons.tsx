@@ -207,3 +207,30 @@ export function Timeline01Skeleton({ className = "" }: BaseSkeletonProps) {
     </div>
   );
 }
+
+export function Testimonials02Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="grid w-full max-w-[240px] grid-cols-2 gap-2">
+        {Array.from({ length: 2 }).map((_, i) => (
+          <div
+            key={i}
+            className="space-y-1.5 rounded-2xl border border-border bg-card p-2.5 shadow-xs">
+            <div className="font-serif text-lg text-muted-foreground/30 leading-none">&ldquo;</div>
+            <div className="space-y-1">
+              <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
+              <div className="h-1.5 w-4/5 rounded-xs bg-muted-foreground/30" />
+            </div>
+            <div className="flex items-center gap-1.5 border-border/50 border-t pt-1.5">
+              <div className="size-3.5 rounded-full bg-muted ring-1 ring-border" />
+              <div className="space-y-0.5">
+                <div className="h-1.5 w-8 rounded-xs bg-foreground/80" />
+                <div className="h-1 w-6 rounded-xs bg-muted-foreground/40" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
