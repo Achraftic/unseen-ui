@@ -5,7 +5,7 @@
 Website: https://shadow-ui.com
 CLI Installation: npx shadcn@latest add @shadow-ui/<block-name>
 
-Total Blocks Available: 48
+Total Blocks Available: 52
 
 ## All Component Blocks
 
@@ -44,6 +44,14 @@ Total Blocks Available: 48
 - Description: Point of sale transaction card showing order number, cashier, line items, status badge, and total.
 - Install Command: `npx shadcn@latest add @shadow-ui/card-order-receipt`
 - URL: https://shadow-ui.com/card/card-order-receipt
+- npm Dependencies: lucide-react
+
+### Service Card (`card-services-01`)
+- Category: card
+- Description: Tactile service card featuring a rounded capsule header badge, action pill icon, and clean surface card.
+- Install Command: `npx shadcn@latest add @shadow-ui/card-services-01`
+- URL: https://shadow-ui.com/card/card-services-01
+- Registry Dependencies: card, button
 - npm Dependencies: lucide-react
 
 ### Card With Hover (`card-with-hover`)
@@ -130,6 +138,14 @@ Total Blocks Available: 48
 - Description: Clean split layout FAQ section with bold headline, contact CTA, and toggleable question cards.
 - Install Command: `npx shadcn@latest add @shadow-ui/faq-02`
 - URL: https://shadow-ui.com/faqs/faq-02
+- Registry Dependencies: button
+- npm Dependencies: lucide-react
+
+### Editorial Split FAQ (`faq-03`)
+- Category: faqs
+- Description: Asymmetrical split FAQ section featuring an editorial introduction card with an accent CTA and an expanding rounded accordion.
+- Install Command: `npx shadcn@latest add @shadow-ui/faq-03`
+- URL: https://shadow-ui.com/faqs/faq-03
 - Registry Dependencies: button
 - npm Dependencies: lucide-react
 
@@ -256,6 +272,14 @@ Total Blocks Available: 48
 - URL: https://shadow-ui.com/login/login-gradient
 - Registry Dependencies: checkbox, button, input, label
 
+### Split Artwork Login (`login-split-01`)
+- Category: login
+- Description: Full authentication layout featuring an ambient aurora backdrop, vector brand badge, tactile submission button, and architectural visual split panel.
+- Install Command: `npx shadcn@latest add @shadow-ui/login-split-01`
+- URL: https://shadow-ui.com/login/login-split-01
+- Registry Dependencies: button, input, label
+- npm Dependencies: lucide-react
+
 ### Split View Login (`login-with-email`)
 - Category: login
 - Description: Two-column split view login card with promotional hero photography and social login.
@@ -332,6 +356,14 @@ Total Blocks Available: 48
 - Description: Slim vertical navigation rail featuring icon shortcuts, active indicators, and user profile avatar.
 - Install Command: `npx shadcn@latest add @shadow-ui/sidebar-compact`
 - URL: https://shadow-ui.com/sidebar/sidebar-compact
+- npm Dependencies: lucide-react
+
+### Administrative Dashboard Layout (`sidebar-dashboard-01`)
+- Category: sidebar
+- Description: Full admin dashboard layout matching portfolio-v2 with responsive sidebar navigation, topbar header, stat cards, recent projects table, notifications, upcoming tasks, performance overview, and recent activity timeline.
+- Install Command: `npx shadcn@latest add @shadow-ui/sidebar-dashboard-01`
+- URL: https://shadow-ui.com/sidebar/sidebar-dashboard-01
+- Registry Dependencies: avatar, badge, button, card, dropdown-menu, input, separator
 - npm Dependencies: lucide-react
 
 ### Analytical Stat Card (`stat-card-01`)

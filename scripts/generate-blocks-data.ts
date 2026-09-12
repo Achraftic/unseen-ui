@@ -60,6 +60,10 @@ const NEW_BLOCK_NAMES = new Set([
   "header-03",
   "pricing-03",
   "testimonials-02",
+  "card-services-01",
+  "faq-03",
+  "login-split-01",
+  "sidebar-dashboard-01",
 ]);
 
 function extractMetadata(

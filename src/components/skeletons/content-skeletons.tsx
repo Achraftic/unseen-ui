@@ -80,6 +80,52 @@ export function Faq02Skeleton({ className = "" }: BaseSkeletonProps) {
   );
 }
 
+export function Faq03Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="grid w-full max-w-[260px] grid-cols-2 gap-2.5">
+        {/* Left column: Editorial Card */}
+        <div className="flex flex-col justify-between space-y-2 rounded-2xl border border-border bg-card p-3 shadow-xs">
+          <div className="space-y-1.5">
+            <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/60" />
+            <div className="h-3.5 w-20 rounded-xs bg-foreground" />
+            <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
+            <div className="h-1.5 w-3/4 rounded-xs bg-muted-foreground/30" />
+          </div>
+          <div className="pt-2">
+            <div className="h-4 w-16 rounded-lg bg-foreground" />
+          </div>
+        </div>
+
+        {/* Right column: Rounded Accordion Card */}
+        <div className="space-y-1.5 rounded-2xl border border-border/60 bg-muted/40 p-2.5">
+          <div className="mx-auto mb-1 h-2 w-20 rounded-xs bg-foreground/70" />
+          <div className="space-y-1.5">
+            <div className="space-y-1.5 rounded-xl border border-border/70 bg-card/90 p-2">
+              <div className="flex items-center justify-between">
+                <div className="h-2 w-20 rounded-xs bg-foreground/80" />
+                <div className="size-2 rounded-full bg-foreground/60" />
+              </div>
+              <div className="space-y-1 border-border/30 border-t pt-1">
+                <div className="h-1.5 w-full rounded-xs bg-muted-foreground/35" />
+                <div className="h-1.5 w-3/5 rounded-xs bg-muted-foreground/25" />
+              </div>
+            </div>
+            <div className="flex items-center justify-between rounded-xl border border-border/50 bg-card/60 p-2">
+              <div className="h-2 w-16 rounded-xs bg-foreground/70" />
+              <div className="size-2 rounded-full bg-muted-foreground/40" />
+            </div>
+            <div className="flex items-center justify-between rounded-xl border border-border/50 bg-card/60 p-2">
+              <div className="h-2 w-14 rounded-xs bg-foreground/70" />
+              <div className="size-2 rounded-full bg-muted-foreground/40" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Table01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full flex-col justify-center p-6 ${className}`}>

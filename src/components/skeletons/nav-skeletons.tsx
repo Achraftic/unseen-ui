@@ -77,6 +77,54 @@ export function SidebarCompactSkeleton({ className = "" }: BaseSkeletonProps) {
   );
 }
 
+export function SidebarDashboard01Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="flex h-44 w-full max-w-[280px] overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+        {/* Sidebar wireframe */}
+        <div className="flex w-16 flex-col justify-between border-border border-r bg-muted/30 p-2">
+          <div className="space-y-2">
+            <div className="size-4 rounded-md bg-foreground" />
+            <div className="space-y-1">
+              <div className="h-2 w-full rounded-xs bg-foreground/70" />
+              <div className="h-2 w-full rounded-xs bg-muted-foreground/30" />
+              <div className="h-2 w-full rounded-xs bg-muted-foreground/30" />
+            </div>
+          </div>
+          <div className="size-4 rounded-full bg-foreground/50" />
+        </div>
+        {/* Main dashboard wireframe */}
+        <div className="flex-1 space-y-2 overflow-hidden bg-background/50 p-2">
+          {/* Header */}
+          <div className="flex items-center justify-between border-border/50 border-b pb-1.5">
+            <div className="h-2 w-14 rounded-xs bg-foreground/80" />
+            <div className="flex gap-1">
+              <div className="h-3 w-8 rounded-md bg-foreground" />
+              <div className="size-3 rounded-md bg-muted" />
+            </div>
+          </div>
+          {/* Stats */}
+          <div className="grid grid-cols-2 gap-1.5">
+            <div className="space-y-1 rounded-lg border border-border/60 bg-card p-1.5">
+              <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/40" />
+              <div className="h-2.5 w-6 rounded-xs bg-foreground" />
+            </div>
+            <div className="space-y-1 rounded-lg border border-border/60 bg-card p-1.5">
+              <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/40" />
+              <div className="h-2.5 w-6 rounded-xs bg-foreground" />
+            </div>
+          </div>
+          {/* Table snippet */}
+          <div className="space-y-1 rounded-lg border border-border/60 bg-card p-1.5">
+            <div className="h-1.5 w-12 rounded-xs bg-foreground/70" />
+            <div className="h-1 w-full rounded-full bg-muted" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Header01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>

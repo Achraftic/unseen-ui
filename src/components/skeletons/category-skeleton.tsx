@@ -5,6 +5,7 @@ import {
   CardOrderReceiptSkeleton,
   CardWithHoverSkeleton,
   TemplateCard01Skeleton,
+  CardServices01Skeleton,
   CardDefaultSkeleton,
 } from "./card-skeletons";
 import {
@@ -19,11 +20,13 @@ import {
   LoginGradientSkeleton,
   LoginWithEmailSkeleton,
   AuthCard01Skeleton,
+  LoginSplit01Skeleton,
   LoginDefaultSkeleton,
 } from "./login-skeletons";
 import {
   Sidebar01Skeleton,
   SidebarCompactSkeleton,
+  SidebarDashboard01Skeleton,
   Header01Skeleton,
   Header02Skeleton,
   Header03Skeleton,
@@ -50,6 +53,7 @@ import {
 import {
   Faq01Skeleton,
   Faq02Skeleton,
+  Faq03Skeleton,
   Table01Skeleton,
   Team01Skeleton,
   Testimonials01Skeleton,
@@ -83,6 +87,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <CardWithHoverSkeleton className={className} />;
     case "template-card-01":
       return <TemplateCard01Skeleton className={className} />;
+    case "card-services-01":
+      return <CardServices01Skeleton className={className} />;
 
     // ---------------- CHAT CATEGORY ----------------
     case "chat-02":
@@ -103,12 +109,16 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <LoginWithEmailSkeleton className={className} />;
     case "auth-card-01":
       return <AuthCard01Skeleton className={className} />;
+    case "login-split-01":
+      return <LoginSplit01Skeleton className={className} />;
 
     // ---------------- NAVIGATION CATEGORY ----------------
     case "sidebar-01":
       return <Sidebar01Skeleton className={className} />;
     case "sidebar-compact":
       return <SidebarCompactSkeleton className={className} />;
+    case "sidebar-dashboard-01":
+      return <SidebarDashboard01Skeleton className={className} />;
     case "header-01":
       return <Header01Skeleton className={className} />;
     case "header-02":
@@ -123,6 +133,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <Faq01Skeleton className={className} />;
     case "faq-02":
       return <Faq02Skeleton className={className} />;
+    case "faq-03":
+      return <Faq03Skeleton className={className} />;
     case "contact-form-01":
       return <ContactForm01Skeleton className={className} />;
     case "multi-select-01":

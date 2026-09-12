@@ -195,3 +195,39 @@ export function CardDefaultSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
+
+export function CardServices01Skeleton({ className }: BaseSkeletonProps) {
+  return (
+    <SkeletonLayout
+      className={className}
+      maxWidth="max-w-[280px]"
+      cardClassName="space-y-2.5 p-3.5 bg-transparent border-0 shadow-none">
+      <div className="space-y-1">
+        <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/60" />
+        <div className="h-3 w-28 rounded-xs bg-foreground" />
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <div className="space-y-2 rounded-xl border border-border bg-card p-2">
+          <div className="flex items-center justify-between rounded-lg bg-muted/60 p-1.5">
+            <div className="h-2 w-10 rounded-xs bg-foreground/80" />
+            <div className="size-4 rounded-full bg-foreground/70" />
+          </div>
+          <div className="space-y-1">
+            <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
+            <div className="h-1.5 w-3/4 rounded-xs bg-muted-foreground/30" />
+          </div>
+        </div>
+        <div className="space-y-2 rounded-xl border border-border bg-card p-2">
+          <div className="flex items-center justify-between rounded-lg bg-muted/60 p-1.5">
+            <div className="h-2 w-12 rounded-xs bg-foreground/80" />
+            <div className="size-4 rounded-full bg-foreground/70" />
+          </div>
+          <div className="space-y-1">
+            <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
+            <div className="h-1.5 w-2/3 rounded-xs bg-muted-foreground/30" />
+          </div>
+        </div>
+      </div>
+    </SkeletonLayout>
+  );
+}

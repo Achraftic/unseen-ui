@@ -94,6 +94,14 @@ export default function ButtonCollection01() {
             <span>Delete Account</span>
           </Button>
         </div>
+
+        {/* Tangerine Accent */}
+        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card/60 p-4 text-center sm:p-6">
+          <span className="text-muted-foreground text-xs">Tangerine Accent</span>
+          <Button className="h-10 rounded-lg border border-[#FB4623] bg-[#FB4623] px-6 font-medium text-white transition-all hover:bg-[#E53E1F] active:translate-y-px">
+            <span>Explore Services</span>
+          </Button>
+        </div>
       </div>
     </div>
   );
