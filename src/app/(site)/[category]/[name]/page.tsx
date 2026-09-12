@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { codeToHtml } from "shiki";
-import { getAllBlocks, getBlock, getRelatedBlocks } from "@/lib/registry";
+import { getAllBlocks, getBlock, getRelatedBlocks, getExploreMoreBlocks } from "@/lib/registry";
 
 import {
   CliCommand,
+  CopyButton,
   BlockPreviewWrapper,
   JsonLd,
   getBreadcrumbSchema,
@@ -64,7 +65,7 @@ export async function generateMetadata({ params }: BlockPageProps): Promise<Meta
       type: "article",
       images: [
         {
-          url: `${siteConfig.url}/opengraph-image`,
+          url: `${siteConfig.url}/${block.category}/${block.name}/opengraph-image`,
           width: 1200,
           height: 630,
           alt: `${block.title} | ${siteConfig.name}`,
@@ -75,7 +76,7 @@ export async function generateMetadata({ params }: BlockPageProps): Promise<Meta
       card: "summary_large_image",
       title: `${title} | ${siteConfig.name}`,
       description: fullDescription,
-      images: [`${siteConfig.url}/opengraph-image`],
+      images: [`${siteConfig.url}/${block.category}/${block.name}/opengraph-image`],
     },
   };
 }
@@ -92,6 +93,8 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
 
   // Related blocks in the same category
   const related = getRelatedBlocks(block.category, block.name, 3);
+  // Cross-category recommendations
+  const exploreMore = getExploreMoreBlocks(block.category, block.name, 3);
 
   // Syntax highlight code on server
   const highlightedCode = await codeToHtml(block.code.trim(), {
@@ -140,6 +143,11 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
             <span className="rounded-md border border-border bg-muted px-2.5 py-0.5 font-medium text-muted-foreground text-xs capitalize">
               {block.category}
             </span>
+            {block.isNew && (
+              <span className="rounded-full border border-border bg-muted/60 px-2.5 py-0.5 font-medium text-[10px] text-foreground uppercase tracking-wider">
+                New
+              </span>
+            )}
           </div>
           <p className="max-w-2xl text-muted-foreground text-sm leading-relaxed">
             {block.description}
@@ -156,38 +164,64 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
 
         {/* Dependencies and Registry Info */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          <div className="space-y-2">
+          <div className="space-y-3">
             <h4 className="font-medium text-foreground text-xs uppercase tracking-wider">
               Registry Dependencies
             </h4>
             {block.registryDependencies.length > 0 ? (
-              <div className="flex flex-wrap gap-1.5">
-                {block.registryDependencies.map((dep) => (
-                  <span
-                    key={dep}
-                    className="rounded-md border border-border bg-muted/50 px-2 py-0.5 text-muted-foreground text-xs">
-                    {dep}
+              <div className="space-y-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {block.registryDependencies.map((dep) => (
+                    <span
+                      key={dep}
+                      className="rounded-md border border-border bg-muted/50 px-2 py-0.5 text-muted-foreground text-xs">
+                      {dep}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs">
+                  <span className="truncate text-muted-foreground">
+                    npx shadcn@latest add {block.registryDependencies.join(" ")}
                   </span>
-                ))}
+                  <CopyButton
+                    value={`npx shadcn@latest add ${block.registryDependencies.join(" ")}`}
+                    variant="ghost"
+                    size="icon"
+                    className="size-6 shrink-0"
+                  />
+                </div>
               </div>
             ) : (
               <p className="text-muted-foreground text-xs">None (self-contained)</p>
             )}
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-3">
             <h4 className="font-medium text-foreground text-xs uppercase tracking-wider">
               npm Dependencies
             </h4>
             {block.dependencies.length > 0 ? (
-              <div className="flex flex-wrap gap-1.5">
-                {block.dependencies.map((dep) => (
-                  <span
-                    key={dep}
-                    className="rounded-md border border-border bg-muted/50 px-2 py-0.5 text-muted-foreground text-xs">
-                    {dep}
+              <div className="space-y-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {block.dependencies.map((dep) => (
+                    <span
+                      key={dep}
+                      className="rounded-md border border-border bg-muted/50 px-2 py-0.5 text-muted-foreground text-xs">
+                      {dep}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs">
+                  <span className="truncate text-muted-foreground">
+                    npm install {block.dependencies.join(" ")}
                   </span>
-                ))}
+                  <CopyButton
+                    value={`npm install ${block.dependencies.join(" ")}`}
+                    variant="ghost"
+                    size="icon"
+                    className="size-6 shrink-0"
+                  />
+                </div>
               </div>
             ) : (
               <p className="text-muted-foreground text-xs">None</p>
@@ -213,6 +247,37 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
                     <span className="font-medium text-foreground text-xs group-hover:underline">
                       {rel.title}
                     </span>
+                    <span className="text-[10px] text-muted-foreground">View →</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Cross-Category Exploration */}
+        {exploreMore.length > 0 && (
+          <div className="mt-16">
+            <h3 className="mb-6 font-medium text-foreground text-lg">Explore other components</h3>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {exploreMore.map((item) => (
+                <Link
+                  key={item.name}
+                  href={`/${item.category}/${item.name}`}
+                  className="group preview-card flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200">
+                  <div className="flex aspect-4/3 w-full items-center justify-center bg-muted/40 transition-colors group-hover:bg-muted/60">
+                    <CategorySkeleton name={item.name} category={item.category} />
+                  </div>
+                  <div className="flex items-center justify-between p-4">
+                    <div className="flex flex-col gap-0.5">
+                      <span className="font-medium text-foreground text-xs group-hover:underline">
+                        {item.title}
+                      </span>
+                      <span className="text-[10px] text-muted-foreground capitalize">
+                        {item.category}
+                      </span>
+                    </div>
                     <span className="text-[10px] text-muted-foreground">View →</span>
                   </div>
                 </Link>

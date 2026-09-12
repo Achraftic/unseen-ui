@@ -5,9 +5,16 @@
 "use client";
 
 import Image from "next/image";
-import Logo from "@/components/core/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+
+const Logo = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 101 109" fill="currentColor" {...props}>
+    <path d="M53.71.72c-1.64-.96-3.66-.96-5.3,0l-25.19,14.74,49.26,28.78v58.27l25.13-14.7c1.61-.94,2.6-2.66,2.6-4.53V27.93L53.71.72Z" />
+    <path d="M23.27,30.91L0,44.28l36.57,21.36v43.25l23.22-13.35c1.19-.7,1.93-1.98,1.93-3.36v-41.08L27.2,30.91c-1.21-.71-2.72-.71-3.93,0Z" />
+    <polygon points="25.5 100.82 25.5 71.64 .56 86.23 25.5 100.82" />
+  </svg>
+);
 
 const IMAGE_URL =
   "https://images.unsplash.com/photo-1765873360461-bcb05dd82e7b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0";
@@ -21,8 +28,8 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function LoginWithEmail() {
   return (
     <div className="flex w-full items-center justify-center">
-      <div className="flex min-h-auto w-full max-w-[800px] flex-wrap overflow-hidden rounded-2xl border border-border *:flex-1 md:min-h-[500px]">
-        <div className="z-0 flex flex-col justify-center overflow-hidden bg-card p-5 sm:p-8 md:p-10">
+      <div className="flex min-h-auto w-full max-w-4xl flex-wrap overflow-hidden rounded-2xl border border-border *:flex-1 md:h-[600px]">
+        <div className="z-0 flex flex-col justify-center overflow-hidden bg-card p-5 py-30 sm:p-8 md:p-10">
           <Logo className="size-10 text-foreground" />
           <div className="mt-6 mb-8 space-y-2">
             <h2 className="font-medium text-2xl text-foreground">Welcome back!</h2>
@@ -50,7 +57,13 @@ export default function LoginWithEmail() {
         </div>
 
         <div className="relative hidden min-h-[300px] overflow-hidden bg-muted md:block">
-          <Image src={IMAGE_URL} alt="Login Showcase" fill sizes="(max-width: 768px) 0px, 50vw" className="object-cover" />
+          <Image
+            src={IMAGE_URL}
+            alt="Login Showcase"
+            fill
+            sizes="(max-width: 768px) 0px, 50vw"
+            className="object-cover"
+          />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white/80">
             <p className="text-sm italic">
               "The journey of a thousand miles begins with a single step."

@@ -22,6 +22,9 @@ export function SiteFooter({ className }: SiteFooterProps) {
           . Open-source shadcn/ui block registry for Next.js 16 and React 19.
         </p>
         <div className="flex items-center gap-4">
+          <Link href="/changelog" className="transition-colors hover:text-foreground">
+            Changelog
+          </Link>
           <Link href="/docs" className="transition-colors hover:text-foreground">
             Documentation
           </Link>

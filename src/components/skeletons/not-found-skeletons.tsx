@@ -5,9 +5,9 @@ export function NotFound01Skeleton({ className = "" }: BaseSkeletonProps) {
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
       <div className="relative flex h-[180px] w-full max-w-[240px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-border bg-card p-4">
         {/* Focal round button */}
-        <h1 className="font-bold sm:text-4xl text-3xl text-foreground">404</h1>
+        <h1 className="font-bold text-3xl text-foreground sm:text-4xl">404</h1>
         {/* Slanted text lines wireframe */}
-        <div className="mt-4 flex  flex-col gap-1.5 opacity-60">
+        <div className="mt-4 flex flex-col gap-1.5 opacity-60">
           <div className="h-2 w-48 rounded-xs bg-foreground/30" />
           <div className="h-2 w-52 rounded-xs bg-foreground/20" />
           <div className="h-2 w-44 rounded-xs bg-foreground/30" />

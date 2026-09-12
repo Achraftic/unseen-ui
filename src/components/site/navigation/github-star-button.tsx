@@ -1,0 +1,61 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { GitHubDark } from "developer-icons";
+import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/lib/site";
+
+function formatStars(count: number): string {
+  if (count >= 1000) {
+    return `${(count / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+  }
+  return count.toString();
+}
+
+export function GithubStarButton() {
+  const [stars, setStars] = React.useState<string>("20");
+
+  React.useEffect(() => {
+    // Check cached star count first
+    const cached = sessionStorage.getItem("shadowui_github_stars");
+    if (cached) {
+      setStars(cached);
+      return;
+    }
+
+    // Extract repo path e.g. "Achraftic/ShadowUI"
+    const repoMatch = siteConfig.links.github.match(/github\.com\/([^/]+\/[^/]+)/);
+    if (!repoMatch) return;
+
+    fetch(`https://api.github.com/repos/${repoMatch[1]}`)
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to fetch");
+        return res.json();
+      })
+      .then((data) => {
+        if (typeof data.stargazers_count === "number" && data.stargazers_count > 0) {
+          const formatted = formatStars(data.stargazers_count);
+          setStars(formatted);
+          sessionStorage.setItem("shadowui_github_stars", formatted);
+        }
+      })
+      .catch(() => {
+        // Fallback remains 20
+      });
+  }, []);
+
+  return (
+    <Button asChild variant="outline" size="sm">
+      <Link
+        href={siteConfig.links.github}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Star ShadowUI on GitHub">
+        <GitHubDark className="size-3.5 dark:invert" />
+
+        {stars && <span className="rounded py-0.5 text-xs">{stars}</span>}
+      </Link>
+    </Button>
+  );
+}

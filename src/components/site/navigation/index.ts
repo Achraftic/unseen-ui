@@ -5,3 +5,4 @@ export * from "./mobile-nav";
 export * from "./category-dropdown";
 export * from "./theme-toggle";
 export * from "./search-dialog";
+export * from "./github-star-button";

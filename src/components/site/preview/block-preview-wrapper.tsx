@@ -35,7 +35,7 @@ export function BlockPreviewWrapper({
 
   return (
     <Tabs defaultValue="preview" className="w-full space-y-4">
-      {/* Title */}
+      {/* Title & Badges */}
       <div className="flex items-center gap-2.5">
         {showDetailsLink ? (
           <Link
@@ -45,6 +45,11 @@ export function BlockPreviewWrapper({
           </Link>
         ) : (
           <h3 className="font-medium text-foreground text-lg">{block.title}</h3>
+        )}
+        {block.isNew && (
+          <span className="rounded-full border border-border bg-muted/60 px-2 py-0.5 font-medium text-[10px] text-foreground uppercase tracking-wide">
+            New
+          </span>
         )}
       </div>
 
@@ -130,7 +135,7 @@ export function BlockPreviewWrapper({
       <TabsContent value="preview" className="mt-3">
         <ResizablePanelGroup
           orientation="horizontal"
-          className="preview-card relative min-h-[380px] w-full rounded-2xl border bg-muted/20">
+          className="preview-card relative min-h-[380px] w-full rounded-2xl border border-border bg-muted/20">
           <ResizablePanel
             panelRef={panelRef}
             defaultSize="100%"

@@ -19,6 +19,8 @@ export interface BlockData {
   code: string;
   dependencies: string[];
   registryDependencies: string[];
+  tags?: string[];
+  isNew?: boolean;
 }
 
 export interface CategorySummary {
@@ -34,24 +36,63 @@ export interface RegistryManifest {
   blocks: Record<string, BlockData>;
 }
 
+const KNOWN_PACKAGES: Record<string, string> = {
+  "lucide-react": "lucide-react",
+  clsx: "clsx",
+  "tailwind-merge": "tailwind-merge",
+  "class-variance-authority": "class-variance-authority",
+  "motion/react": "motion",
+  motion: "motion",
+  "framer-motion": "framer-motion",
+  "next-themes": "next-themes",
+  "developer-icons": "developer-icons",
+  sonner: "sonner",
+};
+
+// Newly added components that get the "New" badge
+const NEW_BLOCK_NAMES = new Set([
+  "not-found-01",
+  "not-found-02",
+  "chat-02",
+  "card-with-hover",
+  "button-collection-01",
+]);
+
 function extractMetadata(
   content: string,
   filename: string,
   category: string,
-): { title: string; description: string } {
+): { title: string; description: string; tags: string[]; isNew: boolean } {
   const jsDocMatch = content.match(/\/\*\*([\s\S]*?)\*\//);
   let title: string | undefined;
   let description: string | undefined;
+  let tags: string[] = [];
+  let isNew = false;
+
+  const baseName = path.basename(filename, path.extname(filename));
 
   if (jsDocMatch) {
     const doc = jsDocMatch[1];
     const titleMatch = doc.match(/@title\s+"([^"]+)"/);
     const descMatch = doc.match(/@description\s+"([^"]+)"/);
+    const tagsMatch = doc.match(/@tags\s+([^\r\n]+)/);
+    const newMatch = doc.match(/@(new|isNew)/i);
+
     if (titleMatch) title = titleMatch[1];
     if (descMatch) description = descMatch[1];
+    if (tagsMatch) {
+      tags = tagsMatch[1]
+        .replace(/"/g, "")
+        .split(",")
+        .map((t) => t.trim().toLowerCase())
+        .filter(Boolean);
+    }
+    if (newMatch) isNew = true;
   }
 
-  const baseName = path.basename(filename, path.extname(filename));
+  if (NEW_BLOCK_NAMES.has(baseName)) {
+    isNew = true;
+  }
 
   if (!title) {
     title = baseName
@@ -65,7 +106,13 @@ function extractMetadata(
     description = `A pre-built ${title} ${categoryTitle} block.`;
   }
 
-  return { title, description };
+  if (tags.length === 0) {
+    // Generate intelligent default tags from category and name
+    const tokens = baseName.split("-").filter((t) => !/^\d+$/.test(t));
+    tags = Array.from(new Set([category.toLowerCase(), ...tokens]));
+  }
+
+  return { title, description, tags, isNew };
 }
 
 function extractDependencies(content: string) {
@@ -78,6 +125,14 @@ function extractDependencies(content: string) {
   while (match !== null) {
     const importPath = match[1];
 
+    // Check external dependencies
+    for (const [key, pkg] of Object.entries(KNOWN_PACKAGES)) {
+      if (importPath === key || importPath.startsWith(`${key}/`)) {
+        dependencies.add(pkg);
+      }
+    }
+
+    // Check registry dependencies: @/components/ui/xyz
     if (importPath.startsWith("@/components/ui/")) {
       const parts = importPath.split("/");
       const uiName = parts[parts.length - 1].replace(/\.tsx?$/, "");
@@ -125,7 +180,7 @@ export function generateBlocksData() {
       const name = path.basename(file, ".tsx");
       const relativePath = `content/components/${category}/${file}`;
 
-      const { title, description } = extractMetadata(content, file, category);
+      const { title, description, tags, isNew } = extractMetadata(content, file, category);
       const { dependencies, registryDependencies } = extractDependencies(content);
 
       function cleanSourceCode(content: string): string {
@@ -141,6 +196,8 @@ export function generateBlocksData() {
         code: cleanSourceCode(content),
         dependencies,
         registryDependencies: registryDependencies.filter((d) => d !== name),
+        tags,
+        isNew,
       };
 
       catBlockNames.push(name);

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
+import { useCanvasBackground } from "./use-canvas-interaction";
 
 export interface SquaresProps {
   direction?: "diagonal" | "up" | "right" | "down" | "left";
@@ -26,74 +27,53 @@ export function Squares({
   const borderColor = isDark ? "rgba(253, 252, 248, 0.06)" : "rgba(16, 16, 16, 0.05)";
   const hoverFillColor = isDark ? "rgba(253, 252, 248, 0.04)" : "rgba(16, 16, 16, 0.03)";
 
-  React.useEffect(() => {
-    const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
+  // Grid animation offsets
+  const gridOffsetRef = React.useRef({ x: 0, y: 0 });
+  const hoveredSquareRef = React.useRef({ x: -1, y: -1 });
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animationFrameId: number;
-    let isVisible = true;
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // Grid animation offsets
-    const gridOffset = { x: 0, y: 0 };
-    const hoveredSquare = { x: -1, y: -1 };
-
-    // Set canvas dimensions with device pixel ratio cap
-    const updateSize = () => {
-      const rect = container.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      canvas.style.width = `${rect.width}px`;
-      canvas.style.height = `${rect.height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    updateSize();
-
-    const resizeObserver = new ResizeObserver(() => {
-      updateSize();
-    });
-    resizeObserver.observe(container);
-
-    // Pause animation when scrolled out of view (Vercel performance optimization)
-    const intersectionObserver = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting;
-      },
-      { threshold: 0 },
-    );
-    intersectionObserver.observe(container);
-
-    // Mouse movement handler
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
+  useCanvasBackground({
+    canvasRef,
+    containerRef,
+    dependencies: [direction, speed, squareSize, borderColor, hoverFillColor],
+    onMouseMove: (e, rect) => {
       const mouseX = e.clientX - rect.left;
       const mouseY = e.clientY - rect.top;
+      const gridOffset = gridOffsetRef.current;
 
       const adjustedX = mouseX - (gridOffset.x % squareSize);
       const adjustedY = mouseY - (gridOffset.y % squareSize);
 
-      hoveredSquare.x = Math.floor(adjustedX / squareSize);
-      hoveredSquare.y = Math.floor(adjustedY / squareSize);
-    };
+      hoveredSquareRef.current.x = Math.floor(adjustedX / squareSize);
+      hoveredSquareRef.current.y = Math.floor(adjustedY / squareSize);
+    },
+    onMouseLeave: () => {
+      hoveredSquareRef.current.x = -1;
+      hoveredSquareRef.current.y = -1;
+    },
+    onDraw: ({ ctx, width, height, prefersReducedMotion }) => {
+      const gridOffset = gridOffsetRef.current;
+      const hoveredSquare = hoveredSquareRef.current;
 
-    const handleMouseLeave = () => {
-      hoveredSquare.x = -1;
-      hoveredSquare.y = -1;
-    };
-
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    document.addEventListener("mouseleave", handleMouseLeave);
-
-    // Draw frame
-    const draw = () => {
-      const width = canvas.width / Math.min(window.devicePixelRatio || 1, 2);
-      const height = canvas.height / Math.min(window.devicePixelRatio || 1, 2);
+      if (!prefersReducedMotion) {
+        switch (direction) {
+          case "right":
+            gridOffset.x = (gridOffset.x + speed) % squareSize;
+            break;
+          case "left":
+            gridOffset.x = (gridOffset.x - speed) % squareSize;
+            break;
+          case "up":
+            gridOffset.y = (gridOffset.y - speed) % squareSize;
+            break;
+          case "down":
+            gridOffset.y = (gridOffset.y + speed) % squareSize;
+            break;
+          case "diagonal":
+            gridOffset.x = (gridOffset.x + speed) % squareSize;
+            gridOffset.y = (gridOffset.y + speed) % squareSize;
+            break;
+        }
+      }
 
       ctx.clearRect(0, 0, width, height);
 
@@ -119,48 +99,8 @@ export function Squares({
           ctx.strokeRect(x, y, squareSize, squareSize);
         }
       }
-    };
-
-    // Animation loop
-    const animate = () => {
-      if (isVisible && !prefersReducedMotion) {
-        switch (direction) {
-          case "right":
-            gridOffset.x = (gridOffset.x + speed) % squareSize;
-            break;
-          case "left":
-            gridOffset.x = (gridOffset.x - speed) % squareSize;
-            break;
-          case "up":
-            gridOffset.y = (gridOffset.y - speed) % squareSize;
-            break;
-          case "down":
-            gridOffset.y = (gridOffset.y + speed) % squareSize;
-            break;
-          case "diagonal":
-            gridOffset.x = (gridOffset.x + speed) % squareSize;
-            gridOffset.y = (gridOffset.y + speed) % squareSize;
-            break;
-        }
-        draw();
-      } else if (prefersReducedMotion) {
-        draw();
-        return; // No loop if reduced motion is preferred
-      }
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      resizeObserver.disconnect();
-      intersectionObserver.disconnect();
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseleave", handleMouseLeave);
-    };
-  }, [direction, speed, squareSize, borderColor, hoverFillColor]);
+    },
+  });
 
   return (
     <div

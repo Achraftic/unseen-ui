@@ -333,5 +333,5 @@ html:not(.dark) .shiki span {
 }
 
 .dark *::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.40 0.012 85);
+  background: oklch(0.4 0.012 85);
 }

@@ -9,6 +9,8 @@ export interface BlockData {
   code: string;
   dependencies: string[];
   registryDependencies: string[];
+  tags?: string[];
+  isNew?: boolean;
 }
 
 export interface CategorySummary {
@@ -48,6 +50,44 @@ export function getRelatedBlocks(
     .slice(0, limit);
 }
 
+/**
+ * Returns blocks from other categories for cross-category exploration.
+ */
+export function getExploreMoreBlocks(
+  currentCategory: string,
+  currentBlockName: string,
+  limit = 3,
+): BlockData[] {
+  const otherBlocks = getAllBlocks().filter(
+    (b) =>
+      b.name !== currentBlockName && b.category.toLowerCase() !== currentCategory.toLowerCase(),
+  );
+
+  // Pick unique categories for diversity
+  const selected: BlockData[] = [];
+  const seenCategories = new Set<string>();
+
+  for (const block of otherBlocks) {
+    if (!seenCategories.has(block.category)) {
+      seenCategories.add(block.category);
+      selected.push(block);
+      if (selected.length >= limit) break;
+    }
+  }
+
+  // If we still need more, fill with remaining other blocks
+  if (selected.length < limit) {
+    for (const block of otherBlocks) {
+      if (!selected.some((s) => s.name === block.name)) {
+        selected.push(block);
+        if (selected.length >= limit) break;
+      }
+    }
+  }
+
+  return selected;
+}
+
 export interface SearchCategoryItem {
   name: string;
   title: string;
@@ -58,6 +98,8 @@ export interface SearchBlockItem {
   name: string;
   title: string;
   category: string;
+  tags?: string[];
+  isNew?: boolean;
 }
 
 export function getSearchData(): {
@@ -73,6 +115,8 @@ export function getSearchData(): {
     name: b.name,
     title: b.title,
     category: b.category,
+    tags: (b as BlockData).tags,
+    isNew: (b as BlockData).isNew,
   }));
   return { categories, blocks };
 }

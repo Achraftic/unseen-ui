@@ -72,42 +72,45 @@ export function Hero01Skeleton({ className = "" }: BaseSkeletonProps) {
 }
 
 export function Pricing01Skeleton({ className = "" }: BaseSkeletonProps) {
+  const tiers = [
+    { pro: false, titleW: "w-10", subW: "w-3/4" },
+    { pro: true, titleW: "w-12", subW: "w-4/5" },
+    { pro: false, titleW: "w-10", subW: "w-3/4" },
+  ];
+
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
       <div className="flex w-full max-w-[240px] items-stretch gap-1.5">
-        {/* Starter Tier */}
-        <div className="flex-1 space-y-1.5 rounded-xl border border-border bg-card p-2">
-          <div className="h-2 w-8 rounded-xs bg-muted-foreground/50" />
-          <div className="h-3 w-10 rounded-xs bg-foreground" />
-          <div className="space-y-1 border-border border-t pt-1">
-            <div className="h-1.5 w-full rounded-xs bg-muted-foreground/30" />
-            <div className="h-1.5 w-3/4 rounded-xs bg-muted-foreground/30" />
-          </div>
-          <div className="mt-1 h-4 w-full rounded-md border border-border bg-muted/40" />
-        </div>
-        {/* Pro Tier (Highlighted) */}
-        <div className="relative flex-1 space-y-1.5 rounded-xl border border-primary bg-card p-2 ring-1 ring-primary/20">
-          <div className="flex items-center justify-between">
-            <div className="h-2 w-8 rounded-xs bg-primary" />
-            <div className="h-2 w-5 rounded-full bg-primary/20" />
-          </div>
-          <div className="h-3.5 w-12 rounded-xs bg-foreground" />
-          <div className="space-y-1 border-border border-t pt-1">
-            <div className="h-1.5 w-full rounded-xs bg-foreground/50" />
-            <div className="h-1.5 w-4/5 rounded-xs bg-foreground/50" />
-          </div>
-          <div className="mt-1 h-4 w-full rounded-md bg-primary" />
-        </div>
-        {/* Enterprise Tier */}
-        <div className="flex-1 space-y-1.5 rounded-xl border border-border bg-card p-2">
-          <div className="h-2 w-8 rounded-xs bg-muted-foreground/50" />
-          <div className="h-3 w-10 rounded-xs bg-foreground" />
-          <div className="space-y-1 border-border border-t pt-1">
-            <div className="h-1.5 w-full rounded-xs bg-muted-foreground/30" />
-            <div className="h-1.5 w-3/4 rounded-xs bg-muted-foreground/30" />
-          </div>
-          <div className="mt-1 h-4 w-full rounded-md border border-border bg-muted/40" />
-        </div>
+        {tiers.map((tier, idx) =>
+          tier.pro ? (
+            <div
+              key={idx}
+              className="relative flex-1 space-y-1.5 rounded-xl border border-primary bg-card p-2 ring-1 ring-primary/20">
+              <div className="flex items-center justify-between">
+                <div className="h-2 w-8 rounded-xs bg-primary" />
+                <div className="h-2 w-5 rounded-full bg-primary/20" />
+              </div>
+              <div className="h-3.5 w-12 rounded-xs bg-foreground" />
+              <div className="space-y-1 border-border border-t pt-1">
+                <div className="h-1.5 w-full rounded-xs bg-foreground/50" />
+                <div className="h-1.5 w-4/5 rounded-xs bg-foreground/50" />
+              </div>
+              <div className="mt-1 h-4 w-full rounded-md bg-primary" />
+            </div>
+          ) : (
+            <div
+              key={idx}
+              className="flex-1 space-y-1.5 rounded-xl border border-border bg-card p-2">
+              <div className="h-2 w-8 rounded-xs bg-muted-foreground/50" />
+              <div className={`h-3 ${tier.titleW} rounded-xs bg-foreground`} />
+              <div className="space-y-1 border-border border-t pt-1">
+                <div className="h-1.5 w-full rounded-xs bg-muted-foreground/30" />
+                <div className={`h-1.5 ${tier.subW} rounded-xs bg-muted-foreground/30`} />
+              </div>
+              <div className="mt-1 h-4 w-full rounded-md border border-border bg-muted/40" />
+            </div>
+          ),
+        )}
       </div>
     </div>
   );

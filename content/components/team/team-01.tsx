@@ -42,35 +42,36 @@ export default function Team01() {
     <section className="w-full py-12">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
-          <span className="font-medium text-primary text-xs uppercase tracking-wider">
+          <span className="rounded-md bg-primary/10 px-2 py-1 font-medium text-primary text-xs uppercase tracking-wider">
             Our People
           </span>
           <h2 className="mt-2 font-medium text-2xl text-foreground tracking-tight sm:text-3xl lg:text-4xl">
             Meet the Builders
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-muted-foreground text-sm">
+          <p className="mx-auto mt-3 max-w-md text-muted-foreground text-sm">
             A distributed team of passionate designers and engineers building the future of the web.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TEAM.map((member) => (
             <div
               key={member.name}
-              className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:border-foreground/30">
-              <div className="relative h-60 w-full overflow-hidden bg-muted">
+              className="group overflow-hidden rounded-2xl border border-border bg-card p-4 transition-all duration-300 hover:border-foreground/30">
+              <div className="relative h-60 w-full overflow-hidden">
                 <Image
                   src={member.imageUrl}
                   alt={member.name}
                   fill
+                  loading="eager"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="rounded-2xl object-cover"
                 />
               </div>
 
-              <div className="p-4">
-                <h4 className="font-medium text-base text-foreground">{member.name}</h4>
-                <p className="font-medium text-primary text-xs">{member.role}</p>
+              <div className="mt-4">
+                <h4 className="font-medium text-foreground text-lg">{member.name}</h4>
+                <p className="font-medium text-primary text-sm">{member.role}</p>
                 <p className="mt-2 text-muted-foreground text-xs leading-relaxed">{member.bio}</p>
               </div>
             </div>

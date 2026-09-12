@@ -1,0 +1,16 @@
+{
+  "threshold": 6.0,
+  "reporters": ["ai"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/public/**",
+    "**/src/lib/blocks-data.json",
+    "**/src/lib/block-components.tsx",
+    "**/*.svg",
+    "**/*.json"
+  ],
+  "minLines": 10,
+  "minTokens": 50,
+  "path": ["src"]
+}

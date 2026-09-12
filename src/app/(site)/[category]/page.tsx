@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { codeToHtml } from "shiki";
 import { getCategories, getCategory, getBlocksByCategory } from "@/lib/registry";
 import {
@@ -54,7 +55,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       type: "website",
       images: [
         {
-          url: `${siteConfig.url}/opengraph-image`,
+          url: `${siteConfig.url}/${cat.name}/opengraph-image`,
           width: 1200,
           height: 630,
           alt: `${cat.title} Blocks | ${siteConfig.name}`,
@@ -65,7 +66,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       card: "summary_large_image",
       title: `${title} | ${siteConfig.name}`,
       description,
-      images: [`${siteConfig.url}/opengraph-image`],
+      images: [`${siteConfig.url}/${cat.name}/opengraph-image`],
     },
   };
 }
@@ -111,12 +112,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         {/* Back Link */}
         <div className="mb-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-muted-foreground text-xs transition-colors hover:text-foreground">
-            <ArrowLeft className="size-3.5" />
-            <span>Back to all component groups</span>
-          </Link>
+          <Button asChild variant="secondary" size="icon-xs" className="group">
+            <Link href="/" aria-label="Back to all component groups">
+              <ArrowLeft className="size-3.5 rotate-45 transition-transform duration-300 ease-out" />
+            </Link>
+          </Button>
         </div>
 
         {/* Category Header */}

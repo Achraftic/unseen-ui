@@ -3,82 +3,49 @@
 import * as React from "react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
+import { useCanvasBackground } from "./use-canvas-interaction";
 
-export interface DotGridProps {
+export interface DotGridBackgroundProps {
+  className?: string;
   dotSize?: number;
   gap?: number;
   proximity?: number;
-  className?: string;
 }
 
-export function DotGrid({ dotSize = 2, gap = 24, proximity = 140, className }: DotGridProps) {
+export type DotGridProps = DotGridBackgroundProps;
+
+export function DotGridBackground({
+  className,
+  dotSize = 1.5,
+  gap = 28,
+  proximity = 140,
+}: DotGridBackgroundProps) {
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
   const containerRef = React.useRef<HTMLDivElement | null>(null);
   const { resolvedTheme } = useTheme();
 
   const isDark = resolvedTheme === "dark";
 
-  React.useEffect(() => {
-    const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
+  // Mouse coordinates (interpolated for silky smooth interaction)
+  const mouseRef = React.useRef({ x: -1000, y: -1000 });
+  const targetMouseRef = React.useRef({ x: -1000, y: -1000 });
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animationFrameId: number;
-    let isVisible = true;
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // Mouse coordinates (interpolated for silky smooth interaction)
-    const mouse = { x: -1000, y: -1000 };
-    const targetMouse = { x: -1000, y: -1000 };
-
-    const updateSize = () => {
-      const rect = container.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      canvas.style.width = `${rect.width}px`;
-      canvas.style.height = `${rect.height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    updateSize();
-
-    const resizeObserver = new ResizeObserver(() => {
-      updateSize();
-    });
-    resizeObserver.observe(container);
-
-    // Pause when off-screen
-    const intersectionObserver = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting;
-      },
-      { threshold: 0 },
-    );
-    intersectionObserver.observe(container);
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      targetMouse.x = e.clientX - rect.left;
-      targetMouse.y = e.clientY - rect.top;
-    };
-
-    const handleMouseLeave = () => {
-      targetMouse.x = -1000;
-      targetMouse.y = -1000;
-    };
-
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    document.addEventListener("mouseleave", handleMouseLeave);
-
-    const baseAlpha = isDark ? 0.08 : 0.09;
-
-    const draw = () => {
-      const width = canvas.width / Math.min(window.devicePixelRatio || 1, 2);
-      const height = canvas.height / Math.min(window.devicePixelRatio || 1, 2);
+  useCanvasBackground({
+    canvasRef,
+    containerRef,
+    dependencies: [gap, dotSize, proximity, isDark],
+    onMouseMove: (e, rect) => {
+      targetMouseRef.current.x = e.clientX - rect.left;
+      targetMouseRef.current.y = e.clientY - rect.top;
+    },
+    onMouseLeave: () => {
+      targetMouseRef.current.x = -1000;
+      targetMouseRef.current.y = -1000;
+    },
+    onDraw: ({ ctx, width, height }) => {
+      const baseAlpha = isDark ? 0.08 : 0.09;
+      const mouse = mouseRef.current;
+      const targetMouse = targetMouseRef.current;
 
       ctx.clearRect(0, 0, width, height);
 
@@ -118,29 +85,8 @@ export function DotGrid({ dotSize = 2, gap = 24, proximity = 140, className }: D
           ctx.fill();
         }
       }
-    };
-
-    const animate = () => {
-      if (isVisible && !prefersReducedMotion) {
-        draw();
-      } else if (prefersReducedMotion) {
-        draw();
-        return;
-      }
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      resizeObserver.disconnect();
-      intersectionObserver.disconnect();
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseleave", handleMouseLeave);
-    };
-  }, [gap, dotSize, proximity, isDark]);
+    },
+  });
 
   return (
     <div
@@ -154,3 +100,5 @@ export function DotGrid({ dotSize = 2, gap = 24, proximity = 140, className }: D
     </div>
   );
 }
+
+export const DotGrid = DotGridBackground;

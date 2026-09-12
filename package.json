@@ -10,7 +10,8 @@
     "start": "next start",
     "generate:registry": "npx tsx scripts/generate-registry.ts",
     "generate:blocks": "npx tsx scripts/generate-blocks-data.ts",
-    "generate:llms": "npx tsx scripts/generate-llms-txt.ts"
+    "generate:llms": "npx tsx scripts/generate-llms-txt.ts",
+    "dry:check": "jscpd"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
@@ -55,6 +56,7 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "esbuild": "^0.28.1",
+    "jscpd": "^5.2.0",
     "postcss": "^8.5.23",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",

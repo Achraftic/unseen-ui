@@ -8,7 +8,14 @@ import type * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import Logo from "@/components/core/logo";
+
+const Logo = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 101 109" fill="currentColor" {...props}>
+    <path d="M53.71.72c-1.64-.96-3.66-.96-5.3,0l-25.19,14.74,49.26,28.78v58.27l25.13-14.7c1.61-.94,2.6-2.66,2.6-4.53V27.93L53.71.72Z" />
+    <path d="M23.27,30.91L0,44.28l36.57,21.36v43.25l23.22-13.35c1.19-.7,1.93-1.98,1.93-3.36v-41.08L27.2,30.91c-1.21-.71-2.72-.71-3.93,0Z" />
+    <polygon points="25.5 100.82 25.5 71.64 .56 86.23 25.5 100.82" />
+  </svg>
+);
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
@@ -23,7 +30,7 @@ export default function AuthCard01() {
       <div className="relative z-10 w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card/75 px-5 py-8 backdrop-blur-md sm:px-8 sm:py-12">
         <div className="flex flex-col items-center gap-2 pb-6 text-center">
           <div className="inset-shadow-[#e9e8e5] inset-shadow-xs flex size-10 items-center justify-center rounded-xl border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs">
-            <Logo className="size-6 text-white!" />
+            <Logo className="size-6 text-white" />
           </div>
 
           <h2 className="mt-2 font-medium text-foreground text-xl tracking-tight sm:text-2xl">
