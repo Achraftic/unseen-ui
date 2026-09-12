@@ -9,68 +9,91 @@ import {
   AlertCircle,
   BarChart3,
   Bell,
-  Briefcase,
+  BriefcaseBusiness,
   Calendar,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
+  CheckCircle,
   Clock,
-  Code2,
-  Edit3,
-  ExternalLink,
+  Code,
+  CreditCard,
+  Dices,
+  Edit,
+  Eye,
   FileText,
   Home,
-  Layers,
   LogOut,
   MessageSquare,
+  MoreVertical,
   Plus,
   Search,
   Settings,
-  User,
+  UserCircle,
+  Users,
 } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Separator } from "@/components/ui/separator";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarInput,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+  useSidebar,
+} from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
-// Demo Data matching portfolio-v2
+// Exact data from portfolio-v2
 const stats = [
-  { label: "Active Projects", value: 12, icon: Code2, change: "+2", trend: "up" },
-  { label: "Articles & Guides", value: 8, icon: FileText, change: "+1", trend: "up" },
-  { label: "Client Inquiries", value: 23, icon: MessageSquare, change: "+5", trend: "up" },
-  { label: "Skill Stack", value: 15, icon: Layers, change: "0", trend: "neutral" },
+  { label: "Projects", value: 12, icon: Code, change: "+2", trend: "up" },
+  { label: "Blog Posts", value: 8, icon: FileText, change: "+1", trend: "up" },
+  {
+    label: "Messages",
+    value: 23,
+    icon: MessageSquare,
+    change: "+5",
+    trend: "up",
+  },
+  { label: "Skills", value: 15, icon: Users, change: "0", trend: "neutral" },
 ];
 
 const recentProjects = [
   {
-    name: "Personal Portfolio v2",
+    name: "Personal Portfolio",
     status: "completed",
     progress: 100,
     lastUpdated: "2 hours ago",
   },
   {
-    name: "E-commerce Cloud Console",
+    name: "E-commerce Dashboard",
     status: "in-progress",
     progress: 75,
     lastUpdated: "1 day ago",
   },
   {
-    name: "AI Knowledge Platform",
+    name: "Blog Platform",
     status: "in-progress",
     progress: 45,
     lastUpdated: "3 days ago",
   },
   {
-    name: "Mobile App Wireframes",
+    name: "Mobile App UI",
     status: "planning",
     progress: 10,
     lastUpdated: "1 week ago",
@@ -80,73 +103,144 @@ const recentProjects = [
 const notifications = [
   {
     type: "success",
-    message: "Production deployment finished with 0 errors",
+    message: "Portfolio deployment successful",
     time: "5 min ago",
   },
   {
     type: "info",
-    message: 'New review posted on "Next.js Best Practices"',
+    message: 'New comment on "React Best Practices"',
     time: "1 hour ago",
   },
   {
     type: "warning",
-    message: "Production SSL certificate renews in 7 days",
+    message: "SSL certificate expires in 7 days",
     time: "2 hours ago",
   },
 ];
 
 const upcomingTasks = [
-  { task: "Review pull request #42 & merge", priority: "high", due: "Today" },
-  { task: "Update portfolio visual mockups", priority: "medium", due: "Tomorrow" },
-  { task: "Author architectural tech brief", priority: "low", due: "This week" },
+  { task: "Review pull request #42", priority: "high", due: "Today" },
+  { task: "Update portfolio images", priority: "medium", due: "Tomorrow" },
+  { task: "Write blog post about Next.js", priority: "low", due: "This week" },
 ];
 
-function LinearProgress({ value = 0, className }: { value?: number; className?: string }) {
-  const percentage = Math.min(Math.max(value, 0), 100);
+const sidebarItems = [
+  { title: "Home", icon: Home },
+  { title: "Skill", icon: Dices },
+  { title: "Project", icon: BriefcaseBusiness },
+  { title: "Search", icon: Search },
+  { title: "Settings", icon: Settings },
+];
+
+
+
+function NavUser() {
+  const { isMobile } = useSidebar();
+
   return (
-    <div
-      role="progressbar"
-      aria-valuenow={percentage}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-muted", className)}>
-      <div
-        className="h-full rounded-full bg-[#FB4623] transition-all duration-300"
-        style={{ width: `${percentage}%` }}
-      />
-    </div>
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            asChild
+            className="inset-shadow-sm inset-shadow-stone-100/60 bg-sidebar-accent dark:inset-shadow-white/5">
+            <SidebarMenuButton
+              size="lg"
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
+              <Avatar className="size-8 rounded-lg grayscale">
+                <AvatarImage src="https://github.com/shadcn.png" alt="Achraf Tichirra" />
+                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+              </Avatar>
+
+              <div className="grid flex-1 text-left text-sm leading-tight">
+                <span className="truncate font-medium text-sidebar-foreground text-xs">
+                  Achraf Tichirra
+                </span>
+                <span className="truncate text-[10px] text-muted-foreground">
+                  achraftichirra3@gmail.com
+                </span>
+              </div>
+
+              <MoreVertical className="ml-auto size-4 text-muted-foreground" />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+
+          <DropdownMenuContent
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+            side={isMobile ? "bottom" : "right"}
+            align="end"
+            sideOffset={4}>
+            <DropdownMenuLabel className="p-0 font-normal">
+              <div className="flex items-center gap-2 px-2 py-1.5 text-left text-sm">
+                <Avatar className="size-8 rounded-lg">
+                  <AvatarImage src="https://github.com/shadcn.png" alt="Achraf Tichirra" />
+                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                </Avatar>
+
+                <div className="grid flex-1 text-left text-sm leading-tight">
+                  <span className="truncate font-medium text-sidebar-foreground text-xs">
+                    Achraf Tichirra
+                  </span>
+                  <span className="truncate text-[10px] text-muted-foreground">
+                    achraftichirra3@gmail.com
+                  </span>
+                </div>
+              </div>
+            </DropdownMenuLabel>
+
+            <DropdownMenuSeparator />
+
+            <DropdownMenuGroup>
+              <DropdownMenuItem>
+                <UserCircle className="mr-2 size-4" />
+                Account
+              </DropdownMenuItem>
+
+              <DropdownMenuItem>
+                <CreditCard className="mr-2 size-4" />
+                Billing
+              </DropdownMenuItem>
+
+              <DropdownMenuItem>
+                <Bell className="mr-2 size-4" />
+                Notifications
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+
+            <DropdownMenuSeparator />
+
+            <DropdownMenuItem className="text-destructive">
+              <LogOut className="mr-2 size-4" />
+              Log out
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
   );
 }
 
-export default function SidebarDashboard01() {
-  const [isCollapsed, setIsCollapsed] = React.useState(false);
-  const [activeTab, setActiveTab] = React.useState("Home");
+function AppSidebar({
+  activeTab,
+  setActiveTab,
+}: {
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+}) {
+  const { state } = useSidebar();
   const [searchQuery, setSearchQuery] = React.useState("");
 
-  const navItems = [
-    { title: "Home", icon: Home },
-    { title: "Projects", icon: Briefcase, badge: "12" },
-    { title: "Skill Stack", icon: Layers },
-    { title: "Inquiries", icon: MessageSquare, badge: "5" },
-    { title: "Analytics", icon: BarChart3 },
-    { title: "Settings", icon: Settings },
-  ];
-
   return (
-    <div className="relative flex min-h-[780px] w-full max-w-7xl flex-col overflow-hidden rounded-3xl border border-border/70 bg-card lg:flex-row">
-      {/* Sidebar Navigation */}
-      <aside
-        className={cn(
-          "flex flex-col border-border/60 border-b bg-muted/30 transition-all duration-300 lg:border-r lg:border-b-0",
-          isCollapsed ? "lg:w-20" : "lg:w-64",
-        )}>
-        {/* Sidebar Brand Header */}
-        <div className="flex h-16 items-center justify-between px-4">
-          <div className="flex items-center gap-3 overflow-hidden">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#FB4623] text-white">
+    <Sidebar
+      collapsible="icon"
+      className="relative h-full   px-2  border-none">
+      <SidebarContent className="border-none py-4 shadow-none bg-sidebar">
+        <SidebarGroup>
+          <div className={cn("flex items-center gap-2", state === "collapsed" && "mx-auto w-full")}>
+            <span className="rounded-md bg-[#FB4623] p-1.5 text-white">
               <svg
                 viewBox="0 0 103.45 85.18"
-                className="size-5 text-white"
+                className={cn(state === "collapsed" ? "size-4.5" : "size-4")}
                 fill="currentColor"
                 aria-label="Panel logo">
                 <path
@@ -167,443 +261,185 @@ export default function SidebarDashboard01() {
                 />
               </svg>
             </span>
-            {!isCollapsed && (
-              <div className="flex flex-col">
-                <span className="font-medium text-foreground text-sm">Admin Portal</span>
-                <span className="text-[11px] text-muted-foreground">Portfolio Engine</span>
-              </div>
-            )}
-          </div>
-
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsCollapsed(!isCollapsed)}
-            className="hidden size-8 text-muted-foreground hover:text-foreground lg:flex"
-            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}>
-            {isCollapsed ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}
-          </Button>
-        </div>
-
-        {/* Search Bar */}
-        {!isCollapsed && (
-          <div className="px-3 pb-3">
-            <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                type="text"
-                placeholder="Search console..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-9 rounded-xl border-border/60 bg-background/70 pl-8 text-xs focus-visible:ring-1 focus-visible:ring-[#FB4623]"
-              />
+            <div className={cn("text-center text-lg", state === "collapsed" && "hidden")}>
+              <h2 className="font-normal text-sidebar-foreground">Admin Panel</h2>
             </div>
           </div>
-        )}
 
-        {/* Navigation Menu */}
-        <nav className="flex-1 space-y-1 p-2">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.title;
-            return (
-              <Button
-                key={item.title}
-                variant={isActive ? "secondary" : "ghost"}
-                size="sm"
-                onClick={() => setActiveTab(item.title)}
-                className={cn(
-                  "w-full justify-start gap-3 rounded-xl px-3 py-2 font-medium text-xs transition-colors",
-                  isActive
-                    ? "bg-secondary font-medium text-foreground"
-                    : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
-                  isCollapsed && "justify-center px-0",
-                )}>
-                <Icon
-                  className={cn(
-                    "size-4 shrink-0",
-                    isActive ? "text-[#FB4623]" : "text-muted-foreground",
-                  )}
+          <Separator className="my-3  " />
+
+          {/* Search Bar with SidebarInput */}
+          <div className="mt-2 mb-5 w-full">
+            <SidebarGroup className="w-full p-0">
+              <SidebarGroupContent className="relative">
+                <SidebarInput
+                  id="search"
+                  placeholder="Search the docs..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="h-9 border-none bg-background pl-8 text-xs text-foreground shadow-none group-data-[collapsible=icon]:w-0 group-data-[collapsible=icon]:pl-6"
                 />
-                {!isCollapsed && <span className="flex-1 text-left">{item.title}</span>}
-                {!isCollapsed && item.badge && (
-                  <Badge
-                    variant="outline"
-                    className="ml-auto h-4 border-border/80 px-1.5 font-normal text-[10px]">
-                    {item.badge}
-                  </Badge>
-                )}
-              </Button>
-            );
-          })}
-        </nav>
-
-        {/* User Profile Footer */}
-        <div className="border-border/60 border-t p-3">
-          <div
-            className={cn(
-              "flex items-center gap-3 rounded-2xl border border-border/40 bg-card/60 p-2",
-              isCollapsed && "justify-center p-1.5",
-            )}>
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-foreground font-medium text-background text-xs">
-              AT
-            </div>
-            {!isCollapsed && (
-              <div className="flex flex-1 flex-col overflow-hidden">
-                <span className="truncate font-medium text-foreground text-xs">Achraf T.</span>
-                <span className="truncate text-[10px] text-muted-foreground">
-                  achraf@example.com
-                </span>
-              </div>
-            )}
-          </div>
-        </div>
-      </aside>
-
-      {/* Main Panel Content */}
-      <div className="flex flex-1 flex-col overflow-hidden">
-        {/* Top Control Bar Header */}
-        <header className="flex h-16 items-center justify-between border-border/60 border-b bg-muted/20 px-4 sm:px-6">
-          <div className="flex items-center gap-2">
-            <span className="font-medium text-muted-foreground text-xs">Console</span>
-            <span className="text-muted-foreground text-xs">/</span>
-            <span className="font-medium text-foreground text-xs">{activeTab}</span>
+                <Search className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 select-none text-muted-foreground/60" />
+              </SidebarGroupContent>
+            </SidebarGroup>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Button
-              size="sm"
-              className="h-8 gap-1.5 rounded-lg border border-[#FB4623] bg-[#FB4623] px-3.5 font-medium text-white text-xs hover:bg-[#E53E1F] active:translate-y-px">
-              <Plus className="size-3.5" />
-              <span>New Project</span>
-            </Button>
+          {/* Menu Items with SidebarMenu & SidebarMenuButton */}
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {sidebarItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.title;
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton
+                      isActive={isActive}
+                      onClick={() => setActiveTab(item.title)}
+                      tooltip={item.title}>
+                      <Icon className="size-4.5 shrink-0" />
+                      <span>{item.title}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
 
-            <Button
-              size="icon"
-              variant="outline"
-              className="relative size-8 rounded-lg border-border/70 bg-background text-foreground">
-              <Bell className="size-4" />
-              <span className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-[#FB4623]" />
-            </Button>
+      <SidebarFooter>
+        <NavUser />
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
 
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="size-8 rounded-full border border-border/60 bg-background text-foreground">
-                  <User className="size-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>Profile Settings</DropdownMenuItem>
-                <DropdownMenuItem>API Keys</DropdownMenuItem>
-                <DropdownMenuItem>Security</DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem className="text-destructive">
-                  <LogOut className="mr-2 size-4" />
-                  Log Out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </header>
+function Header() {
+  return (
+    <div className="flex items-center justify-between bg-sidebar px-4 py-4 sm:px-5.5">
+      <SidebarTrigger />
+      <div className="flex items-center gap-2">
+        <Button
+          size="sm"
+          variant="outline"
+        >
+          <Plus className="size-4" />
+          <span>New Project</span>
+        </Button>
+        <Button
+          size="icon-sm"
+            variant="outline"
+        >
+          <Bell className="size-4" />
+        </Button>
 
-        {/* Dashboard Body Canvas */}
-        <main className="flex-1 space-y-6 overflow-y-auto p-4 sm:p-6 lg:p-8">
-          {/* Welcome Banner */}
-          <div className="flex flex-col justify-between gap-4 rounded-3xl border border-border/60 bg-background/80 p-5 sm:flex-row sm:items-center sm:p-6">
-            <div className="space-y-1">
-              <h2 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
-                Welcome back, Achraf 👋
-              </h2>
-              <p className="max-w-xl text-muted-foreground text-xs sm:text-sm">
-                Here is what is happening with your projects today. You have 3 tasks due and 2
-                active builds in progress.
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-8 gap-1.5 rounded-lg border-border/70 text-xs">
-                <Calendar className="size-3.5 text-muted-foreground" />
-                Schedule
-              </Button>
-              <Button
-                size="sm"
-                className="h-8 gap-1.5 rounded-lg border border-[#FB4623] bg-[#FB4623] px-3.5 font-medium text-white text-xs hover:bg-[#E53E1F] active:translate-y-px">
-                <Plus className="size-3.5" />
-                Quick Deploy
-              </Button>
-            </div>
-          </div>
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger className="cursor-pointer" asChild>
+            <Avatar className="size-8">
+              <AvatarImage src="https://github.com/shadcn.png" alt="Achraf" />
+              <AvatarFallback>CN</AvatarFallback>
+            </Avatar>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-56" align="end">
+            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuGroup>
+              <DropdownMenuItem>Profile</DropdownMenuItem>
+              <DropdownMenuItem>Billing</DropdownMenuItem>
+              <DropdownMenuItem>Settings</DropdownMenuItem>
+              <DropdownMenuItem>Keyboard shortcuts</DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem className="text-destructive">
+              <LogOut className="mr-2 size-4" />
+              Log out
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </div>
+  );
+}
 
-          {/* Metric Stats Cards */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {stats.map((stat) => {
-              const Icon = stat.icon;
-              return (
-                <Card
-                  key={stat.label}
-                  className="rounded-2xl border border-border/60 bg-card p-4 transition-colors hover:border-[#FB4623]/30">
-                  <CardContent className="p-0">
-                    <div className="flex items-center justify-between">
-                      <div className="space-y-1">
-                        <p className="font-medium text-muted-foreground text-xs">{stat.label}</p>
-                        <p className="font-medium text-2xl text-foreground tracking-tight">
-                          {stat.value}
-                        </p>
-                        <div className="flex items-center gap-1">
-                          <span
-                            className={cn(
-                              "font-medium text-xs",
-                              stat.trend === "up" ? "text-emerald-600" : "text-muted-foreground",
-                            )}>
-                            {stat.trend === "up" && "↗"} {stat.change}
-                          </span>
-                          <span className="text-[11px] text-muted-foreground">this month</span>
-                        </div>
-                      </div>
-                      <div className="flex size-11 items-center justify-center rounded-2xl bg-[#FB4623]/10 text-[#FB4623]">
-                        <Icon className="size-5" />
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
+export default function SidebarDashboard01() {
+  const [activeTab, setActiveTab] = React.useState("Home");
 
-          {/* Mid Section: Projects & Right Notifications */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {/* Recent Projects Table Card */}
-            <Card className="rounded-3xl border border-border/60 bg-card p-5 lg:col-span-2">
-              <CardHeader className="p-0 pb-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="flex items-center gap-2 font-medium text-base">
-                      <Code2 className="size-4.5 text-[#FB4623]" />
-                      Recent Projects
-                    </CardTitle>
-                    <CardDescription className="text-xs">
-                      Track your engineering builds and active repository status
-                    </CardDescription>
-                  </div>
-                  <Badge variant="outline" className="font-normal text-xs">
-                    4 Repositories
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-3 p-0 pt-2">
-                {recentProjects.map((project) => (
-                  <div
-                    key={project.name}
-                    className="flex flex-col gap-3 rounded-2xl border border-border/50 bg-muted/20 p-3.5 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex-1 space-y-2">
+  return (
+    <div className="relative w-full max-w-7xl overflow-hidden rounded-3xl  bg-sidebar text-sidebar-foreground">
+      <SidebarProvider defaultOpen={true} className="min-h-[880px]">
+        <AppSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+        <main className="w-full flex-1 overflow-hidden bg-sidebar">
+          <Header />
+
+          {/* Dashboard Container with Inset Shadow White */}
+          <div className="mt-2 px-3 pb-4 sm:px-4">
+            <div className="@container inset-shadow-sm inset-shadow-white dark:inset-shadow-white/20 min-h-screen rounded-4xl bg-background px-4.5 py-8 sm:px-6 md:px-10">
+              <div className="space-y-4">
+                {/* Welcome Section */}
+                <div className="space-y-6">
+                  <div className="flex flex-col gap-2 py-4">
+                    <h2 className="font-medium text-2xl text-foreground capitalize md:text-3xl">
+                      Welcome back, Achraf 👋
+                    </h2>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="max-w-xl text-foreground/60 md:text-lg">
+                        Here&apos;s what&apos;s happening with your portfolio today. You have 3 tasks
+                        due and 2 projects in progress.
+                      </p>
                       <div className="flex items-center gap-2">
-                        <h4 className="font-medium text-foreground text-sm">{project.name}</h4>
-                        <Badge
-                          variant={
-                            project.status === "completed"
-                              ? "default"
-                              : project.status === "in-progress"
-                                ? "secondary"
-                                : "outline"
-                          }
-                          className="text-[10px] capitalize">
-                          {project.status}
-                        </Badge>
+                        <Button variant="outline" size="sm" className="h-8">
+                          <Calendar className="mr-2 size-4" />
+                          Schedule
+                        </Button>
+                        <Button
+                          size="sm"
+                          className="h-8 inset-shadow-primary-foreground/50 inset-shadow-sm bg-[#FB4623] font-medium text-white shadow-md shadow-[#FB4623]/30 ring-2 ring-[#FB4623]/20 hover:bg-[#FB4623]/90 active:translate-y-px">
+                          <Plus className="mr-2 size-4" />
+                          New Project
+                        </Button>
                       </div>
-                      <div className="space-y-1.5">
-                        <LinearProgress value={project.progress} />
-                        <p className="text-[11px] text-muted-foreground">
-                          {project.progress}% complete • Updated {project.lastUpdated}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-1 self-end sm:self-center">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="size-8 text-muted-foreground hover:text-foreground">
-                        <ExternalLink className="size-3.5" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="size-8 text-muted-foreground hover:text-foreground">
-                        <Edit3 className="size-3.5" />
-                      </Button>
                     </div>
                   </div>
-                ))}
-              </CardContent>
-            </Card>
+                </div>
 
-            {/* Right Notifications & Tasks */}
-            <div className="space-y-6">
-              {/* Notifications Card */}
-              <Card className="rounded-3xl border border-border/60 bg-muted/20 p-5">
-                <CardHeader className="p-0 pb-3">
-                  <CardTitle className="flex items-center gap-2 font-medium text-sm">
-                    <Bell className="size-4 text-[#FB4623]" />
-                    Notifications
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2.5 p-0">
-                  {notifications.map((n, i) => (
-                    <div
-                      key={i}
-                      className="flex items-start gap-2.5 rounded-xl border border-border/40 bg-card p-3">
-                      <div className="mt-0.5 shrink-0">
-                        {n.type === "success" && (
-                          <CheckCircle2 className="size-3.5 text-emerald-600" />
-                        )}
-                        {n.type === "info" && <Bell className="size-3.5 text-sky-600" />}
-                        {n.type === "warning" && (
-                          <AlertCircle className="size-3.5 text-amber-500" />
-                        )}
-                      </div>
-                      <div className="flex-1 space-y-0.5">
-                        <p className="font-normal text-foreground text-xs leading-relaxed">
-                          {n.message}
-                        </p>
-                        <p className="text-[10px] text-muted-foreground">{n.time}</p>
-                      </div>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
+                {/* Stats Grid */}
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
+                  {stats.map((stat) => {
+                    const Icon = stat.icon;
+                    return (
+                      <Card
+                        key={stat.label}
+                        className="relative overflow-hidden rounded-xl  bg-card">
+                        <CardContent className="px-6 py-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="text-muted-foreground text-base">{stat.label}</p>
+                              <p className="font-bold text-2xl text-foreground">{stat.value}</p>
+                              <div className="mt-1 flex items-center">
+                                <span
+                                  className={cn(
+                                    "font-medium text-xs",
+                                    stat.trend === "up" ? "text-green-600" : "text-muted-foreground",
+                                  )}>
+                                  {stat.change !== "0" && "↗"} {stat.change}
+                                </span>
+                              </div>
+                            </div>
+                            <div className="flex size-12 items-center justify-center rounded-full bg-[#FB4623]/10 text-[#FB4623]">
+                              <Icon className="size-6" />
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
+                </div>
 
-              {/* Upcoming Tasks Card */}
-              <Card className="rounded-3xl border border-border/60 bg-card p-5">
-                <CardHeader className="p-0 pb-3">
-                  <CardTitle className="flex items-center gap-2 font-medium text-sm">
-                    <Clock className="size-4 text-muted-foreground" />
-                    Upcoming Tasks
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2.5 p-0">
-                  {upcomingTasks.map((t, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center justify-between rounded-xl border border-border/40 bg-muted/30 p-2.5">
-                      <div className="space-y-0.5">
-                        <p className="font-medium text-foreground text-xs">{t.task}</p>
-                        <p className="text-[10px] text-muted-foreground">Due: {t.due}</p>
-                      </div>
-                      <Badge
-                        variant={
-                          t.priority === "high"
-                            ? "destructive"
-                            : t.priority === "medium"
-                              ? "secondary"
-                              : "outline"
-                        }
-                        className="text-[10px] uppercase">
-                        {t.priority}
-                      </Badge>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
+               
+              </div>
             </div>
-          </div>
-
-          {/* Bottom Analytics & Activity Grid */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Performance Overview Card */}
-            <Card className="rounded-3xl border border-border/60 bg-card p-5">
-              <CardHeader className="p-0 pb-4">
-                <CardTitle className="flex items-center gap-2 font-medium text-base">
-                  <BarChart3 className="size-4.5 text-[#FB4623]" />
-                  Performance Overview
-                </CardTitle>
-                <CardDescription className="text-xs">
-                  Your portfolio metrics and user engagement this month
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4 p-0">
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-foreground">Page Views</span>
-                    <span className="text-muted-foreground">2,847 (75%)</span>
-                  </div>
-                  <LinearProgress value={75} />
-                </div>
-
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-foreground">Unique Visitors</span>
-                    <span className="text-muted-foreground">1,234 (60%)</span>
-                  </div>
-                  <LinearProgress value={60} />
-                </div>
-
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-foreground">Bounce Rate</span>
-                    <span className="text-muted-foreground">23%</span>
-                  </div>
-                  <LinearProgress value={23} />
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Recent Activity Card */}
-            <Card className="rounded-3xl border border-border/60 bg-card p-5">
-              <CardHeader className="p-0 pb-4">
-                <CardTitle className="font-medium text-base">Recent Activity</CardTitle>
-                <CardDescription className="text-xs">
-                  Real-time activity logs across your deployments and accounts
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3.5 p-0">
-                <div className="flex items-start gap-3">
-                  <div className="mt-1.5 size-2 shrink-0 rounded-full bg-emerald-500" />
-                  <div>
-                    <p className="font-medium text-foreground text-xs">
-                      Updated project Personal Portfolio v2
-                    </p>
-                    <p className="text-[10px] text-muted-foreground">2 hours ago</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <div className="mt-1.5 size-2 shrink-0 rounded-full bg-sky-500" />
-                  <div>
-                    <p className="font-medium text-foreground text-xs">
-                      Published blog post "Improving Web Performance"
-                    </p>
-                    <p className="text-[10px] text-muted-foreground">1 day ago</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <div className="mt-1.5 size-2 shrink-0 rounded-full bg-amber-500" />
-                  <div>
-                    <p className="font-medium text-foreground text-xs">
-                      Received new inquiry from client recruiter
-                    </p>
-                    <p className="text-[10px] text-muted-foreground">2 days ago</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <div className="mt-1.5 size-2 shrink-0 rounded-full bg-purple-500" />
-                  <div>
-                    <p className="font-medium text-foreground text-xs">
-                      Initiated project architecture for E-commerce Cloud Console
-                    </p>
-                    <p className="text-[10px] text-muted-foreground">1 week ago</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
           </div>
         </main>
-      </div>
+      </SidebarProvider>
     </div>
   );
 }

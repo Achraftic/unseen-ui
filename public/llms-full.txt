@@ -46,9 +46,9 @@ Total Blocks Available: 52
 - URL: https://shadow-ui.com/card/card-order-receipt
 - npm Dependencies: lucide-react
 
-### Service Card (`card-services-01`)
+### Services Cards Grid (`card-services-01`)
 - Category: card
-- Description: Tactile service card featuring a rounded capsule header badge, action pill icon, and clean surface card.
+- Description: Tactile services and technical expertise grid featuring rounded capsule header badges, action pill icons, and clean surface cards.
 - Install Command: `npx shadcn@latest add @shadow-ui/card-services-01`
 - URL: https://shadow-ui.com/card/card-services-01
 - Registry Dependencies: card, button
@@ -360,10 +360,10 @@ Total Blocks Available: 52
 
 ### Administrative Dashboard Layout (`sidebar-dashboard-01`)
 - Category: sidebar
-- Description: Full admin dashboard layout matching portfolio-v2 with responsive sidebar navigation, topbar header, stat cards, recent projects table, notifications, upcoming tasks, performance overview, and recent activity timeline.
+- Description: Complete responsive dashboard layout featuring a collapsible navigation sidebar, top control bar, interactive stat metrics, project progression trackers, and analytics overview.
 - Install Command: `npx shadcn@latest add @shadow-ui/sidebar-dashboard-01`
 - URL: https://shadow-ui.com/sidebar/sidebar-dashboard-01
-- Registry Dependencies: avatar, badge, button, card, dropdown-menu, input, separator
+- Registry Dependencies: avatar, badge, button, card, dropdown-menu, separator, sidebar
 - npm Dependencies: lucide-react
 
 ### Analytical Stat Card (`stat-card-01`)

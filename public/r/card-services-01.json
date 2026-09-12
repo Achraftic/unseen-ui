@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "card-services-01",
   "type": "registry:block",
-  "title": "Service Card",
-  "description": "Tactile service card featuring a rounded capsule header badge, action pill icon, and clean surface card.",
+  "title": "Services Cards Grid",
+  "description": "Tactile services and technical expertise grid featuring rounded capsule header badges, action pill icons, and clean surface cards.",
   "registryDependencies": [
     "card",
     "button"
@@ -16,7 +16,7 @@
       "path": "content/components/card/card-services-01.tsx",
       "type": "registry:component",
       "target": "components/card-services-01.tsx",
-      "content": "\"use client\";\n\nimport { Card } from \"@/components/ui/card\";\nimport { Button } from \"@/components/ui/button\";\nimport { Globe } from \"lucide-react\";\n\nexport default function CardServices01() {\n  return (\n    <Card className=\"flex w-full max-w-sm flex-col justify-between gap-4 rounded-3xl border border-border bg-card p-5 sm:p-6\">\n      <div className=\"flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-secondary/50 p-2 px-4\">\n        <h3 className=\"font-medium text-base text-foreground\">\n          Web Application Development\n        </h3>\n        <Button\n          size=\"icon\"\n          variant=\"ghost\"\n          aria-label=\"Web Application Development\"\n          className=\"size-9 shrink-0 cursor-default rounded-full bg-foreground text-background hover:bg-foreground\">\n          <Globe className=\"size-4\" />\n        </Button>\n      </div>\n      <p className=\"text-muted-foreground text-sm leading-relaxed\">\n        Building fast, scalable, and user-friendly web applications with modern\n        frameworks (React 19, Next.js 15) and clean code.\n      </p>\n    </Card>\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Card } from \"@/components/ui/card\";\nimport { Button } from \"@/components/ui/button\";\nimport { Brain, Globe, Layout, Settings, Smartphone, Workflow } from \"lucide-react\";\n\nconst service =  {\n    title: \"UI/UX Implementation\",\n    description:\n      \"Translating Figma designs into responsive, accessible interfaces with Tailwind CSS, Framer Motion, and GSAP.\",\n    icon: Layout,\n  }\n\nexport default function CardServices01() {\n  return (\n    <Card className=\"flex h-full flex-col justify-between gap-4 rounded-3xl border border-border/50 bg-card/60 p-4 sm:p-6 max-w-md outline-4 outline-muted/60 dark:outline-muted/90\">\n                <div className=\"flex items-center justify-between gap-3 rounded-2xl border border-border/50 bg-secondary/50 p-2 px-4\">\n                  <h3 className=\"font-medium text-base text-foreground\">{service.title}</h3>\n                  <Button\n                    size=\"icon\"\n                    variant=\"default\"\n                    aria-label={service.title}\n                    className=\"size-9 shrink-0 cursor-default rounded-full bg-foreground text-background hover:bg-foreground\">\n                    <service.icon className=\"size-4\" />\n                  </Button>\n                </div>\n                <p className=\"text-muted-foreground text-sm leading-relaxed\">\n                  {service.description}\n                </p>\n              </Card>\n          \n  );\n}\n"
     }
   ],
   "categories": [
