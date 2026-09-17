@@ -6,6 +6,7 @@ import {
   CardWithHoverSkeleton,
   TemplateCard01Skeleton,
   CardServices01Skeleton,
+  CardSpotlightSkeleton,
   CardDefaultSkeleton,
 } from "./card-skeletons";
 import {
@@ -89,6 +90,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <TemplateCard01Skeleton className={className} />;
     case "card-services-01":
       return <CardServices01Skeleton className={className} />;
+    case "card-spotlight":
+      return <CardSpotlightSkeleton className={className} />;
 
     // ---------------- CHAT CATEGORY ----------------
     case "chat-02":

@@ -231,3 +231,30 @@ export function CardServices01Skeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
+
+export function CardSpotlightSkeleton({ className }: BaseSkeletonProps) {
+  return (
+    <SkeletonLayout
+      className={className}
+      maxWidth="max-w-[200px]"
+      cardClassName="space-y-3 p-3.5">
+      {/* Category Tag */}
+      <div className="h-3 w-16 rounded-xs bg-foreground/80" />
+
+      {/* Title & subtitle */}
+      <div className="space-y-1">
+        <div className="h-2.5 w-24 rounded-xs bg-foreground" />
+        <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
+        <div className="h-1.5 w-4/5 rounded-xs bg-muted-foreground/30" />
+      </div>
+
+      {/* Image Preview with bottom location badge */}
+      <div className="relative h-20 w-full overflow-hidden rounded-lg bg-muted/60">
+        <div className="absolute inset-x-0 bottom-0 flex items-center gap-1 bg-foreground/30 p-1.5">
+          <div className="size-2.5 rounded-full bg-foreground/80" />
+          <div className="h-2 w-14 rounded-xs bg-foreground/90" />
+        </div>
+      </div>
+    </SkeletonLayout>
+  );
+}

@@ -6,7 +6,7 @@
 
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Brain, Globe, Layout, Settings, Smartphone, Workflow } from "lucide-react";
+import { Layout, } from "lucide-react";
 
 const service =  {
     title: "UI/UX Implementation",
@@ -17,7 +17,7 @@ const service =  {
 
 export default function CardServices01() {
   return (
-    <Card className="flex h-full flex-col justify-between gap-4 rounded-3xl border border-border/50 bg-card/60 p-4 sm:p-6 max-w-md outline-4 outline-muted/60 dark:outline-muted/90">
+    <Card className="flex h-full max-w-md flex-col justify-between gap-4 rounded-3xl border border-border/50 bg-card/60 p-4 outline-4 outline-muted/60 sm:p-6 dark:outline-muted/90">
                 <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/50 bg-secondary/50 p-2 px-4">
                   <h3 className="font-medium text-base text-foreground">{service.title}</h3>
                   <Button

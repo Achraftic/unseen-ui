@@ -6,18 +6,12 @@
 
 import * as React from "react";
 import {
-  AlertCircle,
-  BarChart3,
   Bell,
   BriefcaseBusiness,
   Calendar,
-  CheckCircle,
-  Clock,
   Code,
   CreditCard,
   Dices,
-  Edit,
-  Eye,
   FileText,
   Home,
   LogOut,
@@ -30,9 +24,8 @@ import {
   Users,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -73,7 +66,7 @@ const stats = [
   { label: "Skills", value: 15, icon: Users, change: "0", trend: "neutral" },
 ];
 
-const recentProjects = [
+const _recentProjects = [
   {
     name: "Personal Portfolio",
     status: "completed",
@@ -100,7 +93,7 @@ const recentProjects = [
   },
 ];
 
-const notifications = [
+const _notifications = [
   {
     type: "success",
     message: "Portfolio deployment successful",
@@ -118,7 +111,7 @@ const notifications = [
   },
 ];
 
-const upcomingTasks = [
+const _upcomingTasks = [
   { task: "Review pull request #42", priority: "high", due: "Today" },
   { task: "Update portfolio images", priority: "medium", due: "Tomorrow" },
   { task: "Write blog post about Next.js", priority: "low", due: "This week" },
@@ -233,8 +226,8 @@ function AppSidebar({
   return (
     <Sidebar
       collapsible="icon"
-      className="relative h-full   px-2  border-none">
-      <SidebarContent className="border-none py-4 shadow-none bg-sidebar">
+      className="relative h-full border-none px-2">
+      <SidebarContent className="border-none bg-sidebar py-4 shadow-none">
         <SidebarGroup>
           <div className={cn("flex items-center gap-2", state === "collapsed" && "mx-auto w-full")}>
             <span className="rounded-md bg-[#FB4623] p-1.5 text-white">
@@ -266,7 +259,7 @@ function AppSidebar({
             </div>
           </div>
 
-          <Separator className="my-3  " />
+          <Separator className="my-3" />
 
           {/* Search Bar with SidebarInput */}
           <div className="mt-2 mb-5 w-full">
@@ -277,7 +270,7 @@ function AppSidebar({
                   placeholder="Search the docs..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-9 border-none bg-background pl-8 text-xs text-foreground shadow-none group-data-[collapsible=icon]:w-0 group-data-[collapsible=icon]:pl-6"
+                  className="h-9 border-none bg-background pl-8 text-foreground text-xs shadow-none group-data-[collapsible=icon]:w-0 group-data-[collapsible=icon]:pl-6"
                 />
                 <Search className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 select-none text-muted-foreground/60" />
               </SidebarGroupContent>
@@ -364,7 +357,7 @@ export default function SidebarDashboard01() {
   const [activeTab, setActiveTab] = React.useState("Home");
 
   return (
-    <div className="relative w-full max-w-7xl overflow-hidden rounded-3xl  bg-sidebar text-sidebar-foreground">
+    <div className="relative w-full max-w-7xl overflow-hidden rounded-3xl bg-sidebar text-sidebar-foreground">
       <SidebarProvider defaultOpen={true} className="min-h-[880px]">
         <AppSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
         <main className="w-full flex-1 overflow-hidden bg-sidebar">
@@ -372,7 +365,7 @@ export default function SidebarDashboard01() {
 
           {/* Dashboard Container with Inset Shadow White */}
           <div className="mt-2 px-3 pb-4 sm:px-4">
-            <div className="@container inset-shadow-sm inset-shadow-white dark:inset-shadow-white/20 min-h-screen rounded-4xl bg-background px-4.5 py-8 sm:px-6 md:px-10">
+            <div className="@container inset-shadow-sm inset-shadow-white min-h-screen rounded-4xl bg-background px-4.5 py-8 sm:px-6 md:px-10 dark:inset-shadow-white/20">
               <div className="space-y-4">
                 {/* Welcome Section */}
                 <div className="space-y-6">
@@ -392,7 +385,7 @@ export default function SidebarDashboard01() {
                         </Button>
                         <Button
                           size="sm"
-                          className="h-8 inset-shadow-primary-foreground/50 inset-shadow-sm bg-[#FB4623] font-medium text-white shadow-md shadow-[#FB4623]/30 ring-2 ring-[#FB4623]/20 hover:bg-[#FB4623]/90 active:translate-y-px">
+                          className="inset-shadow-primary-foreground/50 inset-shadow-sm h-8 bg-[#FB4623] font-medium text-white shadow-[#FB4623]/30 shadow-md ring-2 ring-[#FB4623]/20 hover:bg-[#FB4623]/90 active:translate-y-px">
                           <Plus className="mr-2 size-4" />
                           New Project
                         </Button>
@@ -408,11 +401,11 @@ export default function SidebarDashboard01() {
                     return (
                       <Card
                         key={stat.label}
-                        className="relative overflow-hidden rounded-xl  bg-card">
+                        className="relative overflow-hidden rounded-xl bg-card">
                         <CardContent className="px-6 py-4">
                           <div className="flex items-center justify-between">
                             <div>
-                              <p className="text-muted-foreground text-base">{stat.label}</p>
+                              <p className="text-base text-muted-foreground">{stat.label}</p>
                               <p className="font-bold text-2xl text-foreground">{stat.value}</p>
                               <div className="mt-1 flex items-center">
                                 <span
