@@ -19,30 +19,31 @@ export function CategoryCard({ category, blockTitleMap, className }: CategoryCar
     <Link
       href={`/${category.name}`}
       className={cn(
-        "group preview-card flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200",
+        "group preview-card flex flex-col justify-between overflow-hidden rounded-2xl border border-border hover:bg-muted/80 dark:bg-muted/90 bg-muted/60 transition-all duration-200 ",
         className,
       )}>
       {/* Representative Wireframe Skeleton Preview */}
-      <div className="relative flex aspect-4/3 w-full items-center justify-center bg-muted/40 transition-colors group-hover:bg-muted/60">
+      <div className="relative flex aspect-4/3 w-full items-center justify-center transition-colors">
         <span className="absolute top-2 right-2 rounded-md border border-border bg-muted px-2 py-0.5 font-medium text-[11px] text-muted-foreground">
           {category.count} {category.count === 1 ? "block" : "blocks"}
         </span>
         <CategorySkeleton name={primaryBlockName} category={category.name} />
       </div>
 
-      {/* Card Meta Content */}
-      <div className="flex items-end justify-between p-4">
-        <div className="space-y-1">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="font-medium text-foreground text-sm underline-offset-4 group-hover:underline">
-              {category.title}
-            </h3>
+      <div className="p-2">
+        <div className="flex rounded-lg items-end justify-between p-4 bg-card">
+          <div className="space-y-1">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-medium text-foreground text-sm underline-offset-4 group-hover:underline">
+                {category.title}
+              </h3>
+            </div>
+
+            <p className="max-w-[250px] truncate text-muted-foreground text-xs">{componentNames}</p>
           </div>
 
-          <p className="max-w-[250px] truncate text-muted-foreground text-xs">{componentNames}</p>
+          <ArrowRight className="size-4.5 -rotate-45 transition-transform duration-200 ease-in-out group-hover:translate-x-1 group-hover:-translate-y-1" />
         </div>
-
-        <ArrowRight className="size-4.5 -rotate-45 transition-transform duration-200 ease-in-out group-hover:translate-x-1 group-hover:-translate-y-1" />
       </div>
     </Link>
   );

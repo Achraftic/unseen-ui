@@ -36,7 +36,7 @@ export function TemplateCard({ template, className }: TemplateCardProps) {
   const { title, description, image, techStack, previewUrl, githubUrl } = template;
 
   return (
-    <div className={cn("overflow-hidden rounded shadow-xs", className)}>
+    <div className={cn("overflow-hidden rounded-2xl border border-border bg-card shadow-2xs", className)}>
       <div className="grid gap-6 p-6 md:grid-cols-2 md:gap-8 md:p-8">
         {/* Details & Actions */}
         <div className="flex flex-col justify-center space-y-4">

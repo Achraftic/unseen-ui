@@ -1,6 +1,6 @@
 import "@/app/styles/global.css";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, La_Belle_Aurore } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import { GlobalLoadingProvider } from "@/components/site";
@@ -10,6 +10,13 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const laBelleAurore = La_Belle_Aurore({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-handwriting",
   display: "swap",
 });
 
@@ -74,7 +81,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${laBelleAurore.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-foreground selection:text-background">
         <ThemeProvider
           attribute="class"

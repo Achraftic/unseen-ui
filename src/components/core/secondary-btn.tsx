@@ -13,8 +13,7 @@ export const SecondaryButton = React.forwardRef<HTMLButtonElement, SecondaryButt
         size={size}
         className={cn(
           "inset-shadow-sm inset-shadow-white/80 dark:inset-shadow-foreground/15",
-          "ring-1 ring-border dark:ring-border/80",
-          "shadow-sm dark:shadow-md",
+          "ring-1 ring-border dark:ring-border",
           "active:scale-[0.98]",
           className,
         )}
