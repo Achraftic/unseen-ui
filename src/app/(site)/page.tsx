@@ -50,7 +50,7 @@ export default function HomePage() {
                 </span>
               ))}
             </div>
-            <h1 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl md:text-4xl">
+            <h1 className="font-medium text-2xl text-shadow-shadow-lg text-foreground tracking-tight sm:text-3xl md:text-4xl text-transparent bg-clip-text bg-gradient-to-br from-foreground  via-foreground/70 to-muted ">
               Production-ready blocks for Next.js
             </h1>
 

@@ -14,6 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Ellipsis } from "lucide-react";
 
 interface ProductRow {
   id: string;
@@ -83,7 +84,7 @@ export default function Table01() {
     <div className="w-full overflow-hidden rounded-2xl border border-border bg-card">
       <div className="border-border border-b p-4 sm:p-5">
         <h3 className="font-medium text-foreground text-lg">Recent Inventory</h3>
-        <p className="text-muted-foreground text-xs">
+        <p className="text-muted-foreground">
           Monitor your catalog, warehouse availability, and unit pricing.
         </p>
       </div>
@@ -117,7 +118,7 @@ export default function Table01() {
                 {item.name}
                 <span className="block text-[10px] text-muted-foreground">{item.id}</span>
               </TableCell>
-              <TableCell className="text-muted-foreground text-xs">{item.category}</TableCell>
+              <TableCell className="text-muted-foreground">{item.category}</TableCell>
               <TableCell>
                 <Badge
                   variant={
@@ -130,10 +131,14 @@ export default function Table01() {
                   {item.status}
                 </Badge>
               </TableCell>
-              <TableCell className="text-right text-foreground text-xs">{item.stock}</TableCell>
-              <TableCell className="text-right font-medium text-foreground text-xs">
+              <TableCell className="text-right text-foreground">{item.stock}</TableCell>
+              <TableCell className="text-right font-medium text-foreground">
                 {item.price}
               </TableCell>
+              <TableCell className="text-right font-medium text-foreground">
+               <Ellipsis  size="14" />
+              </TableCell>
+              
             </TableRow>
           ))}
         </TableBody>
