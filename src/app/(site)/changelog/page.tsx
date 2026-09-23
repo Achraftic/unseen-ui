@@ -6,16 +6,16 @@ import { siteConfig } from "@/lib/site";
 import { JsonLd, getBreadcrumbSchema } from "@/components/site";
 
 export const metadata: Metadata = {
-  title: "Changelog | What's New in ShadowUI",
+  title: "Changelog | What's New in UnseenUI",
   description:
-    "Explore the latest component blocks, registry additions, and architectural updates across ShadowUI.",
+    "Explore the latest component blocks, registry additions, and architectural updates across UnseenUI.",
   alternates: {
     canonical: "/changelog",
   },
   openGraph: {
     title: `Changelog | ${siteConfig.name}`,
     description:
-      "Explore the latest component blocks, registry additions, and architectural updates across ShadowUI.",
+      "Explore the latest component blocks, registry additions, and architectural updates across UnseenUI.",
     url: `${siteConfig.url}/changelog`,
     type: "website",
     images: [`${siteConfig.url}/opengraph-image`],
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Changelog | ${siteConfig.name}`,
     description:
-      "Explore the latest component blocks, registry additions, and architectural updates across ShadowUI.",
+      "Explore the latest component blocks, registry additions, and architectural updates across UnseenUI.",
     images: [`${siteConfig.url}/opengraph-image`],
   },
 };

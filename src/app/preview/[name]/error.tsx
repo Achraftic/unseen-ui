@@ -11,7 +11,7 @@ export default function PreviewError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("[ShadowUI] Preview error:", error);
+    console.error("[UnseenUI] Preview error:", error);
   }, [error]);
 
   return (

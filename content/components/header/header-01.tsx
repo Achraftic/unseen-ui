@@ -35,9 +35,9 @@ export default function Header01() {
               href="/"
               className="flex items-center gap-2 font-medium text-base text-foreground">
               <span className="flex size-7 items-center justify-center rounded-lg bg-primary font-medium text-primary-foreground text-xs">
-                S
+                U
               </span>
-              <span>ShadowUI</span>
+              <span>UnseenUI</span>
             </Link>
 
             <Button

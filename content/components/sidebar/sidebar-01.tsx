@@ -35,10 +35,10 @@ export default function Sidebar01() {
         {/* Brand Header */}
         <div className="flex items-center gap-2.5 px-2">
           <div className="flex size-8 items-center justify-center rounded-lg bg-primary font-medium text-primary-foreground text-sm">
-            S
+            U
           </div>
           <div>
-            <h4 className="font-medium text-foreground text-sm">ShadowUI Cloud</h4>
+            <h4 className="font-medium text-foreground text-sm">UnseenUI Cloud</h4>
             <span className="text-[11px] text-muted-foreground">Workspace v2.4</span>
           </div>
         </div>

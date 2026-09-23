@@ -23,7 +23,7 @@ export default async function BlockOpenGraphImage({
     badge: `${categoryTitle} Component`,
     title,
     subtitle: description,
-    cliCommand: `npx shadcn@latest add @shadow-ui/${name}`,
+    cliCommand: `npx shadcn@latest add @unseen-ui/${name}`,
     badges: ["Next.js 16", "React 19", "Tailwind v4"],
   });
 }

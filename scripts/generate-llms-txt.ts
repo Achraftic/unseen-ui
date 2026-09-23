@@ -20,10 +20,10 @@ interface BlockItem {
 function generateLlmsFull() {
   const blocks = Object.values(blocksManifest.blocks) as BlockItem[];
 
-  let out = "# ShadowUI | Complete Blocks Reference\n\n";
+  let out = "# UnseenUI | Complete Blocks Reference\n\n";
   out += "> Open-source shadcn/ui block registry for Next.js 16 and React 19.\n\n";
-  out += "Website: https://shadow-ui.com\n";
-  out += "CLI Installation: npx shadcn@latest add @shadow-ui/<block-name>\n\n";
+  out += "Website: https://unseenui.vercel.app\n";
+  out += "CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>\n\n";
   out += `Total Blocks Available: ${blocks.length}\n\n`;
   out += "## All Component Blocks\n\n";
 
@@ -32,8 +32,8 @@ function generateLlmsFull() {
     out += `### ${block.title} (\`${block.name}\`)\n`;
     out += `- Category: ${block.category}\n`;
     out += `- Description: ${cleanDesc}\n`;
-    out += `- Install Command: \`npx shadcn@latest add @shadow-ui/${block.name}\`\n`;
-    out += `- URL: https://shadow-ui.com/${block.category}/${block.name}\n`;
+    out += `- Install Command: \`npx shadcn@latest add @unseen-ui/${block.name}\`\n`;
+    out += `- URL: https://unseenui.vercel.app/${block.category}/${block.name}\n`;
 
     if (block.registryDependencies && block.registryDependencies.length > 0) {
       out += `- Registry Dependencies: ${block.registryDependencies.join(", ")}\n`;

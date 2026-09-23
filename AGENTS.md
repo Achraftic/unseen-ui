@@ -1,12 +1,12 @@
-# AGENTS.md | Developer & AI Agent Guidelines for ShadowUI
+# AGENTS.md | Developer & AI Agent Guidelines for UnseenUI
 
-Welcome to **ShadowUI**. This document contains essential architectural rules, design standards, and development conventions for any AI coding assistant or human engineer working on this codebase.
+Welcome to **UnseenUI**. This document contains essential architectural rules, design standards, and development conventions for any AI coding assistant or human engineer working on this codebase.
 
 ---
 
 ## 1. Project Overview & Mission
 
-ShadowUI is a modern, open-source **shadcn/ui block registry** inspired by `blocks.so`. It serves as a single source of truth for production-ready, beautifully designed React 19 components and Next.js 16 App Router blocks that developers can inspect, preview, and install directly via the `shadcn` CLI (`npx shadcn@latest add @shadow-ui/<name>`).
+UnseenUI is a modern, open-source **shadcn/ui block registry** inspired by `blocks.so`. It serves as a single source of truth for production-ready, beautifully designed React 19 components and Next.js 16 App Router blocks that developers can inspect, preview, and install directly via the `shadcn` CLI (`npx shadcn@latest add @unseen-ui/<name>`).
 
 - **Framework**: Next.js 16.2+ (Turbopack, App Router)
 - **Runtime Target**: Standard Node.js / Vercel (No Cloudflare Workers/Wrangler/D1/OpenNext tooling).
@@ -78,7 +78,7 @@ Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). Th
 ## 3. Project Structure & Code Organization
 
 ```
-ShadowUI/
+UnseenUI/
 ├── content/
 │   ├── components/            # Single source of truth for registry blocks
 │   │   ├── card/              # E.g. card-inverted.tsx, card-master.tsx
@@ -142,7 +142,7 @@ ShadowUI/
 
 ## 4. Build & Workflow Commands
 
-ShadowUI strictly uses **pnpm** (`pnpm@12.x`). Never use `npm` or `yarn`. Always execute commands through pnpm:
+UnseenUI strictly uses **pnpm** (`pnpm@12.x`). Never use `npm` or `yarn`. Always execute commands through pnpm:
 
 | Command | Purpose |
 |---|---|
@@ -197,11 +197,11 @@ ShadowUI strictly uses **pnpm** (`pnpm@12.x`). Never use `npm` or `yarn`. Always
 
 ## 7. Migration & Extraction Protocol for External Components
 
-When migrating or extracting reusable UI blocks, buttons, or full page sections from an external/previous project (e.g., another repository or design system) into ShadowUI, follow this protocol to guarantee visual fidelity and self-containment.
+When migrating or extracting reusable UI blocks, buttons, or full page sections from an external/previous project (e.g., another repository or design system) into UnseenUI, follow this protocol to guarantee visual fidelity and self-containment.
 
 ### Principle 1: Visual Fidelity Over Host Theme Inheritance
 - **Preserve the Original Visual Design**: An extracted block must keep the exact look and feel of the original source project.
-- **Do Not Blindly Inherit Host Theme**: If the source project uses a specific color (such as an electric blue `--primary: #0055FF` or `#3171C6`), do NOT leave `bg-primary` if ShadowUI's host theme would turn it black (`#101010`).
+- **Do Not Blindly Inherit Host Theme**: If the source project uses a specific color (such as an electric blue `--primary: #0055FF` or `#3171C6`), do NOT leave `bg-primary` if UnseenUI's host theme would turn it black (`#101010`).
 - **Use HEX Values (Not OKLCH)**: When hardcoding colors from an external project, always convert and use clean **HEX color notation** (e.g., `#0055FF`, `#3171C6`, `#1E293B`, `#FFFFFF`, `#F8FAFC`, `#E2E8F0`) rather than verbose `oklch(...)` syntax.
 
 ### Principle 2: Inspection & Theme Resolution
@@ -224,7 +224,7 @@ When extracting custom buttons:
 ### Principle 4: Self-Containment & Isolation
 - **No External State or Routers**: Strip out proprietary routers (`@tanstack/react-router`, custom hooks), replacing navigation triggers with standard `<Button asChild><Link href="...">` or local demo state.
 - **Icons**: Replace proprietary or external icon sets with standard `lucide-react` equivalents.
-- **Do NOT Alter ShadowUI's Host Theme**: Never alter `src/app/styles/global.css` or the host site's core variables just to make an extracted block look right. The block itself must encapsulate its design.
+- **Do NOT Alter UnseenUI's Host Theme**: Never alter `src/app/styles/global.css` or the host site's core variables just to make an extracted block look right. The block itself must encapsulate its design.
 
 ### Principle 5: Standard Verification Workflow
 After extracting or updating any component:

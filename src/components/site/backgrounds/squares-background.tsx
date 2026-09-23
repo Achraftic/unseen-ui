@@ -22,7 +22,7 @@ export function Squares({
   const containerRef = React.useRef<HTMLDivElement | null>(null);
   const { resolvedTheme } = useTheme();
 
-  // Color scheme adapted to ShadowUI's warm editorial OKLCH palette
+  // Color scheme adapted to UnseenUI's warm editorial OKLCH palette
   const isDark = resolvedTheme === "dark";
   const borderColor = isDark ? "rgba(253, 252, 248, 0.06)" : "rgba(16, 16, 16, 0.05)";
   const hoverFillColor = isDark ? "rgba(253, 252, 248, 0.04)" : "rgba(16, 16, 16, 0.03)";

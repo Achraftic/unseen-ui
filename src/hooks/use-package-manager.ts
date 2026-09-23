@@ -6,8 +6,8 @@ export type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
 
 export const PACKAGE_MANAGERS: readonly PackageManager[] = ["pnpm", "npm", "yarn", "bun"] as const;
 
-const STORAGE_KEY = "shadow_ui_package_manager";
-const CHANGE_EVENT = "shadow_ui_package_manager_change";
+const STORAGE_KEY = "unseen_ui_package_manager";
+const CHANGE_EVENT = "unseen_ui_package_manager_change";
 
 let cachedPm: PackageManager = "pnpm";
 
@@ -70,8 +70,8 @@ export function getBlockInstallCommand(
 ): string {
   const target =
     format === "url"
-      ? `https://shadow-ui.com/r/${blockName}.json`
-      : `@shadow-ui/${blockName}`;
+      ? `https://unseenui.vercel.app/r/${blockName}.json`
+      : `@unseen-ui/${blockName}`;
 
   switch (pm) {
     case "pnpm":

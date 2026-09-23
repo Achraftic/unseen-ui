@@ -25,9 +25,9 @@ export default function Header02() {
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2 font-medium text-foreground text-lg">
             <span className="flex size-7 items-center justify-center rounded-lg bg-primary font-medium text-primary-foreground text-xs">
-              S
+              U
             </span>
-            <span>ShadowUI</span>
+            <span>UnseenUI</span>
           </Link>
 
           <nav className="hidden items-center gap-6 md:flex">

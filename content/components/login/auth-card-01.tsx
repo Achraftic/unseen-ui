@@ -34,7 +34,7 @@ export default function AuthCard01() {
           </div>
 
           <h2 className="mt-2 font-medium text-foreground text-xl tracking-tight sm:text-2xl">
-            Welcome to ShadowUI
+            Welcome to UnseenUI
           </h2>
           <p className="text-muted-foreground text-xs">
             Sign in to start creating and previewing blocks

@@ -37,17 +37,17 @@ export async function generateMetadata({ params }: DocsPageProps): Promise<Metad
   const { slug } = await params;
   const slugKey = slug && slug.length > 0 ? slug.join("/") : "index";
 
-  let title = "Documentation | ShadowUI";
+  let title = "Documentation | UnseenUI";
   let description =
     "Production-ready, accessible UI components and blocks built with Radix UI and Tailwind CSS.";
   let pathSlug = "/docs";
 
   if (slugKey === "quick-start") {
-    title = "Quick Start | ShadowUI";
-    description = "Start building faster with ShadowUI components and blocks in minutes.";
+    title = "Quick Start | UnseenUI";
+    description = "Start building faster with UnseenUI components and blocks in minutes.";
     pathSlug = "/docs/quick-start";
   } else if (slugKey === "components") {
-    title = "Architecture & Blocks Overview | ShadowUI";
+    title = "Architecture & Blocks Overview | UnseenUI";
     description =
       "Detailed overview of component primitives, block layouts, and full-page templates.";
     pathSlug = "/docs/components";
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: DocsPageProps): Promise<Metad
     title,
     description,
     keywords: [
-      "shadowui documentation",
+      "unseenui documentation",
       "shadcn blocks setup",
       "nextjs 16 ui tutorial",
       "react 19 component registry",

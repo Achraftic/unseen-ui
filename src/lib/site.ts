@@ -3,12 +3,12 @@ import { type NavItem, navItems } from "./nav";
 export type { NavItem };
 
 export const siteConfig = {
-  name: "ShadowUI",
-  shortName: "ShadowUI",
-  title: "ShadowUI | Production-Ready shadcn/ui Blocks Registry",
+  name: "UnseenUI",
+  shortName: "UnseenUI",
+  title: "UnseenUI | Production-Ready shadcn/ui Blocks Registry",
   description:
     "Free, open-source React 19 and Next.js 16 component blocks. Inspect live previews, copy TypeScript source, and install directly via the shadcn CLI.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://shadow-ui.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://unseenui.vercel.app",
   author: {
     name: "Achraf Tichirra",
     url: "https://github.com/Achraftic",

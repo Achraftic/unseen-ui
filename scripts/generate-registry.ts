@@ -192,8 +192,8 @@ export function generateRegistry() {
   // Generate official shadcn registry catalog manifest
   const catalog = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
-    name: "shadow-ui",
-    homepage: "https://shadow-ui.com",
+    name: "unseen-ui",
+    homepage: "https://unseenui.vercel.app",
     items: allItems,
   };
   fs.writeFileSync(

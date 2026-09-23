@@ -98,7 +98,7 @@ export function BlockCopyActions({
     try {
       const promptContent = `Use this React / Next.js component in my application.
 
-Component: ${block.title} (@shadow-ui/${block.name})
+Component: ${block.title} (@unseen-ui/${block.name})
 
 \`\`\`tsx
 ${block.code}

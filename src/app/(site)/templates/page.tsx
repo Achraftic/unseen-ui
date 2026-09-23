@@ -7,8 +7,8 @@ const isTemplatesSoon = isRouteSoon("/templates");
 
 export const metadata: Metadata = {
   title: isTemplatesSoon
-    ? "Application Templates | Coming Soon | ShadowUI"
-    : "Application Templates | ShadowUI",
+    ? "Application Templates | Coming Soon | UnseenUI"
+    : "Application Templates | UnseenUI",
   description:
     "Fully assembled layouts and flows built with Next.js, Tailwind CSS, and shadcn/ui. Launch dashboards, auth suites, and SaaS landing pages in minutes.",
   keywords: [

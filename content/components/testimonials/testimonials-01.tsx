@@ -9,7 +9,7 @@ import { Star } from "lucide-react";
 const TESTIMONIALS = [
   {
     quote:
-      "ShadowUI saved us weeks of design and engineering iterations. The copy-paste architecture made integrating components into our existing stack effortless.",
+      "UnseenUI saved us weeks of design and engineering iterations. The copy-paste architecture made integrating components into our existing stack effortless.",
     author: "Sarah Chen",
     role: "VP of Engineering at CloudScale",
     rating: 5,

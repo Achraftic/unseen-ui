@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: BlockPageProps): Promise<Meta
   const categoryTitle = block.category.charAt(0).toUpperCase() + block.category.slice(1);
   const title = `${block.title} | ${categoryTitle} Block`;
   const cleanDescription = block.description.replace(/—/g, " - ").trim();
-  const fullDescription = `${cleanDescription} Install into your Next.js project with one command: npx shadcn@latest add @shadow-ui/${block.name}.`;
+  const fullDescription = `${cleanDescription} Install into your Next.js project with one command: npx shadcn@latest add @unseen-ui/${block.name}.`;
 
   return {
     title,

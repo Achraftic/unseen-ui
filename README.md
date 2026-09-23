@@ -1,10 +1,10 @@
-# ShadowUI
+# UnseenUI
 
-**ShadowUI** is a modern shadcn/ui-style block registry site inspired by blocks.so, providing production-ready UI blocks and components for Next.js applications.
+**UnseenUI** is a modern shadcn/ui-style block registry site inspired by blocks.so, providing production-ready UI blocks and components for Next.js applications.
 
 ## Features
 
-- **shadcn/ui Registry Architecture**: Install blocks directly using `npx shadcn@latest add <block-name>` or custom registry URLs.
+- **shadcn/ui Registry Architecture**: Install blocks directly using `npx shadcn@latest add @unseen-ui/<block-name>` or custom registry URLs.
 - **Single Source of Truth**: All components are authored in `content/components/<category>/<name>.tsx` and auto-generate their corresponding registry items in `public/r/<name>.json`.
 - **Dynamic Homepage**: Skeleton gallery derived dynamically from registered block metadata.
 - **Live React Previews**: Category pages and individual block pages render genuine live previews alongside Shiki syntax-highlighted code panels and one-click copy buttons.

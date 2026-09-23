@@ -11,7 +11,7 @@ export default function CategoryError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("[ShadowUI] Category page error:", error);
+    console.error("[UnseenUI] Category page error:", error);
   }, [error]);
 
   return (

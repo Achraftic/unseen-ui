@@ -22,7 +22,7 @@ export default function Cta01() {
           Ready to elevate your user interface?
         </h2>
         <p className="text-muted-foreground text-sm leading-relaxed sm:text-base">
-          Join thousands of developers using ShadowUI components to deliver high-quality, accessible
+          Join thousands of developers using UnseenUI components to deliver high-quality, accessible
           interfaces in record time.
         </p>
 

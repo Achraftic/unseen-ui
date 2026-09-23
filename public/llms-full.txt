@@ -1,9 +1,9 @@
-# ShadowUI | Complete Blocks Reference
+# UnseenUI | Complete Blocks Reference
 
 > Open-source shadcn/ui block registry for Next.js 16 and React 19.
 
-Website: https://shadow-ui.com
-CLI Installation: npx shadcn@latest add @shadow-ui/<block-name>
+Website: https://unseenui.vercel.app
+CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
 Total Blocks Available: 53
 
@@ -12,407 +12,407 @@ Total Blocks Available: 53
 ### Button Styles Collection (`button-collection-01`)
 - Category: buttons
 - Description: Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, aurora refraction beams, electric gradients, glass depth, and glowing rings.
-- Install Command: `npx shadcn@latest add @shadow-ui/button-collection-01`
-- URL: https://shadow-ui.com/buttons/button-collection-01
+- Install Command: `npx shadcn@latest add @unseen-ui/button-collection-01`
+- URL: https://unseenui.vercel.app/buttons/button-collection-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Rainbow Glow Button (`rainbow-button-01`)
 - Category: buttons
 - Description: Interactive CTA buttons with multi-color animated rainbow border effects and glowing highlights.
-- Install Command: `npx shadcn@latest add @shadow-ui/rainbow-button-01`
-- URL: https://shadow-ui.com/buttons/rainbow-button-01
+- Install Command: `npx shadcn@latest add @unseen-ui/rainbow-button-01`
+- URL: https://unseenui.vercel.app/buttons/rainbow-button-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Inverted Corner Card (`card-inverted`)
 - Category: card
 - Description: Curved inverted radius corner card with ambient glowing lighting and arrow action.
-- Install Command: `npx shadcn@latest add @shadow-ui/card-inverted`
-- URL: https://shadow-ui.com/card/card-inverted
+- Install Command: `npx shadcn@latest add @unseen-ui/card-inverted`
+- URL: https://unseenui.vercel.app/card/card-inverted
 - Dependencies: lucide-react
 
 ### MasterCard Limit Card (`card-master`)
 - Category: card
 - Description: Stacked financial card preview with inner curved border mask, balance display, and embossed styling.
-- Install Command: `npx shadcn@latest add @shadow-ui/card-master`
-- URL: https://shadow-ui.com/card/card-master
+- Install Command: `npx shadcn@latest add @unseen-ui/card-master`
+- URL: https://unseenui.vercel.app/card/card-master
 - Dependencies: lucide-react
 
 ### Order Receipt Card (`card-order-receipt`)
 - Category: card
 - Description: Point of sale transaction card showing order number, cashier, line items, status badge, and total.
-- Install Command: `npx shadcn@latest add @shadow-ui/card-order-receipt`
-- URL: https://shadow-ui.com/card/card-order-receipt
+- Install Command: `npx shadcn@latest add @unseen-ui/card-order-receipt`
+- URL: https://unseenui.vercel.app/card/card-order-receipt
 - Dependencies: lucide-react
 
 ### Services Cards Grid (`card-services-01`)
 - Category: card
 - Description: Tactile services and technical expertise grid featuring rounded capsule header badges, action pill icons, and clean surface cards.
-- Install Command: `npx shadcn@latest add @shadow-ui/card-services-01`
-- URL: https://shadow-ui.com/card/card-services-01
+- Install Command: `npx shadcn@latest add @unseen-ui/card-services-01`
+- URL: https://unseenui.vercel.app/card/card-services-01
 - Registry Dependencies: card, button
 - Dependencies: lucide-react
 
 ### Card Spotlight (`card-spotlight`)
 - Category: card
 - Description: A pre-built Card Spotlight Card block.
-- Install Command: `npx shadcn@latest add @shadow-ui/card-spotlight`
-- URL: https://shadow-ui.com/card/card-spotlight
+- Install Command: `npx shadcn@latest add @unseen-ui/card-spotlight`
+- URL: https://unseenui.vercel.app/card/card-spotlight
 - Registry Dependencies: card
 - Dependencies: lucide-react
 
 ### Card With Hover (`card-with-hover`)
 - Category: card
 - Description: A pre-built Card With Hover Card block.
-- Install Command: `npx shadcn@latest add @shadow-ui/card-with-hover`
-- URL: https://shadow-ui.com/card/card-with-hover
+- Install Command: `npx shadcn@latest add @unseen-ui/card-with-hover`
+- URL: https://unseenui.vercel.app/card/card-with-hover
 - Registry Dependencies: button
 
 ### Template Preview Card (`template-card-01`)
 - Category: card
 - Description: Interactive template showcase cards with rich image previews, metadata details, and direct action triggers.
-- Install Command: `npx shadcn@latest add @shadow-ui/template-card-01`
-- URL: https://shadow-ui.com/card/template-card-01
+- Install Command: `npx shadcn@latest add @unseen-ui/template-card-01`
+- URL: https://unseenui.vercel.app/card/template-card-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Gradient Prompt Bar (`chat-02`)
 - Category: chat
 - Description: Curved glowing AI input bar with mode buttons (Deep Search, Reasoning) and send action.
-- Install Command: `npx shadcn@latest add @shadow-ui/chat-02`
-- URL: https://shadow-ui.com/chat/chat-02
+- Install Command: `npx shadcn@latest add @unseen-ui/chat-02`
+- URL: https://unseenui.vercel.app/chat/chat-02
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### AI Chatbot Workspace (`chat-assistant-01`)
 - Category: chat
 - Description: Full-featured AI assistant with conversation history sidebar, model selector, expandable thought reasoning process, file attachments, and tactile prompt input.
-- Install Command: `npx shadcn@latest add @shadow-ui/chat-assistant-01`
-- URL: https://shadow-ui.com/chat/chat-assistant-01
+- Install Command: `npx shadcn@latest add @unseen-ui/chat-assistant-01`
+- URL: https://unseenui.vercel.app/chat/chat-assistant-01
 - Registry Dependencies: button, badge, popover
 - Dependencies: lucide-react
 
 ### Interactive Chatbot Demo Section (`chat-demo-01`)
 - Category: chat
 - Description: Hero showcase block with ambient gradient glows, simulated typewriter prompt, floating guest cursor, and tactile action controls.
-- Install Command: `npx shadcn@latest add @shadow-ui/chat-demo-01`
-- URL: https://shadow-ui.com/chat/chat-demo-01
+- Install Command: `npx shadcn@latest add @unseen-ui/chat-demo-01`
+- URL: https://unseenui.vercel.app/chat/chat-demo-01
 - Registry Dependencies: button
 - Dependencies: motion, lucide-react
 
 ### Interactive Chat Thread (`prompt-input-01`)
 - Category: chat
 - Description: AI prompt chat layout with suggestion cards, model switcher controls, and prompt textarea.
-- Install Command: `npx shadcn@latest add @shadow-ui/prompt-input-01`
-- URL: https://shadow-ui.com/chat/prompt-input-01
+- Install Command: `npx shadcn@latest add @unseen-ui/prompt-input-01`
+- URL: https://unseenui.vercel.app/chat/prompt-input-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Call to Action Banner (`cta-01`)
 - Category: cta
 - Description: Centered call to action section with compelling copy, ambient glow, and dual action buttons.
-- Install Command: `npx shadcn@latest add @shadow-ui/cta-01`
-- URL: https://shadow-ui.com/cta/cta-01
+- Install Command: `npx shadcn@latest add @unseen-ui/cta-01`
+- URL: https://unseenui.vercel.app/cta/cta-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Decision CTA Banner (`cta-banner-01`)
 - Category: cta
 - Description: In-app decision card banner with ambient backdrop glow, typography, and CTA button.
-- Install Command: `npx shadcn@latest add @shadow-ui/cta-banner-01`
-- URL: https://shadow-ui.com/cta/cta-banner-01
+- Install Command: `npx shadcn@latest add @unseen-ui/cta-banner-01`
+- URL: https://unseenui.vercel.app/cta/cta-banner-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Hero Video Modal Dialog (`video-dialog-01`)
 - Category: dialog
 - Description: Interactive video dialog triggered by a hero thumbnail preview with play button overlay.
-- Install Command: `npx shadcn@latest add @shadow-ui/video-dialog-01`
-- URL: https://shadow-ui.com/dialog/video-dialog-01
+- Install Command: `npx shadcn@latest add @unseen-ui/video-dialog-01`
+- URL: https://unseenui.vercel.app/dialog/video-dialog-01
 - Registry Dependencies: dialog
 - Dependencies: lucide-react
 
 ### Accordion FAQ (`faq-01`)
 - Category: faqs
 - Description: Two-column FAQ section featuring an introduction card and an interactive question accordion.
-- Install Command: `npx shadcn@latest add @shadow-ui/faq-01`
-- URL: https://shadow-ui.com/faqs/faq-01
+- Install Command: `npx shadcn@latest add @unseen-ui/faq-01`
+- URL: https://unseenui.vercel.app/faqs/faq-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Split FAQ Grid (`faq-02`)
 - Category: faqs
 - Description: Clean split layout FAQ section with bold headline, contact CTA, and toggleable question cards.
-- Install Command: `npx shadcn@latest add @shadow-ui/faq-02`
-- URL: https://shadow-ui.com/faqs/faq-02
+- Install Command: `npx shadcn@latest add @unseen-ui/faq-02`
+- URL: https://unseenui.vercel.app/faqs/faq-02
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Editorial Split FAQ (`faq-03`)
 - Category: faqs
 - Description: Asymmetrical split FAQ section featuring an editorial introduction card with an accent CTA and an expanding rounded accordion.
-- Install Command: `npx shadcn@latest add @shadow-ui/faq-03`
-- URL: https://shadow-ui.com/faqs/faq-03
+- Install Command: `npx shadcn@latest add @unseen-ui/faq-03`
+- URL: https://unseenui.vercel.app/faqs/faq-03
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Gradient Border Feature Cards (`feature-cards-02`)
 - Category: features
 - Description: Modern 4-column feature grid with glowing gradient hairline borders, tactile icon badges, and subtle depth.
-- Install Command: `npx shadcn@latest add @shadow-ui/feature-cards-02`
-- URL: https://shadow-ui.com/features/feature-cards-02
+- Install Command: `npx shadcn@latest add @unseen-ui/feature-cards-02`
+- URL: https://unseenui.vercel.app/features/feature-cards-02
 - Registry Dependencies: card
 - Dependencies: lucide-react
 
 ### Glow Feature Grid (`feature-grid-01`)
 - Category: features
 - Description: Grid of feature cards with tactile inset shadow icon badges and ambient corner glow on hover.
-- Install Command: `npx shadcn@latest add @shadow-ui/feature-grid-01`
-- URL: https://shadow-ui.com/features/feature-grid-01
+- Install Command: `npx shadcn@latest add @unseen-ui/feature-grid-01`
+- URL: https://unseenui.vercel.app/features/feature-grid-01
 - Dependencies: lucide-react
 
 ### Feature Cards Grid (`features-01`)
 - Category: features
 - Description: 4-column responsive feature grid with icons, gradient borders, and modern card styling.
-- Install Command: `npx shadcn@latest add @shadow-ui/features-01`
-- URL: https://shadow-ui.com/features/features-01
+- Install Command: `npx shadcn@latest add @unseen-ui/features-01`
+- URL: https://unseenui.vercel.app/features/features-01
 - Registry Dependencies: card
 - Dependencies: lucide-react
 
 ### Dual Infinite Tech Marquee (`tech-marquee-01`)
 - Category: features
 - Description: Continuous dual-row scrolling technology showcase with edge gradient fade masks, hover pause, and developer icons.
-- Install Command: `npx shadcn@latest add @shadow-ui/tech-marquee-01`
-- URL: https://shadow-ui.com/features/tech-marquee-01
+- Install Command: `npx shadcn@latest add @unseen-ui/tech-marquee-01`
+- URL: https://unseenui.vercel.app/features/tech-marquee-01
 - Dependencies: developer-icons
 
 ### Interactive Career Journey Timeline (`timeline-01`)
 - Category: features
 - Description: Vertical milestone timeline with period badges, organization indicators, and technology tag chips.
-- Install Command: `npx shadcn@latest add @shadow-ui/timeline-01`
-- URL: https://shadow-ui.com/features/timeline-01
+- Install Command: `npx shadcn@latest add @unseen-ui/timeline-01`
+- URL: https://unseenui.vercel.app/features/timeline-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Contact Inquiry Form (`contact-form-01`)
 - Category: forms
 - Description: Full inquiry form with name, email, subject, message textarea, and submission feedback.
-- Install Command: `npx shadcn@latest add @shadow-ui/contact-form-01`
-- URL: https://shadow-ui.com/forms/contact-form-01
+- Install Command: `npx shadcn@latest add @unseen-ui/contact-form-01`
+- URL: https://unseenui.vercel.app/forms/contact-form-01
 - Registry Dependencies: button, input, label, textarea
 - Dependencies: lucide-react
 
 ### Multi-Select Tag Input (`multi-select-01`)
 - Category: forms
 - Description: Searchable multi-select input with tag chips, popover picker, remove buttons, and overflow counters.
-- Install Command: `npx shadcn@latest add @shadow-ui/multi-select-01`
-- URL: https://shadow-ui.com/forms/multi-select-01
+- Install Command: `npx shadcn@latest add @unseen-ui/multi-select-01`
+- URL: https://unseenui.vercel.app/forms/multi-select-01
 - Registry Dependencies: badge, button, popover
 - Dependencies: lucide-react
 
 ### Floating Pill Header (`header-01`)
 - Category: header
 - Description: Modern floating dual-pill navigation header with responsive mobile collapse menu and CTA button.
-- Install Command: `npx shadcn@latest add @shadow-ui/header-01`
-- URL: https://shadow-ui.com/header/header-01
+- Install Command: `npx shadcn@latest add @unseen-ui/header-01`
+- URL: https://unseenui.vercel.app/header/header-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Unified Navbar (`header-02`)
 - Category: header
 - Description: Full-width seamless navigation bar with center links, search shortcut, and action buttons.
-- Install Command: `npx shadcn@latest add @shadow-ui/header-02`
-- URL: https://shadow-ui.com/header/header-02
+- Install Command: `npx shadcn@latest add @unseen-ui/header-02`
+- URL: https://unseenui.vercel.app/header/header-02
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Floating Dual-Capsule Header (`header-03`)
 - Category: header
 - Description: Modern floating dual-capsule navigation header with rounded pill pods, responsive mobile drawer, and CTA.
-- Install Command: `npx shadcn@latest add @shadow-ui/header-03`
-- URL: https://shadow-ui.com/header/header-03
+- Install Command: `npx shadcn@latest add @unseen-ui/header-03`
+- URL: https://unseenui.vercel.app/header/header-03
 - Registry Dependencies: button
 - Dependencies: lucide-react, next-themes
 
 ### Interactive Notification Center (`header-notifications-01`)
 - Category: header
 - Description: Header notification trigger with unread badge count, categorized alerts, timestamps, and mark-as-read actions.
-- Install Command: `npx shadcn@latest add @shadow-ui/header-notifications-01`
-- URL: https://shadow-ui.com/header/header-notifications-01
+- Install Command: `npx shadcn@latest add @unseen-ui/header-notifications-01`
+- URL: https://unseenui.vercel.app/header/header-notifications-01
 - Registry Dependencies: badge, button, popover
 - Dependencies: lucide-react
 
 ### Modern SaaS Hero (`hero-01`)
 - Category: hero
 - Description: Impactful landing page hero section with pill badges, strong typography, dual CTA buttons, and ambient glow.
-- Install Command: `npx shadcn@latest add @shadow-ui/hero-01`
-- URL: https://shadow-ui.com/hero/hero-01
+- Install Command: `npx shadcn@latest add @unseen-ui/hero-01`
+- URL: https://unseenui.vercel.app/hero/hero-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Ambient Sky Glow Hero (`sky-glow-01`)
 - Category: hero
 - Description: Atmospheric ambient radial lighting backdrop with horizon line and subtle gradient fades.
-- Install Command: `npx shadcn@latest add @shadow-ui/sky-glow-01`
-- URL: https://shadow-ui.com/hero/sky-glow-01
+- Install Command: `npx shadcn@latest add @unseen-ui/sky-glow-01`
+- URL: https://unseenui.vercel.app/hero/sky-glow-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Glassmorphic Auth Shell (`auth-card-01`)
 - Category: login
 - Description: Frosted glass authentication container with centered brand mark, social sign-in, and divider.
-- Install Command: `npx shadcn@latest add @shadow-ui/auth-card-01`
-- URL: https://shadow-ui.com/login/auth-card-01
+- Install Command: `npx shadcn@latest add @unseen-ui/auth-card-01`
+- URL: https://unseenui.vercel.app/login/auth-card-01
 - Registry Dependencies: button, input, label
 
 ### Simple Login (`login-01`)
 - Category: login
 - Description: A modern, clean authentication card with email, password fields, and tactile primary button.
-- Install Command: `npx shadcn@latest add @shadow-ui/login-01`
-- URL: https://shadow-ui.com/login/login-01
+- Install Command: `npx shadcn@latest add @unseen-ui/login-01`
+- URL: https://unseenui.vercel.app/login/login-01
 - Registry Dependencies: button, input, label
 
 ### Gradient Login (`login-gradient`)
 - Category: login
 - Description: Centered authentication card with dual ambient glow lighting and clean form fields.
-- Install Command: `npx shadcn@latest add @shadow-ui/login-gradient`
-- URL: https://shadow-ui.com/login/login-gradient
+- Install Command: `npx shadcn@latest add @unseen-ui/login-gradient`
+- URL: https://unseenui.vercel.app/login/login-gradient
 - Registry Dependencies: checkbox, button, input, label
 
 ### Split Artwork Login (`login-split-01`)
 - Category: login
 - Description: Full authentication layout featuring an ambient aurora backdrop, vector brand badge, tactile submission button, and architectural visual split panel.
-- Install Command: `npx shadcn@latest add @shadow-ui/login-split-01`
-- URL: https://shadow-ui.com/login/login-split-01
+- Install Command: `npx shadcn@latest add @unseen-ui/login-split-01`
+- URL: https://unseenui.vercel.app/login/login-split-01
 - Registry Dependencies: button, input, label
 - Dependencies: lucide-react
 
 ### Split View Login (`login-with-email`)
 - Category: login
 - Description: Two-column split view login card with promotional hero photography and social login.
-- Install Command: `npx shadcn@latest add @shadow-ui/login-with-email`
-- URL: https://shadow-ui.com/login/login-with-email
+- Install Command: `npx shadcn@latest add @unseen-ui/login-with-email`
+- URL: https://unseenui.vercel.app/login/login-with-email
 - Registry Dependencies: button, input
 
 ### Slanted Typography 404 (`not-found-01`)
 - Category: not-found
 - Description: Creative 404 page featuring rotated repetition of 'page not found' text and a focal circular back navigation button.
-- Install Command: `npx shadcn@latest add @shadow-ui/not-found-01`
-- URL: https://shadow-ui.com/not-found/not-found-01
+- Install Command: `npx shadcn@latest add @unseen-ui/not-found-01`
+- URL: https://unseenui.vercel.app/not-found/not-found-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Dashboard Empty State 404 (`not-found-02`)
 - Category: not-found
 - Description: Clean and structured 404 not found block with search icon badge, explanatory text, and return to dashboard action.
-- Install Command: `npx shadcn@latest add @shadow-ui/not-found-02`
-- URL: https://shadow-ui.com/not-found/not-found-02
+- Install Command: `npx shadcn@latest add @unseen-ui/not-found-02`
+- URL: https://unseenui.vercel.app/not-found/not-found-02
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Atmospheric Sky Glow 404 (`not-found-03`)
 - Category: not-found
 - Description: High-impact 404 layout with ambient electric blue radial sky glow, giant numeric display, logo mark, and dual action buttons.
-- Install Command: `npx shadcn@latest add @shadow-ui/not-found-03`
-- URL: https://shadow-ui.com/not-found/not-found-03
+- Install Command: `npx shadcn@latest add @unseen-ui/not-found-03`
+- URL: https://unseenui.vercel.app/not-found/not-found-03
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Outlined Stroke 404 (`not-found-04`)
 - Category: not-found
 - Description: Bold architectural 404 block with giant stroked typography, contextual status labels, and quick action bar.
-- Install Command: `npx shadcn@latest add @shadow-ui/not-found-04`
-- URL: https://shadow-ui.com/not-found/not-found-04
+- Install Command: `npx shadcn@latest add @unseen-ui/not-found-04`
+- URL: https://unseenui.vercel.app/not-found/not-found-04
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Subscription Pricing Cards (`pricing-01`)
 - Category: pricing
 - Description: Three-tier pricing table with highlighted popular plan, feature checklists, and action buttons.
-- Install Command: `npx shadcn@latest add @shadow-ui/pricing-01`
-- URL: https://shadow-ui.com/pricing/pricing-01
+- Install Command: `npx shadcn@latest add @unseen-ui/pricing-01`
+- URL: https://unseenui.vercel.app/pricing/pricing-01
 - Registry Dependencies: button, badge
 - Dependencies: lucide-react
 
 ### Tiered SaaS Pricing Comparison (`pricing-02`)
 - Category: pricing
 - Description: Interactive 3-tier pricing cards with billing interval toggle, popular spotlight glow, and feature checklists.
-- Install Command: `npx shadcn@latest add @shadow-ui/pricing-02`
-- URL: https://shadow-ui.com/pricing/pricing-02
+- Install Command: `npx shadcn@latest add @unseen-ui/pricing-02`
+- URL: https://unseenui.vercel.app/pricing/pricing-02
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Hardware & POS Equipment Packages (`pricing-03`)
 - Category: pricing
 - Description: Modern 2-tier equipment package pricing cards with tactile checklists, hardware diagrams, and glowing beam CTA.
-- Install Command: `npx shadcn@latest add @shadow-ui/pricing-03`
-- URL: https://shadow-ui.com/pricing/pricing-03
+- Install Command: `npx shadcn@latest add @unseen-ui/pricing-03`
+- URL: https://unseenui.vercel.app/pricing/pricing-03
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Application Dashboard Sidebar (`sidebar-01`)
 - Category: sidebar
 - Description: Full modern application dashboard sidebar with navigation items, badge alerts, and user footer.
-- Install Command: `npx shadcn@latest add @shadow-ui/sidebar-01`
-- URL: https://shadow-ui.com/sidebar/sidebar-01
+- Install Command: `npx shadcn@latest add @unseen-ui/sidebar-01`
+- URL: https://unseenui.vercel.app/sidebar/sidebar-01
 - Registry Dependencies: badge, button
 - Dependencies: lucide-react
 
 ### Compact Navigation Rail (`sidebar-compact`)
 - Category: sidebar
 - Description: Slim vertical navigation rail featuring icon shortcuts, active indicators, and user profile avatar.
-- Install Command: `npx shadcn@latest add @shadow-ui/sidebar-compact`
-- URL: https://shadow-ui.com/sidebar/sidebar-compact
+- Install Command: `npx shadcn@latest add @unseen-ui/sidebar-compact`
+- URL: https://unseenui.vercel.app/sidebar/sidebar-compact
 - Dependencies: lucide-react
 
 ### Administrative Dashboard Layout (`sidebar-dashboard-01`)
 - Category: sidebar
 - Description: Complete responsive dashboard layout featuring a collapsible navigation sidebar, top control bar, interactive stat metrics, project progression trackers, and analytics overview.
-- Install Command: `npx shadcn@latest add @shadow-ui/sidebar-dashboard-01`
-- URL: https://shadow-ui.com/sidebar/sidebar-dashboard-01
+- Install Command: `npx shadcn@latest add @unseen-ui/sidebar-dashboard-01`
+- URL: https://unseenui.vercel.app/sidebar/sidebar-dashboard-01
 - Registry Dependencies: avatar, button, card, dropdown-menu, separator, sidebar
 - Dependencies: lucide-react
 
 ### Analytical Stat Card (`stat-card-01`)
 - Category: stats
 - Description: Dashboard metric card with icon indicator, percentage badge, and large typographic display with subtle blue hover glow.
-- Install Command: `npx shadcn@latest add @shadow-ui/stat-card-01`
-- URL: https://shadow-ui.com/stats/stat-card-01
+- Install Command: `npx shadcn@latest add @unseen-ui/stat-card-01`
+- URL: https://unseenui.vercel.app/stats/stat-card-01
 - Dependencies: lucide-react
 
 ### KPI Metrics Cards (`stats-01`)
 - Category: stats
 - Description: Dashboard metric stat cards with change percentages, trending indicators, and time period footers.
-- Install Command: `npx shadcn@latest add @shadow-ui/stats-01`
-- URL: https://shadow-ui.com/stats/stats-01
+- Install Command: `npx shadcn@latest add @unseen-ui/stats-01`
+- URL: https://unseenui.vercel.app/stats/stats-01
 - Registry Dependencies: badge, card
 - Dependencies: lucide-react
 
 ### Product Inventory Table (`table-01`)
 - Category: table
 - Description: Clean data table showing product thumbnail, name, SKU, stock status badge, and price.
-- Install Command: `npx shadcn@latest add @shadow-ui/table-01`
-- URL: https://shadow-ui.com/table/table-01
+- Install Command: `npx shadcn@latest add @unseen-ui/table-01`
+- URL: https://unseenui.vercel.app/table/table-01
 - Registry Dependencies: badge, table
 - Dependencies: lucide-react
 
 ### Team Showcase Grid (`team-01`)
 - Category: team
 - Description: Four-column leadership and team member showcase with portraits, roles, and concise biographies.
-- Install Command: `npx shadcn@latest add @shadow-ui/team-01`
-- URL: https://shadow-ui.com/team/team-01
+- Install Command: `npx shadcn@latest add @unseen-ui/team-01`
+- URL: https://unseenui.vercel.app/team/team-01
 
 ### Customer Testimonials Grid (`testimonials-01`)
 - Category: testimonials
 - Description: Three-column feedback grid displaying customer quotes, avatars, names, roles, and star ratings.
-- Install Command: `npx shadcn@latest add @shadow-ui/testimonials-01`
-- URL: https://shadow-ui.com/testimonials/testimonials-01
+- Install Command: `npx shadcn@latest add @unseen-ui/testimonials-01`
+- URL: https://unseenui.vercel.app/testimonials/testimonials-01
 - Dependencies: lucide-react
 
 ### Masonry Quote Testimonials (`testimonials-02`)
 - Category: testimonials
 - Description: Multi-column masonry testimonial cards with watermark quotation marks, subtle gradient frames, and author avatars.
-- Install Command: `npx shadcn@latest add @shadow-ui/testimonials-02`
-- URL: https://shadow-ui.com/testimonials/testimonials-02
+- Install Command: `npx shadcn@latest add @unseen-ui/testimonials-02`
+- URL: https://unseenui.vercel.app/testimonials/testimonials-02
 

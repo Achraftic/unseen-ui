@@ -69,7 +69,7 @@ export function OgImageLayout({
               fontSize: "24px",
               fontWeight: "700",
             }}>
-            S
+            U
           </div>
           <span
             style={{
@@ -78,7 +78,7 @@ export function OgImageLayout({
               letterSpacing: "-0.5px",
               color: "#FDFCF8",
             }}>
-            ShadowUI
+            UnseenUI
           </span>
         </div>
 

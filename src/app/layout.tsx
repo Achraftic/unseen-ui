@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: "%s | ShadowUI",
+    template: "%s | UnseenUI",
   },
   description: siteConfig.description,
   keywords: siteConfig.keywords,
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    creator: "@shadow_ui",
+    creator: "@unseen_ui",
     images: [`${siteConfig.url}/opengraph-image`],
   },
   robots: {

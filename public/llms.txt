@@ -1,59 +1,59 @@
-# ShadowUI
+# UnseenUI
 
 > Open-source shadcn/ui block registry for Next.js 16 (App Router) and React 19.
 
-ShadowUI provides production-ready, beautifully designed React 19 and Next.js 16 App Router component blocks. Developers can preview components live, inspect TypeScript source code, and install blocks directly into any project using the shadcn CLI.
+UnseenUI provides production-ready, beautifully designed React 19 and Next.js 16 App Router component blocks. Developers can preview components live, inspect TypeScript source code, and install blocks directly into any project using the shadcn CLI.
 
-- Website: https://shadow-ui.com
-- CLI Prefix: @shadow-ui/<component-name>
+- Website: https://unseenui.vercel.app
+- CLI Prefix: @unseen-ui/<component-name>
 - Stack: Next.js 16, React 19, Tailwind CSS v4, Radix UI Primitives, Lucide Icons
 
 ## Quick Start & Installation
 
-Install any ShadowUI block directly using the official shadcn CLI:
+Install any UnseenUI block directly using the official shadcn CLI:
 
 ```bash
-npx shadcn@latest add @shadow-ui/<block-name>
+npx shadcn@latest add @unseen-ui/<block-name>
 ```
 
 Example (Login Card with gradient):
 ```bash
-npx shadcn@latest add @shadow-ui/login-gradient
+npx shadcn@latest add @unseen-ui/login-gradient
 ```
 
 Example (Rainbow Button):
 ```bash
-npx shadcn@latest add @shadow-ui/rainbow-button-01
+npx shadcn@latest add @unseen-ui/rainbow-button-01
 ```
 
 ## Documentation
 
-- [Introduction](https://shadow-ui.com/docs): Overview of ShadowUI and architecture principles.
-- [Quick Start](https://shadow-ui.com/docs/quick-start): Step-by-step setup guide for Next.js 16 App Router.
-- [Architecture & Components](https://shadow-ui.com/docs/components): Component taxonomy and registry dependencies.
-- [Application Templates](https://shadow-ui.com/templates): Curated full-page application templates and flows.
+- [Introduction](https://unseenui.vercel.app/docs): Overview of UnseenUI and architecture principles.
+- [Quick Start](https://unseenui.vercel.app/docs/quick-start): Step-by-step setup guide for Next.js 16 App Router.
+- [Architecture & Components](https://unseenui.vercel.app/docs/components): Component taxonomy and registry dependencies.
+- [Application Templates](https://unseenui.vercel.app/templates): Curated full-page application templates and flows.
 
 ## Component Categories
 
-- [Buttons](https://shadow-ui.com/buttons): Animated, glowing, and tactile button collections.
-- [Card](https://shadow-ui.com/card): Inverted cards, master cards, hover cards, and order receipts.
-- [Chat](https://shadow-ui.com/chat): Modern AI chat interfaces, prompt inputs, and assistant flows.
-- [CTA](https://shadow-ui.com/cta): High-converting call-to-action sections and announcement banners.
-- [Dialog](https://shadow-ui.com/dialog): Accessible modal dialogs and video lightbox flows.
-- [FAQs](https://shadow-ui.com/faqs): Accordion-style frequently asked questions sections.
-- [Features](https://shadow-ui.com/features): Feature grids, timelines, and interactive tech marquees.
-- [Forms](https://shadow-ui.com/forms): Contact forms and multi-select input primitives.
-- [Header](https://shadow-ui.com/header): Responsive site headers and navigation menus.
-- [Hero](https://shadow-ui.com/hero): Visual hero sections with headline typography and badge callouts.
-- [Login](https://shadow-ui.com/login): Authentication cards, email login, and password flows.
-- [Not Found](https://shadow-ui.com/not-found): Creative 404 error pages and page-not-found screens.
-- [Pricing](https://shadow-ui.com/pricing): Tiered subscription pricing tables and toggle switches.
-- [Sidebar](https://shadow-ui.com/sidebar): Collapsible sidebar navigation and app shell layouts.
-- [Stats](https://shadow-ui.com/stats): Numeric metrics, KPI cards, and stat callouts.
-- [Table](https://shadow-ui.com/table): Data tables with sorting, filtering, and pagination.
-- [Team](https://shadow-ui.com/team): Team member grids and personnel showcase sections.
-- [Testimonials](https://shadow-ui.com/testimonials): Customer reviews, quotes, and social proof grids.
+- [Buttons](https://unseenui.vercel.app/buttons): Animated, glowing, and tactile button collections.
+- [Card](https://unseenui.vercel.app/card): Inverted cards, master cards, hover cards, and order receipts.
+- [Chat](https://unseenui.vercel.app/chat): Modern AI chat interfaces, prompt inputs, and assistant flows.
+- [CTA](https://unseenui.vercel.app/cta): High-converting call-to-action sections and announcement banners.
+- [Dialog](https://unseenui.vercel.app/dialog): Accessible modal dialogs and video lightbox flows.
+- [FAQs](https://unseenui.vercel.app/faqs): Accordion-style frequently asked questions sections.
+- [Features](https://unseenui.vercel.app/features): Feature grids, timelines, and interactive tech marquees.
+- [Forms](https://unseenui.vercel.app/forms): Contact forms and multi-select input primitives.
+- [Header](https://unseenui.vercel.app/header): Responsive site headers and navigation menus.
+- [Hero](https://unseenui.vercel.app/hero): Visual hero sections with headline typography and badge callouts.
+- [Login](https://unseenui.vercel.app/login): Authentication cards, email login, and password flows.
+- [Not Found](https://unseenui.vercel.app/not-found): Creative 404 error pages and page-not-found screens.
+- [Pricing](https://unseenui.vercel.app/pricing): Tiered subscription pricing tables and toggle switches.
+- [Sidebar](https://unseenui.vercel.app/sidebar): Collapsible sidebar navigation and app shell layouts.
+- [Stats](https://unseenui.vercel.app/stats): Numeric metrics, KPI cards, and stat callouts.
+- [Table](https://unseenui.vercel.app/table): Data tables with sorting, filtering, and pagination.
+- [Team](https://unseenui.vercel.app/team): Team member grids and personnel showcase sections.
+- [Testimonials](https://unseenui.vercel.app/testimonials): Customer reviews, quotes, and social proof grids.
 
 ## Pricing & License
 
-ShadowUI is 100% free and open-source under the MIT license. There are no paid tiers or paywalls.
+UnseenUI is 100% free and open-source under the MIT license. There are no paid tiers or paywalls.

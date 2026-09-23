@@ -11,7 +11,7 @@ export default function RootError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("[ShadowUI] Root error:", error);
+    console.error("[UnseenUI] Root error:", error);
   }, [error]);
 
   return (

@@ -12,7 +12,7 @@ export default function SiteError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("[ShadowUI] Site error:", error);
+    console.error("[UnseenUI] Site error:", error);
   }, [error]);
 
   return (

@@ -1,5 +1,5 @@
 {
-  "name": "shadow-ui",
+  "name": "unseen-ui",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "preinstall": "node -e \"if(!process.env.npm_config_user_agent?.includes('pnpm')){console.error('\\x1b[31mError: ShadowUI requires pnpm. Please run: pnpm install\\x1b[0m');process.exit(1)}\"",
+    "preinstall": "node -e \"if(!process.env.npm_config_user_agent?.includes('pnpm')){console.error('\\x1b[31mError: UnseenUI requires pnpm. Please run: pnpm install\\x1b[0m');process.exit(1)}\"",
     "prebuild": "pnpm run generate:registry && pnpm run generate:blocks && pnpm run generate:llms",
     "build": "next build",
     "start": "next start",

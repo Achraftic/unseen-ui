@@ -22,7 +22,7 @@ export default async function CategoryOpenGraphImage({
     badge: countLabel,
     title,
     subtitle,
-    cliCommand: "npx shadcn@latest add @shadow-ui/<name>",
+    cliCommand: "npx shadcn@latest add @unseen-ui/<name>",
     badges: ["Next.js 16", "React 19", "Tailwind v4"],
   });
 }
