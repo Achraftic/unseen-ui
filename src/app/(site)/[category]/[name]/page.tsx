@@ -7,6 +7,7 @@ import { getAllBlocks, getBlock, getRelatedBlocks, getExploreMoreBlocks } from "
 
 import {
   CliCommand,
+  BlockDependencies,
   CopyButton,
   BlockPreviewWrapper,
   JsonLd,
@@ -163,71 +164,11 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
         </div>
 
         {/* Dependencies and Registry Info */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          <div className="space-y-3">
-            <h4 className="font-medium text-foreground text-xs uppercase tracking-wider">
-              Registry Dependencies
-            </h4>
-            {block.registryDependencies.length > 0 ? (
-              <div className="space-y-2">
-                <div className="flex flex-wrap gap-1.5">
-                  {block.registryDependencies.map((dep) => (
-                    <span
-                      key={dep}
-                      className="rounded-md border border-border bg-muted/50 px-2 py-0.5 text-muted-foreground text-xs">
-                      {dep}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs">
-                  <span className="truncate text-muted-foreground">
-                    npx shadcn@latest add {block.registryDependencies.join(" ")}
-                  </span>
-                  <CopyButton
-                    value={`npx shadcn@latest add ${block.registryDependencies.join(" ")}`}
-                    variant="ghost"
-                    size="icon"
-                    className="size-6 shrink-0"
-                  />
-                </div>
-              </div>
-            ) : (
-              <p className="text-muted-foreground text-xs">None (self-contained)</p>
-            )}
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="font-medium text-foreground text-xs uppercase tracking-wider">
-              Dependencies
-            </h4>
-            {block.dependencies.length > 0 ? (
-              <div className="space-y-2">
-                <div className="flex flex-wrap gap-1.5">
-                  {block.dependencies.map((dep) => (
-                    <span
-                      key={dep}
-                      className="rounded-md border border-border bg-muted/50 px-2 py-0.5 text-muted-foreground text-xs">
-                      {dep}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs">
-                  <span className="truncate text-muted-foreground">
-                    pnpm add {block.dependencies.join(" ")}
-                  </span>
-                  <CopyButton
-                    value={`pnpm add ${block.dependencies.join(" ")}`}
-                    variant="ghost"
-                    size="icon"
-                    className="size-6 shrink-0"
-                  />
-                </div>
-              </div>
-            ) : (
-              <p className="text-muted-foreground text-xs">None</p>
-            )}
-          </div>
-        </div>
+        <BlockDependencies
+          dependencies={block.dependencies}
+          registryDependencies={block.registryDependencies}
+          className="mt-12"
+        />
 
         {/* Related Blocks in the same category */}
         {related.length > 0 && (
