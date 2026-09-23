@@ -142,19 +142,19 @@ ShadowUI/
 
 ## 4. Build & Workflow Commands
 
-Always execute commands through the package scripts:
+ShadowUI strictly uses **pnpm** (`pnpm@12.x`). Never use `npm` or `yarn`. Always execute commands through pnpm:
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Starts Next.js Turbopack development server on port 3000. |
-| `npm run generate:registry` | Parses `content/components/` and writes `public/r/<name>.json`. |
-| `npm run generate:blocks` | Generates `src/lib/blocks-data.json` and `src/lib/block-components.tsx`. |
-| `npx tsc --noEmit` | Strict TypeScript verification (must exit 0 with 0 errors). |
-| `npm run build` | Runs prebuild generation scripts and builds all 80 static routes. |
+| `pnpm dev` | Starts Next.js Turbopack development server on port 3000. |
+| `pnpm run generate:registry` | Parses `content/components/` and writes `public/r/<name>.json`. |
+| `pnpm run generate:blocks` | Generates `src/lib/blocks-data.json` and `src/lib/block-components.tsx`. |
+| `pnpm tsc --noEmit` | Strict TypeScript verification (must exit 0 with 0 errors). |
+| `pnpm build` | Runs prebuild generation scripts and builds all static routes. |
 
 > **IMPORTANT**: Whenever you add, rename, or edit a block in `content/components/`, you **MUST** run:
 > ```bash
-> npm run generate:registry && npm run generate:blocks
+> pnpm run generate:registry && pnpm run generate:blocks
 > ```
 
 ---
@@ -168,13 +168,13 @@ Always execute commands through the package scripts:
    - If using drop shadows, use subtle modern shadows (e.g. `shadow-xs`, `shadow-sm`) instead of artificial heavy drop shadows.
 2. Run code generators:
    ```bash
-   npm run generate:registry && npm run generate:blocks
+   pnpm run generate:registry && pnpm run generate:blocks
    ```
 3. Add a matching wireframe skeleton in `src/components/skeletons/` under the appropriate domain module.
 4. Add the case entry to `src/components/skeletons/category-skeleton.tsx`.
 5. Verify build:
    ```bash
-   npx tsc --noEmit && npm run build
+   pnpm tsc --noEmit && pnpm build
    ```
 
 ---
@@ -186,7 +186,7 @@ Always execute commands through the package scripts:
 3. **Do Not Add Dividing Lines**: Never inject `border-t` or `border-b` across page headers or category titles.
 4. **No "Jump to" Bars**: Do not restore the "Jump to:" navigation bar on category pages.
 5. **Keep Skeletons Modular**: Do not place new wireframes into `category-skeleton.tsx`; place them in their respective domain files (`card-skeletons.tsx`, `chat-skeletons.tsx`, etc.).
-6. **Zero TypeScript Errors**: Every single task must leave `npx tsc --noEmit` and `npm run build` exiting with code 0.
+6. **Zero TypeScript Errors**: Every single task must leave `pnpm tsc --noEmit` and `pnpm build` exiting with code 0.
 7. **No Em Dashes (`—`)**: Never use em dashes anywhere in metadata titles, descriptions, page headlines, or component subtitles. Use pipes (`|`), commas, colons, or parentheses.
 8. **Clean Favicon Organization**: Never dump loose favicon/PWA binary files into `src/app/` or keep temporary generator folders (`favicon-for-*`). All favicon and web app manifest assets must be placed inside `public/favicon/` (with a root `public/favicon.ico` fallback) and linked in `src/app/layout.tsx`.
 9. **Conversion-Driven Copywriting**: Follow `copywriting` skill principles: use clear, benefit-driven headlines and specific action verbs in CTAs (`Explore All Blocks`, `Browse Components`, `View Documentation`) rather than vague placeholders (`Get Started`, `Click Here`).
@@ -230,12 +230,12 @@ When extracting custom buttons:
 After extracting or updating any component:
 1. Run registry and block generators:
    ```bash
-   npm run generate:registry && npm run generate:blocks
+   pnpm run generate:registry && pnpm run generate:blocks
    ```
 2. Add a matching wireframe skeleton in `src/components/skeletons/<domain>-skeletons.tsx` and register it in `category-skeleton.tsx`.
 3. Verify zero errors:
    ```bash
-   npx tsc --noEmit && npm run build
+   pnpm tsc --noEmit && pnpm build
    ```
 4. Confirm with the user before performing any remote git operations (`git push`).
 

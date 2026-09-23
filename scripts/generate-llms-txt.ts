@@ -39,7 +39,7 @@ function generateLlmsFull() {
       out += `- Registry Dependencies: ${block.registryDependencies.join(", ")}\n`;
     }
     if (block.dependencies && block.dependencies.length > 0) {
-      out += `- npm Dependencies: ${block.dependencies.join(", ")}\n`;
+      out += `- Dependencies: ${block.dependencies.join(", ")}\n`;
     }
     out += "\n";
   }

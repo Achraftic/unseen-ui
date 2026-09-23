@@ -198,7 +198,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
 
           <div className="space-y-3">
             <h4 className="font-medium text-foreground text-xs uppercase tracking-wider">
-              npm Dependencies
+              Dependencies
             </h4>
             {block.dependencies.length > 0 ? (
               <div className="space-y-2">
@@ -213,10 +213,10 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
                 </div>
                 <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 px-3 py-1.5 font-mono text-xs">
                   <span className="truncate text-muted-foreground">
-                    npm install {block.dependencies.join(" ")}
+                    pnpm add {block.dependencies.join(" ")}
                   </span>
                   <CopyButton
-                    value={`npm install ${block.dependencies.join(" ")}`}
+                    value={`pnpm add ${block.dependencies.join(" ")}`}
                     variant="ghost"
                     size="icon"
                     className="size-6 shrink-0"

@@ -203,7 +203,7 @@ export function CardServices01Skeleton({ className }: BaseSkeletonProps) {
       maxWidth="max-w-[280px]"
       cardClassName="space-y-2.5 p-3.5 bg-transparent border-0 shadow-none">
       <div className="space-y-1">
-        <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/60" />
+        <div className="h-1.5 w-10 rounded bg-muted-foreground/60" />
         <div className="h-3 w-28 rounded-xs bg-foreground" />
       </div>
       <div className="grid grid-cols-2 gap-2">

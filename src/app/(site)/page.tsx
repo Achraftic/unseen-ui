@@ -57,17 +57,17 @@ export default function HomePage() {
               })}
             </div>
             <h1 className="font-medium text-2xl text-shadow-shadow-lg text-foreground tracking-tight sm:text-3xl md:text-4xl text-transparent bg-clip-text bg-gradient-to-br from-foreground  via-foreground/70 to-muted ">
-              Production-ready blocks for Next.js
+              Things I designed when standard UI felt flat
             </h1>
 
             <p className="max-w-xl text-muted-foreground text-sm leading-relaxed sm:text-base">
-              Clean, accessible UI components with live previews and one-command shadcn CLI
-              installation.
+              Not a giant design system, just my own shelf of blocks. Built to look sharp, feel
+              right, and drop cleanly into your project with full source code.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
               <PrimaryButton size="sm" asChild>
-                <Link href="/docs/quick-start">Browse Blocks</Link>
+                <Link href="/docs/quick-start">See the Pieces</Link>
               </PrimaryButton>
               <div className="relative">
                 <div className="absolute -bottom-8 left-1/2 z-20 flex w-max -translate-x-2 items-start gap-1 text-muted-foreground select-none pointer-events-none">

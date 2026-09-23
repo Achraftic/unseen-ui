@@ -62,7 +62,7 @@ const CHANGELOG_ENTRIES: ChangelogEntry[] = [
       },
       {
         category: "Architecture",
-        text: "Added 1-click dependency install commands for both npm packages and shadcn UI primitives on block detail pages.",
+        text: "Added 1-click dependency install commands for both package dependencies and shadcn UI primitives on block detail pages.",
       },
       {
         category: "Features",

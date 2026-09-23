@@ -18,7 +18,7 @@ export function Sidebar01Skeleton({ className = "" }: BaseSkeletonProps) {
           {/* Nav Items */}
           <div className="space-y-1">
             {/* Active Item */}
-            <div className="flex items-center justify-between rounded-lg bg-foreground px-2 py-1 text-background">
+            <div className="flex items-center justify-between rounded-lg bg-foreground/20 px-2 py-1 text-background">
               <div className="flex items-center gap-1.5">
                 <div className="size-2.5 rounded-xs bg-background" />
                 <div className="h-1.5 w-12 rounded-xs bg-background" />

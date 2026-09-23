@@ -14,10 +14,16 @@
 
 ## Getting Started
 
+### Installation
+
+```bash
+pnpm install
+```
+
 ### Development Server
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser.
@@ -26,17 +32,17 @@ Open [http://localhost:3000](http://localhost:3000) with your browser.
 
 ```bash
 # Generate public/r/<name>.json registry items
-npm run generate:registry
+pnpm run generate:registry
 
 # Generate aggregated blocks metadata and component map
-npm run generate:blocks
+pnpm run generate:blocks
 ```
 
 ### Production Build
 
 ```bash
-npm run build
-npm run start
+pnpm build
+pnpm start
 ```
 
 ## Structure

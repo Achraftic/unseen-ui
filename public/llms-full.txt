@@ -5,7 +5,7 @@
 Website: https://shadow-ui.com
 CLI Installation: npx shadcn@latest add @shadow-ui/<block-name>
 
-Total Blocks Available: 52
+Total Blocks Available: 53
 
 ## All Component Blocks
 
@@ -15,7 +15,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/button-collection-01`
 - URL: https://shadow-ui.com/buttons/button-collection-01
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Rainbow Glow Button (`rainbow-button-01`)
 - Category: buttons
@@ -23,28 +23,28 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/rainbow-button-01`
 - URL: https://shadow-ui.com/buttons/rainbow-button-01
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Inverted Corner Card (`card-inverted`)
 - Category: card
 - Description: Curved inverted radius corner card with ambient glowing lighting and arrow action.
 - Install Command: `npx shadcn@latest add @shadow-ui/card-inverted`
 - URL: https://shadow-ui.com/card/card-inverted
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### MasterCard Limit Card (`card-master`)
 - Category: card
 - Description: Stacked financial card preview with inner curved border mask, balance display, and embossed styling.
 - Install Command: `npx shadcn@latest add @shadow-ui/card-master`
 - URL: https://shadow-ui.com/card/card-master
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Order Receipt Card (`card-order-receipt`)
 - Category: card
 - Description: Point of sale transaction card showing order number, cashier, line items, status badge, and total.
 - Install Command: `npx shadcn@latest add @shadow-ui/card-order-receipt`
 - URL: https://shadow-ui.com/card/card-order-receipt
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Services Cards Grid (`card-services-01`)
 - Category: card
@@ -52,7 +52,15 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/card-services-01`
 - URL: https://shadow-ui.com/card/card-services-01
 - Registry Dependencies: card, button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
+
+### Card Spotlight (`card-spotlight`)
+- Category: card
+- Description: A pre-built Card Spotlight Card block.
+- Install Command: `npx shadcn@latest add @shadow-ui/card-spotlight`
+- URL: https://shadow-ui.com/card/card-spotlight
+- Registry Dependencies: card
+- Dependencies: lucide-react
 
 ### Card With Hover (`card-with-hover`)
 - Category: card
@@ -67,7 +75,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/template-card-01`
 - URL: https://shadow-ui.com/card/template-card-01
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Gradient Prompt Bar (`chat-02`)
 - Category: chat
@@ -75,7 +83,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/chat-02`
 - URL: https://shadow-ui.com/chat/chat-02
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### AI Chatbot Workspace (`chat-assistant-01`)
 - Category: chat
@@ -83,7 +91,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/chat-assistant-01`
 - URL: https://shadow-ui.com/chat/chat-assistant-01
 - Registry Dependencies: button, badge, popover
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Interactive Chatbot Demo Section (`chat-demo-01`)
 - Category: chat
@@ -91,7 +99,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/chat-demo-01`
 - URL: https://shadow-ui.com/chat/chat-demo-01
 - Registry Dependencies: button
-- npm Dependencies: motion, lucide-react
+- Dependencies: motion, lucide-react
 
 ### Interactive Chat Thread (`prompt-input-01`)
 - Category: chat
@@ -99,7 +107,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/prompt-input-01`
 - URL: https://shadow-ui.com/chat/prompt-input-01
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Call to Action Banner (`cta-01`)
 - Category: cta
@@ -107,7 +115,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/cta-01`
 - URL: https://shadow-ui.com/cta/cta-01
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Decision CTA Banner (`cta-banner-01`)
 - Category: cta
@@ -115,7 +123,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/cta-banner-01`
 - URL: https://shadow-ui.com/cta/cta-banner-01
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Hero Video Modal Dialog (`video-dialog-01`)
 - Category: dialog
@@ -123,7 +131,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/video-dialog-01`
 - URL: https://shadow-ui.com/dialog/video-dialog-01
 - Registry Dependencies: dialog
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Accordion FAQ (`faq-01`)
 - Category: faqs
@@ -131,7 +139,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/faq-01`
 - URL: https://shadow-ui.com/faqs/faq-01
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Split FAQ Grid (`faq-02`)
 - Category: faqs
@@ -139,7 +147,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/faq-02`
 - URL: https://shadow-ui.com/faqs/faq-02
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Editorial Split FAQ (`faq-03`)
 - Category: faqs
@@ -147,7 +155,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/faq-03`
 - URL: https://shadow-ui.com/faqs/faq-03
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Gradient Border Feature Cards (`feature-cards-02`)
 - Category: features
@@ -155,14 +163,14 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/feature-cards-02`
 - URL: https://shadow-ui.com/features/feature-cards-02
 - Registry Dependencies: card
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Glow Feature Grid (`feature-grid-01`)
 - Category: features
 - Description: Grid of feature cards with tactile inset shadow icon badges and ambient corner glow on hover.
 - Install Command: `npx shadcn@latest add @shadow-ui/feature-grid-01`
 - URL: https://shadow-ui.com/features/feature-grid-01
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Feature Cards Grid (`features-01`)
 - Category: features
@@ -170,14 +178,14 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/features-01`
 - URL: https://shadow-ui.com/features/features-01
 - Registry Dependencies: card
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Dual Infinite Tech Marquee (`tech-marquee-01`)
 - Category: features
 - Description: Continuous dual-row scrolling technology showcase with edge gradient fade masks, hover pause, and developer icons.
 - Install Command: `npx shadcn@latest add @shadow-ui/tech-marquee-01`
 - URL: https://shadow-ui.com/features/tech-marquee-01
-- npm Dependencies: developer-icons
+- Dependencies: developer-icons
 
 ### Interactive Career Journey Timeline (`timeline-01`)
 - Category: features
@@ -185,7 +193,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/timeline-01`
 - URL: https://shadow-ui.com/features/timeline-01
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Contact Inquiry Form (`contact-form-01`)
 - Category: forms
@@ -193,7 +201,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/contact-form-01`
 - URL: https://shadow-ui.com/forms/contact-form-01
 - Registry Dependencies: button, input, label, textarea
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Multi-Select Tag Input (`multi-select-01`)
 - Category: forms
@@ -201,7 +209,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/multi-select-01`
 - URL: https://shadow-ui.com/forms/multi-select-01
 - Registry Dependencies: badge, button, popover
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Floating Pill Header (`header-01`)
 - Category: header
@@ -209,7 +217,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/header-01`
 - URL: https://shadow-ui.com/header/header-01
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Unified Navbar (`header-02`)
 - Category: header
@@ -217,7 +225,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/header-02`
 - URL: https://shadow-ui.com/header/header-02
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Floating Dual-Capsule Header (`header-03`)
 - Category: header
@@ -225,7 +233,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/header-03`
 - URL: https://shadow-ui.com/header/header-03
 - Registry Dependencies: button
-- npm Dependencies: lucide-react, next-themes
+- Dependencies: lucide-react, next-themes
 
 ### Interactive Notification Center (`header-notifications-01`)
 - Category: header
@@ -233,7 +241,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/header-notifications-01`
 - URL: https://shadow-ui.com/header/header-notifications-01
 - Registry Dependencies: badge, button, popover
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Modern SaaS Hero (`hero-01`)
 - Category: hero
@@ -241,7 +249,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/hero-01`
 - URL: https://shadow-ui.com/hero/hero-01
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Ambient Sky Glow Hero (`sky-glow-01`)
 - Category: hero
@@ -249,7 +257,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/sky-glow-01`
 - URL: https://shadow-ui.com/hero/sky-glow-01
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Glassmorphic Auth Shell (`auth-card-01`)
 - Category: login
@@ -278,7 +286,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/login-split-01`
 - URL: https://shadow-ui.com/login/login-split-01
 - Registry Dependencies: button, input, label
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Split View Login (`login-with-email`)
 - Category: login
@@ -293,7 +301,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/not-found-01`
 - URL: https://shadow-ui.com/not-found/not-found-01
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Dashboard Empty State 404 (`not-found-02`)
 - Category: not-found
@@ -301,7 +309,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/not-found-02`
 - URL: https://shadow-ui.com/not-found/not-found-02
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Atmospheric Sky Glow 404 (`not-found-03`)
 - Category: not-found
@@ -309,7 +317,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/not-found-03`
 - URL: https://shadow-ui.com/not-found/not-found-03
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Outlined Stroke 404 (`not-found-04`)
 - Category: not-found
@@ -317,7 +325,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/not-found-04`
 - URL: https://shadow-ui.com/not-found/not-found-04
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Subscription Pricing Cards (`pricing-01`)
 - Category: pricing
@@ -325,7 +333,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/pricing-01`
 - URL: https://shadow-ui.com/pricing/pricing-01
 - Registry Dependencies: button, badge
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Tiered SaaS Pricing Comparison (`pricing-02`)
 - Category: pricing
@@ -333,7 +341,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/pricing-02`
 - URL: https://shadow-ui.com/pricing/pricing-02
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Hardware & POS Equipment Packages (`pricing-03`)
 - Category: pricing
@@ -341,7 +349,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/pricing-03`
 - URL: https://shadow-ui.com/pricing/pricing-03
 - Registry Dependencies: button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Application Dashboard Sidebar (`sidebar-01`)
 - Category: sidebar
@@ -349,29 +357,29 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/sidebar-01`
 - URL: https://shadow-ui.com/sidebar/sidebar-01
 - Registry Dependencies: badge, button
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Compact Navigation Rail (`sidebar-compact`)
 - Category: sidebar
 - Description: Slim vertical navigation rail featuring icon shortcuts, active indicators, and user profile avatar.
 - Install Command: `npx shadcn@latest add @shadow-ui/sidebar-compact`
 - URL: https://shadow-ui.com/sidebar/sidebar-compact
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Administrative Dashboard Layout (`sidebar-dashboard-01`)
 - Category: sidebar
 - Description: Complete responsive dashboard layout featuring a collapsible navigation sidebar, top control bar, interactive stat metrics, project progression trackers, and analytics overview.
 - Install Command: `npx shadcn@latest add @shadow-ui/sidebar-dashboard-01`
 - URL: https://shadow-ui.com/sidebar/sidebar-dashboard-01
-- Registry Dependencies: avatar, badge, button, card, dropdown-menu, separator, sidebar
-- npm Dependencies: lucide-react
+- Registry Dependencies: avatar, button, card, dropdown-menu, separator, sidebar
+- Dependencies: lucide-react
 
 ### Analytical Stat Card (`stat-card-01`)
 - Category: stats
 - Description: Dashboard metric card with icon indicator, percentage badge, and large typographic display with subtle blue hover glow.
 - Install Command: `npx shadcn@latest add @shadow-ui/stat-card-01`
 - URL: https://shadow-ui.com/stats/stat-card-01
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### KPI Metrics Cards (`stats-01`)
 - Category: stats
@@ -379,7 +387,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/stats-01`
 - URL: https://shadow-ui.com/stats/stats-01
 - Registry Dependencies: badge, card
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Product Inventory Table (`table-01`)
 - Category: table
@@ -387,6 +395,7 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @shadow-ui/table-01`
 - URL: https://shadow-ui.com/table/table-01
 - Registry Dependencies: badge, table
+- Dependencies: lucide-react
 
 ### Team Showcase Grid (`team-01`)
 - Category: team
@@ -399,7 +408,7 @@ Total Blocks Available: 52
 - Description: Three-column feedback grid displaying customer quotes, avatars, names, roles, and star ratings.
 - Install Command: `npx shadcn@latest add @shadow-ui/testimonials-01`
 - URL: https://shadow-ui.com/testimonials/testimonials-01
-- npm Dependencies: lucide-react
+- Dependencies: lucide-react
 
 ### Masonry Quote Testimonials (`testimonials-02`)
 - Category: testimonials
