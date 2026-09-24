@@ -1,3 +1,4 @@
+import { REGISTRY_CATALOG_NAME, SITE_URL } from "../src/lib/constants";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -192,8 +193,7 @@ export function generateRegistry() {
   // Generate official shadcn registry catalog manifest
   const catalog = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
-    name: "unseen-ui",
-    homepage: "https://unseenui.vercel.app",
+    name: REGISTRY_CATALOG_NAME, homepage: SITE_URL,
     items: allItems,
   };
   fs.writeFileSync(
@@ -206,3 +206,4 @@ export function generateRegistry() {
 }
 
 generateRegistry();
+

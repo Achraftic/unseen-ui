@@ -18,13 +18,13 @@ export function GithubStarButton() {
 
   React.useEffect(() => {
     // Check cached star count first
-    const cached = sessionStorage.getItem("unseenui_github_stars");
+    const cached = sessionStorage.getItem(siteConfig.storage.githubStarsCache);
     if (cached) {
       setStars(cached);
       return;
     }
 
-    // Extract repo path e.g. "Achraftic/ShadowUI"
+    // Extract repo path e.g. "Achraftic/ShadowUI" or from constants
     const repoMatch = siteConfig.links.github.match(/github\.com\/([^/]+\/[^/]+)/);
     if (!repoMatch) return;
 
@@ -37,7 +37,7 @@ export function GithubStarButton() {
         if (typeof data.stargazers_count === "number" && data.stargazers_count > 0) {
           const formatted = formatStars(data.stargazers_count);
           setStars(formatted);
-          sessionStorage.setItem("unseenui_github_stars", formatted);
+          sessionStorage.setItem(siteConfig.storage.githubStarsCache, formatted);
         }
       })
       .catch(() => {
@@ -51,7 +51,7 @@ export function GithubStarButton() {
         href={siteConfig.links.github}
         target="_blank"
         rel="noreferrer"
-        aria-label="Star UnseenUI on GitHub">
+        aria-label={`Star ${siteConfig.name} on GitHub`}>
         <GitHubDark className="size-3.5 dark:invert" />
 
         {stars && <span className="rounded py-0.5 text-xs">{stars}</span>}

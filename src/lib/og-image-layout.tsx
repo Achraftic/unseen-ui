@@ -1,3 +1,4 @@
+import { BRAND_NAME, BRAND_INITIAL } from "./constants";
 import { ImageResponse } from "next/og";
 import React from "react";
 
@@ -67,19 +68,13 @@ export function OgImageLayout({
               justifyContent: "center",
               color: "#101010",
               fontSize: "24px",
-              fontWeight: "700",
-            }}>
-            U
-          </div>
+              fontWeight: "700", }}>{BRAND_INITIAL}</div>
           <span
             style={{
               fontSize: "26px",
               fontWeight: "600",
               letterSpacing: "-0.5px",
-              color: "#FDFCF8",
-            }}>
-            UnseenUI
-          </span>
+              color: "#FDFCF8", }}>{BRAND_NAME}</span>
         </div>
 
         <div
@@ -203,3 +198,4 @@ export function createOgImageResponse(props: OgImageLayoutProps) {
     ...ogImageSize,
   });
 }
+

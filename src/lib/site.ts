@@ -1,38 +1,50 @@
 import { type NavItem, navItems } from "./nav";
+import {
+  SITE_CONFIG,
+  BRAND_NAME,
+  BRAND_SHORT_NAME,
+  BRAND_INITIAL,
+  BRAND_TAGLINE,
+  SITE_URL,
+  DEFAULT_SITE_URL,
+  CLI_PACKAGE_NAME,
+  CLI_PACKAGE_PREFIX,
+  REGISTRY_CATALOG_NAME,
+  REGISTRY_BASE_URL,
+  GITHUB_USERNAME,
+  GITHUB_REPO_NAME,
+  GITHUB_REPO_SLUG,
+  GITHUB_REPO_URL,
+  AUTHOR_CONFIG,
+  SOCIAL_LINKS,
+  STORAGE_KEYS,
+  SITE_METADATA,
+} from "./constants";
 
 export type { NavItem };
 
+export {
+  BRAND_NAME,
+  BRAND_SHORT_NAME,
+  BRAND_INITIAL,
+  BRAND_TAGLINE,
+  SITE_URL,
+  DEFAULT_SITE_URL,
+  CLI_PACKAGE_NAME,
+  CLI_PACKAGE_PREFIX,
+  REGISTRY_CATALOG_NAME,
+  REGISTRY_BASE_URL,
+  GITHUB_USERNAME,
+  GITHUB_REPO_NAME,
+  GITHUB_REPO_SLUG,
+  GITHUB_REPO_URL,
+  AUTHOR_CONFIG,
+  SOCIAL_LINKS,
+  STORAGE_KEYS,
+  SITE_METADATA,
+};
+
 export const siteConfig = {
-  name: "UnseenUI",
-  shortName: "UnseenUI",
-  title: "UnseenUI | Production-Ready shadcn/ui Blocks Registry",
-  description:
-    "Free, open-source React 19 and Next.js 16 component blocks. Inspect live previews, copy TypeScript source, and install directly via the shadcn CLI.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://unseenui.vercel.app",
-  author: {
-    name: "Achraf Tichirra",
-    url: "https://github.com/Achraftic",
-    github: "https://github.com/Achraftic",
-  },
-  links: {
-    github: "https://github.com/Achraftic/ShadowUI",
-    shadcn: "https://ui.shadcn.com",
-  },
+  ...SITE_CONFIG,
   navItems,
-  keywords: [
-    "shadcn",
-    "shadcn ui",
-    "shadcn blocks",
-    "tailwind css",
-    "tailwind v4",
-    "nextjs 16",
-    "react 19",
-    "component registry",
-    "ui blocks",
-    "copy paste components",
-    "radix ui",
-    "open source ui",
-    "web development",
-    "design system",
-  ],
 };

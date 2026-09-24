@@ -1,13 +1,14 @@
 "use client";
 
 import * as React from "react";
+import { STORAGE_KEYS, CLI_PACKAGE_PREFIX, REGISTRY_BASE_URL } from "@/lib/constants";
 
 export type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
 
 export const PACKAGE_MANAGERS: readonly PackageManager[] = ["pnpm", "npm", "yarn", "bun"] as const;
 
-const STORAGE_KEY = "unseen_ui_package_manager";
-const CHANGE_EVENT = "unseen_ui_package_manager_change";
+const STORAGE_KEY = STORAGE_KEYS.packageManager;
+const CHANGE_EVENT = STORAGE_KEYS.packageManagerChange;
 
 let cachedPm: PackageManager = "pnpm";
 
@@ -70,8 +71,8 @@ export function getBlockInstallCommand(
 ): string {
   const target =
     format === "url"
-      ? `https://unseenui.vercel.app/r/${blockName}.json`
-      : `@unseen-ui/${blockName}`;
+      ? `${REGISTRY_BASE_URL}/${blockName}.json`
+      : `${CLI_PACKAGE_PREFIX}/${blockName}`;
 
   switch (pm) {
     case "pnpm":

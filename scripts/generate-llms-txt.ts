@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import blocksManifest from "../src/lib/blocks-data.json" with { type: "json" };
+import { BRAND_NAME, SITE_URL, CLI_PACKAGE_PREFIX } from "../src/lib/constants";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,10 +21,10 @@ interface BlockItem {
 function generateLlmsFull() {
   const blocks = Object.values(blocksManifest.blocks) as BlockItem[];
 
-  let out = "# UnseenUI | Complete Blocks Reference\n\n";
+  let out = `# ${BRAND_NAME} | Complete Blocks Reference\n\n`;
   out += "> Open-source shadcn/ui block registry for Next.js 16 and React 19.\n\n";
-  out += "Website: https://unseenui.vercel.app\n";
-  out += "CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>\n\n";
+  out += `Website: ${SITE_URL}\n`;
+  out += `CLI Installation: npx shadcn@latest add ${CLI_PACKAGE_PREFIX}/<block-name>\n\n`;
   out += `Total Blocks Available: ${blocks.length}\n\n`;
   out += "## All Component Blocks\n\n";
 
@@ -32,8 +33,8 @@ function generateLlmsFull() {
     out += `### ${block.title} (\`${block.name}\`)\n`;
     out += `- Category: ${block.category}\n`;
     out += `- Description: ${cleanDesc}\n`;
-    out += `- Install Command: \`npx shadcn@latest add @unseen-ui/${block.name}\`\n`;
-    out += `- URL: https://unseenui.vercel.app/${block.category}/${block.name}\n`;
+    out += `- Install Command: \`npx shadcn@latest add ${CLI_PACKAGE_PREFIX}/${block.name}\`\n`;
+    out += `- URL: ${SITE_URL}/${block.category}/${block.name}\n`;
 
     if (block.registryDependencies && block.registryDependencies.length > 0) {
       out += `- Registry Dependencies: ${block.registryDependencies.join(", ")}\n`;

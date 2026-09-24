@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { siteConfig } from "@/lib/site";
 
 export interface CopyButtonProps {
   readonly value: string;
@@ -98,7 +99,7 @@ export function BlockCopyActions({
     try {
       const promptContent = `Use this React / Next.js component in my application.
 
-Component: ${block.title} (@unseen-ui/${block.name})
+Component: ${block.title} (${siteConfig.cli.packagePrefix}/${block.name})
 
 \`\`\`tsx
 ${block.code}
