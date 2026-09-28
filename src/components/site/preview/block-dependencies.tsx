@@ -76,7 +76,7 @@ export function BlockDependencies({
                     "h-5 rounded-[4px] px-2 font-mono text-[11px] transition-colors",
                     isActive
                       ? "border border-border/60 bg-background font-medium text-foreground shadow-2xs"
-                      : "text-muted-foreground hover:bg-transparent hover:text-foreground"
+                      : "text-muted-foreground hover:bg-transparent hover:text-foreground",
                   )}>
                   {pm}
                 </Button>

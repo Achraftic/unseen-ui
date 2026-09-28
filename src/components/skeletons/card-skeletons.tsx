@@ -259,10 +259,7 @@ export function CardServices01Skeleton({ className }: BaseSkeletonProps) {
 
 export function CardSpotlightSkeleton({ className }: BaseSkeletonProps) {
   return (
-    <SkeletonLayout
-      className={className}
-      maxWidth="max-w-[200px]"
-      cardClassName="space-y-3 p-3.5">
+    <SkeletonLayout className={className} maxWidth="max-w-[200px]" cardClassName="space-y-3 p-3.5">
       {/* Category Tag */}
       <div className="h-3 w-16 rounded-xs bg-foreground/80" />
 

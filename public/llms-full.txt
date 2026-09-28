@@ -5,7 +5,7 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
-Total Blocks Available: 47
+Total Blocks Available: 46
 
 ## All Component Blocks
 
@@ -14,14 +14,6 @@ Total Blocks Available: 47
 - Description: Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, aurora refraction beams, electric gradients, glass depth, and glowing rings.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-collection-01`
 - URL: https://unseen-ui.vercel.app/buttons/button-collection-01
-- Registry Dependencies: button
-- Dependencies: lucide-react
-
-### Rainbow Glow Button (`rainbow-button-01`)
-- Category: buttons
-- Description: Interactive CTA buttons with multi-color animated rainbow border effects and glowing highlights.
-- Install Command: `npx shadcn@latest add @unseen-ui/rainbow-button-01`
-- URL: https://unseen-ui.vercel.app/buttons/rainbow-button-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 

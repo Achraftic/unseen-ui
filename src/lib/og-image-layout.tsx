@@ -68,13 +68,19 @@ export function OgImageLayout({
               justifyContent: "center",
               color: "#101010",
               fontSize: "24px",
-              fontWeight: "700", }}>{BRAND_INITIAL}</div>
+              fontWeight: "700",
+            }}>
+            {BRAND_INITIAL}
+          </div>
           <span
             style={{
               fontSize: "26px",
               fontWeight: "600",
               letterSpacing: "-0.5px",
-              color: "#FDFCF8", }}>{BRAND_NAME}</span>
+              color: "#FDFCF8",
+            }}>
+            {BRAND_NAME}
+          </span>
         </div>
 
         <div
@@ -198,4 +204,3 @@ export function createOgImageResponse(props: OgImageLayoutProps) {
     ...ogImageSize,
   });
 }
-

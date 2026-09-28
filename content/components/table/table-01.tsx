@@ -132,13 +132,10 @@ export default function Table01() {
                 </Badge>
               </TableCell>
               <TableCell className="text-right text-foreground">{item.stock}</TableCell>
+              <TableCell className="text-right font-medium text-foreground">{item.price}</TableCell>
               <TableCell className="text-right font-medium text-foreground">
-                {item.price}
+                <Ellipsis size="14" />
               </TableCell>
-              <TableCell className="text-right font-medium text-foreground">
-               <Ellipsis  size="14" />
-              </TableCell>
-              
             </TableRow>
           ))}
         </TableBody>

@@ -69,11 +69,11 @@ pnpm dlx shadcn@latest add @unseen-ui/card-master
 
 ## Component Catalog
 
-UnseenUI includes 47 production-ready component blocks across 16 domains:
+UnseenUI includes 46 production-ready component blocks across 16 domains:
 
 | Category | Blocks | Description |
 |---|:---:|---|
-| **Buttons** | 2 | Tactile button collection with aurora refractions, rainbow gradient button |
+| **Buttons** | 1 | Tactile button collection with aurora refractions, elevated insets, and wrap pills |
 | **Card** | 8 | Spotlight cursor cards, inverted cards, stat metrics, hover cards, order receipts |
 | **Chat** | 3 | AI assistant shells, prompt input bars, model reasoning selectors |
 | **Dialog** | 1 | Video lightbox modal with fluid triggers |

@@ -1,6 +1,6 @@
 /**
  * Single Source of Truth for all Project Constants & Branding Configuration.
- * 
+ *
  * Edit this file whenever you need to:
  * - Rename the project or change display branding
  * - Switch primary or fallback domains

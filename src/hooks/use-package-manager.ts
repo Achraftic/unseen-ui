@@ -67,7 +67,7 @@ export type CommandFormat = "url" | "namespace";
 export function getBlockInstallCommand(
   pm: PackageManager,
   blockName: string,
-  format: CommandFormat = "url"
+  format: CommandFormat = "url",
 ): string {
   const target =
     format === "url"

@@ -21,7 +21,8 @@ export default function CardSpotlight() {
       <div className="flex flex-col gap-1">
         <h2 className="font-medium text-foreground text-lg">A quiet escape</h2>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          Surrounded by forests and distant peaks, this tranquil landscape feels untouched, inviting you to slow down and breathe.
+          Surrounded by forests and distant peaks, this tranquil landscape feels untouched, inviting
+          you to slow down and breathe.
         </p>
       </div>
 

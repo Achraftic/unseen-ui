@@ -79,8 +79,7 @@ export default function HomePage() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="size-5 -rotate-12 -scale-x-100 text-muted-foreground/80 transition-transform"
-                  >
+                    className="size-5 -rotate-12 -scale-x-100 text-muted-foreground/80 transition-transform">
                     <path d="M14 44 C 24 38, 38 28, 46 16" />
                     <path d="M38 14 L 47 16 L 48 25" />
                   </svg>

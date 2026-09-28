@@ -36,9 +36,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
       await navigator.clipboard.writeText(text);
       setCopied(true);
       toast.success(
-        pmName
-          ? `Copied ${pmName} command to clipboard`
-          : "Copied CLI command to clipboard"
+        pmName ? `Copied ${pmName} command to clipboard` : "Copied CLI command to clipboard",
       );
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
@@ -61,7 +59,11 @@ export function CliCommand({ name, command, variant = "button", className = "" }
 
   if (variant === "button") {
     return (
-      <div className={cn("inline-flex items-center rounded-lg border border-border bg-card/60 shadow-2xs transition-colors hover:border-foreground/25", className)}>
+      <div
+        className={cn(
+          "inline-flex items-center rounded-lg border border-border bg-card/60 shadow-2xs transition-colors hover:border-foreground/25",
+          className,
+        )}>
         <Button
           variant="ghost"
           size="sm"
@@ -92,7 +94,9 @@ export function CliCommand({ name, command, variant = "button", className = "" }
               <span className="sr-only">Select package manager</span>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-36 min-w-[9rem] rounded-lg border border-border bg-card p-1 shadow-xs">
+          <DropdownMenuContent
+            align="end"
+            className="w-36 min-w-[9rem] rounded-lg border border-border bg-card p-1 shadow-xs">
             {PACKAGE_MANAGERS.map((pm) => {
               const isSelected = packageManager === pm;
               return (
@@ -101,7 +105,9 @@ export function CliCommand({ name, command, variant = "button", className = "" }
                   onClick={() => handleSelectPm(pm)}
                   className={cn(
                     "flex cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors",
-                    isSelected ? "bg-muted font-medium text-foreground" : "text-muted-foreground hover:text-foreground"
+                    isSelected
+                      ? "bg-muted font-medium text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
                   )}>
                   <span>{pm}</span>
                   {isSelected && <Check className="size-3 text-foreground" />}
@@ -118,7 +124,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
     <div
       className={cn(
         "w-full max-w-xl rounded-xl border border-border bg-card/70 p-2 shadow-2xs transition-colors",
-        className
+        className,
       )}>
       {/* Top bar with terminal label and minimalist package manager switcher */}
       <div className="flex items-center justify-between gap-2 border-border/60 border-b px-1 pb-2">
@@ -148,7 +154,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
                   "h-5 rounded-[4px] px-2 text-[11px] transition-colors",
                   isActive
                     ? "border border-border/60 bg-background font-medium text-foreground shadow-2xs"
-                    : "text-muted-foreground hover:bg-transparent hover:text-foreground"
+                    : "text-muted-foreground hover:bg-transparent hover:text-foreground",
                 )}>
                 {pm}
               </Button>

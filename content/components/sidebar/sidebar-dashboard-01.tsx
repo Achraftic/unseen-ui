@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -124,8 +124,6 @@ const sidebarItems = [
   { title: "Settings", icon: Settings },
 ];
 
-
-
 function NavUser() {
   const { isMobile } = useSidebar();
 
@@ -223,9 +221,7 @@ function AppSidebar({
   const [searchQuery, setSearchQuery] = React.useState("");
 
   return (
-    <Sidebar
-      collapsible="icon"
-      className="relative h-full border-none px-2">
+    <Sidebar collapsible="icon" className="relative h-full border-none px-2">
       <SidebarContent className="border-none bg-sidebar py-4 shadow-none">
         <SidebarGroup>
           <div className={cn("flex items-center gap-2", state === "collapsed" && "mx-auto w-full")}>
@@ -309,17 +305,11 @@ function Header() {
     <div className="flex items-center justify-between bg-sidebar px-4 py-4 sm:px-5.5">
       <SidebarTrigger />
       <div className="flex items-center gap-2">
-        <Button
-          size="sm"
-          variant="outline"
-        >
+        <Button size="sm" variant="outline">
           <Plus className="size-4" />
           <span>New Project</span>
         </Button>
-        <Button
-          size="icon-sm"
-            variant="outline"
-        >
+        <Button size="icon-sm" variant="outline">
           <Bell className="size-4" />
         </Button>
 
@@ -372,8 +362,8 @@ export default function SidebarDashboard01() {
                     </h2>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <p className="max-w-xl text-foreground/60 md:text-lg">
-                        Here&apos;s what&apos;s happening with your portfolio today. You have 3 tasks
-                        due and 2 projects in progress.
+                        Here&apos;s what&apos;s happening with your portfolio today. You have 3
+                        tasks due and 2 projects in progress.
                       </p>
                       <div className="flex items-center gap-2">
                         <Button variant="outline" size="sm" className="h-8">
@@ -408,7 +398,9 @@ export default function SidebarDashboard01() {
                                 <span
                                   className={cn(
                                     "font-medium text-xs",
-                                    stat.trend === "up" ? "text-green-600" : "text-muted-foreground",
+                                    stat.trend === "up"
+                                      ? "text-green-600"
+                                      : "text-muted-foreground",
                                   )}>
                                   {stat.change !== "0" && "↗"} {stat.change}
                                 </span>
@@ -423,8 +415,6 @@ export default function SidebarDashboard01() {
                     );
                   })}
                 </div>
-
-               
               </div>
             </div>
           </div>

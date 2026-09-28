@@ -60,9 +60,7 @@ export default function AuthCard01() {
           </Button>
 
           <div className="my-2 flex items-center justify-center">
-            <span className="text-[11px] text-muted-foreground uppercase tracking-wider">
-              or
-            </span>
+            <span className="text-[11px] text-muted-foreground uppercase tracking-wider">or</span>
           </div>
 
           <Button

@@ -193,7 +193,8 @@ export function generateRegistry() {
   // Generate official shadcn registry catalog manifest
   const catalog = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
-    name: REGISTRY_CATALOG_NAME, homepage: SITE_URL,
+    name: REGISTRY_CATALOG_NAME,
+    homepage: SITE_URL,
     items: allItems,
   };
   fs.writeFileSync(
@@ -206,4 +207,3 @@ export function generateRegistry() {
 }
 
 generateRegistry();
-

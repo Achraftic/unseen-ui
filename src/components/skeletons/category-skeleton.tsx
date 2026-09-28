@@ -32,7 +32,7 @@ import {
   Header03Skeleton,
   HeaderNotifications01Skeleton,
 } from "./nav-skeletons";
-import { RainbowButton01Skeleton, ButtonCollection01Skeleton } from "./button-skeletons";
+import { ButtonCollection01Skeleton } from "./button-skeletons";
 import { ContactForm01Skeleton, MultiSelect01Skeleton } from "./form-skeletons";
 import {
   VideoDialog01Skeleton,
@@ -136,8 +136,6 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <MultiSelect01Skeleton className={className} />;
 
     // ---------------- MARKETING & DISPLAY ----------------
-    case "rainbow-button-01":
-      return <RainbowButton01Skeleton className={className} />;
     case "button-collection-01":
       return <ButtonCollection01Skeleton className={className} />;
     case "video-dialog-01":
