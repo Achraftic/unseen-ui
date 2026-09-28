@@ -22,7 +22,7 @@ export default function Chat02() {
           placeholder="Ask AI anything or type a prompt..."
         />
 
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-border/40 border-t pt-2">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pt-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <Button
               variant="outline"

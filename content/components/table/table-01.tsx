@@ -82,7 +82,7 @@ const PRODUCTS: ProductRow[] = [
 export default function Table01() {
   return (
     <div className="w-full overflow-hidden rounded-2xl border border-border bg-card">
-      <div className="border-border border-b p-4 sm:p-5">
+      <div className="p-4 pb-2 sm:p-5 sm:pb-3">
         <h3 className="font-medium text-foreground text-lg">Recent Inventory</h3>
         <p className="text-muted-foreground">
           Monitor your catalog, warehouse availability, and unit pricing.

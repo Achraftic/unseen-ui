@@ -123,7 +123,7 @@ export default function Header03() {
                   {item.name}
                 </Link>
               ))}
-              <div className="mt-2 flex items-center justify-between border-border/60 border-t pt-3">
+              <div className="mt-2 flex items-center justify-between pt-2">
                 <Button
                   asChild
                   className="relative inset-shadow-sm inset-shadow-white/40 h-10 w-full overflow-hidden rounded-full border-0 bg-[#8347E9] font-medium text-white shadow-md ring-1 ring-[#8347E9] hover:bg-[#7335DB]">

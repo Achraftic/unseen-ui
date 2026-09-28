@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { getAllBlocks, getCategories } from "@/lib/registry";
-import { Button } from "@/components/ui/button";
 import { PrimaryButton } from "@/components/core/primary-btn";
 import { React, ShadcnUI, TailwindCSS, NextJs } from "developer-icons";
 import { cn } from "cn";
@@ -49,14 +48,14 @@ export default function HomePage() {
                     key={i}
                     style={{ transform: `translateY(${yOffset}px)` }}
                     className={cn(
-                      "inset-shadow-foreground/4 inset-shadow-sm flex size-7 items-center gap-1 rounded-lg bg-muted p-1.5 sm:size-8 dark:inset-shadow-foreground/30 dark:shadow-foreground/10 transition-transform",
+                      "inset-shadow-foreground/4 inset-shadow-sm flex size-7 items-center gap-1 rounded-lg bg-muted p-1.5 transition-transform sm:size-8 dark:inset-shadow-foreground/30 dark:shadow-foreground/10",
                     )}>
                     <Icon className={i === 0 ? "dark:invert" : ""} />
                   </span>
                 );
               })}
             </div>
-            <h1 className="font-medium text-2xl text-shadow-shadow-lg text-foreground tracking-tight sm:text-3xl md:text-4xl text-transparent bg-clip-text bg-gradient-to-br from-foreground  via-foreground/70 to-muted ">
+            <h1 className="bg-gradient-to-br from-foreground via-foreground/70 to-muted bg-clip-text font-medium text-2xl text-foreground text-shadow-shadow-lg text-transparent tracking-tight sm:text-3xl md:text-4xl">
               Things I designed when standard UI felt flat
             </h1>
 
@@ -70,7 +69,7 @@ export default function HomePage() {
                 <Link href="/docs/quick-start">See the Pieces</Link>
               </PrimaryButton>
               <div className="relative">
-                <div className="absolute -bottom-8 left-1/2 z-20 flex w-max -translate-x-2 items-start gap-1 text-muted-foreground select-none pointer-events-none">
+                <div className="pointer-events-none absolute -bottom-8 left-1/2 z-20 flex w-max -translate-x-2 select-none items-start gap-1 text-muted-foreground">
                   {/* Organic hand-drawn curved arrow pointing up-left towards button */}
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -80,12 +79,12 @@ export default function HomePage() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="size-5 -scale-x-100 text-muted-foreground/80 -rotate-12 transition-transform"
+                    className="size-5 -rotate-12 -scale-x-100 text-muted-foreground/80 transition-transform"
                   >
                     <path d="M14 44 C 24 38, 38 28, 46 16" />
                     <path d="M38 14 L 47 16 L 48 25" />
                   </svg>
-                  <span className="font-handwriting text-lg text-muted-foreground tracking-wide -rotate-2 select-none">
+                  <span className="-rotate-2 select-none font-handwriting text-lg text-muted-foreground tracking-wide">
                     how it works
                   </span>
                 </div>

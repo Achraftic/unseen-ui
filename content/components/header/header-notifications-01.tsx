@@ -116,7 +116,7 @@ export default function HeaderNotifications01() {
           align="end"
           sideOffset={8}>
           {/* Header */}
-          <div className="flex items-center justify-between border-border/60 border-b p-4 pb-3">
+          <div className="flex items-center justify-between p-4 pb-2">
             <div className="flex items-center gap-2">
               <h3 className="font-medium text-foreground text-sm">Notifications</h3>
               {unreadCount > 0 && (
@@ -228,7 +228,7 @@ export default function HeaderNotifications01() {
           </div>
 
           {/* Footer */}
-          <div className="border-border/60 border-t p-2.5 text-center">
+          <div className="p-2.5 text-center">
             <Button
               type="button"
               variant="ghost"

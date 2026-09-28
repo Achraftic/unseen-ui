@@ -64,7 +64,7 @@ export default function VideoDialog01({
         </DialogTrigger>
 
         <DialogContent className="w-[95vw] max-w-4xl overflow-hidden border border-border bg-card p-0 shadow-2xl sm:rounded-2xl">
-          <DialogHeader className="flex flex-row items-center justify-between border-border/40 border-b px-5 py-3.5 pr-12">
+          <DialogHeader className="flex flex-row items-center justify-between px-5 py-3.5 pr-12">
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-emerald-500" />
               <DialogTitle className="font-medium text-foreground text-sm sm:text-base">

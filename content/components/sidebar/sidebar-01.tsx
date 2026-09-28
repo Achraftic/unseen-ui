@@ -76,7 +76,7 @@ export default function Sidebar01() {
       </div>
 
       {/* User Footer */}
-      <div className="border-border border-t pt-3">
+      <div className="pt-2">
         <div className="flex items-center justify-between rounded-xl p-2 hover:bg-muted/50">
           <div className="flex items-center gap-2.5">
             <div className="flex size-8 items-center justify-center rounded-full bg-muted font-medium text-foreground text-xs">

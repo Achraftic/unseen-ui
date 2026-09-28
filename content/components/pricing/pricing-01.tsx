@@ -100,7 +100,7 @@ export default function Pricing01() {
                   <span className="text-muted-foreground text-xs">/{tier.period}</span>
                 </div>
 
-                <div className="mt-8 space-y-3 border-border border-t pt-6">
+                <div className="mt-6 space-y-3 pt-2">
                   <span className="font-medium text-foreground text-xs uppercase tracking-wider">
                     Included Features:
                   </span>

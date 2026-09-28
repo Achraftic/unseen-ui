@@ -35,7 +35,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Separator } from "@/components/ui/separator";
 import {
   Sidebar,
   SidebarContent,
@@ -258,8 +257,6 @@ function AppSidebar({
               <h2 className="font-normal text-sidebar-foreground">Admin Panel</h2>
             </div>
           </div>
-
-          <Separator className="my-3" />
 
           {/* Search Bar with SidebarInput */}
           <div className="mt-2 mb-5 w-full">

@@ -154,7 +154,7 @@ export default function Pricing02() {
                 </p>
 
                 {/* Price Display */}
-                <div className="mt-4 flex items-baseline gap-1 border-border/60 border-b pb-6">
+                <div className="mt-4 flex items-baseline gap-1 pb-2">
                   <span className="font-semibold text-4xl text-foreground tracking-tight">
                     ${price}
                   </span>

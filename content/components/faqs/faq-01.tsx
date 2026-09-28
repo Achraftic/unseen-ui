@@ -62,7 +62,7 @@ export default function FAQ01() {
             </p>
           </div>
 
-          <div className="mt-8 border-border border-t pt-6">
+          <div className="mt-6 pt-2">
             <p className="mb-3 text-muted-foreground text-xs">Still have questions?</p>
             <Button variant="outline" className="w-full sm:w-auto">
               Contact Support

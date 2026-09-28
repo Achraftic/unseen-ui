@@ -11,7 +11,7 @@ export function Faq01Skeleton({ className = "" }: BaseSkeletonProps) {
             <div className="h-3 w-16 rounded-xs bg-foreground" />
             <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
           </div>
-          <div className="border-border border-t pt-2">
+          <div className="pt-2">
             <div className="h-3.5 w-full rounded-md border border-border bg-muted/40" />
           </div>
         </div>
@@ -29,7 +29,7 @@ export function Faq01Skeleton({ className = "" }: BaseSkeletonProps) {
                 <div className="size-2 rounded-xs bg-muted-foreground/50" />
               </div>
               {i === 0 && (
-                <div className="mt-1.5 space-y-1 border-border/50 border-t pt-1">
+                <div className="mt-1.5 space-y-1 pt-1">
                   <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
                   <div className="h-1.5 w-4/5 rounded-xs bg-muted-foreground/30" />
                 </div>
@@ -106,7 +106,7 @@ export function Faq03Skeleton({ className = "" }: BaseSkeletonProps) {
                 <div className="h-2 w-20 rounded-xs bg-foreground/80" />
                 <div className="size-2 rounded-full bg-foreground/60" />
               </div>
-              <div className="space-y-1 border-border/30 border-t pt-1">
+              <div className="space-y-1 pt-1">
                 <div className="h-1.5 w-full rounded-xs bg-muted-foreground/35" />
                 <div className="h-1.5 w-3/5 rounded-xs bg-muted-foreground/25" />
               </div>
@@ -131,32 +131,42 @@ export function Table01Skeleton({ className = "" }: BaseSkeletonProps) {
     <div className={`flex w-full flex-col justify-center p-6 ${className}`}>
       <div className="mx-auto w-full max-w-[240px] space-y-2 rounded-2xl border border-border bg-card p-3 shadow-xs">
         {/* Table title */}
-        <div className="space-y-0.5 border-border border-b pb-1.5">
+        <div className="space-y-0.5 pb-1">
           <div className="h-2.5 w-18 rounded-xs bg-foreground" />
           <div className="h-1.5 w-24 rounded-xs bg-muted-foreground/40" />
         </div>
 
         {/* Header row */}
-        <div className="flex items-center justify-between border-border/60 border-b pb-1 text-xs">
+        <div className="flex items-center justify-between pb-1 text-xs">
           <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/50" />
           <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/50" />
           <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/50 text-right" />
         </div>
 
-        {/* Rows with product thumbnail, name+sku, and status badge */}
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="flex items-center justify-between py-1">
+        {/* Body rows */}
+        <div className="space-y-1.5 pt-0.5">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <div className="size-5 shrink-0 rounded-md border border-border bg-muted" />
-              <div className="space-y-0.5">
-                <div className="h-2 w-14 rounded-xs bg-foreground/80" />
-                <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/40" />
-              </div>
+              <div className="size-3 rounded-xs bg-muted" />
+              <div className="h-1.5 w-14 rounded-xs bg-foreground/80" />
             </div>
-            <div className="h-2.5 w-8 rounded-full border border-border bg-muted" />
-            <div className="h-2 w-6 rounded-xs bg-foreground text-right" />
+            <div className="h-1.5 w-6 rounded-xs bg-muted-foreground/40" />
           </div>
-        ))}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <div className="size-3 rounded-xs bg-muted" />
+              <div className="h-1.5 w-12 rounded-xs bg-foreground/80" />
+            </div>
+            <div className="h-1.5 w-6 rounded-xs bg-muted-foreground/40" />
+          </div>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <div className="size-3 rounded-xs bg-muted" />
+              <div className="h-1.5 w-16 rounded-xs bg-foreground/80" />
+            </div>
+            <div className="h-1.5 w-6 rounded-xs bg-muted-foreground/40" />
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -165,18 +175,12 @@ export function Table01Skeleton({ className = "" }: BaseSkeletonProps) {
 export function Team01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="grid w-full max-w-[240px] grid-cols-3 gap-1.5">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div
-            key={i}
-            className="flex flex-col items-center space-y-1.5 rounded-xl border border-border bg-card p-2 text-center shadow-xs">
-            <div className="size-7 rounded-full border border-border bg-muted" />
-            <div className="h-2 w-10 rounded-xs bg-foreground" />
-            <div className="h-1.5 w-8 rounded-full bg-muted" />
-            <div className="flex gap-1 pt-0.5">
-              <div className="size-2 rounded-full bg-muted-foreground/30" />
-              <div className="size-2 rounded-full bg-muted-foreground/30" />
-            </div>
+      <div className="grid w-full max-w-[240px] grid-cols-2 gap-2">
+        {Array.from({ length: 2 }).map((_, i) => (
+          <div key={i} className="space-y-1.5 rounded-2xl border border-border bg-card p-2.5">
+            <div className="aspect-square w-full rounded-xl bg-muted/60" />
+            <div className="h-2 w-14 rounded-xs bg-foreground/80" />
+            <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/40" />
           </div>
         ))}
       </div>
@@ -187,22 +191,21 @@ export function Team01Skeleton({ className = "" }: BaseSkeletonProps) {
 export function Testimonials01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="grid w-full max-w-[240px] grid-cols-3 gap-1.5">
-        {Array.from({ length: 3 }).map((_, i) => (
+      <div className="grid w-full max-w-[240px] grid-cols-2 gap-2">
+        {Array.from({ length: 2 }).map((_, i) => (
           <div
             key={i}
-            className="flex flex-col justify-between space-y-2 rounded-xl border border-border bg-card p-2 shadow-xs">
-            {/* 5 star rating */}
+            className="space-y-2 rounded-2xl border border-border bg-card p-2.5 shadow-xs">
             <div className="flex gap-0.5">
               {Array.from({ length: 5 }).map((_, star) => (
-                <div key={star} className="size-1.5 rounded-xs bg-primary/70" />
+                <div key={star} className="size-1.5 rounded-full bg-amber-400/80" />
               ))}
             </div>
             <div className="space-y-1">
               <div className="h-1.5 w-full rounded-xs bg-muted-foreground/50" />
               <div className="h-1.5 w-3/4 rounded-xs bg-muted-foreground/30" />
             </div>
-            <div className="flex items-center gap-1 border-border border-t pt-1">
+            <div className="flex items-center gap-1 pt-1">
               <div className="size-3 rounded-full border border-border bg-muted" />
               <div className="h-1.5 w-8 rounded-xs bg-foreground/80" />
             </div>
@@ -267,7 +270,7 @@ export function Testimonials02Skeleton({ className = "" }: BaseSkeletonProps) {
               <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
               <div className="h-1.5 w-4/5 rounded-xs bg-muted-foreground/30" />
             </div>
-            <div className="flex items-center gap-1.5 border-border/50 border-t pt-1.5">
+            <div className="flex items-center gap-1.5 pt-1">
               <div className="size-3.5 rounded-full bg-muted ring-1 ring-border" />
               <div className="space-y-0.5">
                 <div className="h-1.5 w-8 rounded-xs bg-foreground/80" />

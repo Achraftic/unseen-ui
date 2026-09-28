@@ -35,7 +35,7 @@ export function PromptInput01Skeleton({ className }: BaseSkeletonProps) {
       {/* Textarea wireframe with toolbar */}
       <div className="space-y-2 rounded-xl border border-border bg-muted/20 p-2">
         <div className="h-2 w-28 rounded-xs bg-muted-foreground/40" />
-        <div className="flex items-center justify-between border-border border-t pt-1">
+        <div className="flex items-center justify-between pt-1">
           <div className="flex gap-1">
             <div className="h-3 w-8 rounded-md border border-border bg-muted" />
             <div className="h-3 w-8 rounded-md border border-border bg-muted" />
@@ -73,7 +73,7 @@ export function ChatAssistant01Skeleton({ className }: BaseSkeletonProps) {
       {/* Mini main chat area */}
       <div className="flex flex-1 flex-col justify-between p-2">
         {/* Header */}
-        <div className="flex items-center justify-between border-border/50 border-b pb-1">
+        <div className="flex items-center justify-between pb-1">
           <div className="h-2.5 w-14 rounded-xs bg-foreground/80" />
           <div className="h-3 w-10 rounded-full border border-border bg-background" />
         </div>
@@ -90,31 +90,6 @@ export function ChatAssistant01Skeleton({ className }: BaseSkeletonProps) {
         {/* Bottom input */}
         <div className="flex items-center justify-between rounded-xl border border-border bg-muted/30 p-1">
           <div className="h-2 w-14 rounded-xs bg-muted-foreground/40" />
-          <div className="size-3.5 rounded-full bg-foreground" />
-        </div>
-      </div>
-    </SkeletonLayout>
-  );
-}
-
-export function ChatDemo01Skeleton({ className }: BaseSkeletonProps) {
-  return (
-    <SkeletonLayout className={className} maxWidth="max-w-[230px]" cardClassName="space-y-3 p-3">
-      {/* Header headline */}
-      <div className="mx-auto space-y-1 text-center">
-        <div className="mx-auto h-2.5 w-24 rounded-xs bg-foreground" />
-        <div className="mx-auto h-2 w-16 rounded-xs bg-muted-foreground/50" />
-      </div>
-
-      {/* Input card with typewriter line */}
-      <div className="space-y-2 rounded-xl border border-border bg-muted/30 p-2">
-        <div className="h-2 w-28 rounded-xs bg-foreground/80" />
-        <div className="h-2 w-20 rounded-xs bg-muted-foreground/40" />
-        <div className="flex items-center justify-between border-border border-t pt-1.5">
-          <div className="flex gap-1">
-            <div className="size-3 rounded-full border border-border bg-background" />
-            <div className="h-3 w-8 rounded-full border border-border bg-background" />
-          </div>
           <div className="size-3.5 rounded-full bg-foreground" />
         </div>
       </div>

@@ -25,7 +25,7 @@ export default function CardOrderReceipt() {
 
   return (
     <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-4 sm:p-5">
-      <div className="flex items-center justify-between border-border border-b pb-3">
+      <div className="flex items-center justify-between pb-2">
         <div>
           <span className="font-medium text-base text-foreground">Order #{order.id}</span>
           <p className="text-muted-foreground text-xs">{order.timestamp}</p>
@@ -52,7 +52,7 @@ export default function CardOrderReceipt() {
         </div>
       </div>
 
-      <div className="mt-4 space-y-1.5 border-border border-t pt-3 text-xs">
+      <div className="mt-4 space-y-1.5 pt-1 text-xs">
         <div className="flex justify-between text-muted-foreground">
           <span>Subtotal</span>
           <span>{order.subtotal}</span>
@@ -61,7 +61,7 @@ export default function CardOrderReceipt() {
           <span>Tax</span>
           <span>{order.tax}</span>
         </div>
-        <div className="flex justify-between border-border border-t pt-2 font-medium text-foreground text-sm">
+        <div className="flex justify-between pt-1 font-medium text-foreground text-sm">
           <span>Total Paid</span>
           <span>{order.total}</span>
         </div>

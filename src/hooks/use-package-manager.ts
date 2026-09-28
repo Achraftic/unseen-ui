@@ -81,7 +81,6 @@ export function getBlockInstallCommand(
       return `bunx --bun shadcn@latest add ${target}`;
     case "yarn":
       return `yarn dlx shadcn@latest add ${target}`;
-    case "npm":
     default:
       return `npx shadcn@latest add ${target}`;
   }
@@ -96,7 +95,6 @@ export function getRegistryDepsCommand(pm: PackageManager, registryDeps: string[
       return `bunx --bun shadcn@latest add ${deps}`;
     case "yarn":
       return `yarn dlx shadcn@latest add ${deps}`;
-    case "npm":
     default:
       return `npx shadcn@latest add ${deps}`;
   }
@@ -111,7 +109,6 @@ export function getPackageDepsCommand(pm: PackageManager, dependencies: string[]
       return `bun add ${deps}`;
     case "yarn":
       return `yarn add ${deps}`;
-    case "npm":
     default:
       return `npm install ${deps}`;
   }

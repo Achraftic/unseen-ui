@@ -76,7 +76,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
           ) : (
             <>
               <SquareTerminal className="size-3.5 text-muted-foreground" />
-              <span className=" text-xs text-foreground/90">{packageManager}</span>
+              <span className="text-foreground/90 text-xs">{packageManager}</span>
             </>
           )}
         </Button>
@@ -86,7 +86,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
             <Button
               variant="ghost"
               size="icon"
-              className="size-8 rounded-l-none border-l border-border/70 text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+              className="size-8 rounded-l-none border-border/70 border-l text-muted-foreground hover:bg-muted/50 hover:text-foreground"
               title="Select package manager">
               <ChevronDown className="size-3" />
               <span className="sr-only">Select package manager</span>
@@ -100,7 +100,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
                   key={pm}
                   onClick={() => handleSelectPm(pm)}
                   className={cn(
-                    "flex cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5  text-xs transition-colors",
+                    "flex cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors",
                     isSelected ? "bg-muted font-medium text-foreground" : "text-muted-foreground hover:text-foreground"
                   )}>
                   <span>{pm}</span>
@@ -121,10 +121,10 @@ export function CliCommand({ name, command, variant = "button", className = "" }
         className
       )}>
       {/* Top bar with terminal label and minimalist package manager switcher */}
-      <div className="flex items-center justify-between gap-2 border-b border-border/60 pb-2 px-1">
+      <div className="flex items-center justify-between gap-2 border-border/60 border-b px-1 pb-2">
         <div className="flex items-center gap-1.5 text-muted-foreground">
           <SquareTerminal className="size-3.5 text-foreground/70" />
-          <span className=" text-[11px] font-medium tracking-tight text-foreground/80">
+          <span className="font-medium text-[11px] text-foreground/80 tracking-tight">
             shadcn CLI
           </span>
         </div>
@@ -145,7 +145,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
                 aria-selected={isActive}
                 onClick={() => setPackageManager(pm)}
                 className={cn(
-                  "h-5 rounded-[4px] px-2  text-[11px] transition-colors",
+                  "h-5 rounded-[4px] px-2 text-[11px] transition-colors",
                   isActive
                     ? "border border-border/60 bg-background font-medium text-foreground shadow-2xs"
                     : "text-muted-foreground hover:bg-transparent hover:text-foreground"
@@ -158,10 +158,10 @@ export function CliCommand({ name, command, variant = "button", className = "" }
       </div>
 
       {/* Terminal Command Output */}
-      <div className="mt-1.5 flex items-center justify-between gap-3 px-1 py-1  text-xs">
+      <div className="mt-1.5 flex items-center justify-between gap-3 px-1 py-1 text-xs">
         <div className="flex min-w-0 items-center gap-2 overflow-hidden">
           <span className="select-none text-muted-foreground/50">$</span>
-          <span className="truncate text-foreground select-all">{activeCommand}</span>
+          <span className="select-all truncate text-foreground">{activeCommand}</span>
         </div>
 
         <Button

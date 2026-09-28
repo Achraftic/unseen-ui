@@ -59,11 +59,8 @@ export default function AuthCard01() {
             Continue with Email
           </Button>
 
-          <div className="relative my-3 flex items-center justify-center">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-border border-t" />
-            </div>
-            <span className="relative bg-card px-2 text-[11px] text-muted-foreground uppercase tracking-wider">
+          <div className="my-2 flex items-center justify-center">
+            <span className="text-[11px] text-muted-foreground uppercase tracking-wider">
               or
             </span>
           </div>

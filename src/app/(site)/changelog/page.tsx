@@ -6,16 +6,16 @@ import { siteConfig } from "@/lib/site";
 import { JsonLd, getBreadcrumbSchema } from "@/components/site";
 
 export const metadata: Metadata = {
-  title: "Changelog | What's New in UnseenUI",
+  title: `Changelog | What's New in ${siteConfig.name}`,
   description:
-    "Explore the latest component blocks, registry additions, and architectural updates across UnseenUI.",
+    `Explore the latest component blocks, registry additions, and architectural updates across ${siteConfig.name}.`,
   alternates: {
     canonical: "/changelog",
   },
   openGraph: {
     title: `Changelog | ${siteConfig.name}`,
     description:
-      "Explore the latest component blocks, registry additions, and architectural updates across UnseenUI.",
+      `Explore the latest component blocks, registry additions, and architectural updates across ${siteConfig.name}.`,
     url: `${siteConfig.url}/changelog`,
     type: "website",
     images: [`${siteConfig.url}/opengraph-image`],
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Changelog | ${siteConfig.name}`,
     description:
-      "Explore the latest component blocks, registry additions, and architectural updates across UnseenUI.",
+      `Explore the latest component blocks, registry additions, and architectural updates across ${siteConfig.name}.`,
     images: [`${siteConfig.url}/opengraph-image`],
   },
 };
@@ -44,80 +44,113 @@ interface ChangelogEntry {
 
 const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
-    version: "v1.2.0",
-    date: "March 2026",
+    version: "v1.3.0",
+    date: "September 24, 2026",
     isLatest: true,
-    title: "Dynamic Social Cards, GitHub Social Proof & Dependency Helpers",
+    title: "UnseenUI Rebrand, Multi-Package Manager CLI & Centralized Constants",
     description:
-      "A release introducing automated OpenGraph image generation, live GitHub star counter, 1-click dependency install helpers, and cross-category discovery recommendations.",
+      "A milestone update transitioning the project identity to UnseenUI, introducing multi-package-manager CLI copying, strict pnpm enforcement, and a single source of truth configuration architecture.",
     highlights: [
       {
+        category: "Architecture",
+        text: "Centralized all project branding, repository links, domains, and storage keys into a single constants configuration file (src/lib/constants.ts).",
+      },
+      {
         category: "Features",
-        text: "Per-block and per-category dynamic OpenGraph cards powered by Next.js ImageResponse.",
+        text: "Interactive package manager switcher on all component previews with instant support for pnpm, bun, yarn, and npm.",
+      },
+      {
+        category: "Architecture",
+        text: "Official registry migration to the @unseen-ui namespace and https://unseenui.vercel.app distribution endpoints.",
+      },
+      {
+        category: "Architecture",
+        text: "Strict pnpm enforcement with automated preinstall guardrails to prevent dependency override conflicts.",
+      },
+      {
+        category: "Features",
+        text: "Updated OpenGraph generators with the UnseenUI 'U' monogram badge and refined dark obsidian palette.",
+      },
+    ],
+  },
+  {
+    version: "v1.2.0",
+    date: "September 18, 2026",
+    title: "Card Spotlight, AI Chatbot Workspace & POS System Blocks",
+    description:
+      "Expanded the component catalogue with tactile card spotlight interactions, an AI chatbot workspace with conversation history, administrative dashboards, and point-of-sale layout primitives.",
+    highlights: [
+      {
+        category: "New Blocks",
+        text: "Added Card Spotlight (card-spotlight) with interactive radial cursor tracking and hairline borders.",
+        link: { href: "/card", label: "View Card Blocks" },
       },
       {
         category: "New Blocks",
-        text: "Added new production-ready 404 error blocks, interactive chat interfaces, and hover cards.",
-        link: { href: "/not-found", label: "View 404 Blocks" },
+        text: "Added AI Assistant Workspace (chat-assistant-01) featuring conversation history, model selector, expandable thought process, and tactile prompt input.",
+        link: { href: "/chat", label: "View Chat Blocks" },
+      },
+      {
+        category: "New Blocks",
+        text: "Extracted and integrated point-of-sale (POS) and administrative dashboard primitives with responsive sidebar navigation.",
+        link: { href: "/sidebar", label: "View Sidebar Blocks" },
       },
       {
         category: "Architecture",
-        text: "Added 1-click dependency install commands for both package dependencies and shadcn UI primitives on block detail pages.",
+        text: "Engineered bespoke domain wireframe skeletons with inverted corner badges to prevent visual layout shifts during page transitions.",
       },
       {
         category: "Features",
-        text: "Integrated live GitHub star count in site header chrome with cached fallback support.",
-      },
-      {
-        category: "Architecture",
-        text: "Cross-category component recommendations on block detail pages for continuous discovery.",
+        text: "Introduced tactile Button Styles Collection with aurora refraction beams, electric gradients, and glass depth.",
+        link: { href: "/buttons", label: "View Button Collection" },
       },
     ],
   },
   {
     version: "v1.1.0",
-    date: "February 2026",
-    title: "Responsive Canvas & Performance Optimization",
+    date: "September 12, 2026",
+    title: "Dynamic Social Cards, Automated LLM Manifests & Production Readiness",
     description:
-      "Expanded testing capabilities with multi-device viewport toggles, server-rendered Shiki code highlighting, and structured SEO schemas.",
+      "Engineered automated social metadata cards, production error boundaries, live GitHub social proof, and full llms.txt integration for AI coding tools.",
     highlights: [
       {
         category: "Features",
-        text: "Responsive viewport preview toggles supporting Desktop, Tablet (65%), and Mobile (35%) simulation.",
+        text: "Per-block and per-category dynamic OpenGraph image generation powered by Next.js ImageResponse and Edge runtime.",
       },
       {
         category: "Architecture",
-        text: "Zero-runtime Shiki syntax highlighting on the server with dual light and dark theme token rendering.",
-      },
-      {
-        category: "Features",
-        text: "Dedicated chromeless fullscreen preview routes for iframe embedding and isolated testing.",
+        text: "Automated generation of public/llms.txt and public/llms-full.txt catalogs for instant discovery by LLMs and AI agents.",
       },
       {
         category: "Architecture",
-        text: "Automated JSON-LD Schema.org structured data (BreadcrumbList, CollectionPage, and ComponentBlock schemas).",
+        text: "Standardized production error boundaries, recovery states, and schema.org JSON-LD structured data across all routes.",
       },
       {
         category: "Features",
-        text: "Global dot-matrix loading indicators with zero layout shift during category navigation.",
+        text: "Live GitHub stargazer badge in site navigation with session cache fallback.",
+      },
+      {
+        category: "New Blocks",
+        text: "Added dedicated 404 error blocks with creative copy and home navigation triggers.",
+        link: { href: "/not-found", label: "View 404 Blocks" },
       },
     ],
   },
   {
     version: "v1.0.0",
-    date: "January 2026",
-    title: "Initial Public Release",
+    date: "September 10, 2026",
+    title: "Initial Public Registry Launch",
     description:
-      "ShadowUI launched as an open-source shadcn/ui block registry tailored for Next.js 16 and React 19.",
+      "UnseenUI launched as a modern, open-source shadcn/ui block registry built from the ground up for Next.js 16 and React 19.",
     highlights: [
       {
         category: "New Blocks",
-        text: "44+ initial component blocks across 18 categories including Buttons, Chat, Marketing, Forms, and Headers.",
+        text: "40+ production-ready component blocks across 17 categories including Buttons, Chat, Login, CTA, Tables, and Forms.",
         link: { href: "/", label: "Browse All Blocks" },
       },
       {
         category: "Architecture",
-        text: "Direct shadcn CLI support: install any component into your project with npx shadcn@latest add @shadow-ui/<name>.",
+        text: "Direct shadcn CLI integration: install any component into your project with npx shadcn@latest add @unseen-ui/<name>.",
       },
       {
         category: "Architecture",
@@ -126,6 +159,10 @@ const CHANGELOG_ENTRIES: ChangelogEntry[] = [
       {
         category: "Features",
         text: "Keyboard-first Command-K search dialog indexing categories and blocks with instant fuzzy jump.",
+      },
+      {
+        category: "Features",
+        text: "Interactive Dot Matrix canvas background and Shiki server-side code syntax highlighting.",
       },
     ],
   },
@@ -163,7 +200,7 @@ export default function ChangelogPage() {
               Changelog
             </h1>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              New updates, component drops, and improvements across the ShadowUI registry.
+              New updates, component drops, and improvements across the {siteConfig.name} registry.
             </p>
           </div>
 

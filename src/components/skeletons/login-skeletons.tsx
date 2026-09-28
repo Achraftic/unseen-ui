@@ -81,11 +81,9 @@ export function LoginWithEmailSkeleton({ className }: BaseSkeletonProps) {
         <div className="space-y-1.5 pt-1">
           <div className="h-4 w-full rounded-md border border-border bg-muted/20" />
           <div className="h-4 w-full rounded-md bg-foreground" />
-          {/* Or continue with divider */}
-          <div className="flex items-center gap-1 py-0.5">
-            <div className="h-px flex-1 bg-border" />
-            <div className="h-1 w-4 rounded-xs bg-muted-foreground/30" />
-            <div className="h-px flex-1 bg-border" />
+          {/* Or continue with indicator */}
+          <div className="flex items-center justify-center py-0.5">
+            <div className="h-1 w-6 rounded-xs bg-muted-foreground/30" />
           </div>
           {/* Google button */}
           <div className="flex h-4 w-full items-center justify-center gap-1 rounded-md border border-border bg-muted/20">
@@ -129,39 +127,6 @@ export function LoginDefaultSkeleton({ className }: BaseSkeletonProps) {
       <div className="h-5 w-full rounded-md border border-border bg-muted/20" />
       <div className="h-5 w-full rounded-md border border-border bg-muted/20" />
       <div className="mt-1 h-5 w-full rounded-md bg-foreground" />
-    </SkeletonLayout>
-  );
-}
-
-export function LoginSplit01Skeleton({ className }: BaseSkeletonProps) {
-  return (
-    <SkeletonLayout
-      className={className}
-      maxWidth="max-w-[260px]"
-      cardClassName="flex p-0 overflow-hidden">
-      {/* Left column: form */}
-      <div className="w-3/5 space-y-2.5 p-3.5">
-        <div className="flex items-center gap-1.5">
-          <div className="size-3.5 rounded-xs bg-foreground" />
-          <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/60" />
-        </div>
-        <div className="space-y-1">
-          <div className="h-2.5 w-18 rounded-xs bg-foreground" />
-          <div className="h-1.5 w-24 rounded-xs bg-muted-foreground/40" />
-        </div>
-        <div className="space-y-1.5 pt-1">
-          <div className="h-4 w-full rounded-md border border-border bg-muted/20" />
-          <div className="h-4 w-full rounded-md border border-border bg-muted/20" />
-          <div className="mt-1 h-4 w-16 rounded-full bg-foreground" />
-        </div>
-      </div>
-      {/* Right column: artwork banner */}
-      <div className="relative flex w-2/5 flex-col justify-end overflow-hidden border-border/50 border-l bg-muted/40 p-2.5">
-        <div className="space-y-1 rounded-md border border-border/40 bg-card/60 p-1.5 backdrop-blur-xs">
-          <div className="h-1 w-full rounded-xs bg-foreground/60" />
-          <div className="h-1 w-2/3 rounded-xs bg-muted-foreground/50" />
-        </div>
-      </div>
     </SkeletonLayout>
   );
 }

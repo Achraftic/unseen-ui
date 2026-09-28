@@ -97,7 +97,7 @@ export default function Pricing03() {
               </div>
 
               {/* Feature Checklist */}
-              <div className="mt-8 space-y-3 border-border/60 border-t pt-6">
+              <div className="mt-6 space-y-3 pt-2">
                 <p className="font-medium text-foreground text-xs uppercase tracking-wider">
                   What's included:
                 </p>

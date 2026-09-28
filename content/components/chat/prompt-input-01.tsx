@@ -47,7 +47,7 @@ export default function PromptInput01() {
             placeholder="Type here your prompt..."
           />
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-border/50 border-t pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
             <div className="flex flex-wrap items-center gap-1.5">
               <Button size="sm" variant="outline" className="h-8 rounded-lg font-medium text-xs">
                 Design Style

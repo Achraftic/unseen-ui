@@ -90,7 +90,7 @@ export function BlockDependencies({
         {/* Registry Dependencies */}
         <div className="space-y-3 rounded-xl border border-border bg-card/60 p-4 shadow-2xs">
           <div className="flex items-center justify-between">
-            <h4 className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+            <h4 className="font-medium font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
               Registry Primitives
             </h4>
             <span className="font-mono text-[10px] text-muted-foreground/70">shadcn</span>
@@ -102,14 +102,14 @@ export function BlockDependencies({
                 {registryDependencies.map((dep) => (
                   <span
                     key={dep}
-                    className="rounded-md border border-border/80 bg-muted/60 px-2 py-0.5 font-mono text-xs text-foreground/80">
+                    className="rounded-md border border-border/80 bg-muted/60 px-2 py-0.5 font-mono text-foreground/80 text-xs">
                     {dep}
                   </span>
                 ))}
               </div>
 
               <div className="flex items-center justify-between gap-2 rounded-lg border border-border/80 bg-muted/30 px-3 py-1.5 font-mono text-xs">
-                <span className="truncate text-muted-foreground select-all">{registryCommand}</span>
+                <span className="select-all truncate text-muted-foreground">{registryCommand}</span>
                 <Button
                   variant="ghost"
                   size="icon"
@@ -133,7 +133,7 @@ export function BlockDependencies({
         {/* Package Dependencies */}
         <div className="space-y-3 rounded-xl border border-border bg-card/60 p-4 shadow-2xs">
           <div className="flex items-center justify-between">
-            <h4 className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+            <h4 className="font-medium font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
               Package Dependencies
             </h4>
             <span className="font-mono text-[10px] text-muted-foreground/70">{packageManager}</span>
@@ -145,14 +145,14 @@ export function BlockDependencies({
                 {dependencies.map((dep) => (
                   <span
                     key={dep}
-                    className="rounded-md border border-border/80 bg-muted/60 px-2 py-0.5 font-mono text-xs text-foreground/80">
+                    className="rounded-md border border-border/80 bg-muted/60 px-2 py-0.5 font-mono text-foreground/80 text-xs">
                     {dep}
                   </span>
                 ))}
               </div>
 
               <div className="flex items-center justify-between gap-2 rounded-lg border border-border/80 bg-muted/30 px-3 py-1.5 font-mono text-xs">
-                <span className="truncate text-muted-foreground select-all">{packagesCommand}</span>
+                <span className="select-all truncate text-muted-foreground">{packagesCommand}</span>
                 <Button
                   variant="ghost"
                   size="icon"

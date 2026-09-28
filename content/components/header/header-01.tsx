@@ -97,7 +97,7 @@ export default function Header01() {
                   {item.name}
                 </Link>
               ))}
-              <div className="flex items-center justify-between border-border border-t pt-3">
+              <div className="flex items-center justify-between pt-2">
                 <Button
                   type="button"
                   variant="ghost"

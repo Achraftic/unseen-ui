@@ -20,7 +20,7 @@ export default function Header02() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-border border-b bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2 font-medium text-foreground text-lg">
@@ -70,7 +70,7 @@ export default function Header02() {
       </div>
 
       {isOpen && (
-        <div className="border-border border-t bg-background p-4 shadow-lg md:hidden">
+        <div className="bg-background p-4 shadow-lg md:hidden">
           <div className="relative mb-3 flex items-center">
             <Search className="absolute left-3 size-4 text-muted-foreground" />
             <input
@@ -89,11 +89,11 @@ export default function Header02() {
                 {link.label}
               </Link>
             ))}
-            <div className="flex flex-col gap-2 border-border border-t pt-3">
+            <div className="flex flex-col gap-2 pt-3">
               <Button variant="outline" className="w-full">
                 Sign In
               </Button>
-              <Button className="w-full">Get Started</Button>
+              <Button className="w-full">Explore Library</Button>
             </div>
           </nav>
         </div>

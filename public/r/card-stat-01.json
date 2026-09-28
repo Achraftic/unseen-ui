@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-stat-01",
+  "type": "registry:block",
+  "title": "Analytical Stat Card",
+  "description": "Dashboard metric card with icon indicator, percentage badge, and large typographic display with subtle blue hover glow.",
+  "registryDependencies": [],
+  "dependencies": [
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "content/components/card/card-stat-01.tsx",
+      "type": "registry:component",
+      "target": "components/card-stat-01.tsx",
+      "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { TrendingUp, Users, DollarSign, Activity } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface StatItem {\n  title: string;\n  value: string;\n  change: string;\n  isPositive: boolean;\n  icon: React.ElementType;\n}\n\nconst STATS: StatItem[] = [\n  {\n    title: \"Total Revenue\",\n    value: \"$48,295\",\n    change: \"+12.5%\",\n    isPositive: true,\n    icon: DollarSign,\n  },\n  {\n    title: \"Active Subscriptions\",\n    value: \"2,420\",\n    change: \"+8.2%\",\n    isPositive: true,\n    icon: Users,\n  },\n  {\n    title: \"Conversion Rate\",\n    value: \"4.35%\",\n    change: \"-1.1%\",\n    isPositive: false,\n    icon: Activity,\n  },\n];\n\nexport default function CardStat01() {\n  return (\n    <div className=\"w-full max-w-4xl p-4 sm:p-6\">\n      <div className=\"grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3\">\n        {STATS.map((stat) => {\n          const Icon = stat.icon;\n          return (\n            <div\n              key={stat.title}\n              className=\"group relative flex flex-col justify-between rounded-2xl border border-border/70 bg-card p-4 shadow-xs transition-all duration-200 hover:border-[#0055FF]/40 hover:shadow-[#0055FF]/10 hover:shadow-sm sm:p-6\">\n              <div className=\"flex items-center justify-between\">\n                <span className=\"font-normal text-muted-foreground text-xs\">{stat.title}</span>\n                <div className=\"flex size-8 items-center justify-center rounded-lg border border-border/70 bg-muted/40 text-muted-foreground transition-colors group-hover:border-[#0055FF]/40 group-hover:text-[#0055FF]\">\n                  <Icon className=\"size-4\" />\n                </div>\n              </div>\n\n              <div className=\"mt-4 flex items-baseline justify-between\">\n                <span className=\"font-normal text-2xl text-foreground tracking-tight sm:text-3xl lg:text-4xl\">\n                  {stat.value}\n                </span>\n                <span\n                  className={cn(\n                    \"inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium text-xs\",\n                    stat.isPositive\n                      ? \"bg-emerald-500/15 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400\"\n                      : \"bg-destructive/15 text-destructive dark:bg-destructive/20\",\n                  )}>\n                  {stat.isPositive && <TrendingUp className=\"size-3\" />}\n                  <span>{stat.change}</span>\n                </span>\n              </div>\n            </div>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "card"
+  ]
+}

@@ -42,7 +42,7 @@ export function Sidebar01Skeleton({ className = "" }: BaseSkeletonProps) {
         </div>
 
         {/* User footer */}
-        <div className="flex items-center gap-2 border-border border-t px-1 pt-2">
+        <div className="flex items-center gap-2 px-1 pt-2">
           <div className="size-5 rounded-full border border-border bg-muted" />
           <div className="space-y-0.5">
             <div className="h-1.5 w-12 rounded-xs bg-foreground/80" />
@@ -96,7 +96,7 @@ export function SidebarDashboard01Skeleton({ className = "" }: BaseSkeletonProps
         {/* Main dashboard wireframe */}
         <div className="flex-1 space-y-2 overflow-hidden bg-background/50 p-2">
           {/* Header */}
-          <div className="flex items-center justify-between border-border/50 border-b pb-1.5">
+          <div className="flex items-center justify-between pb-1">
             <div className="h-2 w-14 rounded-xs bg-foreground/80" />
             <div className="flex gap-1">
               <div className="h-3 w-8 rounded-md bg-foreground" />
@@ -169,7 +169,7 @@ export function HeaderNotifications01Skeleton({ className = "" }: BaseSkeletonPr
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
       <div className="w-full max-w-[210px] space-y-2 rounded-2xl border border-border bg-card p-3 shadow-xs">
-        <div className="flex items-center justify-between border-border/60 border-b pb-2">
+        <div className="flex items-center justify-between pb-1.5">
           <div className="flex items-center gap-1.5">
             <div className="h-2.5 w-14 rounded-xs bg-foreground" />
             <div className="size-2 rounded-full bg-[#0055FF]" />

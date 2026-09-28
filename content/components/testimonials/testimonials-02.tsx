@@ -91,7 +91,7 @@ export default function Testimonials02() {
                 {item.quote}
               </blockquote>
 
-              <div className="relative z-10 mt-6 flex items-center gap-3 border-border/50 border-t pt-4">
+              <div className="relative z-10 mt-4 flex items-center gap-3 pt-1">
                 <div className="relative size-11 overflow-hidden rounded-full border border-border/80 ring-2 ring-[#8347E9]/30">
                   <Image
                     src={item.avatar}

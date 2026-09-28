@@ -1,21 +1,5 @@
 import type { BaseSkeletonProps } from "./types";
 
-export function Cta01Skeleton({ className = "" }: BaseSkeletonProps) {
-  return (
-    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="relative w-full max-w-[230px] space-y-2 overflow-hidden rounded-2xl border border-border bg-card p-4 text-center">
-        <div className="mx-auto h-2.5 w-14 rounded-full border border-border bg-muted" />
-        <div className="mx-auto h-3.5 w-28 rounded-xs bg-foreground" />
-        <div className="mx-auto h-2 w-36 rounded-xs bg-muted-foreground/40" />
-        <div className="flex justify-center gap-2 pt-1">
-          <div className="h-5 w-14 rounded-md bg-foreground" />
-          <div className="h-5 w-14 rounded-md border border-border bg-muted/40" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function VideoDialog01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
@@ -65,7 +49,7 @@ export function Hero01Skeleton({ className = "" }: BaseSkeletonProps) {
           <div className="h-5 w-14 rounded-md border border-border bg-card" />
         </div>
         {/* App Frame Peek */}
-        <div className="mt-1 h-6 w-full rounded-t-lg border-border border-x border-t bg-muted/40" />
+        <div className="mt-1 h-6 w-full rounded-t-lg border-border border-x bg-muted/40" />
       </div>
     </div>
   );
@@ -91,7 +75,7 @@ export function Pricing01Skeleton({ className = "" }: BaseSkeletonProps) {
                 <div className="h-2 w-5 rounded-full bg-primary/20" />
               </div>
               <div className="h-3.5 w-12 rounded-xs bg-foreground" />
-              <div className="space-y-1 border-border border-t pt-1">
+              <div className="space-y-1 pt-1">
                 <div className="h-1.5 w-full rounded-xs bg-foreground/50" />
                 <div className="h-1.5 w-4/5 rounded-xs bg-foreground/50" />
               </div>
@@ -103,7 +87,7 @@ export function Pricing01Skeleton({ className = "" }: BaseSkeletonProps) {
               className="flex-1 space-y-1.5 rounded-xl border border-border bg-card p-2">
               <div className="h-2 w-8 rounded-xs bg-muted-foreground/50" />
               <div className={`h-3 ${tier.titleW} rounded-xs bg-foreground`} />
-              <div className="space-y-1 border-border border-t pt-1">
+              <div className="space-y-1 pt-1">
                 <div className="h-1.5 w-full rounded-xs bg-muted-foreground/30" />
                 <div className={`h-1.5 ${tier.subW} rounded-xs bg-muted-foreground/30`} />
               </div>
@@ -111,81 +95,6 @@ export function Pricing01Skeleton({ className = "" }: BaseSkeletonProps) {
             </div>
           ),
         )}
-      </div>
-    </div>
-  );
-}
-
-export function Stats01Skeleton({ className = "" }: BaseSkeletonProps) {
-  return (
-    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="grid w-full max-w-[230px] grid-cols-2 gap-2">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="space-y-1.5 rounded-xl border border-border bg-card p-2.5">
-            <div className="flex items-center justify-between">
-              <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/50" />
-              <div className="h-2.5 w-6 rounded-full border border-border bg-muted" />
-            </div>
-            <div className="h-3.5 w-14 rounded-xs bg-foreground font-medium" />
-            <div className="h-1.5 w-16 rounded-xs bg-muted-foreground/30" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function SkyGlow01Skeleton({ className = "" }: BaseSkeletonProps) {
-  return (
-    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="relative flex w-full max-w-[240px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-border bg-background p-4 text-center">
-        <div className="absolute top-0 h-16 w-32 rounded-full bg-primary/20 blur-xl" />
-        <div className="mt-2 h-3.5 w-28 rounded-xs bg-foreground" />
-        <div className="mt-1 h-2 w-36 rounded-xs bg-muted-foreground/40" />
-        <div className="mt-3 flex gap-2">
-          <div className="h-4 w-12 rounded-md bg-primary" />
-          <div className="h-4 w-12 rounded-md border border-border bg-muted/30" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function StatCard01Skeleton({ className = "" }: BaseSkeletonProps) {
-  return (
-    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="grid w-full max-w-[240px] grid-cols-2 gap-2">
-        <div className="space-y-2 rounded-xl border border-border bg-card p-3">
-          <div className="flex items-center justify-between">
-            <div className="h-2 w-10 rounded-xs bg-muted-foreground/50" />
-            <div className="size-3.5 rounded-xs bg-muted" />
-          </div>
-          <div className="h-4 w-14 rounded-xs bg-foreground" />
-          <div className="h-2 w-8 rounded-full bg-success/20" />
-        </div>
-        <div className="space-y-2 rounded-xl border border-border bg-card p-3">
-          <div className="flex items-center justify-between">
-            <div className="h-2 w-10 rounded-xs bg-muted-foreground/50" />
-            <div className="size-3.5 rounded-xs bg-muted" />
-          </div>
-          <div className="h-4 w-14 rounded-xs bg-foreground" />
-          <div className="h-2 w-8 rounded-full bg-success/20" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function CtaBanner01Skeleton({ className = "" }: BaseSkeletonProps) {
-  return (
-    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="relative w-full max-w-[240px] overflow-hidden rounded-2xl border border-border bg-card p-4 text-center">
-        <div className="absolute inset-0 bg-radial from-primary/10 to-transparent" />
-        <div className="relative space-y-2">
-          <div className="mx-auto h-3 w-28 rounded-xs bg-foreground" />
-          <div className="mx-auto h-2 w-36 rounded-xs bg-muted-foreground/40" />
-          <div className="mx-auto mt-2 h-5 w-20 rounded-md bg-primary" />
-        </div>
       </div>
     </div>
   );
@@ -310,7 +219,7 @@ export function Pricing03Skeleton({ className = "" }: BaseSkeletonProps) {
         <div className="space-y-1.5 rounded-2xl border border-border bg-card p-2.5 shadow-xs">
           <div className="h-2 w-12 rounded-xs bg-foreground/80" />
           <div className="h-4 w-10 rounded-xs bg-foreground" />
-          <div className="space-y-1 border-border/60 border-t pt-1">
+          <div className="space-y-1 pt-1">
             <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
             <div className="h-1.5 w-4/5 rounded-xs bg-muted-foreground/30" />
           </div>
@@ -320,7 +229,7 @@ export function Pricing03Skeleton({ className = "" }: BaseSkeletonProps) {
         <div className="space-y-1.5 rounded-2xl border border-foreground/30 bg-card p-2.5 shadow-xs ring-1 ring-foreground/10">
           <div className="h-2 w-12 rounded-xs bg-foreground" />
           <div className="h-4 w-12 rounded-xs bg-foreground" />
-          <div className="space-y-1 border-border/60 border-t pt-1">
+          <div className="space-y-1 pt-1">
             <div className="h-1.5 w-full rounded-xs bg-muted-foreground/40" />
             <div className="h-1.5 w-4/5 rounded-xs bg-muted-foreground/30" />
           </div>

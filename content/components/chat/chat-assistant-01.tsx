@@ -464,7 +464,7 @@ export default function ChatAssistant01() {
       {/* ── Main Chat Area ── */}
       <main className="flex flex-1 flex-col overflow-hidden bg-background">
         {/* Top Navbar */}
-        <header className="flex h-14 items-center justify-between border-border/60 border-b px-4">
+        <header className="flex h-14 items-center justify-between px-4">
           <div className="flex items-center gap-2">
             <Button
               variant="ghost"
@@ -611,7 +611,7 @@ export default function ChatAssistant01() {
                             side="bottom"
                             sideOffset={4}
                             className="w-80 max-w-[90vw] rounded-xl border border-border/70 bg-popover/95 p-3 shadow-md backdrop-blur-md sm:w-96">
-                            <div className="mb-2 flex items-center justify-between border-border/40 border-b pb-1.5 font-sans">
+                            <div className="mb-2 flex items-center justify-between pb-1.5 font-sans">
                               <span className="font-medium text-foreground text-xs">
                                 Reasoning Process
                               </span>
@@ -631,7 +631,7 @@ export default function ChatAssistant01() {
                         </div>
 
                         {/* Message Action Footer */}
-                        <div className="mt-3 flex items-center justify-end border-border/30 border-t pt-2">
+                        <div className="mt-3 flex items-center justify-end pt-2">
                           <Button
                             variant="ghost"
                             size="sm"
@@ -711,7 +711,7 @@ export default function ChatAssistant01() {
             />
 
             {/* Actions Bar */}
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-border/40 border-t pt-2">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pt-2">
               <div className="flex items-center gap-1.5">
                 <Button
                   variant="outline"

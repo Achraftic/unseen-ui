@@ -7,12 +7,12 @@ import {
   TemplateCard01Skeleton,
   CardServices01Skeleton,
   CardSpotlightSkeleton,
+  CardStat01Skeleton,
   CardDefaultSkeleton,
 } from "./card-skeletons";
 import {
   Chat02Skeleton,
   ChatAssistant01Skeleton,
-  ChatDemo01Skeleton,
   PromptInput01Skeleton,
   ChatDefaultSkeleton,
 } from "./chat-skeletons";
@@ -21,7 +21,6 @@ import {
   LoginGradientSkeleton,
   LoginWithEmailSkeleton,
   AuthCard01Skeleton,
-  LoginSplit01Skeleton,
   LoginDefaultSkeleton,
 } from "./login-skeletons";
 import {
@@ -36,20 +35,15 @@ import {
 import { RainbowButton01Skeleton, ButtonCollection01Skeleton } from "./button-skeletons";
 import { ContactForm01Skeleton, MultiSelect01Skeleton } from "./form-skeletons";
 import {
-  Cta01Skeleton,
-  CtaBanner01Skeleton,
   VideoDialog01Skeleton,
   Features01Skeleton,
   FeatureGrid01Skeleton,
   FeatureCards02Skeleton,
   Hero01Skeleton,
-  SkyGlow01Skeleton,
   Pricing01Skeleton,
   Pricing02Skeleton,
   Pricing03Skeleton,
   TechMarquee01Skeleton,
-  Stats01Skeleton,
-  StatCard01Skeleton,
 } from "./marketing-skeletons";
 import {
   Faq01Skeleton,
@@ -75,7 +69,7 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
   const normalizedName = (name || "").toLowerCase().trim();
   const normalizedCat = (category || "").toLowerCase().trim();
 
-  // 1. Specific component skeletons (27 bespoke wireframes)
+  // 1. Specific component skeletons
   switch (normalizedName) {
     // ---------------- CARD CATEGORY ----------------
     case "card-inverted":
@@ -92,14 +86,14 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <CardServices01Skeleton className={className} />;
     case "card-spotlight":
       return <CardSpotlightSkeleton className={className} />;
+    case "card-stat-01":
+      return <CardStat01Skeleton className={className} />;
 
     // ---------------- CHAT CATEGORY ----------------
     case "chat-02":
       return <Chat02Skeleton className={className} />;
     case "chat-assistant-01":
       return <ChatAssistant01Skeleton className={className} />;
-    case "chat-demo-01":
-      return <ChatDemo01Skeleton className={className} />;
     case "prompt-input-01":
       return <PromptInput01Skeleton className={className} />;
 
@@ -112,8 +106,6 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <LoginWithEmailSkeleton className={className} />;
     case "auth-card-01":
       return <AuthCard01Skeleton className={className} />;
-    case "login-split-01":
-      return <LoginSplit01Skeleton className={className} />;
 
     // ---------------- NAVIGATION CATEGORY ----------------
     case "sidebar-01":
@@ -148,10 +140,6 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <RainbowButton01Skeleton className={className} />;
     case "button-collection-01":
       return <ButtonCollection01Skeleton className={className} />;
-    case "cta-01":
-      return <Cta01Skeleton className={className} />;
-    case "cta-banner-01":
-      return <CtaBanner01Skeleton className={className} />;
     case "video-dialog-01":
       return <VideoDialog01Skeleton className={className} />;
     case "features-01":
@@ -162,8 +150,6 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <FeatureCards02Skeleton className={className} />;
     case "hero-01":
       return <Hero01Skeleton className={className} />;
-    case "sky-glow-01":
-      return <SkyGlow01Skeleton className={className} />;
     case "pricing-01":
       return <Pricing01Skeleton className={className} />;
     case "pricing-02":
@@ -174,10 +160,6 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <TechMarquee01Skeleton className={className} />;
     case "timeline-01":
       return <Timeline01Skeleton className={className} />;
-    case "stats-01":
-      return <Stats01Skeleton className={className} />;
-    case "stat-card-01":
-      return <StatCard01Skeleton className={className} />;
     case "table-01":
       return <Table01Skeleton className={className} />;
     case "team-01":

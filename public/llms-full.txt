@@ -5,7 +5,7 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
-Total Blocks Available: 53
+Total Blocks Available: 47
 
 ## All Component Blocks
 
@@ -62,6 +62,13 @@ Total Blocks Available: 53
 - Registry Dependencies: card
 - Dependencies: lucide-react
 
+### Analytical Stat Card (`card-stat-01`)
+- Category: card
+- Description: Dashboard metric card with icon indicator, percentage badge, and large typographic display with subtle blue hover glow.
+- Install Command: `npx shadcn@latest add @unseen-ui/card-stat-01`
+- URL: https://unseen-ui.vercel.app/card/card-stat-01
+- Dependencies: lucide-react
+
 ### Card With Hover (`card-with-hover`)
 - Category: card
 - Description: A pre-built Card With Hover Card block.
@@ -93,35 +100,11 @@ Total Blocks Available: 53
 - Registry Dependencies: button, badge, popover
 - Dependencies: lucide-react
 
-### Interactive Chatbot Demo Section (`chat-demo-01`)
-- Category: chat
-- Description: Hero showcase block with ambient gradient glows, simulated typewriter prompt, floating guest cursor, and tactile action controls.
-- Install Command: `npx shadcn@latest add @unseen-ui/chat-demo-01`
-- URL: https://unseen-ui.vercel.app/chat/chat-demo-01
-- Registry Dependencies: button
-- Dependencies: motion, lucide-react
-
 ### Interactive Chat Thread (`prompt-input-01`)
 - Category: chat
 - Description: AI prompt chat layout with suggestion cards, model switcher controls, and prompt textarea.
 - Install Command: `npx shadcn@latest add @unseen-ui/prompt-input-01`
 - URL: https://unseen-ui.vercel.app/chat/prompt-input-01
-- Registry Dependencies: button
-- Dependencies: lucide-react
-
-### Call to Action Banner (`cta-01`)
-- Category: cta
-- Description: Centered call to action section with compelling copy, ambient glow, and dual action buttons.
-- Install Command: `npx shadcn@latest add @unseen-ui/cta-01`
-- URL: https://unseen-ui.vercel.app/cta/cta-01
-- Registry Dependencies: button
-- Dependencies: lucide-react
-
-### Decision CTA Banner (`cta-banner-01`)
-- Category: cta
-- Description: In-app decision card banner with ambient backdrop glow, typography, and CTA button.
-- Install Command: `npx shadcn@latest add @unseen-ui/cta-banner-01`
-- URL: https://unseen-ui.vercel.app/cta/cta-banner-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
@@ -251,14 +234,6 @@ Total Blocks Available: 53
 - Registry Dependencies: button
 - Dependencies: lucide-react
 
-### Ambient Sky Glow Hero (`sky-glow-01`)
-- Category: hero
-- Description: Atmospheric ambient radial lighting backdrop with horizon line and subtle gradient fades.
-- Install Command: `npx shadcn@latest add @unseen-ui/sky-glow-01`
-- URL: https://unseen-ui.vercel.app/hero/sky-glow-01
-- Registry Dependencies: button
-- Dependencies: lucide-react
-
 ### Glassmorphic Auth Shell (`auth-card-01`)
 - Category: login
 - Description: Frosted glass authentication container with centered brand mark, social sign-in, and divider.
@@ -279,14 +254,6 @@ Total Blocks Available: 53
 - Install Command: `npx shadcn@latest add @unseen-ui/login-gradient`
 - URL: https://unseen-ui.vercel.app/login/login-gradient
 - Registry Dependencies: checkbox, button, input, label
-
-### Split Artwork Login (`login-split-01`)
-- Category: login
-- Description: Full authentication layout featuring an ambient aurora backdrop, vector brand badge, tactile submission button, and architectural visual split panel.
-- Install Command: `npx shadcn@latest add @unseen-ui/login-split-01`
-- URL: https://unseen-ui.vercel.app/login/login-split-01
-- Registry Dependencies: button, input, label
-- Dependencies: lucide-react
 
 ### Split View Login (`login-with-email`)
 - Category: login
@@ -371,22 +338,7 @@ Total Blocks Available: 53
 - Description: Complete responsive dashboard layout featuring a collapsible navigation sidebar, top control bar, interactive stat metrics, project progression trackers, and analytics overview.
 - Install Command: `npx shadcn@latest add @unseen-ui/sidebar-dashboard-01`
 - URL: https://unseen-ui.vercel.app/sidebar/sidebar-dashboard-01
-- Registry Dependencies: avatar, button, card, dropdown-menu, separator, sidebar
-- Dependencies: lucide-react
-
-### Analytical Stat Card (`stat-card-01`)
-- Category: stats
-- Description: Dashboard metric card with icon indicator, percentage badge, and large typographic display with subtle blue hover glow.
-- Install Command: `npx shadcn@latest add @unseen-ui/stat-card-01`
-- URL: https://unseen-ui.vercel.app/stats/stat-card-01
-- Dependencies: lucide-react
-
-### KPI Metrics Cards (`stats-01`)
-- Category: stats
-- Description: Dashboard metric stat cards with change percentages, trending indicators, and time period footers.
-- Install Command: `npx shadcn@latest add @unseen-ui/stats-01`
-- URL: https://unseen-ui.vercel.app/stats/stats-01
-- Registry Dependencies: badge, card
+- Registry Dependencies: avatar, button, card, dropdown-menu, sidebar
 - Dependencies: lucide-react
 
 ### Product Inventory Table (`table-01`)

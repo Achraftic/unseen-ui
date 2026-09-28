@@ -189,7 +189,7 @@ export default function MultiSelect01() {
             )}
           </div>
 
-          <div className="mt-2 flex items-center justify-between border-border/50 border-t pt-2 text-[11px] text-muted-foreground">
+          <div className="mt-2 flex items-center justify-between pt-2 text-[11px] text-muted-foreground">
             <span>{selectedIds.length} selected</span>
             <Button
               type="button"

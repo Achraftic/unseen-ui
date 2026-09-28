@@ -8,7 +8,6 @@ import { getAllBlocks, getBlock, getRelatedBlocks, getExploreMoreBlocks } from "
 import {
   CliCommand,
   BlockDependencies,
-  CopyButton,
   BlockPreviewWrapper,
   JsonLd,
   getBreadcrumbSchema,

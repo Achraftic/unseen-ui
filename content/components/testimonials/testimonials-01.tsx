@@ -57,7 +57,7 @@ export default function Testimonials01() {
                 <p className="text-foreground/90 text-sm italic leading-relaxed">"{item.quote}"</p>
               </div>
 
-              <div className="mt-6 border-border/60 border-t pt-4">
+              <div className="mt-4 pt-1">
                 <span className="block font-medium text-foreground text-sm">{item.author}</span>
                 <span className="block text-muted-foreground text-xs">{item.role}</span>
               </div>
