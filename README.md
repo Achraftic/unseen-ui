@@ -19,7 +19,7 @@
 
 ![UnseenUI Preview](public/images/screen-shot-hero.png)
 
-UnseenUI is an open-source shadcn/ui block registry inspired by blocks.so. It provides a single source of truth for production-ready, beautifully designed React 19 components and Next.js 16 App Router blocks that developers can inspect, preview live, and install directly into any application via the `shadcn` CLI.
+UnseenUI is an open-source shadcn/ui block . It provides a single source of truth for production-ready, beautifully designed React 19 components and Next.js 16 App Router blocks that developers can inspect, preview live, and install directly into any application via the `shadcn` CLI.
 
 ## Quick Start
 

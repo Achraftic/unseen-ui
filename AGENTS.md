@@ -6,7 +6,7 @@ Welcome to **UnseenUI**. This document contains essential architectural rules, d
 
 ## 1. Project Overview & Mission
 
-UnseenUI is a modern, open-source **shadcn/ui block registry** inspired by `blocks.so`. It serves as a single source of truth for production-ready, beautifully designed React 19 components and Next.js 16 App Router blocks that developers can inspect, preview, and install directly via the `shadcn` CLI (`npx shadcn@latest add @unseen-ui/<name>`).
+UnseenUI is a modern, open-source **shadcn/ui block registry** inspired by `shadcn.ui`. It serves as a single source of truth for production-ready, beautifully designed React 19 components and Next.js 16 App Router blocks that developers can inspect, preview, and install directly via the `shadcn` CLI (`npx shadcn@latest add @unseen-ui/<name>`).
 
 - **Framework**: Next.js 16.2+ (Turbopack, App Router)
 - **Runtime Target**: Standard Node.js / Vercel (No Cloudflare Workers/Wrangler/D1/OpenNext tooling).
