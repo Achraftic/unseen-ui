@@ -125,7 +125,7 @@ const sidebarItems = [
 ];
 
 function NavUser() {
-  const { isMobile } = useSidebar();
+  const { isMobile, state } = useSidebar();
 
   return (
     <SidebarMenu>
@@ -136,13 +136,16 @@ function NavUser() {
             className="inset-shadow-sm inset-shadow-stone-100/60 bg-sidebar-accent dark:inset-shadow-white/5">
             <SidebarMenuButton
               size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
-              <Avatar className="size-8 rounded-lg grayscale">
+              className={cn(
+                "data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground",
+                state === "collapsed" && "justify-center p-0"
+              )}>
+              <Avatar className="size-8 rounded-lg grayscale shrink-0">
                 <AvatarImage src="https://github.com/shadcn.png" alt="Achraf Tichirra" />
                 <AvatarFallback className="rounded-lg">CN</AvatarFallback>
               </Avatar>
 
-              <div className="grid flex-1 text-left text-sm leading-tight">
+              <div className={cn("grid flex-1 text-left text-sm leading-tight", state === "collapsed" && "hidden")}>
                 <span className="truncate font-medium text-sidebar-foreground text-xs">
                   Achraf Tichirra
                 </span>
@@ -151,7 +154,7 @@ function NavUser() {
                 </span>
               </div>
 
-              <MoreVertical className="ml-auto size-4 text-muted-foreground" />
+              <MoreVertical className={cn("ml-auto size-4 text-muted-foreground", state === "collapsed" && "hidden")} />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
 
@@ -221,14 +224,14 @@ function AppSidebar({
   const [searchQuery, setSearchQuery] = React.useState("");
 
   return (
-    <Sidebar collapsible="icon" className="relative h-full border-none px-2">
+    <Sidebar collapsible="icon" className="relative h-full border-none">
       <SidebarContent className="border-none bg-sidebar py-4 shadow-none">
         <SidebarGroup>
-          <div className={cn("flex items-center gap-2", state === "collapsed" && "mx-auto w-full")}>
-            <span className="rounded-md bg-[#FB4623] p-1.5 text-white">
+          <div className={cn("flex items-center", state === "collapsed" ? "justify-center w-full mb-4" : "gap-2")}>
+            <span className="flex size-8 shrink-0  items-center justify-center rounded-md bg-[#FB4623] text-white">
               <svg
                 viewBox="0 0 103.45 85.18"
-                className={cn(state === "collapsed" ? "size-4.5" : "size-4")}
+                className="size-4"
                 fill="currentColor"
                 aria-label="Panel logo">
                 <path
@@ -255,7 +258,7 @@ function AppSidebar({
           </div>
 
           {/* Search Bar with SidebarInput */}
-          <div className="mt-2 mb-5 w-full">
+          <div className={cn("mt-2 mb-5 w-full", state === "collapsed" && "hidden")}>
             <SidebarGroup className="w-full p-0">
               <SidebarGroupContent className="relative">
                 <SidebarInput
@@ -263,7 +266,7 @@ function AppSidebar({
                   placeholder="Search the docs..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-9 border-none bg-background pl-8 text-foreground text-xs shadow-none group-data-[collapsible=icon]:w-0 group-data-[collapsible=icon]:pl-6"
+                  className="h-9 border-none bg-background pl-8 text-foreground text-xs shadow-none"
                 />
                 <Search className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 select-none text-muted-foreground/60" />
               </SidebarGroupContent>
@@ -282,7 +285,7 @@ function AppSidebar({
                       isActive={isActive}
                       onClick={() => setActiveTab(item.title)}
                       tooltip={item.title}>
-                      <Icon className="size-4.5 shrink-0" />
+                      <Icon className="size-4 shrink-0" />
                       <span>{item.title}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

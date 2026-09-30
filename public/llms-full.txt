@@ -5,7 +5,7 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
-Total Blocks Available: 46
+Total Blocks Available: 45
 
 ## All Component Blocks
 
@@ -68,9 +68,9 @@ Total Blocks Available: 46
 - URL: https://unseen-ui.vercel.app/card/card-with-hover
 - Registry Dependencies: button
 
-### Template Preview Card (`template-card-01`)
+### Article Preview Card (`template-card-01`)
 - Category: card
-- Description: Interactive template showcase cards with rich image previews, metadata details, and direct action triggers.
+- Description: Clean editorial showcase card with image preview, publish date metadata, and direct case study action trigger.
 - Install Command: `npx shadcn@latest add @unseen-ui/template-card-01`
 - URL: https://unseen-ui.vercel.app/card/template-card-01
 - Registry Dependencies: button
@@ -89,8 +89,8 @@ Total Blocks Available: 46
 - Description: Full-featured AI assistant with conversation history sidebar, model selector, expandable thought reasoning process, file attachments, and tactile prompt input.
 - Install Command: `npx shadcn@latest add @unseen-ui/chat-assistant-01`
 - URL: https://unseen-ui.vercel.app/chat/chat-assistant-01
-- Registry Dependencies: button, badge, popover
-- Dependencies: lucide-react
+- Registry Dependencies: button, badge, popover, input
+- Dependencies: lucide-react, @lobehub/icons
 
 ### Interactive Chat Thread (`prompt-input-01`)
 - Category: chat
@@ -312,17 +312,10 @@ Total Blocks Available: 46
 
 ### Application Dashboard Sidebar (`sidebar-01`)
 - Category: sidebar
-- Description: Full modern application dashboard sidebar with navigation items, badge alerts, and user footer.
+- Description: Collapsible application dashboard sidebar featuring expandable navigation items, compact rail toggle, animated width transitions, and responsive user profile.
 - Install Command: `npx shadcn@latest add @unseen-ui/sidebar-01`
 - URL: https://unseen-ui.vercel.app/sidebar/sidebar-01
 - Registry Dependencies: badge, button
-- Dependencies: lucide-react
-
-### Compact Navigation Rail (`sidebar-compact`)
-- Category: sidebar
-- Description: Slim vertical navigation rail featuring icon shortcuts, active indicators, and user profile avatar.
-- Install Command: `npx shadcn@latest add @unseen-ui/sidebar-compact`
-- URL: https://unseen-ui.vercel.app/sidebar/sidebar-compact
 - Dependencies: lucide-react
 
 ### Administrative Dashboard Layout (`sidebar-dashboard-01`)

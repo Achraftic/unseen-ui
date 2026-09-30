@@ -25,7 +25,6 @@ import {
 } from "./login-skeletons";
 import {
   Sidebar01Skeleton,
-  SidebarCompactSkeleton,
   SidebarDashboard01Skeleton,
   Header01Skeleton,
   Header02Skeleton,
@@ -110,8 +109,6 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
     // ---------------- NAVIGATION CATEGORY ----------------
     case "sidebar-01":
       return <Sidebar01Skeleton className={className} />;
-    case "sidebar-compact":
-      return <SidebarCompactSkeleton className={className} />;
     case "sidebar-dashboard-01":
       return <SidebarDashboard01Skeleton className={className} />;
     case "header-01":

@@ -3,79 +3,60 @@ import type { BaseSkeletonProps } from "./types";
 export function Sidebar01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      {/* Faithful representation of the standalone Sidebar01 block */}
-      <div className="flex h-44 w-44 flex-col justify-between rounded-2xl border border-border bg-card p-3 shadow-xs">
-        <div className="space-y-3">
-          {/* Brand Header */}
-          <div className="flex items-center gap-2 px-1">
-            <div className="size-6 rounded-lg bg-foreground" />
-            <div className="space-y-0.5">
-              <div className="h-2 w-16 rounded-xs bg-foreground" />
-              <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/40" />
+      <div className="flex h-44 w-full max-w-[280px] overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+        {/* Sidebar */}
+        <div className="flex w-24 flex-col justify-between border-r border-border p-2.5">
+          <div className="space-y-2">
+            {/* Brand Header */}
+            <div className="flex items-center gap-1.5">
+              <div className="size-4 rounded-md bg-foreground" />
+              <div className="space-y-0.5">
+                <div className="h-1.5 w-10 rounded-xs bg-foreground" />
+                <div className="h-1 w-6 rounded-xs bg-muted-foreground/40" />
+              </div>
+            </div>
+
+            {/* Nav Items */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between rounded-md bg-foreground/15 px-1.5 py-1">
+                <div className="size-2 rounded-xs bg-foreground" />
+                <div className="h-1 w-8 rounded-xs bg-foreground" />
+              </div>
+              <div className="flex items-center justify-between rounded-md px-1.5 py-1">
+                <div className="size-2 rounded-xs bg-muted-foreground/40" />
+                <div className="h-1 w-7 rounded-xs bg-muted-foreground/50" />
+              </div>
+              <div className="flex items-center justify-between rounded-md px-1.5 py-1">
+                <div className="size-2 rounded-xs bg-muted-foreground/40" />
+                <div className="h-1 w-8 rounded-xs bg-muted-foreground/50" />
+              </div>
             </div>
           </div>
 
-          {/* Nav Items */}
-          <div className="space-y-1">
-            {/* Active Item */}
-            <div className="flex items-center justify-between rounded-lg bg-foreground/20 px-2 py-1 text-background">
-              <div className="flex items-center gap-1.5">
-                <div className="size-2.5 rounded-xs bg-background" />
-                <div className="h-1.5 w-12 rounded-xs bg-background" />
-              </div>
-            </div>
-            {/* Other Items */}
-            <div className="flex items-center justify-between rounded-lg px-2 py-1">
-              <div className="flex items-center gap-1.5">
-                <div className="size-2.5 rounded-xs bg-muted-foreground/40" />
-                <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/50" />
-              </div>
-              <div className="h-2 w-4 rounded-full border border-border bg-muted" />
-            </div>
-            <div className="flex items-center justify-between rounded-lg px-2 py-1">
-              <div className="flex items-center gap-1.5">
-                <div className="size-2.5 rounded-xs bg-muted-foreground/40" />
-                <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/50" />
-              </div>
-            </div>
+          {/* User Footer */}
+          <div className="flex items-center gap-1.5 pt-1">
+            <div className="size-3.5 rounded-full border border-border bg-muted" />
+            <div className="h-1 w-8 rounded-xs bg-foreground/70" />
           </div>
         </div>
 
-        {/* User footer */}
-        <div className="flex items-center gap-2 px-1 pt-2">
-          <div className="size-5 rounded-full border border-border bg-muted" />
-          <div className="space-y-0.5">
-            <div className="h-1.5 w-12 rounded-xs bg-foreground/80" />
-            <div className="h-1 w-8 rounded-xs bg-muted-foreground/40" />
+        {/* Main Content Area with Skeleton Content */}
+        <div className="flex flex-1 flex-col gap-2 p-2.5">
+          <div className="flex items-center justify-between pb-0.5">
+            <div className="h-1.5 w-12 rounded-xs bg-foreground/70" />
+            <div className="size-3 rounded-xs bg-muted" />
           </div>
+          <div className="grid grid-cols-2 gap-1.5">
+            <div className="aspect-video rounded-md border border-border/50 bg-muted/40" />
+            <div className="aspect-video rounded-md border border-border/50 bg-muted/40" />
+          </div>
+          <div className="h-14 flex-1 rounded-md border border-border/50 bg-muted/30" />
         </div>
       </div>
     </div>
   );
 }
 
-export function SidebarCompactSkeleton({ className = "" }: BaseSkeletonProps) {
-  return (
-    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      {/* Faithful representation of the standalone compact rail */}
-      <div className="flex h-44 w-12 flex-col items-center justify-between rounded-2xl border border-border bg-card py-3 shadow-xs">
-        {/* Brand Icon */}
-        <div className="size-6 rounded-lg bg-foreground" />
-
-        {/* Nav Icons */}
-        <div className="space-y-2">
-          <div className="size-6 rounded-lg bg-foreground" />
-          <div className="size-6 rounded-lg border border-border bg-muted" />
-          <div className="size-6 rounded-lg border border-border bg-muted" />
-          <div className="size-6 rounded-lg border border-border bg-muted" />
-        </div>
-
-        {/* User Avatar */}
-        <div className="size-5 rounded-full border border-border bg-muted" />
-      </div>
-    </div>
-  );
-}
 
 export function SidebarDashboard01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
