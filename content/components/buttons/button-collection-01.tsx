@@ -97,7 +97,7 @@ export default function ButtonCollection01() {
         <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
           <span className="text-muted-foreground text-xs">Solar Beam</span>
           <Button className="relative inset-shadow-sm inset-shadow-white/80 h-10 overflow-hidden rounded-full border-0 bg-[#FF5C00] px-6 text-white shadow-[#FF5C00]/45 shadow-lg ring-2 ring-[#FF5C00] transition-all hover:bg-[#E65000] active:translate-y-px">
-            <span className="pointer-events-none absolute bottom-0 h-2 w-20 rotate-0 rounded-t-4xl bg-white blur-sm" />
+            <span className="pointer-events-none absolute bottom-0 h-2 w-16 rotate-0 rounded-t-full bg-white blur-sm" />
             <span>Get Started Free</span>
           </Button>
         </div>

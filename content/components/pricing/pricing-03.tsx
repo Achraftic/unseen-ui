@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { Check, Terminal, Cpu } from "lucide-react";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const PACKAGES = [
@@ -15,7 +15,6 @@ const PACKAGES = [
     period: "one-time hardware",
     description:
       "Compact, reliable all-in-one terminal solution engineered for boutiques and cafes.",
-    icon: Terminal,
     features: [
       "10.5-inch HD touch screen display",
       "Integrated contactless NFC & chip reader",
@@ -33,7 +32,6 @@ const PACKAGES = [
     period: "one-time hardware",
     description:
       "Enterprise grade dual-screen POS system built for busy restaurants and busy storefronts.",
-    icon: Cpu,
     features: [
       "15.6-inch staff screen + customer display",
       "Barcode laser scanner & cash drawer port",
@@ -65,14 +63,12 @@ export default function Pricing03() {
             className={`group relative flex flex-col justify-between rounded-3xl border bg-card p-7 shadow-xs transition-all duration-300 sm:p-9 ${
               pkg.isPopular
                 ? "border-[#8347E9]/60 ring-4 ring-[#8347E9]/10 hover:border-[#8347E9]"
-                : "border-border/80 hover:border-foreground/30 hover:bg-muted/20"
+                : "border-border/80"
             }`}>
+              
             <div>
               {/* Card Header & Badge */}
-              <div className="flex items-center justify-between">
-                <div className="flex size-11 items-center justify-center rounded-2xl border border-border/50 bg-muted/60 text-[#8347E9]">
-                  <pkg.icon className="size-5" />
-                </div>
+              <div className="flex items-center justify-end">
                 <span
                   className={`rounded-full px-3 py-1 font-medium text-[11px] uppercase tracking-wider ${
                     pkg.isPopular
@@ -125,12 +121,14 @@ export default function Pricing03() {
                     : "inset-shadow-foreground/5 inset-shadow-sm border border-border/80 bg-secondary text-secondary-foreground hover:bg-secondary/80"
                 }`}>
                 {pkg.isPopular && (
-                  <span className="pointer-events-none absolute bottom-0 h-2 w-full rotate-6 bg-white/80 blur-xs" />
+                  <span className="pointer-events-none absolute bottom-0 h-2 w-full rotate-6 bg-white blur-sm" />
                 )}
 
                 <span>{pkg.cta}</span>
               </Button>
+              
             </div>
+            
           </div>
         ))}
       </div>

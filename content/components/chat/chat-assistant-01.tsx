@@ -21,9 +21,11 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { Claude, DeepSeek, Gemini, OpenAI } from "@lobehub/icons";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 interface Conversation {
@@ -45,13 +47,14 @@ interface AiModel {
   name: string;
   provider: string;
   badge: string;
+  icon: React.ComponentType<{ size?: string | number; className?: string }>;
 }
 
 const AI_MODELS: AiModel[] = [
-  { id: "claude-3-5", name: "Claude 3.5 Sonnet", provider: "Anthropic", badge: "Smartest" },
-  { id: "gpt-4o", name: "GPT-4o", provider: "OpenAI", badge: "Fast" },
-  { id: "gemini-1-5", name: "Gemini 1.5 Pro", provider: "Google", badge: "1M Context" },
-  { id: "deepseek-v3", name: "DeepSeek V3", provider: "DeepSeek", badge: "Open Weights" },
+  { id: "claude-3-5", name: "Claude 3.5 Sonnet", provider: "Anthropic", badge: "Smartest", icon: Claude.Color },
+  { id: "gpt-4o", name: "GPT-4o", provider: "OpenAI", badge: "Fast", icon: OpenAI },
+  { id: "gemini-1-5", name: "Gemini 1.5 Pro", provider: "Google", badge: "1M Context", icon: Gemini.Color },
+  { id: "deepseek-v3", name: "DeepSeek V3", provider: "DeepSeek", badge: "Open Weights", icon: DeepSeek.Color },
 ];
 
 const INITIAL_CONVERSATIONS: Conversation[] = [
@@ -277,6 +280,7 @@ export default function ChatAssistant01() {
   const [messages, setMessages] = React.useState<Message[]>(INITIAL_MESSAGES);
   const [inputText, setInputText] = React.useState("");
   const [selectedModel, setSelectedModel] = React.useState<AiModel>(AI_MODELS[0]);
+  const SelectedModelIcon = selectedModel.icon;
   const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
   const [isSending, setIsSending] = React.useState(false);
   const [attachedFiles, setAttachedFiles] = React.useState<{ name: string; size: string }[]>([]);
@@ -370,7 +374,7 @@ export default function ChatAssistant01() {
   };
 
   return (
-    <div className="relative mx-auto flex h-[600px] max-h-[85vh] w-full max-w-5xl overflow-hidden rounded-3xl border border-border/80 bg-background sm:h-[680px]">
+    <div className="relative mx-auto flex h-[600px] max-h-[85vh] w-full max-w-5xl overflow-hidden rounded-2xl border border-border/80 bg-background sm:h-[680px]">
       {/* Mobile Drawer Backdrop */}
       {isSidebarOpen && (
         <div
@@ -397,7 +401,7 @@ export default function ChatAssistant01() {
             onClick={handleNewChat}
             variant="outline"
             size="sm"
-            className="w-full justify-start gap-2 rounded-xl border-border/60 bg-background/80 font-normal hover:bg-background">
+            className="w-full justify-start gap-2  border-border/60 bg-background/80 font-normal hover:bg-background">
             <Plus className="size-4 text-foreground" />
             <span>New Chat</span>
           </Button>
@@ -405,20 +409,19 @@ export default function ChatAssistant01() {
             variant="ghost"
             size="icon"
             onClick={() => setIsSidebarOpen(false)}
-            className="ml-1 size-8 rounded-lg md:hidden">
+            className="ml-1 size-8  md:hidden">
             <X className="size-4" />
           </Button>
         </div>
 
         {/* Search Chats */}
         <div className="relative mb-3">
-          <Search className="absolute top-2.5 left-2.5 size-3.5 text-muted-foreground" />
-          <input
-            type="text"
+          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 select-none text-muted-foreground" />
+          <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search conversations..."
-            className="w-full rounded-xl border border-border/40 bg-background/60 py-1.5 pr-2.5 pl-8 text-foreground text-xs placeholder:text-muted-foreground focus:border-ring/60 focus:outline-none"
+            className="pl-8"
           />
         </div>
 
@@ -438,9 +441,9 @@ export default function ChatAssistant01() {
                     setIsSidebarOpen(false);
                   }}
                   className={cn(
-                    "group flex cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-xs transition-colors",
+                    "group flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs transition-colors",
                     isActive
-                      ? "border border-border/60 bg-background font-medium text-foreground shadow-2xs"
+                      ? "border border-border/60 bg-background font-medium text-foreground "
                       : "text-muted-foreground hover:bg-background/60 hover:text-foreground",
                   )}>
                   <div className="flex min-w-0 flex-1 flex-col">
@@ -478,53 +481,6 @@ export default function ChatAssistant01() {
               <span className="font-medium text-foreground text-sm">Assistant</span>
             </div>
           </div>
-
-          {/* Model Selector Popover */}
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button
-                variant="outline"
-                size="sm"
-                className="gap-2 rounded-full border-border/60 bg-background px-3 font-normal text-xs shadow-2xs hover:bg-muted/40">
-                <span className="size-2 rounded-full bg-primary" />
-                <span className="font-medium text-foreground">{selectedModel.name}</span>
-                <ChevronDown className="size-3.5 text-muted-foreground" />
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent align="end" className="w-64 rounded-2xl p-2 shadow-lg">
-              <div className="mb-1.5 px-2 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
-                Select Model
-              </div>
-              <div className="space-y-1">
-                {AI_MODELS.map((model) => {
-                  const isSelected = selectedModel.id === model.id;
-                  return (
-                    <div
-                      key={model.id}
-                      onClick={() => setSelectedModel(model)}
-                      className={cn(
-                        "flex cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-xs transition-colors",
-                        isSelected ? "bg-muted font-medium text-foreground" : "hover:bg-muted/50",
-                      )}>
-                      <div>
-                        <div className="text-foreground">{model.name}</div>
-                        <div className="text-[10px] text-muted-foreground">{model.provider}</div>
-                      </div>
-                      {isSelected ? (
-                        <Check className="size-3.5 text-primary" />
-                      ) : (
-                        <Badge
-                          variant="outline"
-                          className="rounded-md border-border/60 py-0 text-[10px] text-muted-foreground">
-                          {model.badge}
-                        </Badge>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </PopoverContent>
-          </Popover>
         </header>
 
         {/* Message Stream */}
@@ -532,7 +488,7 @@ export default function ChatAssistant01() {
           {messages.length === 0 ? (
             /* Empty State */
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="flex size-11 items-center justify-center rounded-2xl border border-border/70 bg-card shadow-xs">
+              <div className="flex size-11 items-center justify-center rounded-xl border border-border/70 bg-card shadow-xs">
                 <span className="font-medium font-serif text-foreground text-lg">S</span>
               </div>
               <h2 className="mt-4 font-normal text-2xl text-foreground tracking-tight">
@@ -553,7 +509,7 @@ export default function ChatAssistant01() {
                     onClick={() => {
                       setInputText(text);
                     }}
-                    className="h-auto rounded-xl border-border/60 bg-muted/30 px-3 py-1.5 text-[11px] text-foreground hover:border-border hover:bg-muted/60">
+                    className="h-auto rounded-md border-border/60 bg-muted/30 px-3 py-1.5 text-[11px] text-foreground hover:border-border hover:bg-muted/60">
                     {text}
                   </Button>
                 ))}
@@ -565,18 +521,18 @@ export default function ChatAssistant01() {
                 <div
                   key={message.id}
                   className={cn(
-                    "flex flex-col",
-                    message.role === "user" ? "items-end" : "items-start",
+                    "flex w-full flex-col",
+                    message.role === "user" ? "items-end" : "items-stretch",
                   )}>
                   {/* User Message */}
                   {message.role === "user" && (
-                    <div className="max-w-[85%] rounded-2xl bg-muted/60 px-4 py-2.5 text-foreground text-sm leading-relaxed sm:max-w-[75%]">
+                    <div className="max-w-[85%] rounded-xl bg-muted px-4 py-2.5 text-foreground text-sm leading-relaxed sm:max-w-[75%]">
                       {message.attachments && message.attachments.length > 0 && (
                         <div className="mb-2 flex flex-wrap gap-1.5">
                           {message.attachments.map((att) => (
                             <span
                               key={att.name}
-                              className="flex items-center gap-1.5 rounded-lg border border-border/60 bg-background/80 px-2 py-1 text-[11px]">
+                              className="flex items-center gap-1.5 rounded-md border border-border/60 bg-background/80 px-2 py-1 text-[11px]">
                               <FileText className="size-3 text-muted-foreground" />
                               <span>{att.name}</span>
                               <span className="text-muted-foreground">({att.size})</span>
@@ -590,7 +546,7 @@ export default function ChatAssistant01() {
 
                   {/* Assistant Message */}
                   {message.role === "assistant" && (
-                    <div className="group relative max-w-[90%] space-y-2 text-foreground text-sm leading-relaxed sm:max-w-[85%]">
+                    <div className="group relative w-full space-y-2 text-foreground text-sm leading-relaxed">
                       {/* Thought Process Dropdown (Floating Popover overlay - does not shift or push chat message) */}
                       {message.thought && (
                         <Popover>
@@ -598,7 +554,7 @@ export default function ChatAssistant01() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-7 gap-1.5 rounded-lg border border-border/40 bg-muted/25 px-2.5 font-normal text-muted-foreground text-xs hover:bg-muted/50 hover:text-foreground">
+                              className="h-7 gap-1.5 rounded-md border border-border/40 bg-muted/25 px-2.5 font-normal text-muted-foreground text-xs hover:bg-muted/50 hover:text-foreground">
                               <span className="size-1.5 rounded-full bg-muted-foreground/50" />
                               <span className="font-medium font-sans text-xs tracking-tight">
                                 Thought Process
@@ -625,8 +581,8 @@ export default function ChatAssistant01() {
                       )}
 
                       {/* Main Message Content */}
-                      <div className="rounded-2xl border border-border/40 bg-card/60 p-4 shadow-2xs">
-                        <div className="typeset typeset-docs max-w-[37em]">
+                      <div className="w-full rounded-xl border border-border/40 bg-card/60 p-4">
+                        <div className="typeset typeset-docs w-full max-w-none">
                           <MarkdownContent content={message.content} />
                         </div>
 
@@ -634,18 +590,18 @@ export default function ChatAssistant01() {
                         <div className="mt-3 flex items-center justify-end pt-2">
                           <Button
                             variant="ghost"
-                            size="sm"
+                            size="icon-xs"
                             onClick={() => handleCopy(message.content, message.id)}
-                            className="h-7 gap-1.5 px-2 text-[11px] text-muted-foreground hover:text-foreground">
+                            className=" ">
                             {copiedId === message.id ? (
                               <>
                                 <Check className="size-3 text-emerald-500" />
-                                <span>Copied</span>
+
                               </>
                             ) : (
                               <>
                                 <Copy className="size-3" />
-                                <span>Copy response</span>
+                              
                               </>
                             )}
                           </Button>
@@ -669,14 +625,14 @@ export default function ChatAssistant01() {
 
         {/* ── Tactile Chat Input Area ── */}
         <div className="p-4 pt-0">
-          <div className="relative rounded-3xl border border-border/60 bg-muted/30 p-3 shadow-xs backdrop-blur-xl dark:bg-muted/20">
+          <div className="relative rounded-xl border dark:border-border border-border/60 bg-muted/30 p-3 shadow-xs backdrop-blur-xl dark:bg-muted/20">
             {/* Attachment preview chips */}
             {attachedFiles.length > 0 && (
               <div className="mb-2 flex flex-wrap gap-1.5">
                 {attachedFiles.map((file, idx) => (
                   <span
                     key={file.name + idx}
-                    className="flex items-center gap-1.5 rounded-lg border border-border/60 bg-background px-2 py-1 text-[11px]">
+                    className="flex items-center gap-1.5 rounded-md border border-border/60 bg-background px-2 py-1 text-[11px]">
                     <FileText className="size-3 text-muted-foreground" />
                     <span className="max-w-[150px] truncate">{file.name}</span>
                     <Button
@@ -707,44 +663,99 @@ export default function ChatAssistant01() {
               onKeyDown={handleKeyDown}
               rows={2}
               placeholder="Draft an outreach email, analyze a lead file, or ask anything..."
-              className="w-full resize-none border-0 bg-transparent px-2 text-foreground text-xs outline-none placeholder:text-muted-foreground/60 focus:ring-0"
+              className="w-full resize-none border-0 bg-transparent px-2 text-foreground  outline-none placeholder:text-muted-foreground/60 focus:ring-0"
             />
 
             {/* Actions Bar */}
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pt-2">
+              {/* Left Actions */}
               <div className="flex items-center gap-1.5">
                 <Button
                   variant="outline"
                   size="icon"
                   onClick={() => fileInputRef.current?.click()}
                   title="Attach lead files or briefs"
-                  className="size-8 rounded-full border-border/60 bg-background hover:bg-background/80">
+                  className="size-8 border-border/60 bg-background hover:bg-background/80">
                   <Paperclip className="size-3.5 text-muted-foreground" />
                 </Button>
 
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 gap-1.5 rounded-full border-border/60 bg-background px-3 font-normal text-xs hover:bg-background/80">
+                  className="h-8 gap-1.5 border-border/60 bg-background px-3 font-normal text-xs hover:bg-background/80">
                   <ArchiveIcon className="size-3.5 text-muted-foreground" />
                   <span>Tools</span>
                 </Button>
               </div>
 
+              {/* Right Actions */}
               <div className="flex items-center gap-2">
+                {/* Model Selector Popover */}
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-8 gap-1.5 border-border/60 bg-background px-2.5 font-normal text-xs shadow-2xs hover:bg-muted/40">
+                      <SelectedModelIcon size={14} />
+                      <span className="font-medium text-foreground">{selectedModel.name}</span>
+                      <ChevronDown className="size-3 text-muted-foreground" />
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent align="end" side="top" className="w-64 rounded-xl p-2 shadow-lg">
+                    <div className="mb-1.5 px-2 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
+                      Select Model
+                    </div>
+                    <div className="space-y-1">
+                      {AI_MODELS.map((model) => {
+                        const isSelected = selectedModel.id === model.id;
+                        const ModelIcon = model.icon;
+                        return (
+                          <div
+                            key={model.id}
+                            onClick={() => setSelectedModel(model)}
+                            className={cn(
+                              "flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs transition-colors",
+                              isSelected ? "bg-muted font-medium text-foreground" : "hover:bg-muted/50",
+                            )}>
+                            <div className="flex items-center gap-2.5">
+                              <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-muted/60">
+                                <ModelIcon size={14} />
+                              </div>
+                              <div>
+                                <div className="text-foreground">{model.name}</div>
+                                <div className="text-[10px] text-muted-foreground">{model.provider}</div>
+                              </div>
+                            </div>
+                            {isSelected ? (
+                              <Check className="size-3.5 text-primary" />
+                            ) : (
+                              <Badge
+                                variant="outline"
+                                className="rounded-md border-border/60 py-0 text-[10px] text-muted-foreground">
+                                {model.badge}
+                              </Badge>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </PopoverContent>
+                </Popover>
+
                 {isSending ? (
                   <Button
                     size="icon"
                     variant="destructive"
                     onClick={() => setIsSending(false)}
-                    className="size-9 rounded-full">
+                    className="size-8">
                     <Square className="size-3.5 fill-current" />
                   </Button>
                 ) : !inputText.trim() && attachedFiles.length === 0 ? (
                   <Button
                     size="icon"
                     variant="outline"
-                    className="size-9 rounded-full border-border/60 bg-background hover:bg-background/80">
+                    className="size-8 border-border/60 bg-background hover:bg-background/80">
                     <Mic className="size-4 text-muted-foreground" />
                   </Button>
                 ) : (
@@ -752,7 +763,7 @@ export default function ChatAssistant01() {
                   <Button
                     size="icon"
                     onClick={handleSendMessage}
-                    className="relative size-9 overflow-hidden rounded-full bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 active:scale-95">
+                    className="relative size-8 overflow-hidden bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 active:scale-95">
                     <span className="absolute bottom-0 -z-10 h-2 w-full rotate-8 bg-white/20 blur-xs" />
                     <SendHorizontal className="size-4" />
                   </Button>

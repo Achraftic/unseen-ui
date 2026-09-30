@@ -135,6 +135,9 @@ export default function Pricing02() {
               {plan.popular && (
                 <div className="pointer-events-none absolute -top-12 left-1/2 h-32 w-64 -translate-x-1/2 rounded-full bg-[#0055FF]/15 blur-3xl" />
               )}
+              {plan.popular && (
+                <div className="pointer-events-none absolute -bottom-12 left-1/2 h-20 w-64 -translate-x-1/2 rounded-full bg-[#0055FF]/15 blur-3xl" />
+              )}
 
               <div>
                 {/* Plan Header */}

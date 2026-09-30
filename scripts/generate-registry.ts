@@ -22,6 +22,7 @@ const KNOWN_PACKAGES: Record<string, string> = {
   "next-themes": "next-themes",
   "developer-icons": "developer-icons",
   sonner: "sonner",
+  "@lobehub/icons": "@lobehub/icons",
 };
 
 interface RegistryFile {

@@ -344,7 +344,7 @@ export default function SidebarDashboard01() {
   const [activeTab, setActiveTab] = React.useState("Home");
 
   return (
-    <div className="relative w-full max-w-7xl overflow-hidden rounded-3xl bg-sidebar text-sidebar-foreground">
+    <div className="relative w-full max-w-full overflow-hidden rounded-3xl bg-sidebar text-sidebar-foreground">
       <SidebarProvider defaultOpen={true} className="min-h-[880px]">
         <AppSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
         <main className="w-full flex-1 overflow-hidden bg-sidebar">
@@ -372,7 +372,7 @@ export default function SidebarDashboard01() {
                         </Button>
                         <Button
                           size="sm"
-                          className="inset-shadow-primary-foreground/50 inset-shadow-sm h-8 bg-[#FB4623] font-medium text-white shadow-[#FB4623]/30 shadow-md ring-2 ring-[#FB4623]/20 hover:bg-[#FB4623]/90 active:translate-y-px">
+                          className="inset-shadow-white -foreground/50 inset-shadow-sm h-8 bg-[#FB4623] font-medium text-white shadow-[#FB4623]/30  hover:bg-[#FB4623]/90 ">
                           <Plus className="mr-2 size-4" />
                           New Project
                         </Button>
@@ -389,15 +389,16 @@ export default function SidebarDashboard01() {
                       <Card
                         key={stat.label}
                         className="relative overflow-hidden rounded-xl bg-card">
-                        <CardContent className="px-6 py-4">
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <p className="text-base text-muted-foreground">{stat.label}</p>
-                              <p className="font-bold text-2xl text-foreground">{stat.value}</p>
-                              <div className="mt-1 flex items-center">
+                        <CardContent className="px-6 ">
+                        <div className="flex flex-col gap-3 ">
+                          <div className="flex justify-between items-center">
+
+                          
+                           <Icon className="size-5 " />
+                             <div className="mt-1 flex items-center">
                                 <span
                                   className={cn(
-                                    "font-medium text-xs",
+                                    "font-medium ",
                                     stat.trend === "up"
                                       ? "text-green-600"
                                       : "text-muted-foreground",
@@ -405,11 +406,13 @@ export default function SidebarDashboard01() {
                                   {stat.change !== "0" && "↗"} {stat.change}
                                 </span>
                               </div>
-                            </div>
-                            <div className="flex size-12 items-center justify-center rounded-full bg-[#FB4623]/10 text-[#FB4623]">
-                              <Icon className="size-6" />
-                            </div>
                           </div>
+                              <p className="text-base text-muted-foreground">{stat.label}</p>
+                              <p className="font-medium text-2xl text-foreground">{stat.value}</p>
+                            
+                            </div>
+
+                            
                         </CardContent>
                       </Card>
                     );

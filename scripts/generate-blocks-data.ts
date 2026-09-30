@@ -47,6 +47,7 @@ const KNOWN_PACKAGES: Record<string, string> = {
   "next-themes": "next-themes",
   "developer-icons": "developer-icons",
   sonner: "sonner",
+  "@lobehub/icons": "@lobehub/icons",
 };
 
 // Newly added components that get the "New" badge
