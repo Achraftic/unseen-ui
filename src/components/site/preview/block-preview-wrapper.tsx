@@ -135,7 +135,7 @@ export function BlockPreviewWrapper({
       <TabsContent value="preview" className="mt-3">
         <ResizablePanelGroup
           orientation="horizontal"
-          className="preview-card relative min-h-[380px] w-full rounded-2xl border border-border bg-muted/20">
+          className="preview-card relative min-h-[380px] w-full rounded-2xl ">
           <ResizablePanel
             panelRef={panelRef}
             defaultSize="100%"
