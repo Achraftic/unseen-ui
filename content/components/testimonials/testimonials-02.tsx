@@ -80,33 +80,31 @@ export default function Testimonials02() {
         {TESTIMONIALS.map((item, idx) => (
           <div
             key={idx}
-            className="mb-6 break-inside-avoid rounded-3xl border border-[#8347E9]/20 bg-[#8347E9]/5 p-1.5 transition-all duration-300 hover:border-[#8347E9]/40 hover:bg-[#8347E9]/10">
-            <div className="relative flex flex-col justify-between rounded-2xl border border-border/60 bg-gradient-to-bl from-muted/40 via-card to-card p-6 shadow-xs">
-              {/* Large Stylized Watermark Quote */}
-              <span className="pointer-events-none absolute top-2 left-4 select-none font-serif text-6xl text-muted-foreground/15">
-                &ldquo;
-              </span>
+            className="relative mb-6 flex break-inside-avoid flex-col justify-between rounded-2xl border border-border/60 gap-8 bg-gradient-to-bl  bg-card p-6 shadow-xs">
+            {/* Large Stylized Watermark Quote */}
+            <span className="pointer-events-none absolute top-2 left-4 select-none font-serif text-6xl text-muted-foreground/15">
+              &ldquo;
+            </span>
 
-              <blockquote className="relative z-10 pt-4 font-normal text-foreground/90 text-sm leading-relaxed sm:text-base">
-                {item.quote}
-              </blockquote>
+            <blockquote className="relative z-10 pt-4 mt-2 font-semibold  text-foreground text-sm leading-relaxed sm:text-base">
+              {item.quote}
+            </blockquote>
 
-              <div className="relative z-10 mt-4 flex items-center gap-3 pt-1">
-                <div className="relative size-11 overflow-hidden rounded-full border border-border/80 ring-2 ring-[#8347E9]/30">
-                  <Image
-                    src={item.avatar}
-                    alt={item.name}
-                    fill
-                    sizes="44px"
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <h4 className="font-medium text-foreground text-sm leading-snug">{item.name}</h4>
-                  <p className="text-muted-foreground text-xs">
-                    {item.role} &middot; <span className="text-foreground/70">{item.company}</span>
-                  </p>
-                </div>
+            <div className="relative z-10 mt-4 flex items-center gap-3 pt-1">
+              <div className="relative size-10 overflow-hidden rounded-full ">
+                <Image
+                  src={item.avatar}
+                  alt={item.name}
+                  fill
+                  sizes="40px"
+                  className="object-cover"
+                />
+              </div>
+              <div>
+                <h4 className="font-medium text-foreground text-sm leading-snug">{item.name}</h4>
+                <p className="text-muted-foreground text-xs">
+                  {item.role} &middot; <span className="text-foreground/70">{item.company}</span>
+                </p>
               </div>
             </div>
           </div>
