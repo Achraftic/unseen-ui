@@ -52,6 +52,7 @@ import {
   Team01Skeleton,
   Testimonials01Skeleton,
   Testimonials02Skeleton,
+  Testimonials03Skeleton,
   Timeline01Skeleton,
 } from "./content-skeletons";
 import {
@@ -163,6 +164,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <Testimonials01Skeleton className={className} />;
     case "testimonials-02":
       return <Testimonials02Skeleton className={className} />;
+    case "testimonials-03":
+      return <Testimonials03Skeleton className={className} />;
 
     // ---------------- NOT FOUND CATEGORY ----------------
     case "not-found-01":

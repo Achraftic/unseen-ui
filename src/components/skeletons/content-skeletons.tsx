@@ -216,6 +216,38 @@ export function Testimonials01Skeleton({ className = "" }: BaseSkeletonProps) {
   );
 }
 
+export function Testimonials03Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full items-center justify-center p-6 ${className}`}>
+      <div className="w-full max-w-[250px] space-y-3 rounded-2xl border border-border bg-card p-3 shadow-xs">
+        <div className="flex items-center justify-between pb-1 border-b border-border/60">
+          <div className="flex gap-0.5">
+            {Array.from({ length: 5 }).map((_, star) => (
+              <div key={star} className="size-1.5 rounded-full bg-amber-400/80" />
+            ))}
+          </div>
+          <div className="flex gap-1">
+            <div className="size-3 rounded-full border border-border bg-muted/60" />
+            <div className="size-3 rounded-full border border-border bg-muted/60" />
+          </div>
+        </div>
+        <div className="space-y-1.5 pt-1">
+          <div className="h-2 w-full rounded-xs bg-foreground/80" />
+          <div className="h-2 w-4/5 rounded-xs bg-foreground/80" />
+        </div>
+        <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-border/60">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="rounded-lg border border-border/50 bg-muted/40 p-1.5 space-y-1">
+              <div className="h-2 w-8 rounded-xs bg-foreground/70" />
+              <div className="h-1 w-6 rounded-xs bg-muted-foreground/40" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Timeline01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full flex-col items-center justify-center p-6 ${className}`}>

@@ -41,7 +41,7 @@ export default function Sidebar01() {
       <aside
         className={cn(
           "flex h-screen flex-col justify-between border-b border-border bg-card transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:border-r md:border-b-0 shrink-0",
-          isCollapsed ? "w-full md:w-16 p-3 items-center" : "w-full md:w-64 p-4"
+          isCollapsed ? "w-full md:w-16 p-3 items-center" : "w-full md:w-64 p-4",
         )}>
         <div className={cn("space-y-6", isCollapsed && "w-full flex flex-col items-center")}>
           {/* Brand Header */}
@@ -50,7 +50,7 @@ export default function Sidebar01() {
               "flex w-full transition-all duration-300",
               isCollapsed
                 ? "flex-col items-center gap-3 px-0"
-                : "items-center justify-between gap-2 px-1"
+                : "items-center justify-between gap-2 px-1",
             )}>
             <div className="flex items-center gap-2.5 overflow-hidden">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary font-medium text-primary-foreground text-sm shadow-xs">
@@ -91,7 +91,8 @@ export default function Sidebar01() {
                 Platform
               </div>
             )}
-            <nav className={cn("mt-1 space-y-1", isCollapsed && "w-full flex flex-col items-center")}>
+            <nav
+              className={cn("mt-1 space-y-1", isCollapsed && "w-full flex flex-col items-center")}>
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.title}
@@ -105,7 +106,7 @@ export default function Sidebar01() {
                       : "w-full justify-between px-3 py-2.5 gap-2.5",
                     item.active
                       ? "bg-primary text-primary-foreground shadow-xs"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}>
                   <item.icon className="size-4.5 shrink-0" />
                   {!isCollapsed && (
@@ -127,11 +128,15 @@ export default function Sidebar01() {
         </div>
 
         {/* User Footer */}
-        <div className={cn("w-full pt-2 border-t border-border/50", isCollapsed && "flex justify-center")}>
+        <div
+          className={cn(
+            "w-full pt-2 border-t border-border/50",
+            isCollapsed && "flex justify-center",
+          )}>
           <div
             className={cn(
               "flex items-center rounded-xl transition-colors hover:bg-muted/50",
-              isCollapsed ? "size-10 justify-center p-0" : "w-full justify-between p-2"
+              isCollapsed ? "size-10 justify-center p-0" : "w-full justify-between p-2",
             )}>
             <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted font-medium text-foreground text-xs">
               JD

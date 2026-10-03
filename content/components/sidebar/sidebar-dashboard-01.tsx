@@ -138,14 +138,18 @@ function NavUser() {
               size="lg"
               className={cn(
                 "data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground",
-                state === "collapsed" && "justify-center p-0"
+                state === "collapsed" && "justify-center p-0",
               )}>
               <Avatar className="size-8 rounded-lg grayscale shrink-0">
                 <AvatarImage src="https://github.com/shadcn.png" alt="Achraf Tichirra" />
                 <AvatarFallback className="rounded-lg">CN</AvatarFallback>
               </Avatar>
 
-              <div className={cn("grid flex-1 text-left text-sm leading-tight", state === "collapsed" && "hidden")}>
+              <div
+                className={cn(
+                  "grid flex-1 text-left text-sm leading-tight",
+                  state === "collapsed" && "hidden",
+                )}>
                 <span className="truncate font-medium text-sidebar-foreground text-xs">
                   Achraf Tichirra
                 </span>
@@ -154,7 +158,12 @@ function NavUser() {
                 </span>
               </div>
 
-              <MoreVertical className={cn("ml-auto size-4 text-muted-foreground", state === "collapsed" && "hidden")} />
+              <MoreVertical
+                className={cn(
+                  "ml-auto size-4 text-muted-foreground",
+                  state === "collapsed" && "hidden",
+                )}
+              />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
 
@@ -227,7 +236,11 @@ function AppSidebar({
     <Sidebar collapsible="icon" className="relative h-full border-none">
       <SidebarContent className="border-none bg-sidebar py-4 shadow-none">
         <SidebarGroup>
-          <div className={cn("flex items-center", state === "collapsed" ? "justify-center w-full mb-4" : "gap-2")}>
+          <div
+            className={cn(
+              "flex items-center",
+              state === "collapsed" ? "justify-center w-full mb-4" : "gap-2",
+            )}>
             <span className="flex size-8 shrink-0  items-center justify-center rounded-md bg-[#FB4623] text-white">
               <svg
                 viewBox="0 0 103.45 85.18"
@@ -393,12 +406,10 @@ export default function SidebarDashboard01() {
                         key={stat.label}
                         className="relative overflow-hidden rounded-xl bg-card">
                         <CardContent className="px-6 ">
-                        <div className="flex flex-col gap-3 ">
-                          <div className="flex justify-between items-center">
-
-                          
-                           <Icon className="size-5 " />
-                             <div className="mt-1 flex items-center">
+                          <div className="flex flex-col gap-3 ">
+                            <div className="flex justify-between items-center">
+                              <Icon className="size-5 " />
+                              <div className="mt-1 flex items-center">
                                 <span
                                   className={cn(
                                     "font-medium ",
@@ -409,13 +420,10 @@ export default function SidebarDashboard01() {
                                   {stat.change !== "0" && "↗"} {stat.change}
                                 </span>
                               </div>
-                          </div>
-                              <p className="text-base text-muted-foreground">{stat.label}</p>
-                              <p className="font-medium text-2xl text-foreground">{stat.value}</p>
-                            
                             </div>
-
-                            
+                            <p className="text-base text-muted-foreground">{stat.label}</p>
+                            <p className="font-medium text-2xl text-foreground">{stat.value}</p>
+                          </div>
                         </CardContent>
                       </Card>
                     );

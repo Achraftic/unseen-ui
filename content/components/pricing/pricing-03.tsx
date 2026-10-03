@@ -65,7 +65,6 @@ export default function Pricing03() {
                 ? "border-[#8347E9]/60 ring-4 ring-[#8347E9]/10 hover:border-[#8347E9]"
                 : "border-border/80"
             }`}>
-              
             <div>
               {/* Card Header & Badge */}
               <div className="flex items-center justify-end">
@@ -126,9 +125,7 @@ export default function Pricing03() {
 
                 <span>{pkg.cta}</span>
               </Button>
-              
             </div>
-            
           </div>
         ))}
       </div>

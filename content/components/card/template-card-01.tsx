@@ -49,9 +49,7 @@ export default function TemplatePreviewCard() {
         {/* Bottom Actions & Meta */}
         <div className="flex flex-col space-y-5 p-4 pt-3.5 sm:p-5 sm:pt-4">
           <div className="space-y-3">
-            <h3 className="font-medium text-foreground text-xl tracking-tight">
-              {ARTICLE.title}
-            </h3>
+            <h3 className="font-medium text-foreground text-xl tracking-tight">{ARTICLE.title}</h3>
             <p className="line-clamp-2 text-muted-foreground  text-sm leading-relaxed">
               {ARTICLE.description}
             </p>

@@ -57,7 +57,6 @@ export function Sidebar01Skeleton({ className = "" }: BaseSkeletonProps) {
   );
 }
 
-
 export function SidebarDashboard01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
