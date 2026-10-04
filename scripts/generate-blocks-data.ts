@@ -57,7 +57,6 @@ const NEW_BLOCK_NAMES = new Set([
   "chat-02",
   "card-with-hover",
   "button-collection-01",
-  "feature-cards-02",
   "header-03",
   "pricing-03",
   "testimonials-02",

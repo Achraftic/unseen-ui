@@ -75,10 +75,10 @@
   --background: oklch(0.9907 0.0053 86);
   --foreground: oklch(0.173 0.002 86);
 
-  --card: oklch(0.9975 0.0035 86);
+  --card: oklch(0.972 0.007 86);
   --card-foreground: oklch(0.173 0.002 86);
 
-  --popover: oklch(0.9975 0.0035 86);
+  --popover: oklch(0.972 0.007 86);
   --popover-foreground: oklch(0.173 0.002 86);
 
   --primary: oklch(0.173 0.002 86);
@@ -88,7 +88,7 @@
   --secondary-foreground: oklch(0.173 0.002 86);
 
   --muted: oklch(0.9555 0.0098 86);
-  --muted-foreground: oklch(0.46 0.015 86);
+  --muted-foreground: oklch(0.44 0.015 86);
 
   --accent: oklch(0.9555 0.0098 86);
   --accent-foreground: oklch(0.173 0.002 86);
@@ -134,7 +134,7 @@
   --background: oklch(0.173 0.002 86);
   --foreground: oklch(0.9907 0.0053 86);
 
-  --card: oklch(0.208 0.004 86);
+  --card: oklch(0.218 0.004 86);
   --card-foreground: oklch(0.9907 0.0053 86);
 
   --popover: oklch(0.208 0.004 86);
@@ -303,7 +303,7 @@ html:not(.dark) .shiki span {
 /* Scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: oklch(0.46 0.015 86) transparent;
+  scrollbar-color: oklch(0.44 0.015 86) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -316,7 +316,7 @@ html:not(.dark) .shiki span {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: oklch(0.46 0.015 86);
+  background: oklch(0.44 0.015 86);
   border-radius: 9999px;
 }
 

@@ -37,7 +37,6 @@ import {
   VideoDialog01Skeleton,
   Features01Skeleton,
   FeatureGrid01Skeleton,
-  FeatureCards02Skeleton,
   Hero01Skeleton,
   Pricing01Skeleton,
   Pricing02Skeleton,
@@ -142,8 +141,6 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <Features01Skeleton className={className} />;
     case "feature-grid-01":
       return <FeatureGrid01Skeleton className={className} />;
-    case "feature-cards-02":
-      return <FeatureCards02Skeleton className={className} />;
     case "hero-01":
       return <Hero01Skeleton className={className} />;
     case "pricing-01":

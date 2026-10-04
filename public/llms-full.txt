@@ -5,7 +5,7 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
-Total Blocks Available: 46
+Total Blocks Available: 45
 
 ## All Component Blocks
 
@@ -138,14 +138,6 @@ Total Blocks Available: 46
 - Install Command: `npx shadcn@latest add @unseen-ui/faq-03`
 - URL: https://unseen-ui.vercel.app/faqs/faq-03
 - Registry Dependencies: button
-- Dependencies: lucide-react
-
-### Gradient Border Feature Cards (`feature-cards-02`)
-- Category: features
-- Description: Modern 4-column feature grid with glowing gradient hairline borders, tactile icon badges, and subtle depth.
-- Install Command: `npx shadcn@latest add @unseen-ui/feature-cards-02`
-- URL: https://unseen-ui.vercel.app/features/feature-cards-02
-- Registry Dependencies: card
 - Dependencies: lucide-react
 
 ### Glow Feature Grid (`feature-grid-01`)
