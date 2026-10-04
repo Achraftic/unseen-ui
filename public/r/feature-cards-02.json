@@ -4,8 +4,12 @@
   "type": "registry:block",
   "title": "Gradient Border Feature Cards",
   "description": "Modern 4-column feature grid with glowing gradient hairline borders, tactile icon badges, and subtle depth.",
-  "registryDependencies": ["card"],
-  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "card"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
   "files": [
     {
       "path": "content/components/features/feature-cards-02.tsx",
@@ -14,5 +18,7 @@
       "content": "\"use client\";\n\nimport { CreditCard, ShoppingCart, Receipt, Settings } from \"lucide-react\";\nimport { Card, CardHeader, CardTitle, CardDescription } from \"@/components/ui/card\";\n\nexport default function FeatureCards02() {\n  const features = [\n    {\n      icon: CreditCard,\n      title: \"Smart Payments\",\n      desc: \"Accept cards, contactless wallets, and instant QR codes with lightning-fast checkout.\",\n    },\n    {\n      icon: ShoppingCart,\n      title: \"Inventory Sync\",\n      desc: \"Automatically track multi-location sales, live ingredient stock, and auto-reorder supplies.\",\n    },\n    {\n      icon: Receipt,\n      title: \"Digital Receipts\",\n      desc: \"Send branded receipts via SMS, WhatsApp, or email immediately upon payment completion.\",\n    },\n    {\n      icon: Settings,\n      title: \"Customizable Interface\",\n      desc: \"Personalize your counter layout, quick-access keyboard shortcuts, and staff roles effortlessly.\",\n    },\n  ];\n\n  return (\n    <div className=\"w-full max-w-6xl p-4 sm:p-6\">\n      <div className=\"grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4\">\n        {features.map((feature, idx) => (\n          <div\n            key={idx}\n            className=\"group relative h-full rounded-3xl bg-gradient-to-r from-[#8347E9]/10 via-[#8347E9]/35 to-transparent p-0.5 transition-all duration-300 hover:from-[#8347E9]/25 hover:via-[#8347E9]/50\">\n            <Card className=\"relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-card via-card to-muted/40 p-6 shadow-xs transition-shadow duration-300 group-hover:shadow-md\">\n              <CardHeader className=\"p-0\">\n                <div className=\"inset-shadow-muted-foreground/10 inset-shadow-sm mb-5 flex size-12 items-center justify-center rounded-2xl border border-border/40 bg-secondary/80 shadow-xs backdrop-blur-xs transition-transform duration-300 group-hover:scale-105\">\n                  <feature.icon className=\"size-6 text-[#8347E9]\" />\n                </div>\n                <CardTitle className=\"font-medium text-foreground text-xl tracking-tight\">\n                  {feature.title}\n                </CardTitle>\n                <CardDescription className=\"pt-2 text-muted-foreground text-sm leading-relaxed\">\n                  {feature.desc}\n                </CardDescription>\n              </CardHeader>\n            </Card>\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
     }
   ],
-  "categories": ["features"]
+  "categories": [
+    "features"
+  ]
 }
