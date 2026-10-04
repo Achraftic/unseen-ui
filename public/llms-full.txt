@@ -81,7 +81,7 @@ Total Blocks Available: 45
 - Description: Curved glowing AI input bar with mode buttons (Deep Search, Reasoning) and send action.
 - Install Command: `npx shadcn@latest add @unseen-ui/chat-02`
 - URL: https://unseen-ui.vercel.app/chat/chat-02
-- Registry Dependencies: button
+- Registry Dependencies: button, dropdown-menu
 - Dependencies: lucide-react
 
 ### AI Chatbot Workspace (`chat-assistant-01`)

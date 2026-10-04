@@ -12,6 +12,12 @@
   --typeset-flow: 1.25em;
 }
 
+.typeset-chat {
+  --typeset-flow: 0.85em;
+  --typeset-leading: 1.55;
+  --color-foreground: currentColor;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

@@ -27,11 +27,6 @@ export function Chat02Skeleton({ className }: BaseSkeletonProps) {
 export function PromptInput01Skeleton({ className }: BaseSkeletonProps) {
   return (
     <SkeletonLayout className={className} maxWidth="max-w-[220px]" cardClassName="space-y-2 p-3">
-      {/* Headline banner */}
-      <div className="rounded-xl border border-border bg-muted/30 p-2">
-        <div className="h-2.5 w-24 rounded-xs bg-foreground" />
-      </div>
-
       {/* Textarea wireframe with toolbar */}
       <div className="space-y-2 rounded-xl border border-border bg-muted/20 p-2">
         <div className="h-2 w-28 rounded-xs bg-muted-foreground/40" />

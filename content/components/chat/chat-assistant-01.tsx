@@ -7,6 +7,7 @@
 import * as React from "react";
 import {
   ArchiveIcon,
+  ArrowUp,
   Check,
   ChevronDown,
   Copy,
@@ -27,6 +28,8 @@ import { Badge } from "@/components/ui/badge";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 interface Conversation {
   id: string;
@@ -135,161 +138,20 @@ const SUGGESTIONS = [
   "Evaluate lead data quality & enrichment",
 ];
 
-function parseInline(text: string): React.ReactNode[] {
-  const parts: React.ReactNode[] = [];
-  const regex = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
-  let lastIndex = 0;
-  let match: RegExpExecArray | null = regex.exec(text);
-
-  while (match !== null) {
-    if (match.index > lastIndex) {
-      parts.push(text.substring(lastIndex, match.index));
-    }
-    const token = match[0];
-    if (token.startsWith("**") && token.endsWith("**")) {
-      parts.push(<strong key={`b-${match.index}`}>{token.slice(2, -2)}</strong>);
-    } else if (token.startsWith("*") && token.endsWith("*")) {
-      parts.push(<em key={`i-${match.index}`}>{token.slice(1, -1)}</em>);
-    } else if (token.startsWith("`") && token.endsWith("`")) {
-      parts.push(<code key={`c-${match.index}`}>{token.slice(1, -1)}</code>);
-    }
-    lastIndex = regex.lastIndex;
-    match = regex.exec(text);
-  }
-  if (lastIndex < text.length) {
-    parts.push(text.substring(lastIndex));
-  }
-  return parts.length > 0 ? parts : [text];
-}
-
 function MarkdownContent({ content }: { content: string }) {
-  const elements = React.useMemo(() => {
-    const codeBlockRegex = /```(?:(\w+)?\n)?([\s\S]*?)```/g;
-    const segments: Array<{ type: "code" | "text"; lang?: string; content: string }> = [];
-    let lastIdx = 0;
-    let match: RegExpExecArray | null = codeBlockRegex.exec(content);
-
-    while (match !== null) {
-      if (match.index > lastIdx) {
-        segments.push({ type: "text", content: content.substring(lastIdx, match.index) });
-      }
-      segments.push({
-        type: "code",
-        lang: match[1] || "",
-        content: match[2].trim(),
-      });
-      lastIdx = codeBlockRegex.lastIndex;
-      match = codeBlockRegex.exec(content);
-    }
-    if (lastIdx < content.length) {
-      segments.push({ type: "text", content: content.substring(lastIdx) });
-    }
-
-    const items: React.ReactNode[] = [];
-    let keyIdx = 0;
-
-    for (const seg of segments) {
-      if (seg.type === "code") {
-        items.push(
-          <pre key={`code-${keyIdx++}`}>
-            <code>{seg.content}</code>
-          </pre>,
-        );
-        continue;
-      }
-
-      const chunks = seg.content.split(/\n\n+/);
-      for (const rawChunk of chunks) {
-        const chunk = rawChunk.trim();
-        if (!chunk) continue;
-
-        if (chunk.includes("|")) {
-          const lines = chunk
-            .split("\n")
-            .map((l) => l.trim())
-            .filter((l) => l.startsWith("|") && l.endsWith("|"));
-          if (lines.length >= 2) {
-            const parseRow = (row: string) =>
-              row
-                .split("|")
-                .slice(1, -1)
-                .map((c) => c.trim());
-            const headers = parseRow(lines[0]);
-            const isSeparator = /^\|[\s\-:|]+\|$/.test(lines[1]);
-            const dataRows = (isSeparator ? lines.slice(2) : lines.slice(1)).map(parseRow);
-            items.push(
-              <div key={`tbl-scroll-${keyIdx++}`} className="typeset-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      {headers.map((h, hIdx) => (
-                        <th key={hIdx}>{parseInline(h)}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {dataRows.map((r, rIdx) => (
-                      <tr key={rIdx}>
-                        {r.map((c, cIdx) => (
-                          <td key={cIdx}>{parseInline(c)}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>,
-            );
-            continue;
-          }
-        }
-
-        if (chunk.startsWith("### ")) {
-          items.push(<h3 key={`h3-${keyIdx++}`}>{parseInline(chunk.slice(4))}</h3>);
-        } else if (chunk.startsWith("## ")) {
-          items.push(<h2 key={`h2-${keyIdx++}`}>{parseInline(chunk.slice(3))}</h2>);
-        } else if (chunk.startsWith("# ")) {
-          items.push(<h1 key={`h1-${keyIdx++}`}>{parseInline(chunk.slice(2))}</h1>);
-        } else if (chunk.startsWith("> ")) {
-          const bqLines = chunk
-            .split("\n")
-            .map((l) => l.replace(/^>\s?/, ""))
-            .join("\n");
-          items.push(
-            <blockquote key={`bq-${keyIdx++}`}>
-              <p>{parseInline(bqLines)}</p>
-            </blockquote>,
-          );
-        } else if (
-          chunk.split("\n").every((l) => l.trim().startsWith("- ") || l.trim().startsWith("* "))
-        ) {
-          const listItems = chunk.split("\n").map((l) => l.trim().replace(/^[-*]\s+/, ""));
-          items.push(
-            <ul key={`ul-${keyIdx++}`}>
-              {listItems.map((item, liIdx) => (
-                <li key={liIdx}>{parseInline(item)}</li>
-              ))}
-            </ul>,
-          );
-        } else {
-          const lines = chunk.split("\n");
-          items.push(
-            <p key={`p-${keyIdx++}`}>
-              {lines.map((line, lIdx) => (
-                <React.Fragment key={lIdx}>
-                  {lIdx > 0 && <br />}
-                  {parseInline(line)}
-                </React.Fragment>
-              ))}
-            </p>,
-          );
-        }
-      }
-    }
-
-    return items;
-  }, [content]);
-
-  return <>{elements}</>;
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        table: ({ children }) => (
+          <div className="typeset-scroll my-2 overflow-x-auto">
+            <table className="w-full text-left text-xs">{children}</table>
+          </div>
+        ),
+      }}>
+      {content}
+    </ReactMarkdown>
+  );
 }
 
 export default function ChatAssistant01() {
@@ -785,7 +647,7 @@ export default function ChatAssistant01() {
                     onClick={handleSendMessage}
                     className="relative size-8 overflow-hidden bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 active:scale-95">
                     <span className="absolute bottom-0 -z-10 h-2 w-full rotate-8 bg-white/20 blur-xs" />
-                    <SendHorizontal className="size-4" />
+                    <ArrowUp className="size-4" />
                   </Button>
                 )}
               </div>

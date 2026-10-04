@@ -23,6 +23,8 @@ const KNOWN_PACKAGES: Record<string, string> = {
   "developer-icons": "developer-icons",
   sonner: "sonner",
   "@lobehub/icons": "@lobehub/icons",
+  "react-markdown": "react-markdown",
+  "remark-gfm": "remark-gfm",
 };
 
 interface RegistryFile {
