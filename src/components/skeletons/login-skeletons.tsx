@@ -1,36 +1,6 @@
 import type { BaseSkeletonProps } from "./types";
 import { SkeletonLayout } from "./skeleton-layout";
 
-export function Login01Skeleton({ className }: BaseSkeletonProps) {
-  return (
-    <SkeletonLayout className={className} maxWidth="max-w-[200px]" cardClassName="space-y-2.5 p-4">
-      {/* Title */}
-      <div className="space-y-1">
-        <div className="h-3 w-20 rounded-xs bg-foreground" />
-        <div className="h-1.5 w-24 rounded-xs bg-muted-foreground/40" />
-      </div>
-
-      {/* Inputs */}
-      <div className="space-y-2 pt-1">
-        <div className="space-y-1">
-          <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/40" />
-          <div className="h-5 w-full rounded-md border border-border bg-muted/20" />
-        </div>
-        <div className="space-y-1">
-          <div className="flex justify-between">
-            <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/40" />
-            <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/30" />
-          </div>
-          <div className="h-5 w-full rounded-md border border-border bg-muted/20" />
-        </div>
-      </div>
-
-      {/* Submit */}
-      <div className="mt-1 h-5 w-full rounded-md bg-[#0055FF]" />
-    </SkeletonLayout>
-  );
-}
-
 export function LoginGradientSkeleton({ className }: BaseSkeletonProps) {
   return (
     <SkeletonLayout

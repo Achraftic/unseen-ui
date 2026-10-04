@@ -5,7 +5,7 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
-Total Blocks Available: 46
+Total Blocks Available: 45
 
 ## All Component Blocks
 
@@ -233,13 +233,6 @@ Total Blocks Available: 46
 - URL: https://unseen-ui.vercel.app/login/auth-card-01
 - Registry Dependencies: button, input, label
 
-### Simple Login (`login-01`)
-- Category: login
-- Description: A modern, clean authentication card with email, password fields, and tactile primary button.
-- Install Command: `npx shadcn@latest add @unseen-ui/login-01`
-- URL: https://unseen-ui.vercel.app/login/login-01
-- Registry Dependencies: button, input, label
-
 ### Gradient Login (`login-gradient`)
 - Category: login
 - Description: Centered authentication card with dual ambient glow lighting and clean form fields.
@@ -315,7 +308,7 @@ Total Blocks Available: 46
 - Description: Collapsible application dashboard sidebar featuring expandable navigation items, compact rail toggle, animated width transitions, and responsive user profile.
 - Install Command: `npx shadcn@latest add @unseen-ui/sidebar-01`
 - URL: https://unseen-ui.vercel.app/sidebar/sidebar-01
-- Registry Dependencies: badge, button
+- Registry Dependencies: badge, button, sidebar
 - Dependencies: lucide-react
 
 ### Administrative Dashboard Layout (`sidebar-dashboard-01`)

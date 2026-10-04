@@ -35,7 +35,6 @@ export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
   "header-notifications-01": dynamic(() => import("@content/components/header/header-notifications-01"), { ssr: false }),
   "hero-01": dynamic(() => import("@content/components/hero/hero-01"), { ssr: false }),
   "auth-card-01": dynamic(() => import("@content/components/login/auth-card-01"), { ssr: false }),
-  "login-01": dynamic(() => import("@content/components/login/login-01"), { ssr: false }),
   "login-gradient": dynamic(() => import("@content/components/login/login-gradient"), { ssr: false }),
   "login-with-email": dynamic(() => import("@content/components/login/login-with-email"), { ssr: false }),
   "not-found-01": dynamic(() => import("@content/components/not-found/not-found-01"), { ssr: false }),

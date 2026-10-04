@@ -17,7 +17,6 @@ import {
   ChatDefaultSkeleton,
 } from "./chat-skeletons";
 import {
-  Login01Skeleton,
   LoginGradientSkeleton,
   LoginWithEmailSkeleton,
   AuthCard01Skeleton,
@@ -98,8 +97,6 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <PromptInput01Skeleton className={className} />;
 
     // ---------------- LOGIN CATEGORY ----------------
-    case "login-01":
-      return <Login01Skeleton className={className} />;
     case "login-gradient":
       return <LoginGradientSkeleton className={className} />;
     case "login-with-email":
