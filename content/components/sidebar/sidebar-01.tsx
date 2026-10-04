@@ -61,9 +61,7 @@ function AppSidebar() {
         <div
           className={cn(
             "flex w-full items-center transition-all duration-300",
-            isCollapsed
-              ? "flex-col items-center gap-3 px-0"
-              : "justify-between gap-2 px-1",
+            isCollapsed ? "flex-col items-center gap-3 px-0" : "justify-between gap-2 px-1",
           )}>
           <div className="flex items-center gap-2.5 overflow-hidden">
             <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary font-medium text-primary-foreground text-sm shadow-xs">

@@ -92,6 +92,56 @@ export function ChatAssistant01Skeleton({ className }: BaseSkeletonProps) {
   );
 }
 
+export function AiModelSelector01Skeleton({ className }: BaseSkeletonProps) {
+  return (
+    <SkeletonLayout className={className} maxWidth="max-w-[210px]" cardClassName="space-y-2 p-2.5">
+      {/* Popover Header Label */}
+      <div className="flex items-center justify-between px-1">
+        <div className="h-1.5 w-16 rounded-xs bg-muted-foreground/40" />
+        <div className="size-2 rounded-xs bg-muted-foreground/30" />
+      </div>
+
+      {/* Model Option Rows */}
+      <div className="space-y-1">
+        {/* Active Model Row */}
+        <div className="flex items-center justify-between rounded-lg bg-muted px-2 py-1.5">
+          <div className="flex items-center gap-2">
+            <div className="size-4 shrink-0 rounded-md bg-foreground/20" />
+            <div className="space-y-0.5">
+              <div className="h-2 w-16 rounded-xs bg-foreground" />
+              <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/40" />
+            </div>
+          </div>
+          <div className="size-2.5 rounded-xs bg-foreground" />
+        </div>
+
+        {/* Inactive Model Rows */}
+        <div className="flex items-center justify-between rounded-lg px-2 py-1.5">
+          <div className="flex items-center gap-2">
+            <div className="size-4 shrink-0 rounded-md bg-muted" />
+            <div className="space-y-0.5">
+              <div className="h-2 w-14 rounded-xs bg-foreground/70" />
+              <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/30" />
+            </div>
+          </div>
+          <div className="h-3 w-8 rounded-md border border-border bg-background" />
+        </div>
+
+        <div className="flex items-center justify-between rounded-lg px-2 py-1.5">
+          <div className="flex items-center gap-2">
+            <div className="size-4 shrink-0 rounded-md bg-muted" />
+            <div className="space-y-0.5">
+              <div className="h-2 w-18 rounded-xs bg-foreground/70" />
+              <div className="h-1.5 w-9 rounded-xs bg-muted-foreground/30" />
+            </div>
+          </div>
+          <div className="h-3 w-10 rounded-md border border-border bg-background" />
+        </div>
+      </div>
+    </SkeletonLayout>
+  );
+}
+
 export function ChatDefaultSkeleton({ className }: BaseSkeletonProps) {
   return (
     <SkeletonLayout className={className} maxWidth="max-w-[210px]" cardClassName="space-y-2.5 p-3">

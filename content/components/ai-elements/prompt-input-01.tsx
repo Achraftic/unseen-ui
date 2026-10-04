@@ -211,7 +211,9 @@ export default function PromptInput01() {
                         </div>
                       )}
                     </div>
-                    <span className="px-1 text-[10px] text-muted-foreground/60">{msg.timestamp}</span>
+                    <span className="px-1 text-[10px] text-muted-foreground/60">
+                      {msg.timestamp}
+                    </span>
                   </div>
                 ))}
 

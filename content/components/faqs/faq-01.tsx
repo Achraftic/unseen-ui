@@ -50,9 +50,6 @@ export default function FAQ01() {
         {/* Intro Card */}
         <div className="flex flex-col justify-between rounded-3xl border border-border bg-card p-5 sm:p-8 lg:col-span-5">
           <div className="space-y-4">
-            <span className="font-medium text-primary text-xs uppercase tracking-wider">
-              Help & Support
-            </span>
             <h2 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
               Frequently Asked <span className="text-primary">Questions</span>
             </h2>

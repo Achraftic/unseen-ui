@@ -11,6 +11,7 @@ import {
   CardDefaultSkeleton,
 } from "./card-skeletons";
 import {
+  AiModelSelector01Skeleton,
   Chat02Skeleton,
   ChatAssistant01Skeleton,
   PromptInput01Skeleton,
@@ -88,7 +89,9 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
     case "card-stat-01":
       return <CardStat01Skeleton className={className} />;
 
-    // ---------------- CHAT CATEGORY ----------------
+    // ---------------- AI ELEMENTS / CHAT CATEGORY ----------------
+    case "ai-model-selector-01":
+      return <AiModelSelector01Skeleton className={className} />;
     case "chat-02":
       return <Chat02Skeleton className={className} />;
     case "chat-assistant-01":
@@ -179,6 +182,7 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
   switch (normalizedCat) {
     case "login":
       return <LoginDefaultSkeleton className={className} />;
+    case "ai-elements":
     case "chat":
       return <ChatDefaultSkeleton className={className} />;
     case "not-found":

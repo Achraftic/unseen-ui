@@ -6,14 +6,7 @@
 
 import * as React from "react";
 import { Button } from "@/components/ui/button";
-import {
-  ArrowDown,
-  ArrowUp,
-  Check,
-  ChevronDown,
-  Copy,
-  Plus,
-} from "lucide-react";
+import { ArrowDown, ArrowUp, Check, ChevronDown, Copy, Plus } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -162,26 +155,29 @@ export default function Chat02() {
     setIsAtBottom(true);
 
     // Simulated AI response tailored to answer depth
-    setTimeout(() => {
-      let replyContent = "";
-      if (answerDepth === "fast") {
-        replyContent = `**Fast Summary** for "${textToSend}":\n\n• **Progressive Profiling**: Request secondary data only after core activation.\n• **Contextual Cues**: Replace rigid multi-step tours with actionable micro-triggers.\n• **Streamlined Auth**: Promote one-tap OAuth buttons above text inputs.`;
-      } else if (answerDepth === "deep") {
-        replyContent = `### In-Depth Architectural Assessment\n\nComprehensive breakdown for "${textToSend}":\n\n#### 1. Progressive Profiling Architecture\nDefer secondary onboarding attributes until the user reaches their primary activation milestone. This reduces upfront cognitive friction and yields higher conversion across mobile and desktop breakpoints.\n\n#### 2. Contextual In-Flow Guidance\nEliminate rigid multi-step modal overlays. Inject inline micro-cues tethered to user scroll and interaction events, preserving full reading flow rhythm.\n\n#### 3. Frictionless Authentication Strategy\nElevate federated OAuth providers directly to the primary view with pre-warmed sessions and biometric fallbacks.`;
-      } else {
-        replyContent = `Here are 3 high-impact optimizations for your onboarding flow:\n\n1. **Progressive Profiling**: Defer secondary questions until the user reaches their initial aha moment.\n2. **Contextual Tooltips**: Replace the modal tour with inline micro-cues triggered by user action.\n3. **Frictionless Social Sign-in**: Place one-tap Google and GitHub authentication above email input.`;
-      }
+    setTimeout(
+      () => {
+        let replyContent = "";
+        if (answerDepth === "fast") {
+          replyContent = `**Fast Summary** for "${textToSend}":\n\n• **Progressive Profiling**: Request secondary data only after core activation.\n• **Contextual Cues**: Replace rigid multi-step tours with actionable micro-triggers.\n• **Streamlined Auth**: Promote one-tap OAuth buttons above text inputs.`;
+        } else if (answerDepth === "deep") {
+          replyContent = `### In-Depth Architectural Assessment\n\nComprehensive breakdown for "${textToSend}":\n\n#### 1. Progressive Profiling Architecture\nDefer secondary onboarding attributes until the user reaches their primary activation milestone. This reduces upfront cognitive friction and yields higher conversion across mobile and desktop breakpoints.\n\n#### 2. Contextual In-Flow Guidance\nEliminate rigid multi-step modal overlays. Inject inline micro-cues tethered to user scroll and interaction events, preserving full reading flow rhythm.\n\n#### 3. Frictionless Authentication Strategy\nElevate federated OAuth providers directly to the primary view with pre-warmed sessions and biometric fallbacks.`;
+        } else {
+          replyContent = `Here are 3 high-impact optimizations for your onboarding flow:\n\n1. **Progressive Profiling**: Defer secondary questions until the user reaches their initial aha moment.\n2. **Contextual Tooltips**: Replace the modal tour with inline micro-cues triggered by user action.\n3. **Frictionless Social Sign-in**: Place one-tap Google and GitHub authentication above email input.`;
+        }
 
-      const assistantMessage: ChatMessage = {
-        id: `a-${Date.now()}`,
-        role: "assistant",
-        content: replyContent,
-        mode: currentMode,
-        timestamp: "Just now",
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
-      setIsReplying(false);
-    }, answerDepth === "fast" ? 400 : answerDepth === "deep" ? 1100 : 700);
+        const assistantMessage: ChatMessage = {
+          id: `a-${Date.now()}`,
+          role: "assistant",
+          content: replyContent,
+          mode: currentMode,
+          timestamp: "Just now",
+        };
+        setMessages((prev) => [...prev, assistantMessage]);
+        setIsReplying(false);
+      },
+      answerDepth === "fast" ? 400 : answerDepth === "deep" ? 1100 : 700,
+    );
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -356,7 +352,10 @@ export default function Chat02() {
                       <ChevronDown className="size-3 text-muted-foreground/70" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start" side="top" className="w-56 rounded-xl p-1.5 shadow-lg">
+                  <DropdownMenuContent
+                    align="start"
+                    side="top"
+                    className="w-56 rounded-xl p-1.5 shadow-lg">
                     <DropdownMenuLabel className="px-2 py-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                       Answer Depth
                     </DropdownMenuLabel>
