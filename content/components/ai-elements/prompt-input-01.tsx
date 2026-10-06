@@ -156,7 +156,6 @@ export default function PromptInput01() {
               onScroll={handleScroll}
               role="region"
               aria-label="Messages"
-              tabIndex={0}
               className="max-h-[340px] overflow-y-auto rounded-3xl p-4 outline-none">
               <div
                 role="log"
@@ -309,17 +308,18 @@ export default function PromptInput01() {
         <div className="flex flex-col gap-3 rounded-3xl bg-card/60 p-4">
           <div className="flex flex-col gap-1.5">
             {SUGGESTIONS.map((suggestion) => (
-              <button
+              <Button
                 type="button"
+                variant="ghost"
                 key={suggestion.text}
                 onClick={() => handleSuggestionClick(suggestion)}
-                className="group flex w-full items-center gap-3 rounded-xl p-3 text-left text-muted-foreground text-xs transition-all hover:bg-muted/80 hover:text-foreground active:scale-[0.99]">
+                className="group h-auto w-full items-center justify-start gap-3 rounded-xl p-3 text-left font-normal text-muted-foreground text-xs whitespace-normal hover:bg-muted/80 hover:text-foreground active:scale-[0.99]">
                 <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted/60 transition-transform group-hover:scale-105">
                   {suggestion.icon}
                 </div>
-                <span className="flex-1 font-medium">{suggestion.text}</span>
+                <span className="flex-1 font-medium text-foreground">{suggestion.text}</span>
                 <ArrowRight className="size-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
-              </button>
+              </Button>
             ))}
           </div>
         </div>

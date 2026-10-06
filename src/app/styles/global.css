@@ -210,9 +210,6 @@
   }
 }
 
-header {
-  @apply !bg-transparent backdrop-blur-md;
-}
 
 .preview-card {
   @apply outline! outline-4! outline-muted!;

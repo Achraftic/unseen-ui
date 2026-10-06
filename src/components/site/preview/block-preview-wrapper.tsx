@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Monitor, Tablet, Smartphone, Fullscreen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { PanelImperativeHandle } from "react-resizable-panels";
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable";
 import { CopyButton, BlockCopyActions } from "./copy-button";
 import { CliCommand } from "./cli-command";
@@ -25,12 +26,12 @@ export function BlockPreviewWrapper({
   showDetailsLink = true,
 }: BlockPreviewWrapperProps) {
   const Component = getBlockComponent(block.name);
-  const panelRef = React.useRef<any>(null);
+  const panelRef = React.useRef<PanelImperativeHandle>(null);
   const [activeSize, setActiveSize] = React.useState<number>(100);
 
-  const handleResizePreset = (sizeStr: string, sizePercent: number) => {
+  const handleResizePreset = (sizePercent: number) => {
     setActiveSize(sizePercent);
-    panelRef.current?.resize(sizeStr);
+    panelRef.current?.resize(sizePercent);
   };
 
   return (
@@ -72,7 +73,7 @@ export function BlockPreviewWrapper({
               type="button"
               variant="ghost"
               size="icon"
-              onClick={() => handleResizePreset("100%", 100)}
+              onClick={() => handleResizePreset(100)}
               className={cn(
                 "size-7 rounded-md",
                 activeSize >= 90 && "bg-background text-foreground shadow-xs",
@@ -85,7 +86,7 @@ export function BlockPreviewWrapper({
               type="button"
               variant="ghost"
               size="icon"
-              onClick={() => handleResizePreset("65%", 65)}
+              onClick={() => handleResizePreset(65)}
               className={cn(
                 "size-7 rounded-md",
                 activeSize >= 50 && activeSize < 90 && "bg-background text-foreground shadow-xs",
@@ -98,7 +99,7 @@ export function BlockPreviewWrapper({
               type="button"
               variant="ghost"
               size="icon"
-              onClick={() => handleResizePreset("35%", 35)}
+              onClick={() => handleResizePreset(35)}
               className={cn(
                 "size-7 rounded-md",
                 activeSize < 50 && "bg-background text-foreground shadow-xs",
@@ -141,8 +142,10 @@ export function BlockPreviewWrapper({
             defaultSize="100%"
             minSize="30%"
             onResize={(size) => {
-              if (size?.asPercentage) {
-                setActiveSize(Math.round(size.asPercentage));
+              if (typeof size === "number") {
+                setActiveSize(Math.round(size));
+              } else if (size && typeof (size as any).asPercentage === "number") {
+                setActiveSize(Math.round((size as any).asPercentage));
               }
             }}>
             <div className="flex min-h-[380px] w-full items-center justify-center overflow-x-auto p-4 sm:p-8">

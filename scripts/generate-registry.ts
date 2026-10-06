@@ -12,6 +12,7 @@ const PUBLIC_R_DIR = path.join(ROOT_DIR, "public/r");
 
 // Known external packages mapping
 const KNOWN_PACKAGES: Record<string, string> = {
+  cn: "cn",
   "lucide-react": "lucide-react",
   clsx: "clsx",
   "tailwind-merge": "tailwind-merge",

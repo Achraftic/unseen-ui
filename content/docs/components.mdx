@@ -1,15 +1,25 @@
 ---
-title: Templates
-description: Full page layouts and complex UI flows.
+title: Components & Blocks Architecture
+description: Component blocks, registry dependencies, and structural composition.
 ---
 
-Templates are pre-configured page layouts that combine multiple blocks and components to create complex features.
+UnseenUI organizes UI into self-contained blocks designed for modern React 19 and Next.js applications.
 
-## Available Templates
+## Component Hierarchy
 
-- **Login**: A complete authentication page with various styles.
-- **AI Elements**: Components specifically designed for AI-driven interfaces.
+1. **Primitives (`components/ui`)**: Low-level foundational building blocks (e.g. `Button`, `Dialog`, `Popover`, `Tabs`) wrapping Radix UI.
+2. **Blocks (`content/components/<category>`)**: Full UI sections (e.g. headers, pricing tables, chat threads, feature grids) that compose multiple primitives.
+3. **Application Templates (`templates`)**: Complete end-to-end multi-section application flows and page layouts.
 
-## Customization
+## Registry Dependencies
 
-All templates are designed to be highly customizable. You can swap internal components or change the layout easily since you have full access to the source code.
+When installing a block with the CLI, required primitives are automatically resolved and added. For example, installing an AI block will automatically ensure the required `Button`, `Badge`, and `Popover` primitives are present in your project.
+
+## Styling Guidelines
+
+All blocks adhere to semantic CSS variables configured in Tailwind v4:
+- Surfaces: `bg-background`, `bg-card`, `bg-muted`, `bg-accent`
+- Typography: `text-foreground`, `text-muted-foreground`
+- Borders: `border-border`, `border-input`
+
+This guarantees that every block instantly inherits your project light and dark mode themes.

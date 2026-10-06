@@ -197,8 +197,7 @@ export default function Chat02() {
             onScroll={handleScroll}
             role="region"
             aria-label="Messages"
-            tabIndex={0}
-            className="max-h-[360px] overflow-y-auto rounded-3xl  p-4 outline-none transition-colors">
+            className="max-h-[360px] overflow-y-auto rounded-3xl p-4 outline-none transition-colors">
             <div
               role="log"
               aria-relevant="additions"

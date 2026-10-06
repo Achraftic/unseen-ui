@@ -1,52 +1,67 @@
 ---
 title: Quick Start
-description: Get up and running with UnseenUI in minutes.
+description: Get up and running with UnseenUI components and blocks in minutes.
 ---
 
-Welcome to UnseenUI! This guide will help you start building your application using our components.
+Welcome to UnseenUI. This guide helps you install and compose production-ready component blocks into your Next.js and React applications.
+
+## Installation via CLI (Recommended)
+
+UnseenUI is fully integrated with the official `shadcn` CLI. You can add any component block directly into your project with a single command:
+
+```bash
+npx shadcn@latest add @unseen-ui/<block-name>
+```
+
+For example, to install the AI Model Selector block:
+
+```bash
+npx shadcn@latest add @unseen-ui/ai-model-selector-01
+```
+
+Or using your preferred package runner:
+
+```bash
+pnpm dlx shadcn@latest add @unseen-ui/ai-model-selector-01
+# or
+bunx --bun shadcn@latest add @unseen-ui/ai-model-selector-01
+```
+
+The CLI automatically resolves dependencies, creates required primitives, and places the component file directly into your project.
 
 ## Copy and Paste
 
-The quickest way to use a component is to copy its code directly into your project.
+You can also copy the TypeScript source directly into your codebase with zero package installation lock-in.
 
-### 1. Find a component
+### 1. Browse Blocks
 
-Browse the [Components](/docs/ui) section to find a component you need.
+Explore the [Component Categories](/) to preview any block across desktop, tablet, and mobile viewports.
 
-### 2. Copy the code
+### 2. Copy the Code
 
-Each component page has a "Code" tab. Copy the content of the file.
+Every block card features a **Code** tab. Click **Copy Code** to copy the complete self-contained implementation.
 
-### 3. Move it to your project
+### 3. Place into Your Project
 
-Create a new file in your `components/ui` directory and paste the code.
+Place the code inside your project components directory (e.g. `components/<block-name>.tsx`).
 
-For example, to use the `Button`:
-
-```tsx
-// components/ui/button.tsx
-import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
-import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@/lib/utils";
-
-// ... pasted code
-```
-
-### 4. Use it
-
-Now you can import and use the component anywhere in your app:
+For example, importing and composing a block:
 
 ```tsx
 import { Button } from "@/components/ui/button";
 
-export default function Home() {
-  return <Button variant="primary">Click Me</Button>;
+export default function Page() {
+  return (
+    <div className="flex items-center gap-3">
+      <Button variant="default">Explore Blocks</Button>
+      <Button variant="outline">Documentation</Button>
+    </div>
+  );
 }
 ```
 
 ## Next Steps
 
-- Explore the [Blocks](/docs/blocks) for larger sections like Heros and Features.
-- Check out the [Templates](/docs/templates) for full page layouts.
-- Learn how to customize components to match your brand.
+- Browse all categories on the [Homepage](/) to discover headers, pricing grids, forms, and cards.
+- View real-world [Application Templates](/templates) for full page layouts.
+- Read the [Architecture Overview](/docs/components) to learn how blocks are structured.

@@ -24,7 +24,7 @@ export default function CardOrderReceipt() {
   };
 
   return (
-    <div className="w-full max-w-sm rounded-2xl border-2 border-dashed border-border  bg-card p-4 sm:p-5">
+    <div className="w-full max-w-sm rounded-2xl border-2 border-dashed border-border  bg-card p-4 sm:p-5 ">
       <div className="flex items-center justify-between pb-2">
         <div>
           <span className="font-medium text-base text-foreground">Order #{order.id}</span>
@@ -67,7 +67,7 @@ export default function CardOrderReceipt() {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-2 rounded-xl bg-muted/60 p-2.5 text-muted-foreground text-xs">
+      <div className="mt-4 flex items-center gap-2 rounded-xl bg-muted p-2.5 text-muted-foreground text-xs">
         <CreditCard className="size-4 text-primary" />
         <span>Paid via {order.paymentMethod}</span>
       </div>

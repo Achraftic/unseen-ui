@@ -37,6 +37,7 @@ export interface RegistryManifest {
 }
 
 const KNOWN_PACKAGES: Record<string, string> = {
+  cn: "cn",
   "lucide-react": "lucide-react",
   clsx: "clsx",
   "tailwind-merge": "tailwind-merge",
@@ -48,6 +49,8 @@ const KNOWN_PACKAGES: Record<string, string> = {
   "developer-icons": "developer-icons",
   sonner: "sonner",
   "@lobehub/icons": "@lobehub/icons",
+  "react-markdown": "react-markdown",
+  "remark-gfm": "remark-gfm",
 };
 
 // Newly added components that get the "New" badge

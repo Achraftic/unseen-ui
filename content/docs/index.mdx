@@ -1,40 +1,35 @@
 ---
 title: Introduction
-description: Re-usable components built using Radix UI and Tailwind CSS.
+description: Production-ready component blocks for Next.js, React 19, and Tailwind CSS v4.
 ---
 
-This is a collection of re-usable components that you can copy and paste into your apps.
+UnseenUI is an open-source shadcn/ui block registry. It provides a curated collection of production-ready, beautifully designed React 19 components and Next.js 16 App Router blocks that you can preview, copy, or install directly using the official `shadcn` CLI.
 
-**What do you mean by copy and paste?**
+## Core Philosophy
 
-I mean you literally copy and paste the code into your project and customize to your needs. No npm packages to install.
-
-This is a **component library** and not a UI framework. You can use the components as a starting point to build your own component library.
-
-## Rationale
-
-I wanted to build a component library that is:
-
-- **Customizable**: You can customize the components to your needs.
-- **Copy and Paste**: You can copy and paste the components into your project.
-- **Accessible**: The components are built on top of Radix UI, which is a collection of accessible UI primitives.
-- **Unstyled**: The components are unstyled by default. You can use Tailwind CSS to style them.
-- **Incremental Adoption**: You can adopt the components incrementally. You don't have to use all of them.
+- **Production-Ready**: Every block is fully styled, responsive, and tested across modern screen sizes.
+- **Copy and Paste or CLI**: Install via `npx shadcn@latest add @unseen-ui/<name>` or copy the self-contained TypeScript source code directly.
+- **Tactile Aesthetics**: Built with warm OKLCH color palettes, subtle inset shadows, and smooth micro-interactions that avoid generic corporate UI defaults.
+- **Accessible Primitives**: Built on top of Radix UI primitives with full keyboard navigation and ARIA attributes.
+- **Tailwind CSS v4**: Optimized for the latest Tailwind CSS engine with modern theme CSS variables.
 
 ## FAQ
 
-**Why not just use a UI framework like Material UI or Chakra UI?**
+**How does UnseenUI work with shadcn/ui?**
 
-Those are great libraries, but they come with a lot of styles and opinions that you have to override. This library is unstyled by default, so you can style it to your needs.
+UnseenUI is built as a registry on top of shadcn/ui. Blocks compose core shadcn primitives (Button, Dialog, Tabs, Popover) into higher-level sections like Hero headers, AI prompts, pricing grids, and sidebar navigation.
 
-**Why not just use Radix UI directly?**
+**Can I customize the styling?**
 
-You can, and you should if you want to build your own component library from scratch. This library is a collection of pre-built components that use Radix UI.
+Yes. Every block drops raw source code directly into your repository. You have 100% control over the markup, Tailwind classes, and state logic.
 
-**Is this a competitor to Tailwind CSS?**
+**Do I need a proprietary package?**
 
-No, this library is built on top of Tailwind CSS. It's a collection of components that use Tailwind CSS.
+No. You own the code. There are zero closed-source runtime libraries or vendor dependencies.
 
 ## Credits
 
-This project is inspired by the work of [shadcn](https://twitter.com/shadcn).
+UnseenUI is built on the shoulders of giants:
+- [shadcn/ui](https://ui.shadcn.com) for the revolutionary copy-paste component architecture.
+- [Radix UI](https://www.radix-ui.com) for rock-solid accessible component primitives.
+- [Tailwind CSS](https://tailwindcss.com) for utility-first styling.

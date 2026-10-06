@@ -55,18 +55,18 @@ export default function HomePage() {
                 );
               })}
             </div>
-            <h1 className="bg-gradient-to-br from-foreground via-foreground/70 to-muted bg-clip-text font-medium text-2xl text-foreground text-shadow-shadow-lg text-transparent tracking-tight sm:text-3xl md:text-4xl">
-              Things I designed when standard UI felt flat
+            <h1 className="bg-gradient-to-br from-foreground via-foreground/70 to-muted bg-clip-text font-medium text-2xl text-foreground text-transparent tracking-tight sm:text-3xl md:text-4xl">
+              Production-ready UI blocks crafted for modern web apps
             </h1>
 
             <p className="max-w-xl text-muted-foreground text-sm leading-relaxed sm:text-base">
-              Not a giant design system, just my own shelf of blocks. Built to look sharp, feel
-              right, and drop cleanly into your project with full source code.
+              A curated shelf of tactile, responsive component blocks built with React 19, Next.js, and
+              shadcn/ui. Copy clean code or install directly with the CLI.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
               <PrimaryButton size="sm" asChild>
-                <Link href="/docs/quick-start">See the Pieces</Link>
+                <Link href="/docs/quick-start">Explore All Blocks</Link>
               </PrimaryButton>
               <div className="relative">
                 <div className="pointer-events-none absolute -bottom-8 left-1/2 z-20 flex w-max -translate-x-2 select-none items-start gap-1 text-muted-foreground">

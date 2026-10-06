@@ -184,7 +184,7 @@ export default function ChangelogPage() {
         <div className="mb-8">
           <Button asChild variant="secondary" size="icon-xs" className="group">
             <Link href="/" aria-label="Back to component groups">
-              <ArrowLeft className="size-3.5 rotate-45 transition-transform duration-300 ease-out" />
+              <ArrowLeft className="size-3.5 transition-transform duration-300 ease-out group-hover:-translate-x-0.5" />
             </Link>
           </Button>
         </div>
