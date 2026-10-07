@@ -220,7 +220,7 @@ export default function Chat02() {
                     {msg.mode && (
                       <span
                         className={cn(
-                          "mb-1.5 inline-block rounded-md py-0.5 text-[9px] uppercase tracking-wider font-semibold",
+                          "mb-1.5 inline-block rounded-md py-0.5 font-semibold text-[9px] uppercase tracking-wider",
                           msg.role === "user"
                             ? "text-primary-foreground"
                             : "text-muted-foreground/70",
@@ -273,7 +273,7 @@ export default function Chat02() {
               ))}
 
               {isReplying && (
-                <div className="flex max-w-[85%] items-center gap-2.5 rounded-2xl rounded-tl-xs border border-border bg-muted/40 px-4 py-2.5 text-muted-foreground text-xs shadow-xs animate-in fade-in duration-300">
+                <div className="fade-in flex max-w-[85%] animate-in items-center gap-2.5 rounded-2xl rounded-tl-xs border border-border bg-muted/40 px-4 py-2.5 text-muted-foreground text-xs shadow-xs duration-300">
                   <div className="flex items-center gap-1">
                     <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.3s]" />
                     <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.15s]" />
@@ -288,7 +288,7 @@ export default function Chat02() {
 
           {/* Jump to latest button when reader scrolls away from live edge */}
           {!isAtBottom && (
-            <div className="absolute right-4 bottom-3 z-10 animate-in fade-in zoom-in-95 duration-200">
+            <div className="fade-in zoom-in-95 absolute right-4 bottom-3 z-10 animate-in duration-200">
               <Button
                 type="button"
                 variant="secondary"
@@ -306,7 +306,7 @@ export default function Chat02() {
         </div>
 
         {/* Original Gradient AI Input Bar */}
-        <div className="w-full  rounded-3xl border border-[#6366F1]/30 bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] p-0.5">
+        <div className="w-full rounded-3xl border border-[#6366F1]/30 bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] p-0.5">
           <div className="w-full rounded-[calc(1.5rem-2px)] bg-card p-4 backdrop-blur-xl">
             <textarea
               value={value}
@@ -345,9 +345,9 @@ export default function Chat02() {
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="h-8 gap-1.5 rounded-lg px-2.5 text-xs font-normal text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                      className="h-8 gap-1.5 rounded-lg px-2.5 font-normal text-muted-foreground text-xs transition-colors hover:bg-muted hover:text-foreground"
                       title="Adjust answer depth">
-                      <span className="font-medium capitalize text-foreground">{answerDepth}</span>
+                      <span className="font-medium text-foreground capitalize">{answerDepth}</span>
                       <ChevronDown className="size-3 text-muted-foreground/70" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -355,7 +355,7 @@ export default function Chat02() {
                     align="start"
                     side="top"
                     className="w-56 rounded-xl p-1.5 shadow-lg">
-                    <DropdownMenuLabel className="px-2 py-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                    <DropdownMenuLabel className="px-2 py-1 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
                       Answer Depth
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />

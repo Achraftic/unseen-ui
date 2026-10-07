@@ -18,7 +18,7 @@ export default function CardInverted() {
       <button
         type="button"
         aria-label="Explore components"
-        className="group absolute top-0 right-2 z-20 grid size-14 cursor-pointer place-items-center rounded-full border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] shadow-md transition-transform duration-300 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        className="group absolute top-0 right-2 z-20 grid size-14 cursor-pointer place-items-center rounded-full border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] shadow-md transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95">
         <ArrowUpRight
           size={36}
           strokeWidth={1.75}

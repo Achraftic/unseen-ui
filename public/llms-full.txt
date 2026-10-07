@@ -5,7 +5,7 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
-Total Blocks Available: 45
+Total Blocks Available: 46
 
 ## All Component Blocks
 
@@ -185,6 +185,12 @@ Total Blocks Available: 45
 - URL: https://unseen-ui.vercel.app/forms/multi-select-01
 - Registry Dependencies: badge, button, popover
 - Dependencies: lucide-react
+
+### Otp Form (`otp-form`)
+- Category: forms
+- Description: otp code input fields with verification button.
+- Install Command: `npx shadcn@latest add @unseen-ui/otp-form`
+- URL: https://unseen-ui.vercel.app/forms/otp-form
 
 ### Floating Pill Header (`header-01`)
 - Category: header

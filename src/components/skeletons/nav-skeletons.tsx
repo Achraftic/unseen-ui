@@ -5,7 +5,7 @@ export function Sidebar01Skeleton({ className = "" }: BaseSkeletonProps) {
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
       <div className="flex h-44 w-full max-w-[280px] overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
         {/* Sidebar */}
-        <div className="flex w-24 flex-col justify-between border-r border-border p-2.5">
+        <div className="flex w-24 flex-col justify-between border-border border-r p-2.5">
           <div className="space-y-2">
             {/* Brand Header */}
             <div className="flex items-center gap-1.5">

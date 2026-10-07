@@ -24,7 +24,7 @@ export default function CardOrderReceipt() {
   };
 
   return (
-    <div className="w-full max-w-sm rounded-2xl border-2 border-dashed border-border  bg-card p-4 sm:p-5 ">
+    <div className="w-full max-w-sm rounded-2xl border-2 border-border border-dashed bg-card p-4 sm:p-5">
       <div className="flex items-center justify-between pb-2">
         <div>
           <span className="font-medium text-base text-foreground">Order #{order.id}</span>

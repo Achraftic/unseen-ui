@@ -55,7 +55,7 @@ function AppSidebar() {
   return (
     <Sidebar
       collapsible="icon"
-      className="relative z-0 h-full border-r border-border bg-card [&_[data-slot=sidebar-container]]:relative [&_[data-slot=sidebar-container]]:inset-auto [&_[data-slot=sidebar-container]]:h-full [&_[data-slot=sidebar-container]]:w-full [&_[data-slot=sidebar-gap]]:hidden">
+      className="relative z-0 h-full border-border border-r bg-card [&_[data-slot=sidebar-container]]:relative [&_[data-slot=sidebar-container]]:inset-auto [&_[data-slot=sidebar-container]]:h-full [&_[data-slot=sidebar-container]]:w-full [&_[data-slot=sidebar-gap]]:hidden">
       {/* Brand Header */}
       <SidebarHeader className="p-4 pb-2">
         <div
@@ -69,10 +69,10 @@ function AppSidebar() {
             </div>
             {!isCollapsed && (
               <div className="flex-1 overflow-hidden">
-                <h4 className="font-medium text-foreground text-sm leading-tight truncate">
+                <h4 className="truncate font-medium text-foreground text-sm leading-tight">
                   UnseenUI Cloud
                 </h4>
-                <span className="text-[11px] text-muted-foreground block truncate">
+                <span className="block truncate text-[11px] text-muted-foreground">
                   Workspace v2.4
                 </span>
               </div>
@@ -116,7 +116,7 @@ function AppSidebar() {
                       "flex items-center rounded-lg font-medium text-xs transition-colors",
                       isCollapsed
                         ? "size-10 justify-center p-0"
-                        : "w-full justify-between px-3 py-2.5 h-auto",
+                        : "h-auto w-full justify-between px-3 py-2.5",
                       item.active
                         ? "bg-primary text-primary-foreground shadow-xs hover:bg-primary/95 hover:text-primary-foreground data-[active=true]:bg-primary data-[active=true]:text-primary-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -129,7 +129,7 @@ function AppSidebar() {
                           {item.badge && (
                             <Badge
                               variant={item.active ? "secondary" : "outline"}
-                              className="h-4 px-1.5 text-[10px] shrink-0 ml-1.5">
+                              className="ml-1.5 h-4 shrink-0 px-1.5 text-[10px]">
                               {item.badge}
                             </Badge>
                           )}
@@ -145,22 +145,22 @@ function AppSidebar() {
       </SidebarContent>
 
       {/* User Footer */}
-      <SidebarFooter className="p-3 border-t border-border/50">
+      <SidebarFooter className="border-border/50 border-t p-3">
         <div
           className={cn(
             "flex items-center rounded-xl transition-colors hover:bg-muted/50",
-            isCollapsed ? "size-10 justify-center p-0 mx-auto" : "w-full justify-between p-2",
+            isCollapsed ? "mx-auto size-10 justify-center p-0" : "w-full justify-between p-2",
           )}>
           <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted font-medium text-foreground text-xs">
             JD
           </div>
           {!isCollapsed && (
             <>
-              <div className="flex-1 overflow-hidden ml-2.5 text-left">
-                <span className="block font-medium text-foreground text-xs leading-tight truncate">
+              <div className="ml-2.5 flex-1 overflow-hidden text-left">
+                <span className="block truncate font-medium text-foreground text-xs leading-tight">
                   Jane Doe
                 </span>
-                <span className="block text-[10px] text-muted-foreground truncate">
+                <span className="block truncate text-[10px] text-muted-foreground">
                   jane@acme.inc
                 </span>
               </div>
@@ -186,7 +186,7 @@ function DashboardContent() {
   const { toggleSidebar } = useSidebar();
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-4 sm:p-6 overflow-y-auto transition-all duration-300">
+    <main className="flex flex-1 flex-col gap-4 overflow-y-auto p-4 transition-all duration-300 sm:p-6">
       {/* Header Bar */}
       <div className="flex items-center justify-between pb-1">
         <div className="flex items-center gap-3">
@@ -222,9 +222,9 @@ function DashboardContent() {
 
 export default function Sidebar01() {
   return (
-    <div className="w-full min-h-screen overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+    <div className="min-h-screen w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
       <SidebarProvider defaultOpen={true} className="min-h-screen">
-        <div className="flex w-full min-h-screen flex-col md:flex-row">
+        <div className="flex min-h-screen w-full flex-col md:flex-row">
           <AppSidebar />
           <DashboardContent />
         </div>

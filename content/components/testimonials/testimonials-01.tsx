@@ -50,18 +50,18 @@ export default function Testimonials01() {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 md:grid-rows-2  gap-4 sm:gap-6 ">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-3 md:grid-rows-2">
           {TESTIMONIALS.map((item, index) => (
             <div
               key={item.author}
               className={cn(
-                "flex flex-col justify-between rounded-2xl bg-card p-3 border sm:p-4",
-                index === 1 && "md:row-start-2  md:col-start-2",
-                index === 2 && "md:col-start-3 ",
+                "flex flex-col justify-between rounded-2xl border bg-card p-3 sm:p-4",
+                index === 1 && "md:col-start-2 md:row-start-2",
+                index === 2 && "md:col-start-3",
               )}>
-              <img src={item.image_url} alt="" className="size-22 mb-24 rounded-xl object-cover" />
+              <img src={item.image_url} alt="" className="mb-24 size-22 rounded-xl object-cover" />
 
-              <p className="text-foreground/90  font-semibold leading-relaxed">"{item.quote}"</p>
+              <p className="font-semibold text-foreground/90 leading-relaxed">"{item.quote}"</p>
 
               <div className="mt-4 pt-1">
                 <span className="block font-medium text-foreground text-sm">{item.author}</span>

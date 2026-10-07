@@ -79,17 +79,17 @@ export default function Testimonials03() {
 
   return (
     <section className="w-full px-4 py-8 sm:px-6 sm:py-12">
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-4 sm:p-6 md:p-8 lg:p-12 shadow-xs">
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-6 md:p-8 lg:p-12">
         <Image
           src="https://images.unsplash.com/photo-1691929434931-bb3c47682e62?w=1200&auto=format&fit=crop&q=80"
           alt=""
           fill
           priority
           sizes="(max-width: 1024px) 100vw, 1200px"
-          className="pointer-events-none absolute inset-0 z-0 object-cover "
+          className="pointer-events-none absolute inset-0 z-0 object-cover"
         />
 
-        <div className="relative z-10 rounded-xl sm:rounded-2xl bg-card/95 backdrop-blur-xs p-5 sm:p-8 md:p-10 border border-border/50">
+        <div className="relative z-10 rounded-xl border border-border/50 bg-card/95 p-5 backdrop-blur-xs sm:rounded-2xl sm:p-8 md:p-10">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeTestimonial.id}
@@ -98,21 +98,21 @@ export default function Testimonials03() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}>
               {/* Spotlight Quote & Portrait */}
-              <div className="flex flex-col-reverse md:flex-row items-center md:items-start gap-6 sm:gap-8 pt-2 sm:pt-4">
+              <div className="flex flex-col-reverse items-center gap-6 pt-2 sm:gap-8 sm:pt-4 md:flex-row md:items-start">
                 <div className="w-full flex-1 overflow-hidden">
                   <motion.div
                     initial={{ transform: `translateY(${direction * 10}px)` }}
                     animate={{ transform: "translateY(0px)" }}
                     exit={{ transform: `translateY(${-direction * 10}px)` }}
                     transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}>
-                    <blockquote className="font-medium text-foreground text-lg sm:text-xl lg:text-2xl leading-relaxed tracking-tight">
+                    <blockquote className="font-medium text-foreground text-lg leading-relaxed tracking-tight sm:text-xl lg:text-2xl">
                       &ldquo;{activeTestimonial.quote}&rdquo;
                     </blockquote>
                   </motion.div>
                 </div>
 
                 {/* Portrait display: shown on all screens with appropriate responsive dimensions */}
-                <div className="relative aspect-[16/9] sm:aspect-[4/3] md:aspect-[4/5] w-full md:w-56 lg:w-72 shrink-0 overflow-hidden rounded-xl sm:rounded-2xl border border-border/70">
+                <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-xl border border-border/70 sm:aspect-[4/3] sm:rounded-2xl md:aspect-[4/5] md:w-56 lg:w-72">
                   <motion.div
                     initial={{ transform: "scale(0.97)" }}
                     animate={{ transform: "scale(1)" }}
@@ -131,10 +131,10 @@ export default function Testimonials03() {
               </div>
 
               {/* Author info & controls section */}
-              <div className="mt-6 sm:mt-8 md:mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-border/40">
+              <div className="mt-6 flex flex-col items-start justify-between gap-4 border-border/40 border-t pt-6 sm:mt-8 sm:flex-row sm:items-center md:mt-10">
                 {/* Author Bio */}
-                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                  <div className="relative size-10 sm:size-12 shrink-0 overflow-hidden rounded-full border border-border">
+                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                  <div className="relative size-10 shrink-0 overflow-hidden rounded-full border border-border sm:size-12">
                     <Image
                       src={activeTestimonial.avatar}
                       alt={activeTestimonial.author}
@@ -144,10 +144,10 @@ export default function Testimonials03() {
                     />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-medium text-foreground text-sm sm:text-base leading-snug truncate">
+                    <h3 className="truncate font-medium text-foreground text-sm leading-snug sm:text-base">
                       {activeTestimonial.author}
                     </h3>
-                    <p className="text-muted-foreground text-xs sm:text-sm truncate">
+                    <p className="truncate text-muted-foreground text-xs sm:text-sm">
                       {activeTestimonial.role} &middot;{" "}
                       <span className="text-foreground/80">{activeTestimonial.company}</span>
                     </p>
@@ -155,8 +155,8 @@ export default function Testimonials03() {
                 </div>
 
                 {/* Controls */}
-                <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-2">
-                  <span className="text-nowrap text-muted-foreground text-xs font-mono order-first sm:order-none">
+                <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
+                  <span className="order-first text-nowrap font-mono text-muted-foreground text-xs sm:order-none">
                     0{currentIndex + 1} / 0{TESTIMONIALS.length}
                   </span>
                   <div className="flex items-center gap-2">

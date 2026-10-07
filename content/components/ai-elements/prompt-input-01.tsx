@@ -146,7 +146,7 @@ export default function PromptInput01() {
   };
 
   return (
-    <div className="relative w-full max-w-3xl ">
+    <div className="relative w-full max-w-3xl">
       <div className="flex flex-col gap-3">
         {/* Discussion Transcript Viewport */}
         {messages.length > 0 && (
@@ -179,7 +179,7 @@ export default function PromptInput01() {
                       {msg.mode && (
                         <span
                           className={cn(
-                            "mb-1.5 inline-block rounded-md px-2 py-0.5 text-[10px] uppercase tracking-wider font-semibold",
+                            "mb-1.5 inline-block rounded-md px-2 py-0.5 font-semibold text-[10px] uppercase tracking-wider",
                             msg.role === "user"
                               ? "bg-primary-foreground/20 text-primary-foreground"
                               : "bg-muted text-muted-foreground",
@@ -217,7 +217,7 @@ export default function PromptInput01() {
                 ))}
 
                 {isTyping && (
-                  <div className="flex max-w-[85%] items-center gap-2 rounded-2xl rounded-tl-xs border border-border bg-muted/40 px-4 py-2.5 text-muted-foreground text-xs shadow-xs animate-in fade-in duration-300">
+                  <div className="fade-in flex max-w-[85%] animate-in items-center gap-2 rounded-2xl rounded-tl-xs border border-border bg-muted/40 px-4 py-2.5 text-muted-foreground text-xs shadow-xs duration-300">
                     <div className="flex items-center gap-1">
                       <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.3s]" />
                       <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.15s]" />
@@ -232,7 +232,7 @@ export default function PromptInput01() {
 
             {/* Jump to latest button when reader scrolls away from live edge */}
             {!isAtBottom && (
-              <div className="absolute right-4 bottom-3 z-10 animate-in fade-in zoom-in-95 duration-200">
+              <div className="fade-in zoom-in-95 absolute right-4 bottom-3 z-10 animate-in duration-200">
                 <Button
                   type="button"
                   variant="secondary"
@@ -271,14 +271,14 @@ export default function PromptInput01() {
                 type="button"
                 size="sm"
                 variant="ghost"
-                className="h-8 rounded-lg font-normal text-xs text-muted-foreground hover:bg-muted hover:text-foreground">
+                className="h-8 rounded-lg font-normal text-muted-foreground text-xs hover:bg-muted hover:text-foreground">
                 Design Style
               </Button>
               <Button
                 type="button"
                 size="sm"
                 variant="ghost"
-                className="h-8 gap-1 rounded-lg font-normal text-xs text-muted-foreground hover:bg-muted hover:text-foreground">
+                className="h-8 gap-1 rounded-lg font-normal text-muted-foreground text-xs hover:bg-muted hover:text-foreground">
                 <ArchiveIcon className="size-3.5" />
                 <span>Ideas</span>
               </Button>
@@ -288,7 +288,7 @@ export default function PromptInput01() {
                 type="button"
                 size="sm"
                 variant="ghost"
-                className="h-8 gap-1 rounded-lg font-normal text-xs text-muted-foreground hover:bg-muted hover:text-foreground">
+                className="h-8 gap-1 rounded-lg font-normal text-muted-foreground text-xs hover:bg-muted hover:text-foreground">
                 <ZapIcon className="size-3.5" />
                 <span>Framer AI</span>
               </Button>
@@ -313,7 +313,7 @@ export default function PromptInput01() {
                 variant="ghost"
                 key={suggestion.text}
                 onClick={() => handleSuggestionClick(suggestion)}
-                className="group h-auto w-full items-center justify-start gap-3 rounded-xl p-3 text-left font-normal text-muted-foreground text-xs whitespace-normal hover:bg-muted/80 hover:text-foreground active:scale-[0.99]">
+                className="group h-auto w-full items-center justify-start gap-3 whitespace-normal rounded-xl p-3 text-left font-normal text-muted-foreground text-xs hover:bg-muted/80 hover:text-foreground active:scale-[0.99]">
                 <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted/60 transition-transform group-hover:scale-105">
                   {suggestion.icon}
                 </div>

@@ -193,7 +193,6 @@ export function TechMarquee01Skeleton({ className = "" }: BaseSkeletonProps) {
   );
 }
 
-
 export function Pricing03Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>

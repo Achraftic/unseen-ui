@@ -30,7 +30,7 @@ export default function Header01() {
       <div className="mx-auto max-w-6xl">
         <div className="flex items-center justify-between gap-4">
           {/* Brand Pill */}
-          <div className="flex h-16 w-full items-center justify-between gap-4 rounded-full  bg-card px-5 backdrop-blur-md md:w-auto">
+          <div className="flex h-16 w-full items-center justify-between gap-4 rounded-full bg-card px-5 backdrop-blur-md md:w-auto">
             <Link
               href="/"
               className="flex items-center gap-2 font-medium text-base text-foreground">
@@ -52,7 +52,7 @@ export default function Header01() {
           </div>
 
           {/* Nav Items Pill */}
-          <div className="hidden h-16 items-center gap-6 rounded-full  bg-card px-6 backdrop-blur-md md:flex">
+          <div className="hidden h-16 items-center gap-6 rounded-full bg-card px-6 backdrop-blur-md md:flex">
             <nav className="flex items-center gap-5 font-medium text-muted-foreground text-sm">
               {navItems.map((item) => (
                 <Link

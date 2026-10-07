@@ -140,7 +140,7 @@ function NavUser() {
                 "data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground",
                 state === "collapsed" && "justify-center p-0",
               )}>
-              <Avatar className="size-8 rounded-lg grayscale shrink-0">
+              <Avatar className="size-8 shrink-0 rounded-lg grayscale">
                 <AvatarImage src="https://github.com/shadcn.png" alt="Achraf Tichirra" />
                 <AvatarFallback className="rounded-lg">CN</AvatarFallback>
               </Avatar>
@@ -239,9 +239,9 @@ function AppSidebar({
           <div
             className={cn(
               "flex items-center",
-              state === "collapsed" ? "justify-center w-full mb-4" : "gap-2",
+              state === "collapsed" ? "mb-4 w-full justify-center" : "gap-2",
             )}>
-            <span className="flex size-8 shrink-0  items-center justify-center rounded-md bg-[#FB4623] text-white">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-[#FB4623] text-white">
               <svg
                 viewBox="0 0 103.45 85.18"
                 className="size-4"
@@ -388,7 +388,7 @@ export default function SidebarDashboard01() {
                         </Button>
                         <Button
                           size="sm"
-                          className="inset-shadow-white -foreground/50 inset-shadow-sm h-8 bg-[#FB4623] font-medium text-white shadow-[#FB4623]/30  hover:bg-[#FB4623]/90 ">
+                          className="-foreground/50 inset-shadow-sm inset-shadow-white h-8 bg-[#FB4623] font-medium text-white shadow-[#FB4623]/30 hover:bg-[#FB4623]/90">
                           <Plus className="mr-2 size-4" />
                           New Project
                         </Button>
@@ -405,14 +405,14 @@ export default function SidebarDashboard01() {
                       <Card
                         key={stat.label}
                         className="relative overflow-hidden rounded-xl bg-card">
-                        <CardContent className="px-6 ">
-                          <div className="flex flex-col gap-3 ">
-                            <div className="flex justify-between items-center">
-                              <Icon className="size-5 " />
+                        <CardContent className="px-6">
+                          <div className="flex flex-col gap-3">
+                            <div className="flex items-center justify-between">
+                              <Icon className="size-5" />
                               <div className="mt-1 flex items-center">
                                 <span
                                   className={cn(
-                                    "font-medium ",
+                                    "font-medium",
                                     stat.trend === "up"
                                       ? "text-green-600"
                                       : "text-muted-foreground",

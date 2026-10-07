@@ -281,7 +281,7 @@ export default function ChatAssistant01() {
             onClick={handleNewChat}
             variant="outline"
             size="sm"
-            className="w-full justify-start gap-2  border-border/60 bg-background/80 font-normal hover:bg-background">
+            className="w-full justify-start gap-2 border-border/60 bg-background/80 font-normal hover:bg-background">
             <Plus className="size-4 text-foreground" />
             <span>New Chat</span>
           </Button>
@@ -289,7 +289,7 @@ export default function ChatAssistant01() {
             variant="ghost"
             size="icon"
             onClick={() => setIsSidebarOpen(false)}
-            className="ml-1 size-8  md:hidden">
+            className="ml-1 size-8 md:hidden">
             <X className="size-4" />
           </Button>
         </div>
@@ -323,7 +323,7 @@ export default function ChatAssistant01() {
                   className={cn(
                     "group flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs transition-colors",
                     isActive
-                      ? "border border-border/60 bg-background font-medium text-foreground "
+                      ? "border border-border/60 bg-background font-medium text-foreground"
                       : "text-muted-foreground hover:bg-background/60 hover:text-foreground",
                   )}>
                   <div className="flex min-w-0 flex-1 flex-col">
@@ -503,7 +503,7 @@ export default function ChatAssistant01() {
 
         {/* ── Tactile Chat Input Area ── */}
         <div className="p-4 pt-0">
-          <div className="relative rounded-xl border dark:border-border border-border/60 bg-muted/30 p-3 shadow-xs backdrop-blur-xl dark:bg-muted/20">
+          <div className="relative rounded-xl border border-border/60 bg-muted/30 p-3 shadow-xs backdrop-blur-xl dark:border-border dark:bg-muted/20">
             {/* Attachment preview chips */}
             {attachedFiles.length > 0 && (
               <div className="mb-2 flex flex-wrap gap-1.5">
@@ -541,7 +541,7 @@ export default function ChatAssistant01() {
               onKeyDown={handleKeyDown}
               rows={2}
               placeholder="Draft an outreach email, analyze a lead file, or ask anything..."
-              className="w-full resize-none border-0 bg-transparent px-2 text-foreground  outline-none placeholder:text-muted-foreground/60 focus:ring-0"
+              className="w-full resize-none border-0 bg-transparent px-2 text-foreground outline-none placeholder:text-muted-foreground/60 focus:ring-0"
             />
 
             {/* Actions Bar */}

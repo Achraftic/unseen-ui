@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-form",
+  "type": "registry:block",
+  "title": "Otp Form",
+  "description": "otp code input fields with verification button.",
+  "registryDependencies": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "content/components/forms/otp-form.tsx",
+      "type": "registry:component",
+      "target": "components/otp-form.tsx",
+      "content": "export default function OtpForm() {\n  return (\n    <div>OtpForm</div>\n  )\n}"
+    }
+  ],
+  "categories": ["forms"]
+}

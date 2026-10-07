@@ -80,18 +80,18 @@ export default function Testimonials02() {
         {TESTIMONIALS.map((item, idx) => (
           <div
             key={idx}
-            className="relative mb-6 flex break-inside-avoid flex-col justify-between rounded-2xl border border-border/60 gap-8 bg-gradient-to-bl  bg-card p-6 shadow-xs">
+            className="relative mb-6 flex break-inside-avoid flex-col justify-between gap-8 rounded-2xl border border-border/60 bg-card bg-gradient-to-bl p-6 shadow-xs">
             {/* Large Stylized Watermark Quote */}
             <span className="pointer-events-none absolute top-2 left-4 select-none font-serif text-6xl text-muted-foreground/15">
               &ldquo;
             </span>
 
-            <blockquote className="relative z-10 pt-4 mt-2 font-semibold  text-foreground text-sm leading-relaxed sm:text-base">
+            <blockquote className="relative z-10 mt-2 pt-4 font-semibold text-foreground text-sm leading-relaxed sm:text-base">
               {item.quote}
             </blockquote>
 
             <div className="relative z-10 mt-4 flex items-center gap-3 pt-1">
-              <div className="relative size-10 overflow-hidden rounded-full ">
+              <div className="relative size-10 overflow-hidden rounded-full">
                 <Image
                   src={item.avatar}
                   alt={item.name}

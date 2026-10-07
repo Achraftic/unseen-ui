@@ -60,8 +60,8 @@ export default function HomePage() {
             </h1>
 
             <p className="max-w-xl text-muted-foreground text-sm leading-relaxed sm:text-base">
-              A curated shelf of tactile, responsive component blocks built with React 19, Next.js, and
-              shadcn/ui. Copy clean code or install directly with the CLI.
+              A curated shelf of tactile, responsive component blocks built with React 19, Next.js,
+              and shadcn/ui. Copy clean code or install directly with the CLI.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
