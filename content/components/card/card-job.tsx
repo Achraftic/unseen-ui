@@ -19,19 +19,17 @@ export default function CardJob() {
             <ClaudeAI size={28} strokeWidth={1.5} />
           </div>
 
-          <Button size="sm"  onClick={() => setSave((prev) => !prev)} variant="secondary">
+          <Button size="sm" onClick={() => setSave((prev) => !prev)} variant="secondary">
             Save
             <Bookmark className={cn("transition-all duration-200", save && "fill-current")} />
           </Button>
         </div>
 
         <div className="mb-12">
-            <div className="mb-2 flex items-center gap-1.5    ">
-
-          <p className="text-[13px]  font-semibold">Anthropic AI</p>
-          <p className="text-[10px] text-muted-foreground/60">3 days ago</p>
-
-            </div>
+          <div className="mb-2 flex items-center gap-1.5    ">
+            <p className="text-[13px]  font-semibold">Anthropic AI</p>
+            <p className="text-[10px] text-muted-foreground/60">3 days ago</p>
+          </div>
           <h2 className="font-medium text-xl text-foreground leading-tight sm:text-2xl">
             Software Engineer
           </h2>
@@ -51,9 +49,7 @@ export default function CardJob() {
               <span>New York, NY</span>
             </div>
           </div>
-          <Button variant="default" >
-            Apply now
-          </Button>
+          <Button variant="default">Apply now</Button>
         </div>
       </div>
       {/* Glow ambient lighting */}

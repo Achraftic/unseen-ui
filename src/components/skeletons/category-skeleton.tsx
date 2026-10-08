@@ -41,6 +41,7 @@ import {
   Pricing01Skeleton,
   Pricing02Skeleton,
   Pricing03Skeleton,
+  Pricing04Skeleton,
   TechMarquee01Skeleton,
 } from "./marketing-skeletons";
 import {
@@ -149,6 +150,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <Pricing02Skeleton className={className} />;
     case "pricing-03":
       return <Pricing03Skeleton className={className} />;
+    case "pricing-04":
+      return <Pricing04Skeleton className={className} />;
     case "tech-marquee-01":
       return <TechMarquee01Skeleton className={className} />;
     case "timeline-01":

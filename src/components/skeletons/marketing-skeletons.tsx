@@ -221,3 +221,35 @@ export function Pricing03Skeleton({ className = "" }: BaseSkeletonProps) {
     </div>
   );
 }
+
+export function Pricing04Skeleton({ className = "" }: BaseSkeletonProps) {
+  return (
+    <div className={`flex w-full flex-col items-center justify-center p-6 ${className}`}>
+      {/* Pill switcher skeleton */}
+      <div className="mb-2 flex h-4 w-20 items-center justify-center rounded-full border border-border bg-muted/50 p-0.5">
+        <div className="h-full w-1/2 rounded-full bg-card shadow-xs" />
+      </div>
+
+      <div className="flex w-full max-w-[240px] items-stretch gap-1.5">
+        <div className="flex-1 space-y-1 rounded-xl border border-border bg-card p-2">
+          <div className="h-2 w-8 rounded-xs bg-foreground/70" />
+          <div className="h-3 w-7 rounded-xs bg-foreground" />
+          <div className="mt-1 h-3 w-full rounded-md border border-border bg-muted/40" />
+        </div>
+        <div className="relative flex-1 space-y-1 rounded-xl border border-foreground bg-card p-2 ring-1 ring-foreground/20">
+          <div className="flex items-center justify-between">
+            <div className="h-2 w-8 rounded-xs bg-foreground" />
+            <div className="size-1.5 rounded-full bg-foreground" />
+          </div>
+          <div className="h-3 w-8 rounded-xs bg-foreground" />
+          <div className="mt-1 h-3 w-full rounded-md bg-foreground" />
+        </div>
+        <div className="flex-1 space-y-1 rounded-xl border border-border bg-card p-2">
+          <div className="h-2 w-8 rounded-xs bg-foreground/70" />
+          <div className="h-3 w-7 rounded-xs bg-foreground" />
+          <div className="mt-1 h-3 w-full rounded-md border border-border bg-muted/40" />
+        </div>
+      </div>
+    </div>
+  );
+}
