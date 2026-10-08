@@ -48,7 +48,7 @@ export default function OtpForm() {
     const otp = inputs.join("");
     if (otp === correctOtp) {
       setOtpIsCorrect(true);
-      inputRefs.current[inputs.length-1]?.blur();
+      inputRefs.current[inputs.length - 1]?.blur();
       console.log("Otp is correct");
     } else {
       setOtpIsCorrect(false);
@@ -56,7 +56,6 @@ export default function OtpForm() {
     }
   };
 
- 
   useEffect(() => {
     if (inputs.every((input) => input.length === 1)) {
       verifyOtp();

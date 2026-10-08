@@ -22,6 +22,7 @@ export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
     { ssr: false },
   ),
   "card-inverted": dynamic(() => import("@content/components/card/card-inverted"), { ssr: false }),
+  "card-job": dynamic(() => import("@content/components/card/card-job"), { ssr: false }),
   "card-master": dynamic(() => import("@content/components/card/card-master"), { ssr: false }),
   "card-order-receipt": dynamic(() => import("@content/components/card/card-order-receipt"), {
     ssr: false,
