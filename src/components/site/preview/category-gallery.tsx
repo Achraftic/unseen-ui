@@ -19,7 +19,7 @@ export function CategoryGallery({ categories, blocks }: CategoryGalleryProps) {
   }, [blocks]);
 
   return (
-    <div className="space-y-6">
+    <div className="section-flow">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 font-medium text-muted-foreground text-xs">
           <Layers className="size-4" />

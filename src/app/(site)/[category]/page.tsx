@@ -109,7 +109,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   return (
     <>
       <JsonLd data={categoryStructuredData} />
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <div className="site-container site-section">
         {/* Back Link */}
         <div className="mb-6">
           <Button asChild variant="secondary" size="icon-xs" className="group">
@@ -120,7 +120,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </div>
 
         {/* Category Header */}
-        <div className="mb-10">
+        <div className="mb-12">
           <div className="flex items-center gap-3">
             <h1 className="font-medium text-3xl text-foreground capitalize tracking-tight sm:text-4xl">
               {cat.title}
@@ -129,14 +129,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               {cat.count} {cat.count === 1 ? "block" : "blocks"}
             </span>
           </div>
-          <p className="mt-2 max-w-xl text-muted-foreground text-sm">
+          <p className="mt-2.5 max-w-xl text-muted-foreground text-sm leading-relaxed">
             Pre-built, responsive {cat.title.toLowerCase()} components for your application.
             Includes live preview, source code, and shadcn CLI install commands.
           </p>
         </div>
 
         {/* Category Blocks Stream */}
-        <div className="space-y-20">
+        <div className="section-stream">
           {highlightedBlocks.map(({ block, html }) => (
             <div key={block.name} className="scroll-mt-20 space-y-4" id={block.name}>
               <BlockPreviewWrapper block={block} codeHtml={html} showDetailsLink={true} />

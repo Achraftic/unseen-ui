@@ -71,6 +71,12 @@
   --color-ivory: oklch(0.945 0 0);
   --color-nude: oklch(0.895 0 0);
   --color-obsidian: oklch(0.15 0 0);
+
+  --spacing-section-py: var(--section-py);
+  --spacing-section-hero: var(--section-py-hero);
+  --spacing-section-flow: var(--section-flow);
+  --spacing-section-relaxed: var(--section-gap-relaxed);
+  --spacing-section-cards: var(--section-gap-cards);
 }
 
 :root {
@@ -140,6 +146,13 @@
   --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0% / 0.04);
   --shadow: 0px 1px 3px 0px hsl(0 0% 0% / 0.06), 0px 1px 2px -1px hsl(0 0% 0% / 0.06);
   --shadow-md: 0px 2px 4px -1px hsl(0 0% 0% / 0.05), 0px 4px 6px -1px hsl(0 0% 0% / 0.06);
+
+  /* Centralized Section Spacing & Visual Rhythm Tokens */
+  --section-py: clamp(5rem, 5.5vw, 4.5rem);
+  --section-py-hero: clamp(3.75rem, 6.5vw, 5.5rem);
+  --section-flow: clamp(2rem, 3.5vw, 3rem);
+  --section-gap-relaxed: clamp(10.5rem, 5.5vw, 5.5rem);
+  --section-gap-cards: clamp(1.25rem, 2vw, 1.75rem);
 }
 
 .dark {
@@ -233,7 +246,7 @@
 }
 
 .preview-card {
-  @apply outline! outline-4! outline-muted!;
+  @apply outline! outline-4! outline-muted/80!;
 }
 
 .inverted-radius {
@@ -395,5 +408,32 @@ html:not(.dark) .shiki span {
 
 .mask-fade-x {
   mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+/* Centralized Layout Section Classes */
+.site-container {
+  @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.site-section {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+}
+
+.site-hero-section {
+  padding-top: var(--section-py-hero);
+  padding-bottom: var(--section-py);
+}
+
+.section-stream {
+  gap: var(--section-gap-relaxed);
+  display: flex;
+  flex-direction: column;
+}
+
+.section-flow {
+  gap: var(--section-flow);
+  display: flex;
+  flex-direction: column;
 }
 

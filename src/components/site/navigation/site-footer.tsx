@@ -46,14 +46,14 @@ export function SiteFooter({ className }: SiteFooterProps) {
   return (
     <footer
       className={cn(
-        "relative w-full overflow-hidden  bg-background text-muted-foreground",
+        "relative w-full overflow-hidden bg-background text-muted-foreground",
         className,
       )}>
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-14 flex flex-col gap-20 pb-10 sm:px-6">
+      <div className="site-container relative z-10 flex flex-col gap-14 pt-[var(--section-py)] pb-10">
         {/* Main Grid: Brand & Directory Links */}
-        <div className="grid grid-cols-1 gap-10  sm:grid-cols-2 md:grid-cols-6 ">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-6">
           {/* Brand & Bio */}
-          <div className="space-y-4 md:col-span-3    ">
+          <div className="space-y-4 md:col-span-3">
             <Link
               href="/"
               className="inline-flex items-center gap-2.5 font-medium text-base text-foreground tracking-tight">
@@ -93,7 +93,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
 
         {/* Bottom Metadata Bar */}
          <div className="pointer-events-none relative flex select-none justify-center overflow-hidden pb-0 mask-b-from-24">
-        <Logo className=" size-64 text-foreground/[0.04] transition-all sm:-mb-[28%] sm:size-84 md:-mb-[32%] md:size-96 lg:-mb-[20%] lg:size-[36rem] dark:text-foreground/[0.035]" />
+        <Logo className=" size-64 text-foreground/[0.04] transition-all sm:-mb-[28%] -mb-[4%] sm:size-84 md:-mb-[32%] md:size-96 lg:-mb-[18%] lg:size-[28rem] dark:text-foreground/[0.035]" />
       </div>
         <div className="mt-12 flex flex-col items-center justify-between gap-4  text-xs sm:flex-row">
           <p className="text-muted-foreground">

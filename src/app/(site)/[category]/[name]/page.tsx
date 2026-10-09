@@ -121,7 +121,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
   return (
     <>
       <JsonLd data={blockStructuredData} />
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <div className="site-container site-section">
         {/* Breadcrumbs / Back navigation */}
         <div className="mb-6 flex items-center gap-2 text-muted-foreground text-xs">
           <Link
@@ -135,7 +135,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
         </div>
 
         {/* Block Header */}
-        <div className="mb-8 space-y-3">
+        <div className="mb-10 space-y-3.5">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
               {block.title}
@@ -154,7 +154,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
           </p>
 
           {/* CLI Install Box */}
-          <CliCommand name={block.name} variant="box" className="mt-4" />
+          <CliCommand name={block.name} variant="box" className="mt-5" />
         </div>
 
         {/* Main Interactive Block View */}
@@ -166,7 +166,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
         <BlockDependencies
           dependencies={block.dependencies}
           registryDependencies={block.registryDependencies}
-          className="mt-12"
+          className="mt-14"
         />
 
         {/* Related Blocks in the same category */}
@@ -174,7 +174,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
           <div className="mt-16">
             <h3 className="mb-6 font-medium text-foreground text-lg">More in {block.category}</h3>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((rel) => (
                 <Link
                   key={rel.name}
@@ -200,7 +200,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
           <div className="mt-16">
             <h3 className="mb-6 font-medium text-foreground text-lg">Explore other components</h3>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {exploreMore.map((item) => (
                 <Link
                   key={item.name}

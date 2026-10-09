@@ -36,9 +36,9 @@ export default function HomePage() {
           className="absolute inset-x-0 -top-14 h-full w-full"
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+        <div className="site-container site-hero-section relative">
           {/* Gallery Header */}
-          <div className="mb-12 space-y-3">
+          <div className="mb-14 space-y-4">
             <div className="flex items-center gap-1.5 pt-2 pb-1">
               {icons.map((Icon, i) => {
                 const offsets = [1, -4, -4, 2];
