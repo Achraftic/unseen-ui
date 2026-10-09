@@ -40,6 +40,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-subtle: var(--accent-subtle);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
@@ -65,64 +67,74 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --color-off-white: oklch(0.9907 0.0053 86);
-  --color-ivory: oklch(0.9555 0.0098 86);
-  --color-nude: oklch(0.8937 0.0219 86);
-  --color-obsidian: oklch(0.173 0.002 86);
+  --color-off-white: oklch(0.975 0 0);
+  --color-ivory: oklch(0.945 0 0);
+  --color-nude: oklch(0.895 0 0);
+  --color-obsidian: oklch(0.15 0 0);
 }
 
 :root {
-  --background: oklch(0.9907 0.0053 86);
-  --foreground: oklch(0.173 0.002 86);
+  /* Canvas & Text (Soft Off-White & Deep Charcoal - No Stark Pure Black/White) */
+  --background: oklch(0.975 0 0);
+  --foreground: oklch(0.18 0 0);
 
-  --card: oklch(0.972 0.007 86);
-  --card-foreground: oklch(0.173 0.002 86);
+  /* Surfaces (Soft off-white paper, not blinding 1.0 white) */
+  --card: oklch(0.992 0 0);
+  --card-foreground: oklch(0.18 0 0);
 
-  --popover: oklch(0.972 0.007 86);
-  --popover-foreground: oklch(0.173 0.002 86);
+  --popover: oklch(0.992 0 0);
+  --popover-foreground: oklch(0.18 0 0);
 
-  --primary: oklch(0.173 0.002 86);
-  --primary-foreground: oklch(0.9907 0.0053 86);
+  /* Brand & Actions */
+  --primary: oklch(0.18 0 0);
+  --primary-foreground: oklch(0.975 0 0);
 
-  --secondary: oklch(0.9555 0.0098 86);
-  --secondary-foreground: oklch(0.173 0.002 86);
+  --secondary: oklch(0.945 0 0);
+  --secondary-foreground: oklch(0.18 0 0);
 
-  --muted: oklch(0.9555 0.0098 86);
-  --muted-foreground: oklch(0.44 0.015 86);
+  /* Interactivity & Muted */
+  --muted: oklch(0.945 0 0);
+  --muted-foreground: oklch(0.50 0 0);
 
-  --accent: oklch(0.9555 0.0098 86);
-  --accent-foreground: oklch(0.173 0.002 86);
+  --accent: oklch(0.935 0 0);
+  --accent-foreground: oklch(0.18 0 0);
+  --accent-strong: oklch(0.88 0 0);
+  --accent-subtle: oklch(0.935 0 0 / 0.5);
 
-  --destructive: oklch(0.55 0.19 25);
-  --destructive-foreground: oklch(0.9907 0.0053 86);
+  /* Feedback (WCAG AA compliant) */
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.975 0 0);
 
-  --success: oklch(0.5 0.15 145);
-  --success-foreground: oklch(0.9907 0.0053 86);
+  --success: oklch(0.52 0.16 145);
+  --success-foreground: oklch(0.975 0 0);
 
-  --warning: oklch(0.8 0.14 80);
-  --warning-foreground: oklch(0.173 0.002 86);
+  --warning: oklch(0.78 0.14 80);
+  --warning-foreground: oklch(0.18 0 0);
 
-  --info: oklch(0.52 0.17 245);
-  --info-foreground: oklch(0.9907 0.0053 86);
+  --info: oklch(0.52 0.17 250);
+  --info-foreground: oklch(0.975 0 0);
 
-  --border: oklch(0.8937 0.0219 86);
-  --input: oklch(0.8937 0.0219 86);
-  --ring: oklch(0.173 0.002 86);
+  /* Borders & Focus */
+  --border: oklch(0.895 0 0);
+  --input: oklch(0.895 0 0);
+  --ring: oklch(0.18 0 0);
 
-  --chart-1: oklch(0.81 0.16 78);
-  --chart-2: oklch(0.5 0.19 261);
-  --chart-3: oklch(0.62 0.01 86);
-  --chart-4: oklch(0.86 0.008 86);
-  --chart-5: oklch(0.4 0.01 86);
+  /* Charts */
+  --chart-1: oklch(0.38 0 0);
+  --chart-2: oklch(0.52 0 0);
+  --chart-3: oklch(0.66 0 0);
+  --chart-4: oklch(0.80 0 0);
+  --chart-5: oklch(0.24 0 0);
 
-  --sidebar: oklch(0.9705 0.007 86);
-  --sidebar-foreground: oklch(0.173 0.002 86);
-  --sidebar-primary: oklch(0.173 0.002 86);
-  --sidebar-primary-foreground: oklch(0.9907 0.0053 86);
-  --sidebar-accent: oklch(0.92 0.014 86);
-  --sidebar-accent-foreground: oklch(0.173 0.002 86);
-  --sidebar-border: oklch(0.8937 0.0219 86);
-  --sidebar-ring: oklch(0.173 0.002 86);
+  /* Sidebar */
+  --sidebar: oklch(0.965 0 0);
+  --sidebar-foreground: oklch(0.18 0 0);
+  --sidebar-primary: oklch(0.18 0 0);
+  --sidebar-primary-foreground: oklch(0.975 0 0);
+  --sidebar-accent: oklch(0.935 0 0);
+  --sidebar-accent-foreground: oklch(0.18 0 0);
+  --sidebar-border: oklch(0.895 0 0);
+  --sidebar-ring: oklch(0.18 0 0);
 
   --radius: 0.5rem;
   --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0% / 0.04);
@@ -131,57 +143,67 @@
 }
 
 .dark {
-  --background: oklch(0.173 0.002 86);
-  --foreground: oklch(0.9907 0.0053 86);
+  /* Canvas & Text (Deep Obsidian Canvas Void & Soft Chalk - No Harsh Stark Black/White) */
+  --background: oklch(0.15 0 0);
+  --foreground: oklch(0.935 0 0);
 
-  --card: oklch(0.218 0.004 86);
-  --card-foreground: oklch(0.9907 0.0053 86);
+  /* Surfaces (Clearly elevated graphite plate with +7% lift above canvas) */
+  --card: oklch(0.22 0 0);
+  --card-foreground: oklch(0.935 0 0);
 
-  --popover: oklch(0.208 0.004 86);
-  --popover-foreground: oklch(0.9907 0.0053 86);
+  --popover: oklch(0.22 0 0);
+  --popover-foreground: oklch(0.935 0 0);
 
-  --primary: oklch(0.9907 0.0053 86);
-  --primary-foreground: oklch(0.173 0.002 86);
+  /* Brand & Actions */
+  --primary: oklch(0.935 0 0);
+  --primary-foreground: oklch(0.15 0 0);
 
-  --secondary: oklch(0.245 0.006 86);
-  --secondary-foreground: oklch(0.9907 0.0053 86);
+  --secondary: oklch(0.26 0 0);
+  --secondary-foreground: oklch(0.935 0 0);
 
-  --muted: oklch(0.245 0.006 86);
-  --muted-foreground: oklch(0.74 0.012 86);
+  /* Interactivity & Muted */
+  --muted: oklch(0.26 0 0);
+  --muted-foreground: oklch(0.66 0 0);
 
-  --accent: oklch(0.26 0.007 86);
-  --accent-foreground: oklch(0.9907 0.0053 86);
+  --accent: oklch(0.29 0 0);
+  --accent-foreground: oklch(0.935 0 0);
+  --accent-strong: oklch(0.35 0 0);
+  --accent-subtle: oklch(0.29 0 0 / 0.5);
 
-  --destructive: oklch(0.68 0.17 25);
-  --destructive-foreground: oklch(0.173 0.002 86);
+  /* Feedback */
+  --destructive: oklch(0.52 0.20 25);
+  --destructive-foreground: oklch(0.935 0 0);
 
-  --success: oklch(0.7 0.14 145);
-  --success-foreground: oklch(0.173 0.002 86);
+  --success: oklch(0.62 0.17 145);
+  --success-foreground: oklch(0.15 0 0);
 
-  --warning: oklch(0.78 0.13 78);
-  --warning-foreground: oklch(0.173 0.002 86);
+  --warning: oklch(0.75 0.15 80);
+  --warning-foreground: oklch(0.15 0 0);
 
-  --info: oklch(0.68 0.14 245);
-  --info-foreground: oklch(0.173 0.002 86);
+  --info: oklch(0.65 0.18 250);
+  --info-foreground: oklch(0.15 0 0);
 
-  --border: oklch(0.28 0.006 86);
-  --input: oklch(0.28 0.006 86);
-  --ring: oklch(0.8937 0.0219 86);
+  /* Borders & Focus */
+  --border: oklch(0.28 0 0);
+  --input: oklch(0.28 0 0);
+  --ring: oklch(0.70 0 0);
 
-  --chart-1: oklch(0.81 0.16 78);
-  --chart-2: oklch(0.63 0.18 261);
-  --chart-3: oklch(0.6 0.01 86);
-  --chart-4: oklch(0.44 0.008 86);
-  --chart-5: oklch(0.88 0.006 86);
+  /* Charts */
+  --chart-1: oklch(0.82 0 0);
+  --chart-2: oklch(0.68 0 0);
+  --chart-3: oklch(0.54 0 0);
+  --chart-4: oklch(0.40 0 0);
+  --chart-5: oklch(0.28 0 0);
 
-  --sidebar: oklch(0.22 0.005 86);
-  --sidebar-foreground: oklch(0.9907 0.0053 86);
-  --sidebar-primary: oklch(0.9907 0.0053 86);
-  --sidebar-primary-foreground: oklch(0.173 0.002 86);
-  --sidebar-accent: oklch(0.3 0.008 86);
-  --sidebar-accent-foreground: oklch(0.9907 0.0053 86);
-  --sidebar-border: oklch(0.32 0.008 86);
-  --sidebar-ring: oklch(0.8937 0.0219 86);
+  /* Sidebar */
+  --sidebar: oklch(0.18 0 0);
+  --sidebar-foreground: oklch(0.935 0 0);
+  --sidebar-primary: oklch(0.935 0 0);
+  --sidebar-primary-foreground: oklch(0.15 0 0);
+  --sidebar-accent: oklch(0.26 0 0);
+  --sidebar-accent-foreground: oklch(0.935 0 0);
+  --sidebar-border: oklch(0.28 0 0);
+  --sidebar-ring: oklch(0.70 0 0);
 
   --radius: 0.5rem;
 }
@@ -299,7 +321,7 @@ html:not(.dark) .shiki span {
 /* Scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: oklch(0.44 0.015 86) transparent;
+  scrollbar-color: oklch(0.52 0 0) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -312,22 +334,66 @@ html:not(.dark) .shiki span {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: oklch(0.44 0.015 86);
+  background: oklch(0.52 0 0);
   border-radius: 9999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.56 0.015 86);
+  background: oklch(0.40 0 0);
 }
 
 .dark * {
-  scrollbar-color: oklch(0.34 0.008 86) transparent;
+  scrollbar-color: oklch(0.30 0 0) transparent;
 }
 
 .dark *::-webkit-scrollbar-thumb {
-  background: oklch(0.34 0.008 86);
+  background: oklch(0.30 0 0);
 }
 
 .dark *::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.42 0.012 86);
+  background: oklch(0.40 0 0);
 }
+
+/* Reusable UI Block Patterns */
+.surface-card {
+  @apply rounded-2xl border border-border bg-card text-card-foreground shadow-xs;
+}
+
+.surface-glass {
+  @apply rounded-2xl border border-border/70 bg-card/80 text-card-foreground shadow-xs backdrop-blur-md;
+}
+
+.action-tile {
+  @apply inline-flex size-9 items-center justify-center rounded-lg border border-border/60 bg-muted/40 text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground active:translate-y-px;
+}
+
+.btn-tactile {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border/80 bg-background bg-linear-to-b from-background to-muted/30 font-medium text-foreground text-sm shadow-xs transition-all hover:border-border hover:bg-muted/70 active:translate-y-px;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+}
+
+.dark .btn-tactile {
+  @apply border-border/60 bg-card/40 from-card/60 to-card/20 hover:bg-card/80;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.badge-subtle {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-muted/50 px-2.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors;
+}
+
+.text-gradient-subtle {
+  @apply bg-linear-to-b from-foreground via-foreground/90 to-foreground/60 bg-clip-text text-transparent;
+}
+
+.mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+.mask-fade-t {
+  mask-image: linear-gradient(to top, black 70%, transparent 100%);
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+

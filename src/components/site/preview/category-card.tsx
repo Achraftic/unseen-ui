@@ -31,7 +31,7 @@ export function CategoryCard({ category, blockTitleMap, className }: CategoryCar
       </div>
 
       <div className="p-2">
-        <div className="flex items-end justify-between rounded-lg bg-background p-4">
+        <div className="flex items-end justify-between rounded-lg bg-muted p-4">
           <div className="space-y-1">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-medium text-foreground text-sm underline-offset-4 group-hover:underline">

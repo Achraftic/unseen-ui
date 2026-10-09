@@ -148,7 +148,7 @@ export function BlockPreviewWrapper({
                 setActiveSize(Math.round((size as any).asPercentage));
               }
             }}>
-            <div className="flex min-h-[380px] w-full items-center justify-center overflow-x-auto p-4 sm:p-8">
+            <div className="flex min-h-[380px] w-full items-center  justify-center overflow-x-auto p-4 sm:p-8">
               {Component ? (
                 <Component />
               ) : (

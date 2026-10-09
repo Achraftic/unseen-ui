@@ -19,27 +19,30 @@ UnseenUI is a modern, open-source **shadcn/ui block registry** inspired by `shad
 ## 2. Design System & Aesthetics Guidelines
 
 ### A. Modern OKLCH Color System (`src/app/styles/global.css`)
-Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). The project uses a curated warm, editorial OKLCH palette:
-| Name | HEX | OKLCH | Primary Semantic Usage |
-|---|---|---|---|
-| **Off White** | `#FDFCF8` | `oklch(0.9907 0.0053 95.29)` | Light background canvas & dark mode luminous foreground text / primary button |
-| **Ivory** | `#F3F0E9` | `oklch(0.9555 0.0098 87.51)` | Light mode secondary & muted backgrounds, dropdown accents |
-| **Nude** | `#E3DBCC` | `oklch(0.8937 0.0219 83.27)` | Architectural hairline borders (`border`, `input`), dark mode focus ring |
-| **Obsidian** | `#101010` | `oklch(0.173 0 0)` | Light mode foreground text & primary buttons; dark mode canvas void |
+Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). The project uses a curated modern achromatic monochrome OKLCH palette (pure neutrals, Chroma = 0, no blueish tint, soft off-whites and rich graphites):
+| Role / Token | OKLCH | Primary Semantic Usage |
+|---|---|---|
+| `--background` (light) | `oklch(0.975 0 0)` | Soft off-white canvas |
+| `--card` (light) | `oklch(0.992 0 0)` | Soft paper card surface (not blinding 1.0 white) |
+| `--foreground` (light) | `oklch(0.18 0 0)` | Light mode deep graphite typography and actions |
+| `--border` / `--input` (light) | `oklch(0.895 0 0)` | Clean subtle hairline borders and dividers |
+| `--background` (dark) | `oklch(0.15 0 0)` | Dark mode rich obsidian void canvas (not stark #000) |
+| `--card` (dark) | `oklch(0.22 0 0)` | Elevated graphite plate (+7% lift, immediately visible) |
+| `--foreground` (dark) | `oklch(0.935 0 0)` | Dark mode soft chalk foreground typography |
+| `--accent` / `--accent-strong` | Multi-tier accent tokens | Tiered interactive hover and subtle selection states |
 
 - **Light Canvas**:
-  - `--background: oklch(0.9907 0.0053 95.29)` (Off White #FDFCF8)
-  - `--foreground: oklch(0.173 0 0)` (Obsidian #101010)
-  - `--primary: oklch(0.173 0 0)` / `--primary-foreground: oklch(0.9907 0.0053 95.29)`
-  - `--secondary: oklch(0.9555 0.0098 87.51)` (Ivory #F3F0E9)
-  - `--muted: oklch(0.9555 0.0098 87.51)` (Ivory #F3F0E9)
-  - `--border: oklch(0.8937 0.0219 83.27)` (Nude #E3DBCC)
+  - `--background: oklch(0.975 0 0)`
+  - `--foreground: oklch(0.18 0 0)`
+  - `--primary: oklch(0.18 0 0)` / `--primary-foreground: oklch(0.975 0 0)`
+  - `--secondary: oklch(0.945 0 0)` / `--muted: oklch(0.945 0 0)`
+  - `--border: oklch(0.895 0 0)` / `--ring: oklch(0.18 0 0)`
 - **Dark Canvas**:
-  - `--background: oklch(0.173 0 0)` (Obsidian #101010)
-  - `--foreground: oklch(0.9907 0.0053 95.29)` (Off White #FDFCF8)
-  - `--card: oklch(0.208 0.004 85)` (warm elevated obsidian surface)
-  - `--primary: oklch(0.9907 0.0053 95.29)` / `--primary-foreground: oklch(0.173 0 0)`
-  - `--border: oklch(0.28 0.006 85)` / `--ring: oklch(0.8937 0.0219 83.27)` (Nude accent ring)
+  - `--background: oklch(0.15 0 0)`
+  - `--foreground: oklch(0.935 0 0)`
+  - `--card: oklch(0.22 0 0)`
+  - `--primary: oklch(0.935 0 0)` / `--primary-foreground: oklch(0.15 0 0)`
+  - `--border: oklch(0.28 0 0)` / `--ring: oklch(0.70 0 0)`
 
 ### B. Strict Rule: Use ONLY shadcn CSS Variables
 **NEVER use hardcoded color utility classes** such as:
