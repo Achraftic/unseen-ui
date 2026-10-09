@@ -41,3 +41,17 @@ export function MultiSelect01Skeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
+
+export function OtpFormSkeleton({ className }: BaseSkeletonProps) {
+  return (
+    <SkeletonLayout className={className} maxWidth="max-w-[210px]" cardClassName="p-4">
+      <div className="flex items-center justify-center gap-2">
+        <div className="size-8 rounded-md border border-border bg-muted/30" />
+        <div className="size-8 rounded-md border border-border bg-muted/30" />
+        <div className="size-8 rounded-md border border-border bg-muted/30" />
+        <div className="size-8 rounded-md border border-border bg-muted/30" />
+      </div>
+    </SkeletonLayout>
+  );
+}
+

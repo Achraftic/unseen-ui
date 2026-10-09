@@ -3,6 +3,8 @@
  * @description "otp code input fields with verification button."
  */
 
+"use client";
+
 import { cn } from "cn";
 import { motion } from "motion/react";
 import { ChangeEvent, useEffect, useRef, useState } from "react";

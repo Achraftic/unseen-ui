@@ -3,6 +3,8 @@
  * @description "Card that shows job position, remote working options, company name, and action button."
  */
 
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
 import { ClaudeAI } from "developer-icons";

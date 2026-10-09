@@ -1,6 +1,7 @@
 import type { SkeletonProps } from "./types";
 import {
   CardInvertedSkeleton,
+  CardJobSkeleton,
   CardMasterSkeleton,
   CardOrderReceiptSkeleton,
   CardWithHoverSkeleton,
@@ -32,7 +33,7 @@ import {
   HeaderNotifications01Skeleton,
 } from "./nav-skeletons";
 import { ButtonCollection01Skeleton } from "./button-skeletons";
-import { ContactForm01Skeleton, MultiSelect01Skeleton } from "./form-skeletons";
+import { ContactForm01Skeleton, MultiSelect01Skeleton, OtpFormSkeleton } from "./form-skeletons";
 import {
   VideoDialog01Skeleton,
   Features01Skeleton,
@@ -56,6 +57,11 @@ import {
   Timeline01Skeleton,
 } from "./content-skeletons";
 import {
+  Footer01Skeleton,
+  Footer02Skeleton,
+  FooterDefaultSkeleton,
+} from "./footer-skeletons";
+import {
   NotFound01Skeleton,
   NotFound02Skeleton,
   NotFound03Skeleton,
@@ -74,6 +80,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
     // ---------------- CARD CATEGORY ----------------
     case "card-inverted":
       return <CardInvertedSkeleton className={className} />;
+    case "card-job":
+      return <CardJobSkeleton className={className} />;
     case "card-master":
       return <CardMasterSkeleton className={className} />;
     case "card-order-receipt":
@@ -132,6 +140,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <ContactForm01Skeleton className={className} />;
     case "multi-select-01":
       return <MultiSelect01Skeleton className={className} />;
+    case "otp-form":
+      return <OtpFormSkeleton className={className} />;
 
     // ---------------- MARKETING & DISPLAY ----------------
     case "button-collection-01":
@@ -167,6 +177,12 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
     case "testimonials-03":
       return <Testimonials03Skeleton className={className} />;
 
+    // ---------------- FOOTER CATEGORY ----------------
+    case "footer-01":
+      return <Footer01Skeleton className={className} />;
+    case "footer-02":
+      return <Footer02Skeleton className={className} />;
+
     // ---------------- NOT FOUND CATEGORY ----------------
     case "not-found-01":
       return <NotFound01Skeleton className={className} />;
@@ -185,9 +201,12 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
     case "ai-elements":
     case "chat":
       return <ChatDefaultSkeleton className={className} />;
+    case "footer":
+      return <FooterDefaultSkeleton className={className} />;
     case "not-found":
       return <NotFoundDefaultSkeleton className={className} />;
     default:
       return <CardDefaultSkeleton className={className} />;
   }
 }
+

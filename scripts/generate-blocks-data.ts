@@ -67,6 +67,11 @@ const NEW_BLOCK_NAMES = new Set([
   "ai-model-selector-01",
   "faq-03",
   "sidebar-dashboard-01",
+  "pricing-04",
+  "card-job",
+  "otp-form",
+  "footer-01",
+  "footer-02",
 ]);
 
 function extractMetadata(

@@ -280,3 +280,38 @@ export function CardSpotlightSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
+
+export function CardJobSkeleton({ className }: BaseSkeletonProps) {
+  return (
+    <SkeletonLayout className={className} maxWidth="max-w-[210px]" cardClassName="space-y-3 p-3.5">
+      {/* Top: Icon pill + Bookmark button */}
+      <div className="flex items-center justify-between">
+        <div className="size-6 rounded-full border border-border bg-muted" />
+        <div className="h-4 w-12 rounded-md bg-muted" />
+      </div>
+
+      {/* Role and metadata */}
+      <div className="space-y-1.5 py-1">
+        <div className="flex items-center gap-1.5">
+          <div className="h-2 w-16 rounded-xs bg-foreground/80" />
+          <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/40" />
+        </div>
+        <div className="h-3 w-28 rounded-xs bg-foreground" />
+        <div className="flex gap-2 pt-0.5">
+          <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/40" />
+          <div className="h-1.5 w-10 rounded-xs bg-muted-foreground/40" />
+        </div>
+      </div>
+
+      {/* Bottom: Compensation + Apply button */}
+      <div className="flex items-center justify-between border-border/50 border-t pt-2">
+        <div className="space-y-1">
+          <div className="h-2 w-14 rounded-xs bg-foreground" />
+          <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/40" />
+        </div>
+        <div className="h-4 w-14 rounded-md bg-foreground" />
+      </div>
+    </SkeletonLayout>
+  );
+}
+
