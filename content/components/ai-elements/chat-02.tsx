@@ -305,96 +305,99 @@ export default function Chat02() {
           )}
         </div>
 
-        {/* Original Gradient AI Input Bar */}
-        <div className="w-full rounded-3xl border border-[#6366F1]/30 bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] p-0.5">
-          <div className="w-full rounded-[calc(1.5rem-2px)] bg-card p-4 backdrop-blur-xl">
-            <textarea
-              value={value}
-              onChange={(e) => setValue(e.target.value)}
-              onKeyDown={handleKeyDown}
-              rows={3}
-              className="w-full resize-none border-0 bg-transparent p-2 text-foreground placeholder:text-muted-foreground focus:outline-none"
-              placeholder="Ask AI anything or type a prompt..."
-            />
+        {/* Gradient AI Input Bar */}
+        <div
+          className="relative w-full rounded-3xl border border-transparent p-4 shadow-none transition-all focus-within:ring-2 focus-within:ring-[#6366F1]/30"
+          style={{
+            background:
+              "linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(to right, #6366F1, #8B5CF6) border-box",
+          }}>
+          <textarea
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            onKeyDown={handleKeyDown}
+            rows={3}
+            className="w-full resize-none border-0 bg-transparent p-2 text-foreground placeholder:text-muted-foreground focus:outline-none"
+            placeholder="Ask AI anything or type a prompt..."
+          />
 
-            <input
-              type="file"
-              ref={fileInputRef}
-              onChange={handleFileChange}
-              multiple
-              className="hidden"
-            />
+          <input
+            type="file"
+            ref={fileInputRef}
+            onChange={handleFileChange}
+            multiple
+            className="hidden"
+          />
 
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pt-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="size-8 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
-                  title="Add attachment"
-                  aria-label="Add attachment">
-                  <Plus className="size-4" strokeWidth={1.5} />
-                </Button>
-
-                {/* Answer Depth Dropdown */}
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="h-8 gap-1.5 rounded-lg px-2.5 font-normal text-muted-foreground text-xs transition-colors hover:bg-muted hover:text-foreground"
-                      title="Adjust answer depth">
-                      <span className="font-medium text-foreground capitalize">{answerDepth}</span>
-                      <ChevronDown className="size-3 text-muted-foreground/70" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent
-                    align="start"
-                    side="top"
-                    className="w-56 rounded-xl p-1.5 shadow-lg">
-                    <DropdownMenuLabel className="px-2 py-1 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
-                      Answer Depth
-                    </DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    {DEPTH_OPTIONS.map((opt) => {
-                      const isSelected = answerDepth === opt.id;
-                      return (
-                        <DropdownMenuItem
-                          key={opt.id}
-                          onClick={() => setAnswerDepth(opt.id)}
-                          className="flex cursor-pointer items-start justify-between rounded-lg px-2.5 py-2 text-xs">
-                          <div className="flex flex-col gap-0.5">
-                            <span
-                              className={cn(
-                                "font-medium",
-                                isSelected ? "text-foreground" : "text-foreground/80",
-                              )}>
-                              {opt.label}
-                            </span>
-                            <span className="text-[10px] text-muted-foreground">
-                              {opt.description}
-                            </span>
-                          </div>
-                          {isSelected && <Check className="mt-0.5 size-3.5 text-primary" />}
-                        </DropdownMenuItem>
-                      );
-                    })}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pt-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               <Button
                 type="button"
-                size="icon-sm"
-                onClick={handleSend}
-                aria-label="Send prompt"
-                title="Send prompt">
-                <ArrowUp className="size-4" />
+                variant="ghost"
+                size="icon"
+                onClick={() => fileInputRef.current?.click()}
+                className="size-8 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+                title="Add attachment"
+                aria-label="Add attachment">
+                <Plus className="size-4" strokeWidth={1.5} />
               </Button>
+
+              {/* Answer Depth Dropdown */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 gap-1.5 rounded-lg px-2.5 font-normal text-muted-foreground text-xs transition-colors hover:bg-muted hover:text-foreground"
+                    title="Adjust answer depth">
+                    <span className="font-medium text-foreground capitalize">{answerDepth}</span>
+                    <ChevronDown className="size-3 text-muted-foreground/70" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="start"
+                  side="top"
+                  className="w-56 rounded-xl p-1.5 shadow-lg">
+                  <DropdownMenuLabel className="px-2 py-1 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
+                    Answer Depth
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  {DEPTH_OPTIONS.map((opt) => {
+                    const isSelected = answerDepth === opt.id;
+                    return (
+                      <DropdownMenuItem
+                        key={opt.id}
+                        onClick={() => setAnswerDepth(opt.id)}
+                        className="flex cursor-pointer items-start justify-between rounded-lg px-2.5 py-2 text-xs">
+                        <div className="flex flex-col gap-0.5">
+                          <span
+                            className={cn(
+                              "font-medium",
+                              isSelected ? "text-foreground" : "text-foreground/80",
+                            )}>
+                            {opt.label}
+                          </span>
+                          <span className="text-[10px] text-muted-foreground">
+                            {opt.description}
+                          </span>
+                        </div>
+                        {isSelected && <Check className="mt-0.5 size-3.5 text-primary" />}
+                      </DropdownMenuItem>
+                    );
+                  })}
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
+
+            <Button
+              type="button"
+              size="icon-sm"
+              onClick={handleSend}
+              aria-label="Send prompt"
+              title="Send prompt">
+              <ArrowUp className="size-4" />
+            </Button>
           </div>
         </div>
       </div>
