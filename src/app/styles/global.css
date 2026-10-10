@@ -125,7 +125,7 @@
 
   /* Borders & Focus */
   --border: oklch(0.92 0 0);
-  --input: oklch(0.90 0 0);
+  --input: oklch(0.9 0 0);
   --ring: oklch(0.18 0 0);
 
   /* Charts */

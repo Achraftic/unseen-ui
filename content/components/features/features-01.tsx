@@ -49,17 +49,13 @@ export default function Features01() {
           {features.map((f) => (
             <div
               key={f.title}
-              className="flex flex-col justify-between rounded-3xl bg-card p-8 shadow-none transition-transform duration-200 ease-out ">
+              className="flex flex-col justify-between rounded-3xl bg-card p-8 shadow-none transition-transform duration-200 ease-out">
               <div>
                 <div className="mb-6 flex size-12 items-center justify-center rounded-2xl bg-muted/40 text-foreground">
                   <f.icon className="size-6" />
                 </div>
-                <h3 className="font-medium text-foreground text-xl tracking-tight">
-                  {f.title}
-                </h3>
-                <p className="mt-3 text-muted-foreground text-sm leading-relaxed">
-                  {f.desc}
-                </p>
+                <h3 className="font-medium text-foreground text-xl tracking-tight">{f.title}</h3>
+                <p className="mt-3 text-muted-foreground text-sm leading-relaxed">{f.desc}</p>
               </div>
             </div>
           ))}

@@ -42,7 +42,7 @@ export function CategoryCard({ category, blockTitleMap, className }: CategoryCar
             <p className="max-w-[250px] truncate text-muted-foreground text-xs">{componentNames}</p>
           </div>
 
-          <ArrowRight className="size-4.5 -rotate-45 transition-transform duration-200 ease-in-out group-hover:translate-x-1 group-hover:-translate-y-1" />
+          <ArrowRight className="size-4.5 -rotate-45 text-muted-foreground" />
         </div>
       </div>
     </Link>

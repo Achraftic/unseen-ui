@@ -39,7 +39,9 @@ export default function LoginWithEmail() {
               </h2>
               <p className="text-muted-foreground text-xs sm:text-sm">
                 First time here?{" "}
-                <a href="#" className="font-medium text-foreground underline-offset-4 hover:underline">
+                <a
+                  href="#"
+                  className="font-medium text-foreground underline-offset-4 hover:underline">
                   Sign up for free
                 </a>
               </p>
@@ -55,8 +57,7 @@ export default function LoginWithEmail() {
               </div>
 
               <div className="space-y-3 pt-1">
-                <Button
-                  className="h-11 w-full rounded-xl text-sm font-medium shadow-none transition-transform active:scale-[0.97]">
+                <Button className="h-11 w-full rounded-xl font-medium text-sm shadow-none transition-transform active:scale-[0.97]">
                   Sign in
                 </Button>
 
@@ -66,7 +67,7 @@ export default function LoginWithEmail() {
 
                 <Button
                   variant="secondary"
-                  className="h-11 w-full gap-2.5 rounded-xl text-xs font-medium shadow-none transition-transform active:scale-[0.97]"
+                  className="h-11 w-full gap-2.5 rounded-xl font-medium text-xs shadow-none transition-transform active:scale-[0.97]"
                   type="button">
                   <GoogleIcon className="size-4" />
                   <span>Sign in with Google</span>
@@ -90,7 +91,7 @@ export default function LoginWithEmail() {
             className="object-cover"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-8 text-white/90">
-            <p className="text-sm font-medium leading-relaxed italic">
+            <p className="font-medium text-sm italic leading-relaxed">
               &ldquo;The journey of a thousand miles begins with a single step.&rdquo;
             </p>
           </div>

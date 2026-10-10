@@ -118,4 +118,3 @@ export function ForgotPassword01Skeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
-

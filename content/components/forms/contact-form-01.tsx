@@ -23,7 +23,10 @@ import { CheckCircle2, ArrowUpRight } from "lucide-react";
 
 const contactFormSchema = z.object({
   fullName: z.string().trim().min(2, { error: "Full name must be at least 2 characters" }),
-  email: z.string().trim().pipe(z.email({ error: "Please enter a valid email address" })),
+  email: z
+    .string()
+    .trim()
+    .pipe(z.email({ error: "Please enter a valid email address" })),
   subject: z.string().trim().min(3, { error: "Subject must be at least 3 characters" }),
   message: z.string().trim().min(10, { error: "Message must be at least 10 characters" }),
 });
@@ -63,7 +66,7 @@ export default function ContactForm01() {
   return (
     <div className="mx-auto w-full max-w-xl rounded-3xl bg-card p-8 shadow-none sm:p-12">
       <div className="mb-8 space-y-2">
-        <h3 className="font-medium text-xl text-foreground tracking-tight sm:text-2xl">
+        <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
           Get in Touch
         </h3>
         <p className="text-muted-foreground text-xs sm:text-sm">
@@ -83,7 +86,7 @@ export default function ContactForm01() {
             type="button"
             variant="secondary"
             onClick={handleReset}
-            className="mt-6 h-11 rounded-xl px-6 text-sm font-medium shadow-none transition-transform active:scale-[0.97]">
+            className="mt-6 h-11 rounded-xl px-6 font-medium text-sm shadow-none transition-transform active:scale-[0.97]">
             Send Another Message
           </Button>
         </div>
@@ -96,9 +99,7 @@ export default function ContactForm01() {
                 name="fullName"
                 render={({ field }) => (
                   <FormItem className="space-y-2">
-                    <FormLabel className="text-sm font-medium text-foreground">
-                      Full Name
-                    </FormLabel>
+                    <FormLabel className="font-medium text-foreground text-sm">Full Name</FormLabel>
                     <FormControl>
                       <Input
                         type="text"
@@ -117,7 +118,7 @@ export default function ContactForm01() {
                 name="email"
                 render={({ field }) => (
                   <FormItem className="space-y-2">
-                    <FormLabel className="text-sm font-medium text-foreground">
+                    <FormLabel className="font-medium text-foreground text-sm">
                       Email Address
                     </FormLabel>
                     <FormControl>
@@ -139,9 +140,7 @@ export default function ContactForm01() {
               name="subject"
               render={({ field }) => (
                 <FormItem className="space-y-2">
-                  <FormLabel className="text-sm font-medium text-foreground">
-                    Subject
-                  </FormLabel>
+                  <FormLabel className="font-medium text-foreground text-sm">Subject</FormLabel>
                   <FormControl>
                     <Input
                       type="text"
@@ -160,9 +159,7 @@ export default function ContactForm01() {
               name="message"
               render={({ field }) => (
                 <FormItem className="space-y-2">
-                  <FormLabel className="text-sm font-medium text-foreground">
-                    Message
-                  </FormLabel>
+                  <FormLabel className="font-medium text-foreground text-sm">Message</FormLabel>
                   <FormControl>
                     <Textarea
                       rows={4}
@@ -178,7 +175,7 @@ export default function ContactForm01() {
 
             <Button
               type="submit"
-              className="group h-11 w-full gap-2 rounded-xl text-sm font-medium shadow-none transition-transform active:scale-[0.97]"
+              className="group h-11 w-full gap-2 rounded-xl font-medium text-sm shadow-none transition-transform active:scale-[0.97]"
               disabled={loading}>
               <span>{loading ? "Sending..." : "Send Message"}</span>
               <ArrowUpRight className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

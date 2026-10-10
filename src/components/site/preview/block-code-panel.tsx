@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { CopyButton } from "./copy-button";
 import { cn } from "@/lib/utils";
 
@@ -10,11 +9,7 @@ export interface BlockCodePanelProps {
   readonly className?: string;
 }
 
-export function BlockCodePanel({
-  code,
-  codeHtml,
-  className = "",
-}: BlockCodePanelProps) {
+export function BlockCodePanel({ code, codeHtml, className = "" }: BlockCodePanelProps) {
   return (
     <div
       className={cn(

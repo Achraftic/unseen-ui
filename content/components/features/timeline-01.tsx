@@ -119,7 +119,7 @@ export default function Timeline01() {
               {/* Bullet Node centered over the middle line */}
               <div
                 className={cn(
-                  "absolute top-6 left-4 -translate-x-1/2 z-10 flex size-8 items-center justify-center rounded-full border transition-all duration-200 sm:size-9",
+                  "absolute top-6 left-4 z-10 flex size-8 -translate-x-1/2 items-center justify-center rounded-full border transition-all duration-200 sm:size-9",
                   "md:top-1/2 md:left-1/2 md:-translate-y-1/2",
                   item.current
                     ? "border-primary bg-primary text-primary-foreground shadow-none"
@@ -137,11 +137,11 @@ export default function Timeline01() {
                 <div className="rounded-3xl border border-border bg-card p-6 shadow-none transition-colors duration-200 hover:border-foreground/20 sm:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-medium text-lg text-foreground tracking-tight sm:text-xl">
+                      <span className="font-medium text-foreground text-lg tracking-tight sm:text-xl">
                         {item.role}
                       </span>
                       {item.current && (
-                        <span className="rounded-full bg-primary/10 px-2.5 py-0.5 font-medium text-primary text-[11px]">
+                        <span className="rounded-full bg-primary/10 px-2.5 py-0.5 font-medium text-[11px] text-primary">
                           Active
                         </span>
                       )}

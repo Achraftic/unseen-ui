@@ -37,7 +37,7 @@ export default function VideoDialog01({
     <div className="flex w-full items-center justify-center p-4 sm:p-8">
       <Dialog>
         <DialogTrigger asChild>
-          <div className="group relative w-full max-w-4xl lg:max-w-5xl cursor-pointer overflow-hidden rounded-3xl bg-card shadow-none transition-transform duration-300 ease-out hover:scale-[1.01]">
+          <div className="group relative w-full max-w-4xl cursor-pointer overflow-hidden rounded-3xl bg-card shadow-none transition-transform duration-300 ease-out hover:scale-[1.01] lg:max-w-5xl">
             <div className="relative aspect-video w-full overflow-hidden bg-muted">
               <Image
                 src={thumbnailSrc}
@@ -50,7 +50,7 @@ export default function VideoDialog01({
 
               {/* Play Button Overlay */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex size-16 items-center justify-center rounded-full bg-foreground text-background shadow-none transition-transform duration-300 ease-out group-hover:scale-110 active:scale-95 sm:size-20">
+                <div className="flex size-16 items-center justify-center rounded-full bg-foreground text-background shadow-none transition-transform duration-300 ease-out active:scale-95 group-hover:scale-110 sm:size-20">
                   <Play className="ml-1 size-6 fill-current sm:size-7" />
                 </div>
               </div>
@@ -61,9 +61,8 @@ export default function VideoDialog01({
                   <p className="font-medium text-base text-white tracking-tight sm:text-xl">
                     {title}
                   </p>
-                  <p className="text-xs text-white/70 sm:text-sm">{duration}</p>
+                  <p className="text-white/70 text-xs sm:text-sm">{duration}</p>
                 </div>
-              
               </div>
             </div>
           </div>
@@ -71,19 +70,17 @@ export default function VideoDialog01({
 
         <DialogContent
           showCloseButton={false}
-          className="w-[96vw] max-w-7xl sm:max-w-4xl md:max-w-5xl lg:max-w-6xl  overflow-hidden rounded-3xl border-0 bg-transparent p-0 shadow-none sm:rounded-3xl"
-        >
+          className="w-[96vw] max-w-7xl overflow-hidden rounded-3xl border-0 bg-transparent p-0 shadow-none sm:max-w-4xl sm:rounded-3xl md:max-w-5xl lg:max-w-6xl">
           {/* Transparent Header with Close Button on the Right */}
-          <DialogHeader className="absolute top-0 inset-x-0 z-20 flex flex-row items-center justify-end bg-transparent p-3 sm:p-5 pointer-events-none">
+          <DialogHeader className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-row items-center justify-end bg-transparent p-3 sm:p-5">
             <DialogTitle className="sr-only">{title}</DialogTitle>
             <DialogClose asChild>
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="pointer-events-auto size-9 rounded-full bg-black/60 text-white backdrop-blur-md hover:bg-black/80 hover:text-white active:scale-95 shadow-none transition-all cursor-pointer sm:size-10"
-                aria-label="Close dialog"
-              >
+                className="pointer-events-auto size-9 cursor-pointer rounded-full bg-black/60 text-white shadow-none backdrop-blur-md transition-all hover:bg-black/80 hover:text-white active:scale-95 sm:size-10"
+                aria-label="Close dialog">
                 <X className="size-4 sm:size-5" />
                 <span className="sr-only">Close</span>
               </Button>

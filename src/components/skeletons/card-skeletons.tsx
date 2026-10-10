@@ -342,9 +342,9 @@ export function CardSocialProfileSkeleton({ className }: BaseSkeletonProps) {
 
         {/* Metrics Bar */}
         <div className="grid grid-cols-3 rounded-lg bg-muted/30 p-1.5 text-center">
-          <div className="h-2 w-5 mx-auto rounded-xs bg-foreground/70" />
-          <div className="h-2 w-6 mx-auto rounded-xs bg-foreground/70" />
-          <div className="h-2 w-5 mx-auto rounded-xs bg-foreground/70" />
+          <div className="mx-auto h-2 w-5 rounded-xs bg-foreground/70" />
+          <div className="mx-auto h-2 w-6 rounded-xs bg-foreground/70" />
+          <div className="mx-auto h-2 w-5 rounded-xs bg-foreground/70" />
         </div>
 
         {/* Highlights Row */}
@@ -368,4 +368,3 @@ export function CardSocialProfileSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
-

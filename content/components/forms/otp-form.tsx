@@ -114,7 +114,7 @@ export default function OtpForm() {
   return (
     <div className="mx-auto w-full max-w-sm rounded-3xl bg-card p-8 text-center shadow-none sm:p-10">
       <div className="mb-6 space-y-1.5">
-        <h3 className="font-medium text-xl text-foreground tracking-tight sm:text-2xl">
+        <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
           Enter Verification Code
         </h3>
         <p className="text-muted-foreground text-xs sm:text-sm">
@@ -137,10 +137,12 @@ export default function OtpForm() {
                 aria-label={`Digit ${index + 1}`}
                 onPaste={handlePaste}
                 className={cn(
-                  "size-12 rounded-xl bg-muted text-center font-medium text-lg text-foreground shadow-none outline-none transition-all",
+                  "size-12 rounded-xl bg-muted text-center font-medium text-foreground text-lg shadow-none outline-none transition-all",
                   "focus:bg-transparent focus:ring-2 focus:ring-ring/40",
-                  otpIsCorrect === true && "bg-emerald-500/15 text-emerald-600 focus:ring-emerald-500/40 dark:text-emerald-400",
-                  otpIsCorrect === false && "bg-destructive/10 text-destructive focus:ring-destructive/40",
+                  otpIsCorrect === true &&
+                    "bg-emerald-500/15 text-emerald-600 focus:ring-emerald-500/40 dark:text-emerald-400",
+                  otpIsCorrect === false &&
+                    "bg-destructive/10 text-destructive focus:ring-destructive/40",
                 )}
                 value={input}
                 onChange={(e) => handleChange(index, e)}
@@ -150,26 +152,28 @@ export default function OtpForm() {
           })}
         </div>
 
-        {errorMessage ? (
-          <p className="text-xs text-destructive">{errorMessage}</p>
-        ) : null}
+        {errorMessage ? <p className="text-destructive text-xs">{errorMessage}</p> : null}
 
         {otpIsCorrect === true ? (
-          <p className="text-xs text-emerald-600 dark:text-emerald-400">Code verified successfully.</p>
+          <p className="text-emerald-600 text-xs dark:text-emerald-400">
+            Code verified successfully.
+          </p>
         ) : null}
 
-        <div className="flex items-center justify-center gap-1.5 pt-1 text-xs text-muted-foreground">
+        <div className="flex items-center justify-center gap-1.5 pt-1 text-muted-foreground text-xs">
           <span>Didn&apos;t receive code?</span>
           <Button
             type="button"
             variant="link"
             size="sm"
             onClick={handleResend}
-            className="h-auto p-0 text-xs font-medium text-foreground underline-offset-4 hover:underline">
+            className="h-auto p-0 font-medium text-foreground text-xs underline-offset-4 hover:underline">
             Resend
           </Button>
         </div>
-        <p className="text-xs text-muted-foreground">the code is <span className="text-foreground">2562</span></p>
+        <p className="text-muted-foreground text-xs">
+          the code is <span className="text-foreground">2562</span>
+        </p>
       </div>
     </div>
   );

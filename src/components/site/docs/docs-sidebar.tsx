@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
 import type { CategorySummary } from "@/lib/registry";
 import { cn } from "@/lib/utils";
@@ -17,11 +16,7 @@ const GETTING_STARTED_LINKS = [
   { label: "Architecture", href: "/docs/components" },
 ];
 
-export function DocsSidebar({
-  currentPath,
-  categories,
-  className = "",
-}: DocsSidebarProps) {
+export function DocsSidebar({ currentPath, categories, className = "" }: DocsSidebarProps) {
   return (
     <div className={cn("sticky top-20 space-y-6", className)}>
       {/* Section 1: Getting Started */}

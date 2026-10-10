@@ -5,15 +5,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  KeyRound,
-  Mail,
-  ArrowLeft,
-  CheckCircle2,
-  Loader2,
-  ArrowRight,
-  RotateCw,
-} from "lucide-react";
+import { Mail, ArrowLeft, Loader2, ArrowRight, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -64,7 +56,7 @@ export default function ForgotPassword01() {
 
   return (
     <div className="flex w-full items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-md overflow-hidden  p-8 shadow-none sm:p-12">
+      <div className="w-full max-w-md overflow-hidden p-8 shadow-none sm:p-12">
         {isSubmitted ? (
           /* Success / Verification Link Sent State */
           <div className="flex flex-col items-center text-center">
@@ -90,8 +82,7 @@ export default function ForgotPassword01() {
                 variant="outline"
                 disabled={resendCooldown > 0}
                 onClick={handleResend}
-                className="h-11 w-full font-normal text-xs sm:text-sm shadow-none active:scale-[0.98] transition-transform"
-              >
+                className="h-11 w-full font-normal text-xs shadow-none transition-transform active:scale-[0.98] sm:text-sm">
                 {resendCooldown > 0 ? (
                   <>
                     <RotateCw className="mr-2 size-3.5 animate-spin" />
@@ -106,8 +97,7 @@ export default function ForgotPassword01() {
                 type="button"
                 variant="ghost"
                 onClick={handleResetForm}
-                className="h-10 w-full text-muted-foreground text-xs hover:text-foreground active:scale-[0.98]"
-              >
+                className="h-10 w-full text-muted-foreground text-xs hover:text-foreground active:scale-[0.98]">
                 <ArrowLeft className="mr-2 size-4" />
                 Back to log in
               </Button>
@@ -117,14 +107,13 @@ export default function ForgotPassword01() {
           /* Initial Request State */
           <div>
             {/* Header Icon */}
-           
 
             {/* Titles */}
             <div className="mt-6 space-y-2">
-              <h3 className="font-medium text-2xl text-foreground tracking-tight ">
+              <h3 className="font-medium text-2xl text-foreground tracking-tight">
                 Forgot password?
               </h3>
-              <p className="text-muted-foreground text-xs leading-relaxed ">
+              <p className="text-muted-foreground text-xs leading-relaxed">
                 No worries, enter your account email and we will send you secure instructions to
                 reset your password.
               </p>
@@ -154,8 +143,7 @@ export default function ForgotPassword01() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="h-11 w-full font-medium shadow-none active:scale-[0.98] transition-transform"
-                >
+                  className="h-11 w-full font-medium shadow-none transition-transform active:scale-[0.98]">
                   {isSubmitting ? (
                     <>
                       <Loader2 className="mr-2 size-4 animate-spin" />
@@ -172,8 +160,7 @@ export default function ForgotPassword01() {
                 <Button
                   type="button"
                   variant="ghost"
-                  className="h-10 w-full text-muted-foreground text-xs hover:text-foreground active:scale-[0.98]"
-                >
+                  className="h-10 w-full text-muted-foreground text-xs hover:text-foreground active:scale-[0.98]">
                   <ArrowLeft className="mr-2 size-4" />
                   Back to log in
                 </Button>

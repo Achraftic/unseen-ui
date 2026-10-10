@@ -16,7 +16,6 @@ import {
   MoreHorizontal,
   Share2,
   Film,
-
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -29,7 +28,7 @@ interface MediaPost {
   isLiked?: boolean;
 }
 
-const HIGHLIGHTS = [
+const _HIGHLIGHTS = [
   {
     id: "1",
     title: "Designs",
@@ -143,29 +142,25 @@ export default function CardSocialProfile() {
     <div className="flex w-full items-center justify-center p-4 sm:p-8">
       <div className="w-full max-w-md overflow-hidden rounded-4xl bg-card shadow-none">
         {/* Cover Banner */}
-        <div className="relative h-32 w-full   overflow-hidden  sm:h-36">
-
-          
+        <div className="relative h-32 w-full overflow-hidden sm:h-36">
           <Image
             src="https://images.unsplash.com/photo-1587279535322-b20697908487?w=600&auto=format&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
             alt="Profile cover banner"
             fill
             sizes="(max-width: 768px) 100vw, 448px"
-            className="object-cover p-3 rounded-3xl"
+            className="rounded-3xl object-cover p-3"
           />
           {/* <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" /> */}
 
           {/* Top Bar Actions */}
-          <div className="absolute inset-x-0 top-0 flex items-center justify-end p-5 text-white w-full ">
-      
+          <div className="absolute inset-x-0 top-0 flex w-full items-center justify-end p-5 text-white">
             <div className="     ">
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-8  rounded-full bg-black/30 text-white backdrop-blur-md hover:bg-black/50 hover:text-white"
-                aria-label="Profile actions"
-              >
+                className="size-8 rounded-full bg-black/30 text-white backdrop-blur-md hover:bg-black/50 hover:text-white"
+                aria-label="Profile actions">
                 <MoreHorizontal className="size-4" />
               </Button>
             </div>
@@ -175,9 +170,9 @@ export default function CardSocialProfile() {
         {/* Profile Info Header */}
         <div className="relative px-6 pt-0 pb-6 sm:px-8">
           {/* Avatar with Story Ring */}
-          <div className="flex items-end justify-between -mt-12 sm:-mt-14">
+          <div className="-mt-12 flex items-end justify-between sm:-mt-14">
             <div className="group relative">
-              <div className="relative size-22 rounded-full overflow-hidden ring-4 ring-card bg-muted sm:size-24">
+              <div className="relative size-22 overflow-hidden rounded-full bg-muted ring-4 ring-card sm:size-24">
                 <Image
                   src="https://images.unsplash.com/photo-1740252117012-bb53ad05e370?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D0"
                   alt="Elena Rostova"
@@ -186,19 +181,18 @@ export default function CardSocialProfile() {
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
-              <div className="absolute bottom-1 right-1 flex size-5 items-center justify-center rounded-full bg-foreground text-background shadow-xs">
+              <div className="absolute right-1 bottom-1 flex size-5 items-center justify-center rounded-full bg-foreground text-background shadow-xs">
                 <Check className="size-3 stroke-[3]" />
               </div>
             </div>
 
             {/* Quick Actions */}
-            <div className="flex items-center gap-2 mb-1">
+            <div className="mb-1 flex items-center gap-2">
               <Button
                 type="button"
                 variant={isFollowing ? "secondary" : "default"}
                 onClick={toggleFollow}
-                className="h-9 px-5 text-xs font-medium shadow-none transition-all active:scale-95"
-              >
+                className="h-9 px-5 font-medium text-xs shadow-none transition-all active:scale-95">
                 {isFollowing ? (
                   <>
                     <Check className="mr-1.5 size-3.5" />
@@ -212,8 +206,7 @@ export default function CardSocialProfile() {
               <Button
                 type="button"
                 variant="secondary"
-                className="h-9 px-4 text-xs font-medium shadow-none active:scale-95"
-              >
+                className="h-9 px-4 font-medium text-xs shadow-none active:scale-95">
                 Message
               </Button>
 
@@ -222,8 +215,7 @@ export default function CardSocialProfile() {
                 variant="secondary"
                 size="icon"
                 className="size-9 shadow-none active:scale-95"
-                aria-label="Share profile"
-              >
+                aria-label="Share profile">
                 <Share2 className="size-4" />
               </Button>
             </div>
@@ -232,10 +224,12 @@ export default function CardSocialProfile() {
           {/* User Details */}
           <div className="mt-4 space-y-1.5 text-left">
             <div className="flex items-center gap-2">
-              <h3 className="font-medium text-lg text-foreground tracking-tight sm:text-xl">
+              <h3 className="font-medium text-foreground text-lg tracking-tight sm:text-xl">
                 Elena Rostova
               </h3>
-              <Badge variant="secondary" className="rounded-md px-1.5 py-0.5 text-[10px] font-normal">
+              <Badge
+                variant="secondary"
+                className="rounded-md px-1.5 py-0.5 font-normal text-[10px]">
                 Designer
               </Badge>
             </div>
@@ -243,12 +237,9 @@ export default function CardSocialProfile() {
               Product Designer & Spatial Interface Architect. Crafting clean monochrome UI systems
               and mobile experiences.
             </p>
-            <div className="flex items-center gap-1.5 pt-1 text-foreground font-medium text-xs">
+            <div className="flex items-center gap-1.5 pt-1 font-medium text-foreground text-xs">
               <Link2 className="size-3.5 text-muted-foreground" />
-              <a
-                href="#profile"
-                className="hover:underline underline-offset-4"
-              >
+              <a href="#profile" className="underline-offset-4 hover:underline">
                 elenarostova.design
               </a>
             </div>
@@ -258,34 +249,31 @@ export default function CardSocialProfile() {
           <div className="mt-6 grid grid-cols-3 rounded-2xl bg-muted/40 p-3 text-center">
             <div className="space-y-0.5">
               <p className="font-medium text-foreground text-sm sm:text-base">142</p>
-              <p className="text-muted-foreground text-[11px]">Posts</p>
+              <p className="text-[11px] text-muted-foreground">Posts</p>
             </div>
             <div className="space-y-0.5">
               <p className="font-medium text-foreground text-sm sm:text-base">
                 {formatNumber(followerCount)}
               </p>
-              <p className="text-muted-foreground text-[11px]">Followers</p>
+              <p className="text-[11px] text-muted-foreground">Followers</p>
             </div>
             <div className="space-y-0.5">
               <p className="font-medium text-foreground text-sm sm:text-base">486</p>
-              <p className="text-muted-foreground text-[11px]">Following</p>
+              <p className="text-[11px] text-muted-foreground">Following</p>
             </div>
           </div>
 
-         
-
           {/* Tabs Navigation */}
-          <div className="mt-6 flex items-center justify-around border-t border-border/40 pt-3 gap-1">
+          <div className="mt-6 flex items-center justify-around gap-1 border-border/40 border-t pt-3">
             <Button
               type="button"
               variant="ghost"
               onClick={() => setActiveTab("posts")}
-              className={`flex-1 rounded-xl py-2 text-xs font-medium shadow-none ${
+              className={`flex-1 rounded-xl py-2 font-medium text-xs shadow-none ${
                 activeTab === "posts"
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
+              }`}>
               <Grid3X3 className="mr-1.5 size-4" />
               Posts
             </Button>
@@ -293,12 +281,11 @@ export default function CardSocialProfile() {
               type="button"
               variant="ghost"
               onClick={() => setActiveTab("reels")}
-              className={`flex-1 rounded-xl py-2 text-xs font-medium shadow-none ${
+              className={`flex-1 rounded-xl py-2 font-medium text-xs shadow-none ${
                 activeTab === "reels"
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
+              }`}>
               <Film className="mr-1.5 size-4" />
               Reels
             </Button>
@@ -306,25 +293,23 @@ export default function CardSocialProfile() {
               type="button"
               variant="ghost"
               onClick={() => setActiveTab("saved")}
-              className={`flex-1 rounded-xl py-2 text-xs font-medium shadow-none ${
+              className={`flex-1 rounded-xl py-2 font-medium text-xs shadow-none ${
                 activeTab === "saved"
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
+              }`}>
               <Bookmark className="mr-1.5 size-4" />
               Saved
             </Button>
           </div>
 
           {/* Media Feed Grid */}
-          <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-2xl overflow-hidden">
+          <div className="mt-3 grid grid-cols-3 gap-1.5 overflow-hidden rounded-2xl">
             {posts.map((post) => (
               <div
                 key={post.id}
                 onClick={(e) => toggleLike(post.id, e)}
-                className="group relative aspect-square cursor-pointer overflow-hidden bg-muted"
-              >
+                className="group relative aspect-square cursor-pointer overflow-hidden bg-muted">
                 <Image
                   src={post.image}
                   alt={`Post by Elena Rostova`}

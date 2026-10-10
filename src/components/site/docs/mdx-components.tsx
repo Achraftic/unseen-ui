@@ -8,7 +8,7 @@ function extractText(node: React.ReactNode): string {
   if (typeof node === "number") return String(node);
   if (React.isValidElement(node)) {
     const props = node.props as { children?: React.ReactNode };
-    if (props && props.children) {
+    if (props?.children) {
       return extractText(props.children);
     }
   }
@@ -24,7 +24,7 @@ function MdxPre({ children, className, ...props }: React.ComponentProps<"pre">) 
   return (
     <div className="group relative my-4">
       {textContent && (
-        <div className="absolute top-2.5 right-2.5 z-10 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+        <div className="absolute top-2.5 right-2.5 z-10 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
           <CopyButton
             value={textContent}
             variant="ghost"
@@ -59,10 +59,7 @@ export const mdxComponents = {
     />
   ),
   h3: (props: React.ComponentProps<"h3">) => (
-    <h3
-      className="mt-6 mb-2 scroll-mt-20 font-medium text-foreground text-lg"
-      {...props}
-    />
+    <h3 className="mt-6 mb-2 scroll-mt-20 font-medium text-foreground text-lg" {...props} />
   ),
   p: (props: React.ComponentProps<"p">) => (
     <p className="mb-4 text-muted-foreground text-sm leading-relaxed" {...props} />

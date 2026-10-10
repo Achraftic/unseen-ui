@@ -50,7 +50,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Docs Sidebar Navigation */}
-          <aside className="lg:col-span-3 max-lg:hidden">
+          <aside className="max-lg:hidden lg:col-span-3">
             <DocsSidebar currentPath={doc.path} categories={categories} />
           </aside>
 

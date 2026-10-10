@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BlockViewportControls } from "./block-viewport-controls";
 import { CliCommand } from "./cli-command";
@@ -24,13 +23,9 @@ export function BlockPreviewToolbar({
   className = "",
 }: BlockPreviewToolbarProps) {
   return (
-    <div
-      className={cn(
-        "flex flex-wrap-reverse items-center justify-between gap-3",
-        className,
-      )}>
+    <div className={cn("flex flex-wrap-reverse items-center justify-between gap-3", className)}>
       {/* Left controls: Tabs (Preview & Code) + Responsive Viewport size presets */}
-      <div className="flex items-center gap-2 flex-1">
+      <div className="flex flex-1 items-center gap-2">
         <TabsList variant="default">
           <TabsTrigger value="preview">Preview</TabsTrigger>
           <TabsTrigger value="code">Code</TabsTrigger>
@@ -44,13 +39,8 @@ export function BlockPreviewToolbar({
       </div>
 
       {/* Right controls: CLI Command switcher/copy + Action buttons */}
-      <div className="flex items-center gap-2 justify-between  flex-1">
-        <CliCommand
-          name={block.name}
-          command={cmd}
-          variant="button"
-          className=""
-        />
+      <div className="flex flex-1 items-center justify-between gap-2">
+        <CliCommand name={block.name} command={cmd} variant="button" className="" />
 
         <BlockCopyActions block={block} variant="outline" size="sm" />
       </div>

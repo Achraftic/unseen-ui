@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
 import { Monitor, Tablet, Smartphone, Fullscreen } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,7 +34,7 @@ export function BlockViewportControls({
         className={cn(
           "size-7 rounded-sm transition-colors",
           activeSize >= 90
-            ? "bg-background text-foreground shadow-xs font-medium"
+            ? "bg-background font-medium text-foreground shadow-xs"
             : "text-muted-foreground hover:text-foreground",
         )}
         title="Desktop (100%)">
@@ -52,7 +51,7 @@ export function BlockViewportControls({
         className={cn(
           "size-7 rounded-sm transition-colors",
           activeSize >= 50 && activeSize < 90
-            ? "bg-background text-foreground shadow-xs font-medium"
+            ? "bg-background font-medium text-foreground shadow-xs"
             : "text-muted-foreground hover:text-foreground",
         )}
         title="Tablet (65%)">
@@ -69,7 +68,7 @@ export function BlockViewportControls({
         className={cn(
           "size-7 rounded-sm transition-colors",
           activeSize < 50
-            ? "bg-background text-foreground shadow-xs font-medium"
+            ? "bg-background font-medium text-foreground shadow-xs"
             : "text-muted-foreground hover:text-foreground",
         )}
         title="Mobile (35%)">

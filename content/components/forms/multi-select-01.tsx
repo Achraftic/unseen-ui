@@ -5,16 +5,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  Check,
-  ChevronsUpDown,
-  Search,
-  X,
-  CheckCircle2,
-  ChevronDown,
-  Loader2,
-  Code2,
-} from "lucide-react";
+import { Check, ChevronsUpDown, Search, X, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,14 +23,15 @@ import { cn } from "@/lib/utils";
 
 const developerProfileSchema = z.object({
   fullName: z.string().trim().min(2, { error: "Full name is required (at least 2 characters)" }),
-  email: z.string().trim().pipe(z.email({ error: "Please enter a valid work email" })),
+  email: z
+    .string()
+    .trim()
+    .pipe(z.email({ error: "Please enter a valid work email" })),
   role: z.string().min(1, { error: "Please select your primary role" }),
   experience: z.string().min(1, { error: "Please select experience level" }),
   skills: z.array(z.string()).min(1, { error: "Please select at least one technology or skill" }),
   bio: z.string().optional(),
 });
-
-type DeveloperProfileValues = z.infer<typeof developerProfileSchema>;
 
 interface OptionItem {
   id: string;
@@ -135,7 +127,7 @@ export default function MultiSelect01() {
       const flattened = z.flattenError(result.error);
       const nextErrors: Record<string, string> = {};
       for (const [key, msgs] of Object.entries(flattened.fieldErrors)) {
-        if (msgs && msgs[0]) {
+        if (msgs?.[0]) {
           nextErrors[key] = msgs[0];
         }
       }
@@ -179,13 +171,16 @@ export default function MultiSelect01() {
           Profile & Stack Saved
         </h3>
         <p className="mx-auto mt-2 max-w-md text-muted-foreground text-sm">
-          Your engineering profile and core technology preferences have been successfully configured.
+          Your engineering profile and core technology preferences have been successfully
+          configured.
         </p>
 
-        <div className="mt-8 rounded-2xl bg-muted/30 p-6 text-left space-y-3.5">
+        <div className="mt-8 space-y-3.5 rounded-2xl bg-muted/30 p-6 text-left">
           <div className="flex justify-between text-xs sm:text-sm">
             <span className="text-muted-foreground">Developer:</span>
-            <span className="font-medium text-foreground">{fullName} ({email})</span>
+            <span className="font-medium text-foreground">
+              {fullName} ({email})
+            </span>
           </div>
           <div className="flex justify-between text-xs sm:text-sm">
             <span className="text-muted-foreground">Primary Role:</span>
@@ -196,7 +191,9 @@ export default function MultiSelect01() {
             <span className="font-medium text-foreground">{experience}</span>
           </div>
           <div className="space-y-1.5 pt-1">
-            <span className="text-muted-foreground text-xs">Selected Stack ({selectedOptions.length}):</span>
+            <span className="text-muted-foreground text-xs">
+              Selected Stack ({selectedOptions.length}):
+            </span>
             <div className="flex flex-wrap gap-1.5">
               {selectedOptions.map((opt) => (
                 <Badge key={opt.id} variant="secondary" className="rounded-md px-2 py-0.5 text-xs">
@@ -212,8 +209,7 @@ export default function MultiSelect01() {
             type="button"
             variant="outline"
             onClick={handleReset}
-            className="rounded-full px-6 active:scale-[0.98]"
-          >
+            className="rounded-full px-6 active:scale-[0.98]">
             Edit Profile & Stack
           </Button>
         </div>
@@ -229,7 +225,8 @@ export default function MultiSelect01() {
           Developer Profile & Stack Setup
         </h3>
         <p className="text-muted-foreground text-xs sm:text-sm">
-          Configure your engineering role, experience level, and select the core technologies you work with.
+          Configure your engineering role, experience level, and select the core technologies you
+          work with.
         </p>
       </div>
 
@@ -250,9 +247,7 @@ export default function MultiSelect01() {
               }}
               className="h-11 bg-muted/40 shadow-none focus-visible:ring-1"
             />
-            {errors.fullName && (
-              <p className="text-destructive text-xs">{errors.fullName}</p>
-            )}
+            {errors.fullName && <p className="text-destructive text-xs">{errors.fullName}</p>}
           </div>
 
           <div className="space-y-2.5">
@@ -270,9 +265,7 @@ export default function MultiSelect01() {
               }}
               className="h-11 bg-muted/40 shadow-none focus-visible:ring-1"
             />
-            {errors.email && (
-              <p className="text-destructive text-xs">{errors.email}</p>
-            )}
+            {errors.email && <p className="text-destructive text-xs">{errors.email}</p>}
           </div>
         </div>
 
@@ -286,15 +279,21 @@ export default function MultiSelect01() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-11 w-full justify-between bg-muted/40 px-4 font-normal text-xs sm:text-sm shadow-none hover:bg-muted/60"
-                >
-                  <span className={role ? "text-foreground font-medium truncate" : "text-muted-foreground truncate"}>
+                  className="h-11 w-full justify-between bg-muted/40 px-4 font-normal text-xs shadow-none hover:bg-muted/60 sm:text-sm">
+                  <span
+                    className={
+                      role
+                        ? "truncate font-medium text-foreground"
+                        : "truncate text-muted-foreground"
+                    }>
                     {role || "Select role domain..."}
                   </span>
                   <ChevronDown className="ml-2 size-4 shrink-0 text-muted-foreground" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width) p-1.5 shadow-lg">
+              <DropdownMenuContent
+                align="start"
+                className="w-(--radix-dropdown-menu-trigger-width) p-1.5 shadow-lg">
                 {ROLE_OPTIONS.map((item) => (
                   <DropdownMenuItem
                     key={item}
@@ -302,17 +301,14 @@ export default function MultiSelect01() {
                       setRole(item);
                       if (errors.role) setErrors((prev) => ({ ...prev, role: "" }));
                     }}
-                    className="flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-xs sm:text-sm"
-                  >
+                    className="flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-xs sm:text-sm">
                     <span>{item}</span>
                     {role === item && <Check className="size-4 text-foreground" />}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            {errors.role && (
-              <p className="text-destructive text-xs">{errors.role}</p>
-            )}
+            {errors.role && <p className="text-destructive text-xs">{errors.role}</p>}
           </div>
 
           {/* Experience Level */}
@@ -323,15 +319,21 @@ export default function MultiSelect01() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-11 w-full justify-between bg-muted/40 px-4 font-normal text-xs sm:text-sm shadow-none hover:bg-muted/60"
-                >
-                  <span className={experience ? "text-foreground font-medium truncate" : "text-muted-foreground truncate"}>
+                  className="h-11 w-full justify-between bg-muted/40 px-4 font-normal text-xs shadow-none hover:bg-muted/60 sm:text-sm">
+                  <span
+                    className={
+                      experience
+                        ? "truncate font-medium text-foreground"
+                        : "truncate text-muted-foreground"
+                    }>
                     {experience || "Select experience..."}
                   </span>
                   <ChevronDown className="ml-2 size-4 shrink-0 text-muted-foreground" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width) p-1.5 shadow-lg">
+              <DropdownMenuContent
+                align="start"
+                className="w-(--radix-dropdown-menu-trigger-width) p-1.5 shadow-lg">
                 {EXPERIENCE_OPTIONS.map((item) => (
                   <DropdownMenuItem
                     key={item}
@@ -339,34 +341,28 @@ export default function MultiSelect01() {
                       setExperience(item);
                       if (errors.experience) setErrors((prev) => ({ ...prev, experience: "" }));
                     }}
-                    className="flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-xs sm:text-sm"
-                  >
+                    className="flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-xs sm:text-sm">
                     <span>{item}</span>
                     {experience === item && <Check className="size-4 text-foreground" />}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            {errors.experience && (
-              <p className="text-destructive text-xs">{errors.experience}</p>
-            )}
+            {errors.experience && <p className="text-destructive text-xs">{errors.experience}</p>}
           </div>
         </div>
 
         {/* Multi-Select Tag Input Zone */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <Label className="text-xs sm:text-sm">
-              Core Tech Stack & Frameworks
-            </Label>
+            <Label className="text-xs sm:text-sm">Core Tech Stack & Frameworks</Label>
             {selectedIds.length > 0 && (
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
                 onClick={clearAll}
-                className="h-auto p-0 font-normal text-muted-foreground text-xs hover:text-foreground active:scale-95"
-              >
+                className="h-auto p-0 font-normal text-muted-foreground text-xs hover:text-foreground active:scale-95">
                 Clear all ({selectedIds.length})
               </Button>
             )}
@@ -379,11 +375,10 @@ export default function MultiSelect01() {
                 variant="outline"
                 role="combobox"
                 aria-expanded={popoverOpen}
-                className="h-auto min-h-12 w-full justify-between bg-muted/40 p-3 text-left font-normal shadow-none hover:bg-muted/60"
-              >
+                className="h-auto min-h-12 w-full justify-between bg-muted/40 p-3 text-left font-normal shadow-none hover:bg-muted/60">
                 <div className="flex flex-wrap items-center gap-2 pr-2">
                   {selectedOptions.length === 0 ? (
-                    <span className="text-muted-foreground text-xs sm:text-sm pl-1">
+                    <span className="pl-1 text-muted-foreground text-xs sm:text-sm">
                       Search and select technologies...
                     </span>
                   ) : (
@@ -391,8 +386,7 @@ export default function MultiSelect01() {
                       <Badge
                         key={item.id}
                         variant="secondary"
-                        className="gap-2 rounded-xl py-1.5 pr-2 pl-3 font-medium text-xs bg-card"
-                      >
+                        className="gap-2 rounded-xl bg-card py-1.5 pr-2 pl-3 font-medium text-xs">
                         <span>{item.name}</span>
                         <span
                           role="button"
@@ -403,9 +397,8 @@ export default function MultiSelect01() {
                               removeTag(item.id, e as unknown as React.MouseEvent);
                             }
                           }}
-                          className="cursor-pointer rounded-full p-0.5 hover:bg-foreground/10 text-muted-foreground hover:text-foreground"
-                          title={`Remove ${item.name}`}
-                        >
+                          className="cursor-pointer rounded-full p-0.5 text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
+                          title={`Remove ${item.name}`}>
                           <X className="size-3" />
                         </span>
                       </Badge>
@@ -415,21 +408,19 @@ export default function MultiSelect01() {
                   {selectedOptions.length > 4 && (
                     <Badge
                       variant="outline"
-                      className="rounded-xl py-1.5 px-2.5 text-muted-foreground text-xs"
-                    >
+                      className="rounded-xl px-2.5 py-1.5 text-muted-foreground text-xs">
                       +{selectedOptions.length - 4} more
                     </Badge>
                   )}
                 </div>
 
-                <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground opacity-60 ml-2" />
+                <ChevronsUpDown className="ml-2 size-4 shrink-0 text-muted-foreground opacity-60" />
               </Button>
             </PopoverTrigger>
 
             <PopoverContent
               className="w-[calc(100vw-3rem)] max-w-sm bg-card p-3 shadow-xl sm:w-96"
-              align="start"
-            >
+              align="start">
               {/* Search Field */}
               <div className="mb-3 flex items-center gap-2.5 rounded-xl bg-muted/50 px-3.5 py-2.5">
                 <Search className="size-4 text-muted-foreground" />
@@ -438,7 +429,7 @@ export default function MultiSelect01() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Filter technologies or categories..."
-                  className="w-full bg-transparent text-foreground text-xs sm:text-sm placeholder:text-muted-foreground focus:outline-none"
+                  className="w-full bg-transparent text-foreground text-xs placeholder:text-muted-foreground focus:outline-none sm:text-sm"
                 />
                 {search && (
                   <Button
@@ -446,8 +437,7 @@ export default function MultiSelect01() {
                     variant="ghost"
                     size="icon"
                     onClick={() => setSearch("")}
-                    className="size-4 text-muted-foreground hover:text-foreground"
-                  >
+                    className="size-4 text-muted-foreground hover:text-foreground">
                     <X className="size-3" />
                   </Button>
                 )}
@@ -467,10 +457,9 @@ export default function MultiSelect01() {
                         key={opt.id}
                         onClick={() => toggleSelect(opt.id)}
                         className={cn(
-                          "flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-xs sm:text-sm transition-colors hover:bg-muted/70",
+                          "flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-xs transition-colors hover:bg-muted/70 sm:text-sm",
                           isSelected && "bg-muted font-medium text-foreground",
-                        )}
-                      >
+                        )}>
                         <div className="flex items-center gap-2.5">
                           <span>{opt.name}</span>
                           <span className="rounded-md bg-muted/80 px-1.5 py-0.5 text-[10px] text-muted-foreground">
@@ -484,8 +473,7 @@ export default function MultiSelect01() {
                             isSelected
                               ? "bg-foreground text-background"
                               : "border border-border opacity-40",
-                          )}
-                        >
+                          )}>
                           {isSelected && <Check className="size-3 stroke-[2.5]" />}
                         </div>
                       </div>
@@ -494,24 +482,23 @@ export default function MultiSelect01() {
                 )}
               </div>
 
-              <div className="mt-3 flex items-center justify-between border-t border-border/40 pt-3 text-xs text-muted-foreground px-1.5">
-                <span>{selectedIds.length} {selectedIds.length > 1 ? "items" : "item"} selected</span>
+              <div className="mt-3 flex items-center justify-between border-border/40 border-t px-1.5 pt-3 text-muted-foreground text-xs">
+                <span>
+                  {selectedIds.length} {selectedIds.length > 1 ? "items" : "item"} selected
+                </span>
                 <Button
                   type="button"
                   variant="ghost"
                   size="sm"
                   onClick={() => setPopoverOpen(false)}
-                  className="h-7 px-3 text-foreground text-xs"
-                >
+                  className="h-7 px-3 text-foreground text-xs">
                   Done
                 </Button>
               </div>
             </PopoverContent>
           </Popover>
 
-          {errors.skills && (
-            <p className="text-destructive text-xs">{errors.skills}</p>
-          )}
+          {errors.skills && <p className="text-destructive text-xs">{errors.skills}</p>}
         </div>
 
         {/* Bio / Project Focus */}
@@ -529,7 +516,7 @@ export default function MultiSelect01() {
             placeholder="Briefly describe the systems you specialize in building and your key technical interests..."
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="bg-muted/40 p-3.5 text-xs sm:text-sm shadow-none focus-visible:ring-1"
+            className="bg-muted/40 p-3.5 text-xs shadow-none focus-visible:ring-1 sm:text-sm"
           />
         </div>
 
@@ -538,8 +525,7 @@ export default function MultiSelect01() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-11 w-full font-medium shadow-none active:scale-[0.98] transition-transform"
-          >
+            className="h-11 w-full font-medium shadow-none transition-transform active:scale-[0.98]">
             {isSubmitting ? (
               <>
                 <Loader2 className="mr-2 size-4 animate-spin" />

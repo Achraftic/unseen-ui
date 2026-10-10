@@ -54,7 +54,7 @@ export function GithubStarButton() {
         rel="noreferrer"
         aria-label={`Star ${siteConfig.name} on GitHub`}>
         <GitHubDark className="size-3.5 dark:invert" />
-        <Star className="size-3.5 text-[#FABF21]" fill="#FABF21"/>
+        <Star className="size-3.5 text-[#FABF21]" fill="#FABF21" />
         {stars && <span className="rounded py-0.5 text-xs">{stars}</span>}
       </Link>
     </Button>

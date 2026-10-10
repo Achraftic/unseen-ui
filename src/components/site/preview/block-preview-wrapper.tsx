@@ -47,11 +47,7 @@ export function BlockPreviewWrapper({
 
       {/* Live Preview Canvas */}
       <TabsContent value="preview" className="mt-3">
-        <BlockPreviewCanvas
-          blockName={block.name}
-          panelRef={panelRef}
-          onResize={setActiveSize}
-        />
+        <BlockPreviewCanvas blockName={block.name} panelRef={panelRef} onResize={setActiveSize} />
       </TabsContent>
 
       {/* Source Code Panel */}

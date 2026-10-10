@@ -73,7 +73,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
                 className={cn(
                   "h-7 rounded-sm px-2 font-medium text-[11px] transition-colors",
                   isSelected
-                    ? "bg-background hover:bg-background font-medium text-foreground shadow-sm border-none"
+                    ? "border-none bg-background font-medium text-foreground shadow-sm hover:bg-background"
                     : "text-muted-foreground hover:bg-transparent hover:text-foreground",
                 )}
                 title={`Select ${pm} and copy command`}>
@@ -88,10 +88,10 @@ export function CliCommand({ name, command, variant = "button", className = "" }
         {/* Command Text */}
         <div
           onClick={onCopy}
-          className="flex cursor-pointer w-full items-center gap-1.5 px-1.5 font-mono text-xs hover:text-foreground"
+          className="flex w-full cursor-pointer items-center gap-1.5 px-1.5 font-mono text-xs hover:text-foreground"
           title={`Copy ${packageManager} command: ${activeCommand}`}>
           <span className="select-none text-muted-foreground/50">$</span>
-          <span className="max-w-[40px] truncate select-all text-foreground sm:max-w-[260px] md:max-w-[320px]">
+          <span className="max-w-[40px] select-all truncate text-foreground sm:max-w-[260px] md:max-w-[320px]">
             {activeCommand}
           </span>
         </div>
@@ -105,11 +105,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
           onClick={onCopy}
           className="size-7 shrink-0 text-muted-foreground hover:text-foreground"
           title={`Copy ${packageManager} command: ${activeCommand}`}>
-          {copied ? (
-            <Check className="size-3.5 text-success" />
-          ) : (
-            <Copy className="size-3.5" />
-          )}
+          {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
           <span className="sr-only">Copy command</span>
         </Button>
       </div>
@@ -119,7 +115,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
   return (
     <div
       className={cn(
-        "w-full max-w-xl rounded-xl  bg-muted p-2 shadow-2xs transition-colors",
+        "w-full max-w-xl rounded-xl bg-muted p-2 shadow-2xs transition-colors",
         className,
       )}>
       {/* Top bar with terminal label and minimalist package manager switcher */}

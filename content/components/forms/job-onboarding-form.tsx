@@ -44,7 +44,10 @@ const formSchema = z.object({
   skills: z.string().trim().min(2, { error: "List at least one primary skill" }),
   expectedSalary: z.string().trim().min(2, { error: "Expected salary is required" }),
   fullName: z.string().trim().min(2, { error: "Full name must be at least 2 characters" }),
-  email: z.string().trim().pipe(z.email({ error: "Enter a valid email address" })),
+  email: z
+    .string()
+    .trim()
+    .pipe(z.email({ error: "Enter a valid email address" })),
   portfolioUrl: z.string().trim().min(3, { error: "Portfolio or profile URL is required" }),
 });
 
@@ -119,12 +122,9 @@ export default function JobOnboardingForm() {
           initial={{ opacity: 0, y: 10, filter: "blur(2px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.3, ease: TRANSITION_EASE }}
-          className="space-y-8"
-        >
+          className="space-y-8">
           <div className="space-y-1.5">
-            <h3 className="font-medium text-xl text-foreground sm:text-2xl">
-              Onboarding Complete
-            </h3>
+            <h3 className="font-medium text-foreground text-xl sm:text-2xl">Onboarding Complete</h3>
             <p className="text-muted-foreground text-xs sm:text-sm">
               Your job search preferences are saved.
             </p>
@@ -147,9 +147,7 @@ export default function JobOnboardingForm() {
             </div>
             <div className="flex items-center justify-between py-1">
               <span className="text-muted-foreground">Experience</span>
-              <span className="font-medium text-foreground">
-                {submittedData.experienceLevel}
-              </span>
+              <span className="font-medium text-foreground">{submittedData.experienceLevel}</span>
             </div>
             <div className="flex items-center justify-between py-1">
               <span className="text-muted-foreground">Key Skills</span>
@@ -157,9 +155,7 @@ export default function JobOnboardingForm() {
             </div>
             <div className="flex items-center justify-between py-1">
               <span className="text-muted-foreground">Expected Salary</span>
-              <span className="font-medium text-foreground">
-                {submittedData.expectedSalary}
-              </span>
+              <span className="font-medium text-foreground">{submittedData.expectedSalary}</span>
             </div>
             <div className="flex items-center justify-between py-1">
               <span className="text-muted-foreground">Candidate</span>
@@ -175,8 +171,7 @@ export default function JobOnboardingForm() {
             type="button"
             variant="secondary"
             onClick={handleReset}
-            className="h-11 w-full rounded-xl text-sm font-medium shadow-none transition-transform active:scale-[0.97]"
-          >
+            className="h-11 w-full rounded-xl font-medium text-sm shadow-none transition-transform active:scale-[0.97]">
             Reset Form
           </Button>
         </motion.div>
@@ -184,8 +179,8 @@ export default function JobOnboardingForm() {
         <div className="space-y-8">
           {/* Header & Progress Tracker */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span className="font-medium uppercase tracking-wider text-muted-foreground/80">
+            <div className="flex items-center justify-between text-muted-foreground text-xs">
+              <span className="font-medium text-muted-foreground/80 uppercase tracking-wider">
                 Step {step} of 3
               </span>
               <span className="font-medium">{Math.round((step / 3) * 100)}%</span>
@@ -201,7 +196,7 @@ export default function JobOnboardingForm() {
             </div>
 
             <div className="pt-2">
-              <h3 className="font-medium text-xl text-foreground tracking-tight sm:text-2xl">
+              <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
                 {STEP_LABELS[step - 1]}
               </h3>
               <p className="mt-1 text-muted-foreground text-xs sm:text-sm">
@@ -220,14 +215,13 @@ export default function JobOnboardingForm() {
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     exit={{ opacity: 0, y: -direction * 8, filter: "blur(2px)" }}
                     transition={{ duration: 0.24, ease: TRANSITION_EASE }}
-                    className="space-y-6"
-                  >
+                    className="space-y-6">
                     <FormField
                       control={form.control}
                       name="roleTitle"
                       render={({ field }) => (
                         <FormItem className="space-y-2.5">
-                          <FormLabel className="text-sm font-medium text-foreground">
+                          <FormLabel className="font-medium text-foreground text-sm">
                             Target Role
                           </FormLabel>
                           <FormControl>
@@ -247,7 +241,7 @@ export default function JobOnboardingForm() {
                       name="jobTypes"
                       render={({ field }) => (
                         <FormItem className="space-y-2.5">
-                          <FormLabel className="text-sm font-medium text-foreground">
+                          <FormLabel className="font-medium text-foreground text-sm">
                             Job Type
                           </FormLabel>
                           <FormControl>
@@ -260,15 +254,14 @@ export default function JobOnboardingForm() {
                                     type="button"
                                     size="sm"
                                     variant={isSelected ? "default" : "secondary"}
-                                    className="h-9 rounded-full px-4 text-xs font-medium shadow-none transition-all active:scale-[0.97]"
+                                    className="h-9 rounded-full px-4 font-medium text-xs shadow-none transition-all active:scale-[0.97]"
                                     onClick={() => {
                                       const current = field.value || [];
                                       const next = isSelected
                                         ? current.filter((t: string) => t !== type)
                                         : [...current, type];
                                       field.onChange(next);
-                                    }}
-                                  >
+                                    }}>
                                     {type}
                                   </Button>
                                 );
@@ -285,7 +278,7 @@ export default function JobOnboardingForm() {
                       name="location"
                       render={({ field }) => (
                         <FormItem className="space-y-2.5">
-                          <FormLabel className="text-sm font-medium text-foreground">
+                          <FormLabel className="font-medium text-foreground text-sm">
                             Preferred Location
                           </FormLabel>
                           <FormControl>
@@ -309,14 +302,13 @@ export default function JobOnboardingForm() {
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     exit={{ opacity: 0, y: -direction * 8, filter: "blur(2px)" }}
                     transition={{ duration: 0.24, ease: TRANSITION_EASE }}
-                    className="space-y-6"
-                  >
+                    className="space-y-6">
                     <FormField
                       control={form.control}
                       name="experienceLevel"
                       render={({ field }) => (
                         <FormItem className="space-y-2.5">
-                          <FormLabel className="text-sm font-medium text-foreground">
+                          <FormLabel className="font-medium text-foreground text-sm">
                             Experience Level
                           </FormLabel>
                           <FormControl>
@@ -329,9 +321,8 @@ export default function JobOnboardingForm() {
                                     type="button"
                                     size="sm"
                                     variant={isSelected ? "default" : "secondary"}
-                                    className="h-9 rounded-full px-4 text-xs font-medium shadow-none transition-all active:scale-[0.97]"
-                                    onClick={() => field.onChange(level)}
-                                  >
+                                    className="h-9 rounded-full px-4 font-medium text-xs shadow-none transition-all active:scale-[0.97]"
+                                    onClick={() => field.onChange(level)}>
                                     {level}
                                   </Button>
                                 );
@@ -348,7 +339,7 @@ export default function JobOnboardingForm() {
                       name="skills"
                       render={({ field }) => (
                         <FormItem className="space-y-2.5">
-                          <FormLabel className="text-sm font-medium text-foreground">
+                          <FormLabel className="font-medium text-foreground text-sm">
                             Primary Skills
                           </FormLabel>
                           <FormControl>
@@ -368,7 +359,7 @@ export default function JobOnboardingForm() {
                       name="expectedSalary"
                       render={({ field }) => (
                         <FormItem className="space-y-2.5">
-                          <FormLabel className="text-sm font-medium text-foreground">
+                          <FormLabel className="font-medium text-foreground text-sm">
                             Target Compensation
                           </FormLabel>
                           <FormControl>
@@ -392,14 +383,13 @@ export default function JobOnboardingForm() {
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     exit={{ opacity: 0, y: -direction * 8, filter: "blur(2px)" }}
                     transition={{ duration: 0.24, ease: TRANSITION_EASE }}
-                    className="space-y-6"
-                  >
+                    className="space-y-6">
                     <FormField
                       control={form.control}
                       name="fullName"
                       render={({ field }) => (
                         <FormItem className="space-y-2.5">
-                          <FormLabel className="text-sm font-medium text-foreground">
+                          <FormLabel className="font-medium text-foreground text-sm">
                             Full Name
                           </FormLabel>
                           <FormControl>
@@ -419,7 +409,7 @@ export default function JobOnboardingForm() {
                       name="email"
                       render={({ field }) => (
                         <FormItem className="space-y-2.5">
-                          <FormLabel className="text-sm font-medium text-foreground">
+                          <FormLabel className="font-medium text-foreground text-sm">
                             Work Email
                           </FormLabel>
                           <FormControl>
@@ -440,7 +430,7 @@ export default function JobOnboardingForm() {
                       name="portfolioUrl"
                       render={({ field }) => (
                         <FormItem className="space-y-2.5">
-                          <FormLabel className="text-sm font-medium text-foreground">
+                          <FormLabel className="font-medium text-foreground text-sm">
                             Portfolio or Profile Link
                           </FormLabel>
                           <FormControl>
@@ -465,8 +455,7 @@ export default function JobOnboardingForm() {
                     type="button"
                     variant="ghost"
                     onClick={handleBack}
-                    className="h-11 px-5 text-sm font-medium text-muted-foreground shadow-none transition-all hover:text-foreground active:scale-[0.97]"
-                  >
+                    className="h-11 px-5 font-medium text-muted-foreground text-sm shadow-none transition-all hover:text-foreground active:scale-[0.97]">
                     Back
                   </Button>
                 ) : (
@@ -477,15 +466,13 @@ export default function JobOnboardingForm() {
                   <Button
                     type="button"
                     onClick={handleNext}
-                    className="h-11 rounded-xl px-7 text-sm font-medium shadow-none transition-transform active:scale-[0.97]"
-                  >
+                    className="h-11 rounded-xl px-7 font-medium text-sm shadow-none transition-transform active:scale-[0.97]">
                     Continue
                   </Button>
                 ) : (
                   <Button
                     type="submit"
-                    className="h-11 rounded-xl px-7 text-sm font-medium shadow-none transition-transform active:scale-[0.97]"
-                  >
+                    className="h-11 rounded-xl px-7 font-medium text-sm shadow-none transition-transform active:scale-[0.97]">
                     Complete Onboarding
                   </Button>
                 )}

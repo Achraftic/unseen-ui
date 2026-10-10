@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
 import type { BlockData } from "@/lib/registry";
 
@@ -9,10 +8,7 @@ export interface BlockPreviewHeaderProps {
   readonly showDetailsLink?: boolean;
 }
 
-export function BlockPreviewHeader({
-  block,
-  showDetailsLink = true,
-}: BlockPreviewHeaderProps) {
+export function BlockPreviewHeader({ block, showDetailsLink = true }: BlockPreviewHeaderProps) {
   return (
     <div className="flex items-center gap-2.5">
       {showDetailsLink ? (
