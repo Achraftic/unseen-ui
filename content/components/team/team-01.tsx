@@ -57,7 +57,7 @@ export default function Team01() {
           {TEAM.map((member) => (
             <div
               key={member.name}
-              className="group overflow-hidden rounded-2xl border border-border bg-card p-4 transition-all duration-300 hover:border-foreground/30">
+              className="group overflow-hidden rounded-2xl bg-card p-4 transition-all duration-300 hover:border-foreground/30">
               <div className="relative h-60 w-full overflow-hidden">
                 <Image
                   src={member.imageUrl}
@@ -71,7 +71,7 @@ export default function Team01() {
 
               <div className="mt-4">
                 <h4 className="font-medium text-foreground text-lg">{member.name}</h4>
-                <p className="font-medium text-primary text-sm">{member.role}</p>
+                <p className="font-medium text-foreground/70 text-sm">{member.role}</p>
                 <p className="mt-2 text-muted-foreground text-xs leading-relaxed">{member.bio}</p>
               </div>
             </div>

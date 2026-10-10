@@ -27,8 +27,8 @@ export function Features01Skeleton({ className = "" }: BaseSkeletonProps) {
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
       <div className="grid w-full max-w-[220px] grid-cols-2 gap-2">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="space-y-1.5 rounded-xl border border-border bg-card p-2.5">
-            <div className="size-4 rounded-md border border-border bg-muted" />
+          <div key={i} className="space-y-1.5 rounded-xl bg-card p-2.5 shadow-none">
+            <div className="size-4 rounded-md bg-muted/60" />
             <div className="h-2 w-14 rounded-xs bg-foreground" />
             <div className="h-1.5 w-16 rounded-xs bg-muted-foreground/40" />
           </div>

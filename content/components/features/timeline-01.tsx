@@ -1,6 +1,6 @@
 /**
  * @title "Interactive Career Journey Timeline"
- * @description "Vertical milestone timeline with period badges, organization indicators, and technology tag chips."
+ * @description "Centered vertical milestone timeline with period badges, organization indicators, and technology tag chips."
  */
 "use client";
 
@@ -49,8 +49,8 @@ const TIMELINE_DATA: TimelineItem[] = [
     id: "bs-cs",
     period: "2018 (2022)",
     role: "B.S. in Computer Science",
-    organization: "Institute of Technology",
-    location: "Honors Graduate",
+    organization: "University of California",
+    location: "Berkeley, CA",
     description:
       "Specialized in distributed systems, algorithms, human-computer interaction, and UI design systems.",
     skills: ["Data Structures", "Computer Systems", "UI UX Research"],
@@ -66,20 +66,20 @@ export default function Timeline01() {
   );
 
   return (
-    <div className="w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-14">
       {/* Header */}
-      <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
+      <div className="mb-12 flex flex-col items-center justify-between gap-6 text-center sm:mb-16">
+        <div className="space-y-1.5">
           <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
             Experience and Milestones
           </h2>
-          <p className="mt-1 text-muted-foreground text-xs leading-relaxed sm:text-sm">
+          <p className="mx-auto max-w-lg text-muted-foreground text-xs leading-relaxed sm:text-sm">
             Professional roles, engineering milestones, and academic foundation.
           </p>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex w-full items-center justify-center rounded-lg border border-border bg-muted/40 p-1 text-xs sm:w-auto sm:justify-start">
+        {/* Filter Pills with Hairline Border */}
+        <div className="flex items-center justify-center rounded-xl border border-border bg-muted/30 p-1 text-xs">
           {(["all", "work", "education"] as const).map((key) => (
             <Button
               key={key}
@@ -88,9 +88,9 @@ export default function Timeline01() {
               size="sm"
               onClick={() => setFilter(key)}
               className={cn(
-                "h-7 flex-1 rounded-md px-2.5 py-1 font-medium text-xs capitalize transition-colors sm:flex-initial",
+                "h-8 rounded-lg px-3.5 py-1 font-medium text-xs capitalize shadow-none transition-all",
                 filter === key
-                  ? "bg-card text-foreground shadow-xs hover:bg-card hover:text-foreground"
+                  ? "bg-card text-foreground shadow-none hover:bg-card hover:text-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}>
               {key === "all" ? "All" : key === "work" ? "Industry" : "Academic"}
@@ -99,59 +99,76 @@ export default function Timeline01() {
         </div>
       </div>
 
-      {/* Timeline Stream */}
-      <div className="relative space-y-8 border-border/70 border-l pl-6 sm:pl-8">
-        {filteredItems.map((item) => {
+      {/* Centered Timeline Stream */}
+      <div className="relative space-y-12 sm:space-y-16">
+        {/* Continuous Center Vertical Line (md+) and Left Vertical Line (mobile) */}
+        <div className="absolute top-0 bottom-0 left-4 w-px bg-border md:left-1/2 md:-translate-x-1/2" />
+
+        {filteredItems.map((item, index) => {
           const Icon = item.type === "work" ? (item.current ? Laptop : Briefcase) : GraduationCap;
+          const isEven = index % 2 === 0;
 
           return (
-            <div key={item.id} className="group relative">
-              {/* Bullet Node */}
+            <div
+              key={item.id}
+              className={cn(
+                "relative flex flex-col pl-12 md:pl-0",
+                "md:flex-row md:items-center",
+                isEven ? "md:flex-row-reverse" : "md:flex-row",
+              )}>
+              {/* Bullet Node centered over the middle line */}
               <div
                 className={cn(
-                  "absolute top-1.5 -left-[31px] flex size-7 items-center justify-center rounded-full border transition-all duration-300 sm:-left-[39px] sm:size-8",
+                  "absolute top-6 left-4 -translate-x-1/2 z-10 flex size-8 items-center justify-center rounded-full border transition-all duration-200 sm:size-9",
+                  "md:top-1/2 md:left-1/2 md:-translate-y-1/2",
                   item.current
-                    ? "border-[#0055FF] bg-[#0055FF] text-white shadow-xs"
-                    : "border-border bg-card text-muted-foreground group-hover:border-foreground/40 group-hover:text-foreground",
+                    ? "border-primary bg-primary text-primary-foreground shadow-none"
+                    : "border-border bg-card text-muted-foreground shadow-none",
                 )}>
-                <Icon className="size-3.5" />
+                <Icon className="size-4" />
               </div>
 
               {/* Timeline Card */}
-              <div className="rounded-2xl border border-border bg-card p-4 shadow-xs transition-all duration-200 hover:border-foreground/20 hover:shadow-sm sm:p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-base text-foreground tracking-tight">
-                      {item.role}
-                    </span>
-                    {item.current && (
-                      <span className="rounded-md border border-[#0055FF]/30 bg-[#0055FF]/10 px-2 py-0.5 font-medium text-[#0055FF] text-[11px] dark:text-[#38bdf8]">
-                        Active
+              <div
+                className={cn(
+                  "w-full md:w-[calc(50%-2.5rem)]",
+                  isEven ? "md:mr-auto" : "md:ml-auto",
+                )}>
+                <div className="rounded-3xl border border-border bg-card p-6 shadow-none transition-colors duration-200 hover:border-foreground/20 sm:p-8">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-medium text-lg text-foreground tracking-tight sm:text-xl">
+                        {item.role}
                       </span>
-                    )}
+                      {item.current && (
+                        <span className="rounded-full bg-primary/10 px-2.5 py-0.5 font-medium text-primary text-[11px]">
+                          Active
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-muted-foreground text-xs sm:text-sm">{item.period}</span>
                   </div>
-                  <span className="text-muted-foreground text-xs">{item.period}</span>
-                </div>
 
-                <div className="mt-1 flex items-center gap-1.5 text-muted-foreground text-xs">
-                  <span className="font-medium text-foreground/90">{item.organization}</span>
-                  <span>•</span>
-                  <span>{item.location}</span>
-                </div>
+                  <div className="mt-1.5 flex items-center gap-2 text-muted-foreground text-xs sm:text-sm">
+                    <span className="font-medium text-foreground">{item.organization}</span>
+                    <span>•</span>
+                    <span>{item.location}</span>
+                  </div>
 
-                <p className="mt-3 text-muted-foreground text-xs leading-relaxed sm:text-sm">
-                  {item.description}
-                </p>
+                  <p className="mt-4 text-muted-foreground text-xs leading-relaxed sm:text-sm">
+                    {item.description}
+                  </p>
 
-                {/* Skill Chips */}
-                <div className="mt-4 flex flex-wrap gap-1.5 pt-1">
-                  {item.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-md border border-border/80 bg-muted/50 px-2 py-0.5 font-medium text-[11px] text-muted-foreground">
-                      {skill}
-                    </span>
-                  ))}
+                  {/* Skill Chips */}
+                  <div className="mt-6 flex flex-wrap gap-2 pt-1">
+                    {item.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-lg border border-border bg-muted/20 px-2.5 py-1 font-medium text-[11px] text-muted-foreground">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

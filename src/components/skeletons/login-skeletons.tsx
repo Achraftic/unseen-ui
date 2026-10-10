@@ -42,7 +42,7 @@ export function LoginWithEmailSkeleton({ className }: BaseSkeletonProps) {
   return (
     <SkeletonLayout className={className} maxWidth="max-w-[240px]" cardClassName="flex p-0">
       {/* Left column: form */}
-      <div className="w-3/5 space-y-2 border-border border-r p-3">
+      <div className="w-3/5 space-y-2 p-3">
         <div className="size-4 rounded-xs bg-foreground" />
         <div className="space-y-0.5">
           <div className="h-2.5 w-16 rounded-xs bg-foreground" />

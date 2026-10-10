@@ -80,7 +80,7 @@ export default function Testimonials02() {
         {TESTIMONIALS.map((item, idx) => (
           <div
             key={idx}
-            className="relative mb-6 flex break-inside-avoid flex-col justify-between gap-8 rounded-2xl border border-border/60 bg-card bg-gradient-to-bl p-6 shadow-xs">
+            className="relative mb-6 flex break-inside-avoid flex-col justify-between gap-8 rounded-2xl bg-card bg-gradient-to-bl p-6 shadow-xs">
             {/* Large Stylized Watermark Quote */}
             <span className="pointer-events-none absolute top-2 left-4 select-none font-serif text-6xl text-muted-foreground/15">
               &ldquo;

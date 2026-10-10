@@ -20,7 +20,7 @@ const Logo = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function LoginGradient() {
   return (
-    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded-2xl border border-border/80 bg-card p-5 py-8 shadow-xs sm:px-6 sm:py-12">
+    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded-2xl  bg-card p-5 py-8 shadow-xs sm:px-6 sm:py-12">
       <Logo className="mx-auto size-12" />
       <div className="mt-8 mb-6 space-y-1.5 text-center">
         <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">

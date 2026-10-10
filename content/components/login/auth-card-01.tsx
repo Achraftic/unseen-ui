@@ -8,6 +8,7 @@ import type * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Card } from "@/components/ui/card";
 
 const Logo = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 101 109" fill="currentColor" {...props}>
@@ -27,7 +28,7 @@ export default function AuthCard01() {
   return (
     <div className="relative flex w-full items-center justify-center overflow-hidden p-4 sm:p-8">
       {/* Glassmorphic Shell Card */}
-      <div className="relative z-10 w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-card/75 px-5 py-8 backdrop-blur-md sm:px-8 sm:py-12">
+      <Card className="relative z-10 w-full max-w-sm px-5 py-8 backdrop-blur-md sm:px-8 sm:py-12 ">
         <div className="flex flex-col items-center gap-2 pb-6 text-center">
           <div className="inset-shadow-[#e9e8e5] inset-shadow-xs flex size-10 items-center justify-center rounded-xl border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs">
             <Logo className="size-6 text-white" />
@@ -71,7 +72,7 @@ export default function AuthCard01() {
             <span>Continue with Google</span>
           </Button>
         </form>
-      </div>
+      </Card>
     </div>
   );
 }

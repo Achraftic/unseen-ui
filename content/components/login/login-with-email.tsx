@@ -27,36 +27,61 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function LoginWithEmail() {
   return (
-    <div className="flex w-full items-center justify-center">
-      <div className="flex min-h-auto w-full max-w-4xl flex-wrap overflow-hidden rounded-2xl border border-border *:flex-1 md:h-[600px]">
-        <div className="z-0 flex flex-col justify-center overflow-hidden bg-card p-5 py-30 sm:p-8 md:p-10">
-          <Logo className="size-10 text-foreground" />
-          <div className="mt-6 mb-8 space-y-2">
-            <h2 className="font-medium text-2xl text-foreground">Welcome back!</h2>
-            <p className="text-muted-foreground text-xs">
-              First time here?{" "}
-              <a href="#" className="text-foreground hover:underline">
-                Sign up for free
-              </a>
-            </p>
-          </div>
+    <div className="flex w-full items-center justify-center p-4 sm:p-6">
+      <div className="flex w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-card shadow-none md:min-h-[580px] md:flex-row">
+        {/* Left column: Login form with relaxed airy spacing */}
+        <div className="flex flex-1 flex-col justify-between p-8 sm:p-12 md:p-14">
+          <div>
+            <Logo className="size-9 text-foreground" />
+            <div className="mt-8 mb-8 space-y-2">
+              <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
+                Welcome back
+              </h2>
+              <p className="text-muted-foreground text-xs sm:text-sm">
+                First time here?{" "}
+                <a href="#" className="font-medium text-foreground underline-offset-4 hover:underline">
+                  Sign up for free
+                </a>
+              </p>
+            </div>
 
-          <div className="w-full space-y-4">
-            <Input type="email" placeholder="Your email" className="w-full" />
-            <div className="flex flex-col gap-3">
-              <Button className="w-full font-medium">Sign in</Button>
-              <div className="relative my-1 flex justify-center text-muted-foreground text-xs uppercase">
-                <span>or continue with</span>
+            <div className="w-full space-y-5">
+              <div className="space-y-2">
+                <Input
+                  type="email"
+                  placeholder="Your email address"
+                  className="h-11 rounded-xl bg-muted/20 px-4 text-sm shadow-none transition-colors focus-visible:bg-transparent"
+                />
               </div>
-              <Button variant="outline" className="w-full gap-2 font-medium text-xs" type="button">
-                <GoogleIcon className="size-4" />
-                <span>Sign in with Google</span>
-              </Button>
+
+              <div className="space-y-3 pt-1">
+                <Button
+                  className="h-11 w-full rounded-xl text-sm font-medium shadow-none transition-transform active:scale-[0.97]">
+                  Sign in
+                </Button>
+
+                <div className="relative my-2 flex items-center justify-center text-muted-foreground text-xs uppercase tracking-wider">
+                  <span>or continue with</span>
+                </div>
+
+                <Button
+                  variant="secondary"
+                  className="h-11 w-full gap-2.5 rounded-xl text-xs font-medium shadow-none transition-transform active:scale-[0.97]"
+                  type="button">
+                  <GoogleIcon className="size-4" />
+                  <span>Sign in with Google</span>
+                </Button>
+              </div>
             </div>
           </div>
+
+          <p className="pt-6 text-muted-foreground text-xs">
+            By proceeding, you agree to our Terms of Service and Privacy Policy.
+          </p>
         </div>
 
-        <div className="relative hidden min-h-[300px] overflow-hidden bg-muted md:block">
+        {/* Right column: Promotional hero cover photo with seamless rounded corners */}
+        <div className="relative hidden min-h-[360px] flex-1 overflow-hidden bg-muted md:block">
           <Image
             src={IMAGE_URL}
             alt="Login Showcase"
@@ -64,9 +89,9 @@ export default function LoginWithEmail() {
             sizes="(max-width: 768px) 0px, 50vw"
             className="object-cover"
           />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white/80">
-            <p className="text-sm italic">
-              "The journey of a thousand miles begins with a single step."
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-8 text-white/90">
+            <p className="text-sm font-medium leading-relaxed italic">
+              &ldquo;The journey of a thousand miles begins with a single step.&rdquo;
             </p>
           </div>
         </div>

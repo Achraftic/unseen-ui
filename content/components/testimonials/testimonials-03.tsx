@@ -79,7 +79,7 @@ export default function Testimonials03() {
 
   return (
     <section className="w-full px-4 py-8 sm:px-6 sm:py-12">
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-6 md:p-8 lg:p-12">
+      <div className="relative overflow-hidden rounded-2xl  bg-card p-4 shadow-xs sm:p-6 md:p-8 lg:p-12">
         <Image
           src="https://images.unsplash.com/photo-1691929434931-bb3c47682e62?w=1200&auto=format&fit=crop&q=80"
           alt=""
@@ -89,7 +89,7 @@ export default function Testimonials03() {
           className="pointer-events-none absolute inset-0 z-0 object-cover"
         />
 
-        <div className="relative z-10 rounded-xl border border-border/50 bg-card/95 p-5 backdrop-blur-xs sm:rounded-2xl sm:p-8 md:p-10">
+        <div className="relative z-10 rounded-xl  bg-card/95 p-5 backdrop-blur-xs sm:rounded-2xl sm:p-8 md:p-10">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeTestimonial.id}

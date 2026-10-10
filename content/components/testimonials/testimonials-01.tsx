@@ -54,7 +54,7 @@ export default function Testimonials01() {
             <div
               key={item.author}
               className={cn(
-                "flex flex-col justify-between rounded-2xl border bg-card p-3 sm:p-4",
+                "flex flex-col justify-between rounded-2xl  bg-card p-3 sm:p-4",
                 index === 1 && "md:col-start-2 md:row-start-2",
                 index === 2 && "md:col-start-3",
               )}>

@@ -62,9 +62,11 @@ Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). Th
 - Use standard variants (`default`, `outline`, `ghost`, `secondary`) and sizes (`default`, `sm`, `lg`, `icon`).
 - For links styled as buttons, compose with `Button asChild` wrapping `<Link>`.
 
-### D. Layout & Dividers Rule
-- **No harsh border dividers**: Do NOT add `border-t` or `border-b` horizontal cutting lines across page headers, category lists, or component streams.
-- Rely on modern whitespace, structured rounded card surfaces (`rounded-2xl border border-border bg-card`), and subtle contrast rather than arbitrary lines cutting across the screen.
+### D. Layout, Surfaces & Spacing Rules
+- **No Border Dividers or Outer Box Borders**: Do NOT wrap component card surfaces in explicit borders (`border`, `border-border`, etc.) or add horizontal dividing cut lines (`border-t`, `border-b`) across page headers, category lists, or component streams.
+- **Pure Borderless Surfaces**: Rely on clean modern whitespace, pure elevated card plates (`rounded-2xl bg-card` or `rounded-3xl bg-card`), and subtle contrast.
+- **Zero Drop Shadows**: Do NOT use artificial drop shadows (`shadow`, `shadow-md`, `shadow-lg`, or extra shadows). Use `shadow-none` for completely clean flat elevation.
+- **Relaxed & Airy Spacing**: Components must feel chill, roomy, and premium. Use generous internal padding (`p-8 sm:p-12`), spacious field gaps (`space-y-6` to `space-y-8`), and comfortable input dimensions (`h-11`, `h-12`).
 - Do **NOT** reintroduce the "Jump to:" quick jump bar in `src/app/(site)/[category]/page.tsx`.
 
 ### E. Typography
@@ -167,8 +169,9 @@ UnseenUI strictly uses **pnpm** (`pnpm@12.x`). Never use `npm` or `yarn`. Always
 1. Create `content/components/<category>/<name>.tsx`:
    - Include JSDoc with `@title` and `@description`.
    - Ensure `"use client";` is present if using React state/hooks.
-   - Use shadcn semantic tokens (`bg-card`, `border-border`, `text-foreground`, etc.).
-   - If using drop shadows, use subtle modern shadows (e.g. `shadow-xs`, `shadow-sm`) instead of artificial heavy drop shadows.
+   - Use shadcn semantic tokens (`bg-card`, `bg-muted`, `text-foreground`, etc.).
+   - **Zero Shadows & Zero Card Borders**: Always use borderless card surfaces (`rounded-3xl bg-card shadow-none`) with no drop shadows.
+   - **Relaxed Spacing**: Give components generous padding and breathing room (`p-8 sm:p-12`, comfortable gap sizing).
 2. Run code generators:
    ```bash
    pnpm run generate:registry && pnpm run generate:blocks
@@ -186,7 +189,7 @@ UnseenUI strictly uses **pnpm** (`pnpm@12.x`). Never use `npm` or `yarn`. Always
 
 1. **Do Not Hallucinate Colors**: Never introduce `neutral-*`, `zinc-*`, `stone-*`, or `gray-*` classes in site chrome or skeleton components.
 2. **Do Not Use Raw `<button>`**: Always import and use shadcn's `<Button>` primitive.
-3. **Do Not Add Dividing Lines**: Never inject `border-t` or `border-b` across page headers or category titles.
+3. **Do Not Add Dividing Lines or Card Borders**: Never inject `border-t`, `border-b`, or outer card borders (`border border-border`) on components. Keep surfaces borderless.
 4. **No "Jump to" Bars**: Do not restore the "Jump to:" navigation bar on category pages.
 5. **Keep Skeletons Modular**: Do not place new wireframes into `category-skeleton.tsx`; place them in their respective domain files (`card-skeletons.tsx`, `chat-skeletons.tsx`, etc.).
 6. **Zero TypeScript Errors**: Every single task must leave `pnpm tsc --noEmit` and `pnpm build` exiting with code 0.
@@ -194,7 +197,7 @@ UnseenUI strictly uses **pnpm** (`pnpm@12.x`). Never use `npm` or `yarn`. Always
 8. **Clean Favicon Organization**: Never dump loose favicon/PWA binary files into `src/app/` or keep temporary generator folders (`favicon-for-*`). All favicon and web app manifest assets must be placed inside `public/favicon/` (with a root `public/favicon.ico` fallback) and linked in `src/app/layout.tsx`.
 9. **Conversion-Driven Copywriting**: Follow `copywriting` skill principles: use clear, benefit-driven headlines and specific action verbs in CTAs (`Explore All Blocks`, `Browse Components`, `View Documentation`) rather than vague placeholders (`Get Started`, `Click Here`).
 10. **External Block Extraction**: Strictly follow Section 7 when extracting blocks from external codebases. Always use clean HEX color values rather than verbose `oklch(...)` syntax, preserve button gradients/insets, and ensure the block never depends on host theme variables.
-11. **Clean UI and UX**: do not add shadow , or banner , or some icon that no request to add them , read skills of ia slop 
+11. **Clean, Chill UI and UX (No Borders, No Shadows)**: Never add drop shadows (`shadow-none` always), outer card borders, marketing banners, or unsolicited decorative icons. Maintain relaxed, airy, and premium spacing across all future components. 
 
 ---
 
