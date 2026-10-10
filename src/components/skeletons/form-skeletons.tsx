@@ -21,23 +21,32 @@ export function ContactForm01Skeleton({ className }: BaseSkeletonProps) {
 
 export function MultiSelect01Skeleton({ className }: BaseSkeletonProps) {
   return (
-    <SkeletonLayout className={className} maxWidth="max-w-[210px]" cardClassName="space-y-2 p-3">
-      <div className="flex items-center justify-between">
-        <div className="h-2.5 w-18 rounded-xs bg-foreground" />
-        <div className="h-1.5 w-8 rounded-xs bg-muted-foreground/40" />
+    <SkeletonLayout className={className} maxWidth="max-w-[220px]" cardClassName="space-y-2 p-3.5">
+      <div className="space-y-0.5">
+        <div className="h-2.5 w-24 rounded-xs bg-foreground" />
+        <div className="h-1.5 w-32 rounded-xs bg-muted-foreground/40" />
       </div>
-      <div className="flex min-h-8 flex-wrap items-center gap-1 rounded-xl border border-border bg-background p-1.5">
+      <div className="grid grid-cols-2 gap-1.5 pt-0.5">
+        <div className="h-4.5 rounded-md border border-border bg-muted/20" />
+        <div className="h-4.5 rounded-md border border-border bg-muted/20" />
+      </div>
+      <div className="grid grid-cols-2 gap-1.5">
+        <div className="h-4.5 rounded-md border border-border bg-muted/30" />
+        <div className="h-4.5 rounded-md border border-border bg-muted/30" />
+      </div>
+      <div className="flex min-h-7 flex-wrap items-center gap-1 rounded-xl border border-border bg-muted/15 p-1.5">
         <div className="flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5">
           <div className="h-2 w-7 rounded-xs bg-foreground/80" />
-          <div className="size-1.5 rounded-xs bg-muted-foreground/60" />
+          <div className="size-1 rounded-xs bg-muted-foreground/60" />
         </div>
         <div className="flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5">
           <div className="h-2 w-9 rounded-xs bg-foreground/80" />
-          <div className="size-1.5 rounded-xs bg-muted-foreground/60" />
+          <div className="size-1 rounded-xs bg-muted-foreground/60" />
         </div>
-        <div className="h-3 w-5 rounded-md border border-border bg-card" />
+        <div className="h-2 w-4 rounded-xs bg-muted-foreground/30" />
       </div>
-      <div className="h-1.5 w-3/4 rounded-xs bg-muted-foreground/40" />
+      <div className="h-5 w-full rounded-md border border-border bg-muted/20" />
+      <div className="h-5 w-full rounded-md bg-foreground" />
     </SkeletonLayout>
   );
 }
@@ -83,6 +92,31 @@ export function JobOnboardingFormSkeleton({ className }: BaseSkeletonProps) {
         <div className="h-4 w-10 rounded-md bg-muted/40" />
         <div className="h-4 w-12 rounded-md bg-foreground" />
       </div>
+    </SkeletonLayout>
+  );
+}
+
+export function DropzoneForm01Skeleton({ className }: BaseSkeletonProps) {
+  return (
+    <SkeletonLayout className={className} maxWidth="max-w-[220px]" cardClassName="space-y-2 p-3.5">
+      <div className="space-y-0.5">
+        <div className="h-2.5 w-20 rounded-xs bg-foreground" />
+        <div className="h-1.5 w-28 rounded-xs bg-muted-foreground/40" />
+      </div>
+      <div className="grid grid-cols-2 gap-1.5 pt-0.5">
+        <div className="h-4.5 rounded-md border border-border bg-muted/20" />
+        <div className="h-4.5 rounded-md border border-border bg-muted/20" />
+      </div>
+      <div className="grid grid-cols-2 gap-1.5">
+        <div className="h-4.5 rounded-md border border-border bg-muted/30" />
+        <div className="h-4.5 rounded-md border border-border bg-muted/30" />
+      </div>
+      <div className="flex h-10 w-full flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/15 p-1">
+        <div className="size-3 rounded-xs bg-muted-foreground/40" />
+        <div className="mt-1 h-1 w-16 rounded-xs bg-muted-foreground/30" />
+      </div>
+      <div className="h-6 w-full rounded-md border border-border bg-muted/20" />
+      <div className="h-5 w-full rounded-md bg-foreground" />
     </SkeletonLayout>
   );
 }

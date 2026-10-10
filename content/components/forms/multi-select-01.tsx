@@ -1,14 +1,32 @@
 /**
- * @title "Multi-Select Tag Input"
- * @description "Searchable multi-select input with tag chips, popover picker, remove buttons, and overflow counters."
+ * @title "Developer Stack & Profile Form"
+ * @description "Full engineering profile form with searchable multi-select tag input, role selectors, experience level, and validation feedback."
  */
 "use client";
 
 import * as React from "react";
-import { Check, ChevronsUpDown, Search, X } from "lucide-react";
+import {
+  Check,
+  ChevronsUpDown,
+  Search,
+  X,
+  CheckCircle2,
+  ChevronDown,
+  Loader2,
+  Code2,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
 interface OptionItem {
@@ -17,32 +35,60 @@ interface OptionItem {
   category: string;
 }
 
-const AVAILABLE_OPTIONS: OptionItem[] = [
+const AVAILABLE_TECH_STACK: OptionItem[] = [
   { id: "react", name: "React 19", category: "Frontend" },
   { id: "nextjs", name: "Next.js 16", category: "Framework" },
   { id: "typescript", name: "TypeScript", category: "Language" },
   { id: "tailwind", name: "Tailwind CSS v4", category: "Styling" },
   { id: "shadcn", name: "shadcn/ui", category: "UI Library" },
   { id: "nodejs", name: "Node.js", category: "Backend" },
+  { id: "python", name: "Python", category: "AI / Backend" },
+  { id: "golang", name: "Go", category: "Systems" },
   { id: "postgres", name: "PostgreSQL", category: "Database" },
   { id: "graphql", name: "GraphQL", category: "API" },
   { id: "docker", name: "Docker", category: "DevOps" },
   { id: "redis", name: "Redis", category: "Cache" },
+  { id: "supabase", name: "Supabase", category: "BaaS" },
+  { id: "prisma", name: "Prisma", category: "ORM" },
+];
+
+const ROLE_OPTIONS = [
+  "Senior Fullstack Engineer",
+  "Frontend Systems Architect",
+  "Backend & Cloud Engineer",
+  "Mobile Application Engineer",
+  "AI & Machine Learning Engineer",
+];
+
+const EXPERIENCE_OPTIONS = [
+  "Junior (1 - 2 Years)",
+  "Mid-Level (3 - 5 Years)",
+  "Senior (5 - 8 Years)",
+  "Staff / Principal (8+ Years)",
 ];
 
 export default function MultiSelect01() {
-  const [open, setOpen] = React.useState(false);
-  const [search, setSearch] = React.useState("");
+  const [fullName, setFullName] = React.useState("");
+  const [email, setEmail] = React.useState("");
+  const [role, setRole] = React.useState("");
+  const [experience, setExperience] = React.useState("");
   const [selectedIds, setSelectedIds] = React.useState<string[]>([
     "nextjs",
     "typescript",
     "tailwind",
   ]);
+  const [bio, setBio] = React.useState("");
+  const [popoverOpen, setPopoverOpen] = React.useState(false);
+  const [search, setSearch] = React.useState("");
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [isSuccess, setIsSuccess] = React.useState(false);
+  const [errors, setErrors] = React.useState<Record<string, string>>({});
 
   const toggleSelect = (id: string) => {
     setSelectedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
+    if (errors.skills) setErrors((prev) => ({ ...prev, skills: "" }));
   };
 
   const removeTag = (id: string, e: React.MouseEvent) => {
@@ -55,157 +101,433 @@ export default function MultiSelect01() {
     setSelectedIds([]);
   };
 
-  const filteredOptions = AVAILABLE_OPTIONS.filter(
+  const filteredOptions = AVAILABLE_TECH_STACK.filter(
     (opt) =>
       opt.name.toLowerCase().includes(search.toLowerCase()) ||
       opt.category.toLowerCase().includes(search.toLowerCase()),
   );
 
-  const selectedOptions = AVAILABLE_OPTIONS.filter((opt) => selectedIds.includes(opt.id));
+  const selectedOptions = AVAILABLE_TECH_STACK.filter((opt) => selectedIds.includes(opt.id));
 
-  return (
-    <div className="mx-auto w-full max-w-md space-y-2 rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-6">
-      <div className="flex items-center justify-between">
-        <span className="font-medium text-foreground text-sm">Select Technologies</span>
-        {selectedIds.length > 0 && (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={clearAll}
-            className="h-auto p-0 font-normal text-muted-foreground text-xs hover:text-foreground">
-            Clear all
-          </Button>
-        )}
-      </div>
+  const validate = () => {
+    const nextErrors: Record<string, string> = {};
+    if (!fullName.trim()) nextErrors.fullName = "Full name is required";
+    if (!email.trim() || !email.includes("@")) {
+      nextErrors.email = "Please enter a valid work email";
+    }
+    if (!role) nextErrors.role = "Please select your primary role";
+    if (!experience) nextErrors.experience = "Please select experience level";
+    if (selectedIds.length === 0) {
+      nextErrors.skills = "Please select at least one technology or skill";
+    }
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
 
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    setIsSubmitting(true);
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSuccess(true);
+    }, 700);
+  };
+
+  const handleReset = () => {
+    setFullName("");
+    setEmail("");
+    setRole("");
+    setExperience("");
+    setSelectedIds(["nextjs", "typescript", "tailwind"]);
+    setBio("");
+    setErrors({});
+    setIsSuccess(false);
+  };
+
+  if (isSuccess) {
+    return (
+      <div className="mx-auto w-full max-w-xl rounded-3xl bg-card p-8 text-center shadow-none sm:p-12">
+        <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-foreground text-background">
+          <CheckCircle2 className="size-7" />
+        </div>
+        <h3 className="mt-6 font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
+          Profile & Stack Saved
+        </h3>
+        <p className="mx-auto mt-2 max-w-md text-muted-foreground text-sm">
+          Your engineering profile and core technology preferences have been successfully configured.
+        </p>
+
+        <div className="mt-8 rounded-2xl bg-muted/30 p-6 text-left space-y-3.5">
+          <div className="flex justify-between text-xs sm:text-sm">
+            <span className="text-muted-foreground">Developer:</span>
+            <span className="font-medium text-foreground">{fullName} ({email})</span>
+          </div>
+          <div className="flex justify-between text-xs sm:text-sm">
+            <span className="text-muted-foreground">Primary Role:</span>
+            <span className="font-medium text-foreground">{role}</span>
+          </div>
+          <div className="flex justify-between text-xs sm:text-sm">
+            <span className="text-muted-foreground">Experience Level:</span>
+            <span className="font-medium text-foreground">{experience}</span>
+          </div>
+          <div className="space-y-1.5 pt-1">
+            <span className="text-muted-foreground text-xs">Selected Stack ({selectedOptions.length}):</span>
+            <div className="flex flex-wrap gap-1.5">
+              {selectedOptions.map((opt) => (
+                <Badge key={opt.id} variant="secondary" className="rounded-md px-2 py-0.5 text-xs">
+                  {opt.name}
+                </Badge>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 flex justify-center">
           <Button
             type="button"
             variant="outline"
-            role="combobox"
-            aria-expanded={open}
-            className="h-auto min-h-11 w-full justify-between rounded-xl border-border/80 bg-background px-3 py-2 text-left font-normal hover:bg-background">
-            <div className="flex flex-wrap items-center gap-1.5 pr-2">
-              {selectedOptions.length === 0 ? (
-                <span className="text-muted-foreground text-xs">Select tech stack items...</span>
-              ) : (
-                selectedOptions.slice(0, 3).map((item) => (
-                  <Badge
-                    key={item.id}
-                    variant="secondary"
-                    className="gap-1 rounded-md py-0.5 pr-1 pl-2 font-medium text-xs">
-                    <span>{item.name}</span>
-                    <span
-                      role="button"
-                      tabIndex={0}
-                      onClick={(e) => removeTag(item.id, e)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          removeTag(item.id, e as unknown as React.MouseEvent);
-                        }
-                      }}
-                      className="cursor-pointer rounded-xs p-0.5 hover:bg-foreground/10"
-                      title={`Remove ${item.name}`}>
-                      <X className="size-3" />
-                    </span>
-                  </Badge>
-                ))
-              )}
-
-              {selectedOptions.length > 3 && (
-                <Badge
-                  variant="outline"
-                  className="rounded-md border-border/70 py-0.5 text-muted-foreground text-xs">
-                  +{selectedOptions.length - 3} more
-                </Badge>
-              )}
-            </div>
-
-            <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground opacity-50" />
+            onClick={handleReset}
+            className="rounded-full px-6 active:scale-[0.98]"
+          >
+            Edit Profile & Stack
           </Button>
-        </PopoverTrigger>
+        </div>
+      </div>
+    );
+  }
 
-        <PopoverContent
-          className="w-[calc(100vw-2.5rem)] max-w-xs rounded-xl border-border bg-card p-2 shadow-lg sm:w-80"
-          align="start">
-          {/* Search Input */}
-          <div className="mb-2 flex items-center gap-2 rounded-lg border border-border/60 bg-muted/40 px-2.5 py-1.5">
-            <Search className="size-3.5 text-muted-foreground" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search technologies..."
-              className="w-full bg-transparent text-foreground text-xs placeholder:text-muted-foreground focus:outline-none"
+  return (
+    <div className="mx-auto w-full max-w-2xl rounded-3xl bg-card p-8 shadow-none sm:p-12">
+      {/* Header */}
+      <div className="space-y-2">
+        <h3 className="font-medium text-2xl text-foreground tracking-tight">
+          Developer Profile & Stack Setup
+        </h3>
+        <p className="text-muted-foreground text-xs sm:text-sm">
+          Configure your engineering role, experience level, and select the core technologies you work with.
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="mt-8 space-y-7 sm:space-y-8">
+        {/* Contact Info */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+          <div className="space-y-2.5">
+            <Label htmlFor="dev-name" className="text-xs sm:text-sm">
+              Full Name
+            </Label>
+            <Input
+              id="dev-name"
+              placeholder="e.g. Jordan Lee"
+              value={fullName}
+              onChange={(e) => {
+                setFullName(e.target.value);
+                if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: "" }));
+              }}
+              className="h-11 rounded-2xl bg-muted/40 shadow-none focus-visible:ring-1"
             />
-            {search && (
+            {errors.fullName && (
+              <p className="text-destructive text-xs">{errors.fullName}</p>
+            )}
+          </div>
+
+          <div className="space-y-2.5">
+            <Label htmlFor="dev-email" className="text-xs sm:text-sm">
+              Work Email
+            </Label>
+            <Input
+              id="dev-email"
+              type="email"
+              placeholder="jordan@domain.com"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (errors.email) setErrors((prev) => ({ ...prev, email: "" }));
+              }}
+              className="h-11 rounded-2xl bg-muted/40 shadow-none focus-visible:ring-1"
+            />
+            {errors.email && (
+              <p className="text-destructive text-xs">{errors.email}</p>
+            )}
+          </div>
+        </div>
+
+        {/* Role & Experience Dropdowns */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+          {/* Primary Role */}
+          <div className="space-y-2.5">
+            <Label className="text-xs sm:text-sm">Primary Engineering Role</Label>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-11 w-full justify-between rounded-2xl bg-muted/40 px-4 font-normal text-xs sm:text-sm shadow-none hover:bg-muted/60"
+                >
+                  <span className={role ? "text-foreground font-medium truncate" : "text-muted-foreground truncate"}>
+                    {role || "Select role domain..."}
+                  </span>
+                  <ChevronDown className="ml-2 size-4 shrink-0 text-muted-foreground" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width) rounded-2xl p-1.5 shadow-lg">
+                {ROLE_OPTIONS.map((item) => (
+                  <DropdownMenuItem
+                    key={item}
+                    onClick={() => {
+                      setRole(item);
+                      if (errors.role) setErrors((prev) => ({ ...prev, role: "" }));
+                    }}
+                    className="flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-xs sm:text-sm"
+                  >
+                    <span>{item}</span>
+                    {role === item && <Check className="size-4 text-foreground" />}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            {errors.role && (
+              <p className="text-destructive text-xs">{errors.role}</p>
+            )}
+          </div>
+
+          {/* Experience Level */}
+          <div className="space-y-2.5">
+            <Label className="text-xs sm:text-sm">Experience Level</Label>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-11 w-full justify-between rounded-2xl bg-muted/40 px-4 font-normal text-xs sm:text-sm shadow-none hover:bg-muted/60"
+                >
+                  <span className={experience ? "text-foreground font-medium truncate" : "text-muted-foreground truncate"}>
+                    {experience || "Select experience..."}
+                  </span>
+                  <ChevronDown className="ml-2 size-4 shrink-0 text-muted-foreground" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width) rounded-2xl p-1.5 shadow-lg">
+                {EXPERIENCE_OPTIONS.map((item) => (
+                  <DropdownMenuItem
+                    key={item}
+                    onClick={() => {
+                      setExperience(item);
+                      if (errors.experience) setErrors((prev) => ({ ...prev, experience: "" }));
+                    }}
+                    className="flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-xs sm:text-sm"
+                  >
+                    <span>{item}</span>
+                    {experience === item && <Check className="size-4 text-foreground" />}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            {errors.experience && (
+              <p className="text-destructive text-xs">{errors.experience}</p>
+            )}
+          </div>
+        </div>
+
+        {/* Multi-Select Tag Input Zone */}
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between">
+            <Label className="text-xs sm:text-sm">
+              Core Tech Stack & Frameworks
+            </Label>
+            {selectedIds.length > 0 && (
               <Button
                 type="button"
                 variant="ghost"
-                size="icon"
-                onClick={() => setSearch("")}
-                className="size-4 text-muted-foreground hover:text-foreground">
-                <X className="size-3" />
+                size="sm"
+                onClick={clearAll}
+                className="h-auto p-0 font-normal text-muted-foreground text-xs hover:text-foreground active:scale-95"
+              >
+                Clear all ({selectedIds.length})
               </Button>
             )}
           </div>
 
-          {/* Options List */}
-          <div className="max-h-56 space-y-0.5 overflow-y-auto pr-1">
-            {filteredOptions.length === 0 ? (
-              <div className="py-4 text-center text-muted-foreground text-xs">
-                No matching technologies found.
+          <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                role="combobox"
+                aria-expanded={popoverOpen}
+                className="h-auto min-h-12 w-full justify-between rounded-2xl bg-muted/40 p-3 text-left font-normal shadow-none hover:bg-muted/60"
+              >
+                <div className="flex flex-wrap items-center gap-2 pr-2">
+                  {selectedOptions.length === 0 ? (
+                    <span className="text-muted-foreground text-xs sm:text-sm pl-1">
+                      Search and select technologies...
+                    </span>
+                  ) : (
+                    selectedOptions.slice(0, 4).map((item) => (
+                      <Badge
+                        key={item.id}
+                        variant="secondary"
+                        className="gap-2 rounded-xl py-1.5 pr-2 pl-3 font-medium text-xs bg-card"
+                      >
+                        <span>{item.name}</span>
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          onClick={(e) => removeTag(item.id, e)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              removeTag(item.id, e as unknown as React.MouseEvent);
+                            }
+                          }}
+                          className="cursor-pointer rounded-full p-0.5 hover:bg-foreground/10 text-muted-foreground hover:text-foreground"
+                          title={`Remove ${item.name}`}
+                        >
+                          <X className="size-3" />
+                        </span>
+                      </Badge>
+                    ))
+                  )}
+
+                  {selectedOptions.length > 4 && (
+                    <Badge
+                      variant="outline"
+                      className="rounded-xl py-1.5 px-2.5 text-muted-foreground text-xs"
+                    >
+                      +{selectedOptions.length - 4} more
+                    </Badge>
+                  )}
+                </div>
+
+                <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground opacity-60 ml-2" />
+              </Button>
+            </PopoverTrigger>
+
+            <PopoverContent
+              className="w-[calc(100vw-3rem)] max-w-sm rounded-2xl bg-card p-3 shadow-xl sm:w-96"
+              align="start"
+            >
+              {/* Search Field */}
+              <div className="mb-3 flex items-center gap-2.5 rounded-xl bg-muted/50 px-3.5 py-2.5">
+                <Search className="size-4 text-muted-foreground" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Filter technologies or categories..."
+                  className="w-full bg-transparent text-foreground text-xs sm:text-sm placeholder:text-muted-foreground focus:outline-none"
+                />
+                {search && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setSearch("")}
+                    className="size-4 text-muted-foreground hover:text-foreground"
+                  >
+                    <X className="size-3" />
+                  </Button>
+                )}
               </div>
-            ) : (
-              filteredOptions.map((opt) => {
-                const isSelected = selectedIds.includes(opt.id);
-                return (
-                  <div
-                    key={opt.id}
-                    onClick={() => toggleSelect(opt.id)}
-                    className={cn(
-                      "flex cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-xs transition-colors hover:bg-muted/70",
-                      isSelected && "bg-muted font-medium text-foreground",
-                    )}>
-                    <div className="flex items-center gap-2">
-                      <span>{opt.name}</span>
-                      <span className="rounded-xs bg-muted/80 px-1 py-0.2 text-[10px] text-muted-foreground">
-                        {opt.category}
-                      </span>
-                    </div>
 
-                    <div
-                      className={cn(
-                        "flex size-4 items-center justify-center rounded-xs border border-border",
-                        isSelected ? "border-[#0055FF] bg-[#0055FF] text-white" : "opacity-40",
-                      )}>
-                      {isSelected && <Check className="size-3 stroke-[2.5]" />}
-                    </div>
+              {/* Options List */}
+              <div className="max-h-60 space-y-1.5 overflow-y-auto pr-1">
+                {filteredOptions.length === 0 ? (
+                  <div className="py-6 text-center text-muted-foreground text-xs">
+                    No matching technologies found.
                   </div>
-                );
-              })
+                ) : (
+                  filteredOptions.map((opt) => {
+                    const isSelected = selectedIds.includes(opt.id);
+                    return (
+                      <div
+                        key={opt.id}
+                        onClick={() => toggleSelect(opt.id)}
+                        className={cn(
+                          "flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-xs sm:text-sm transition-colors hover:bg-muted/70",
+                          isSelected && "bg-muted font-medium text-foreground",
+                        )}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span>{opt.name}</span>
+                          <span className="rounded-md bg-muted/80 px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                            {opt.category}
+                          </span>
+                        </div>
+
+                        <div
+                          className={cn(
+                            "flex size-4 items-center justify-center rounded-xs transition-colors",
+                            isSelected
+                              ? "bg-foreground text-background"
+                              : "border border-border opacity-40",
+                          )}
+                        >
+                          {isSelected && <Check className="size-3 stroke-[2.5]" />}
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+
+              <div className="mt-3 flex items-center justify-between border-t border-border/40 pt-3 text-xs text-muted-foreground px-1.5">
+                <span>{selectedIds.length} {selectedIds.length > 1 ? "items" : "item"} selected</span>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setPopoverOpen(false)}
+                  className="h-7 px-3 text-foreground text-xs"
+                >
+                  Done
+                </Button>
+              </div>
+            </PopoverContent>
+          </Popover>
+
+          {errors.skills && (
+            <p className="text-destructive text-xs">{errors.skills}</p>
+          )}
+        </div>
+
+        {/* Bio / Project Focus */}
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="dev-bio" className="text-xs sm:text-sm">
+              Engineering Focus & Summary
+            </Label>
+            <span className="text-muted-foreground text-xs">{bio.length} / 300</span>
+          </div>
+          <Textarea
+            id="dev-bio"
+            rows={3}
+            maxLength={300}
+            placeholder="Briefly describe the systems you specialize in building and your key technical interests..."
+            value={bio}
+            onChange={(e) => setBio(e.target.value)}
+            className="rounded-2xl bg-muted/40 p-3.5 text-xs sm:text-sm shadow-none focus-visible:ring-1"
+          />
+        </div>
+
+        {/* Submit */}
+        <div className="pt-3 sm:pt-4">
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="h-11 w-full rounded-2xl font-medium shadow-none active:scale-[0.98] transition-transform"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="mr-2 size-4 animate-spin" />
+                Saving Profile & Stack...
+              </>
+            ) : (
+              "Save Developer Profile"
             )}
-          </div>
-
-          <div className="mt-2 flex items-center justify-between pt-2 text-[11px] text-muted-foreground">
-            <span>{selectedIds.length} selected</span>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => setOpen(false)}
-              className="h-6 px-2 text-foreground text-xs">
-              Done
-            </Button>
-          </div>
-        </PopoverContent>
-      </Popover>
-
-      <p className="text-muted-foreground text-xs">
-        Select the core dependencies for your new application template.
-      </p>
+          </Button>
+        </div>
+      </form>
     </div>
   );
 }

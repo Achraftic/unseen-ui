@@ -5,7 +5,7 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
-Total Blocks Available: 51
+Total Blocks Available: 52
 
 ## All Component Blocks
 
@@ -200,6 +200,14 @@ Total Blocks Available: 51
 - Registry Dependencies: button, input, label, textarea
 - Dependencies: lucide-react
 
+### Project Brief and Asset Dropzone Form (`dropzone-form-01`)
+- Category: forms
+- Description: Full project request form featuring interactive dropdown selectors, drag-and-drop file upload zone, and real-time submission feedback.
+- Install Command: `npx shadcn@latest add @unseen-ui/dropzone-form-01`
+- URL: https://unseen-ui.vercel.app/forms/dropzone-form-01
+- Registry Dependencies: button, input, label, textarea, dropdown-menu
+- Dependencies: lucide-react
+
 ### Job Search Onboarding Form (`job-onboarding-form`)
 - Category: forms
 - Description: Multi-step job search onboarding with Zod validation, animated transitions, progress tracking, and selectable pill buttons.
@@ -208,12 +216,12 @@ Total Blocks Available: 51
 - Registry Dependencies: button, input, form
 - Dependencies: react-hook-form, @hookform/resolvers, zod, motion
 
-### Multi-Select Tag Input (`multi-select-01`)
+### Developer Stack & Profile Form (`multi-select-01`)
 - Category: forms
-- Description: Searchable multi-select input with tag chips, popover picker, remove buttons, and overflow counters.
+- Description: Full engineering profile form with searchable multi-select tag input, role selectors, experience level, and validation feedback.
 - Install Command: `npx shadcn@latest add @unseen-ui/multi-select-01`
 - URL: https://unseen-ui.vercel.app/forms/multi-select-01
-- Registry Dependencies: badge, button, popover
+- Registry Dependencies: badge, button, input, label, textarea, popover, dropdown-menu
 - Dependencies: lucide-react
 
 ### OTP Verification Form (`otp-form`)

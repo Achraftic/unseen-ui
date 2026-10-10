@@ -38,6 +38,7 @@ import {
   MultiSelect01Skeleton,
   OtpFormSkeleton,
   JobOnboardingFormSkeleton,
+  DropzoneForm01Skeleton,
 } from "./form-skeletons";
 import {
   VideoDialog01Skeleton,
@@ -145,6 +146,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <OtpFormSkeleton className={className} />;
     case "job-onboarding-form":
       return <JobOnboardingFormSkeleton className={className} />;
+    case "dropzone-form-01":
+      return <DropzoneForm01Skeleton className={className} />;
 
     // ---------------- MARKETING & DISPLAY ----------------
     case "button-collection-01":

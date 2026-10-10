@@ -31,6 +31,7 @@ export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
   "footer-01": dynamic(() => import("@content/components/footer/footer-01"), { ssr: false }),
   "footer-02": dynamic(() => import("@content/components/footer/footer-02"), { ssr: false }),
   "contact-form-01": dynamic(() => import("@content/components/forms/contact-form-01"), { ssr: false }),
+  "dropzone-form-01": dynamic(() => import("@content/components/forms/dropzone-form-01"), { ssr: false }),
   "job-onboarding-form": dynamic(() => import("@content/components/forms/job-onboarding-form"), { ssr: false }),
   "multi-select-01": dynamic(() => import("@content/components/forms/multi-select-01"), { ssr: false }),
   "otp-form": dynamic(() => import("@content/components/forms/otp-form"), { ssr: false }),
