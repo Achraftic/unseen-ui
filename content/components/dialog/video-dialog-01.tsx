@@ -5,9 +5,11 @@
 "use client";
 
 import Image from "next/image";
-import { Play } from "lucide-react";
+import { Play, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogHeader,
   DialogTitle,
@@ -32,51 +34,63 @@ export default function VideoDialog01({
   duration = "2 min walkthrough",
 }: VideoDialog01Props) {
   return (
-    <div className="flex w-full items-center justify-center p-4">
+    <div className="flex w-full items-center justify-center p-4 sm:p-8">
       <Dialog>
         <DialogTrigger asChild>
-          <div className="group relative w-full max-w-2xl cursor-pointer overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:border-primary/50 hover:shadow-lg">
+          <div className="group relative w-full max-w-4xl lg:max-w-5xl cursor-pointer overflow-hidden rounded-3xl bg-card shadow-none transition-transform duration-300 ease-out hover:scale-[1.01]">
             <div className="relative aspect-video w-full overflow-hidden bg-muted">
               <Image
                 src={thumbnailSrc}
                 alt={title}
                 fill
-                sizes="(max-width: 768px) 100vw, 672px"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(max-width: 1024px) 100vw, 1200px"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10 transition-opacity duration-300 group-hover:opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10 transition-opacity duration-300 group-hover:opacity-90" />
 
               {/* Play Button Overlay */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="relative flex size-14 items-center justify-center rounded-full bg-primary/90 text-primary-foreground shadow-lg backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-primary sm:size-16">
-                  <div className="absolute inset-0 -z-10 animate-ping rounded-full bg-primary/30 opacity-75 duration-1000" />
-                  <Play className="ml-1 size-5 fill-current sm:size-6" />
+                <div className="flex size-16 items-center justify-center rounded-full bg-foreground text-background shadow-none transition-transform duration-300 ease-out group-hover:scale-110 active:scale-95 sm:size-20">
+                  <Play className="ml-1 size-6 fill-current sm:size-7" />
                 </div>
               </div>
 
               {/* Caption Bar */}
-              <div className="absolute bottom-3 left-4 text-white sm:bottom-4 sm:left-6">
-                <p className="font-medium text-sm sm:text-base md:text-lg">{title}</p>
-                <p className="text-[11px] text-white/80 sm:text-xs">{duration}</p>
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 sm:p-8">
+                <div className="space-y-1">
+                  <p className="font-medium text-base text-white tracking-tight sm:text-xl">
+                    {title}
+                  </p>
+                  <p className="text-xs text-white/70 sm:text-sm">{duration}</p>
+                </div>
+              
               </div>
             </div>
           </div>
         </DialogTrigger>
 
-        <DialogContent className="w-[95vw] max-w-4xl overflow-hidden border border-border bg-card p-0 shadow-2xl sm:rounded-2xl">
-          <DialogHeader className="flex flex-row items-center justify-between px-5 py-3.5 pr-12">
-            <div className="flex items-center gap-2">
-              <span className="size-2 rounded-full bg-emerald-500" />
-              <DialogTitle className="font-medium text-foreground text-sm sm:text-base">
-                {title}
-              </DialogTitle>
-            </div>
-            <span className="font-mono text-muted-foreground text-xs uppercase tracking-wider">
-              1080p HD
-            </span>
+        <DialogContent
+          showCloseButton={false}
+          className="w-[96vw] max-w-7xl sm:max-w-4xl md:max-w-5xl lg:max-w-6xl  overflow-hidden rounded-3xl border-0 bg-transparent p-0 shadow-none sm:rounded-3xl"
+        >
+          {/* Transparent Header with Close Button on the Right */}
+          <DialogHeader className="absolute top-0 inset-x-0 z-20 flex flex-row items-center justify-end bg-transparent p-3 sm:p-5 pointer-events-none">
+            <DialogTitle className="sr-only">{title}</DialogTitle>
+            <DialogClose asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="pointer-events-auto size-9 rounded-full bg-black/60 text-white backdrop-blur-md hover:bg-black/80 hover:text-white active:scale-95 shadow-none transition-all cursor-pointer sm:size-10"
+                aria-label="Close dialog"
+              >
+                <X className="size-4 sm:size-5" />
+                <span className="sr-only">Close</span>
+              </Button>
+            </DialogClose>
           </DialogHeader>
 
-          <div className="relative aspect-video w-full bg-black">
+          <div className="relative aspect-video w-full overflow-hidden rounded-3xl bg-black">
             <video
               src={videoSrc}
               poster={thumbnailSrc}

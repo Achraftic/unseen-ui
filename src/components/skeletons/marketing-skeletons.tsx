@@ -3,17 +3,17 @@ import type { BaseSkeletonProps } from "./types";
 export function VideoDialog01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="relative flex aspect-video w-full max-w-[220px] items-center justify-center overflow-hidden rounded-2xl border border-border bg-card">
+      <div className="relative flex aspect-video w-full max-w-[220px] items-center justify-center overflow-hidden rounded-3xl bg-card shadow-none">
         {/* Subtle media gradient backing */}
         <div className="absolute inset-0 bg-gradient-to-br from-muted/80 to-muted/30" />
         {/* Centered play button */}
-        <div className="relative flex size-9 items-center justify-center rounded-full bg-primary pl-0.5 text-primary-foreground shadow-sm">
+        <div className="relative flex size-9 items-center justify-center rounded-full bg-foreground pl-0.5 text-background shadow-none">
           <svg className="size-4 fill-current" viewBox="0 0 24 24">
             <path d="M8 5v14l11-7z" />
           </svg>
         </div>
         {/* Bottom-left title and duration */}
-        <div className="absolute bottom-2 left-2.5 space-y-1">
+        <div className="absolute bottom-2.5 left-3 space-y-1">
           <div className="h-2 w-20 rounded-xs bg-foreground/80" />
           <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/50" />
         </div>

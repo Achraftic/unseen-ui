@@ -121,7 +121,7 @@ Total Blocks Available: 51
 - Description: Interactive video dialog triggered by a hero thumbnail preview with play button overlay.
 - Install Command: `npx shadcn@latest add @unseen-ui/video-dialog-01`
 - URL: https://unseen-ui.vercel.app/dialog/video-dialog-01
-- Registry Dependencies: dialog
+- Registry Dependencies: button, dialog
 - Dependencies: lucide-react
 
 ### Accordion FAQ (`faq-01`)
@@ -157,10 +157,9 @@ Total Blocks Available: 51
 
 ### Feature Cards Grid (`features-01`)
 - Category: features
-- Description: 4-column responsive feature grid with icons, gradient borders, and modern card styling.
+- Description: 4-column responsive feature grid with icons, relaxed airy spacing, and borderless card surfaces.
 - Install Command: `npx shadcn@latest add @unseen-ui/features-01`
 - URL: https://unseen-ui.vercel.app/features/features-01
-- Registry Dependencies: card
 - Dependencies: lucide-react
 
 ### Dual Infinite Tech Marquee (`tech-marquee-01`)
@@ -172,7 +171,7 @@ Total Blocks Available: 51
 
 ### Interactive Career Journey Timeline (`timeline-01`)
 - Category: features
-- Description: Vertical milestone timeline with period badges, organization indicators, and technology tag chips.
+- Description: Centered vertical milestone timeline with period badges, organization indicators, and technology tag chips.
 - Install Command: `npx shadcn@latest add @unseen-ui/timeline-01`
 - URL: https://unseen-ui.vercel.app/features/timeline-01
 - Registry Dependencies: button
@@ -217,11 +216,12 @@ Total Blocks Available: 51
 - Registry Dependencies: badge, button, popover
 - Dependencies: lucide-react
 
-### Otp Form (`otp-form`)
+### OTP Verification Form (`otp-form`)
 - Category: forms
-- Description: otp code input fields with verification button.
+- Description: One-time passcode verification card with automatic focus progression and submission state.
 - Install Command: `npx shadcn@latest add @unseen-ui/otp-form`
 - URL: https://unseen-ui.vercel.app/forms/otp-form
+- Registry Dependencies: button
 - Dependencies: cn, motion
 
 ### Floating Pill Header (`header-01`)
@@ -269,7 +269,7 @@ Total Blocks Available: 51
 - Description: Frosted glass authentication container with centered brand mark, social sign-in, and divider.
 - Install Command: `npx shadcn@latest add @unseen-ui/auth-card-01`
 - URL: https://unseen-ui.vercel.app/login/auth-card-01
-- Registry Dependencies: button, input, label
+- Registry Dependencies: button, input, label, card
 
 ### Gradient Login (`login-gradient`)
 - Category: login
