@@ -16,6 +16,7 @@ export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
   "card-master": dynamic(() => import("@content/components/card/card-master"), { ssr: false }),
   "card-order-receipt": dynamic(() => import("@content/components/card/card-order-receipt"), { ssr: false }),
   "card-services-01": dynamic(() => import("@content/components/card/card-services-01"), { ssr: false }),
+  "card-social-profile": dynamic(() => import("@content/components/card/card-social-profile"), { ssr: false }),
   "card-spotlight": dynamic(() => import("@content/components/card/card-spotlight"), { ssr: false }),
   "card-stat-01": dynamic(() => import("@content/components/card/card-stat-01"), { ssr: false }),
   "card-with-hover": dynamic(() => import("@content/components/card/card-with-hover"), { ssr: false }),

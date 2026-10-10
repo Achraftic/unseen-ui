@@ -364,7 +364,7 @@ export default function MultiSelect01() {
                       Search and select technologies...
                     </span>
                   ) : (
-                    selectedOptions.slice(0, 4).map((item) => (
+                    selectedOptions.slice(0, 3).map((item) => (
                       <Badge
                         key={item.id}
                         variant="secondary"

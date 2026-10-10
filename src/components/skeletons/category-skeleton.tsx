@@ -9,6 +9,7 @@ import {
   CardServices01Skeleton,
   CardSpotlightSkeleton,
   CardStat01Skeleton,
+  CardSocialProfileSkeleton,
   CardDefaultSkeleton,
 } from "./card-skeletons";
 import {
@@ -98,6 +99,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <CardSpotlightSkeleton className={className} />;
     case "card-stat-01":
       return <CardStat01Skeleton className={className} />;
+    case "card-social-profile":
+      return <CardSocialProfileSkeleton className={className} />;
 
     // ---------------- AI ELEMENTS / CHAT CATEGORY ----------------
     case "ai-model-selector-01":

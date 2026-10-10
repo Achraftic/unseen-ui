@@ -314,3 +314,58 @@ export function CardJobSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
+
+export function CardSocialProfileSkeleton({ className }: BaseSkeletonProps) {
+  return (
+    <SkeletonLayout
+      className={className}
+      maxWidth="max-w-[210px]"
+      cardClassName="relative overflow-hidden rounded-3xl p-0">
+      {/* Cover Banner */}
+      <div className="h-12 w-full bg-muted" />
+
+      <div className="space-y-2 p-3 pt-0">
+        {/* Avatar and Action buttons */}
+        <div className="-mt-4 flex items-end justify-between">
+          <div className="size-8 rounded-full border-2 border-card bg-foreground" />
+          <div className="flex gap-1">
+            <div className="h-4 w-9 rounded-md bg-foreground" />
+            <div className="h-4 w-7 rounded-md bg-muted" />
+          </div>
+        </div>
+
+        {/* User Info */}
+        <div className="space-y-1">
+          <div className="h-2.5 w-18 rounded-xs bg-foreground" />
+          <div className="h-1.5 w-24 rounded-xs bg-muted-foreground/40" />
+        </div>
+
+        {/* Metrics Bar */}
+        <div className="grid grid-cols-3 rounded-lg bg-muted/30 p-1.5 text-center">
+          <div className="h-2 w-5 mx-auto rounded-xs bg-foreground/70" />
+          <div className="h-2 w-6 mx-auto rounded-xs bg-foreground/70" />
+          <div className="h-2 w-5 mx-auto rounded-xs bg-foreground/70" />
+        </div>
+
+        {/* Highlights Row */}
+        <div className="flex justify-between gap-1 pt-0.5">
+          <div className="size-5 rounded-full bg-muted" />
+          <div className="size-5 rounded-full bg-muted" />
+          <div className="size-5 rounded-full bg-muted" />
+          <div className="size-5 rounded-full bg-muted" />
+        </div>
+
+        {/* Media Grid */}
+        <div className="grid grid-cols-3 gap-1 pt-1">
+          <div className="aspect-square rounded-sm bg-muted/60" />
+          <div className="aspect-square rounded-sm bg-muted/60" />
+          <div className="aspect-square rounded-sm bg-muted/60" />
+          <div className="aspect-square rounded-sm bg-muted/60" />
+          <div className="aspect-square rounded-sm bg-muted/60" />
+          <div className="aspect-square rounded-sm bg-muted/60" />
+        </div>
+      </div>
+    </SkeletonLayout>
+  );
+}
+

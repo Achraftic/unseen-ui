@@ -5,7 +5,7 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
-Total Blocks Available: 52
+Total Blocks Available: 53
 
 ## All Component Blocks
 
@@ -84,6 +84,14 @@ Total Blocks Available: 52
 - Install Command: `npx shadcn@latest add @unseen-ui/card-services-01`
 - URL: https://unseen-ui.vercel.app/card/card-services-01
 - Registry Dependencies: card, button
+- Dependencies: lucide-react
+
+### Social Media Profile Card (`card-social-profile`)
+- Category: card
+- Description: Instagram-inspired user profile card featuring cover banner, verified badge, stats counter, follow toggle, story highlights, and interactive media grid.
+- Install Command: `npx shadcn@latest add @unseen-ui/card-social-profile`
+- URL: https://unseen-ui.vercel.app/card/card-social-profile
+- Registry Dependencies: button, badge
 - Dependencies: lucide-react
 
 ### Card Spotlight (`card-spotlight`)
