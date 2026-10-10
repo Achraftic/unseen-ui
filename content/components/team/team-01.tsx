@@ -58,14 +58,14 @@ export default function Team01() {
             <div
               key={member.name}
               className="group overflow-hidden rounded-2xl bg-card p-4 transition-all duration-300 hover:border-foreground/30">
-              <div className="relative h-60 w-full overflow-hidden">
+              <div className="relative h-60 w-full overflow-hidden rounded-lg">
                 <Image
                   src={member.imageUrl}
                   alt={member.name}
                   fill
                   loading="eager"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="rounded-2xl object-cover"
+                  className="rounded-lg object-cover"
                 />
               </div>
 

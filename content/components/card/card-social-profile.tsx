@@ -151,7 +151,7 @@ export default function CardSocialProfile() {
             alt="Profile cover banner"
             fill
             sizes="(max-width: 768px) 100vw, 448px"
-            className="object-cover p-3 rounded-4xl"
+            className="object-cover p-3 rounded-3xl"
           />
           {/* <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" /> */}
 
@@ -197,7 +197,7 @@ export default function CardSocialProfile() {
                 type="button"
                 variant={isFollowing ? "secondary" : "default"}
                 onClick={toggleFollow}
-                className="h-9 rounded-2xl px-5 text-xs font-medium shadow-none transition-all active:scale-95"
+                className="h-9 px-5 text-xs font-medium shadow-none transition-all active:scale-95"
               >
                 {isFollowing ? (
                   <>
@@ -212,7 +212,7 @@ export default function CardSocialProfile() {
               <Button
                 type="button"
                 variant="secondary"
-                className="h-9 rounded-2xl px-4 text-xs font-medium shadow-none active:scale-95"
+                className="h-9 px-4 text-xs font-medium shadow-none active:scale-95"
               >
                 Message
               </Button>
@@ -221,7 +221,7 @@ export default function CardSocialProfile() {
                 type="button"
                 variant="secondary"
                 size="icon"
-                className="size-9 rounded-2xl shadow-none active:scale-95"
+                className="size-9 shadow-none active:scale-95"
                 aria-label="Share profile"
               >
                 <Share2 className="size-4" />

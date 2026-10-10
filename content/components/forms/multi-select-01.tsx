@@ -225,7 +225,7 @@ export default function MultiSelect01() {
                 setFullName(e.target.value);
                 if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: "" }));
               }}
-              className="h-11 rounded-2xl bg-muted/40 shadow-none focus-visible:ring-1"
+              className="h-11 bg-muted/40 shadow-none focus-visible:ring-1"
             />
             {errors.fullName && (
               <p className="text-destructive text-xs">{errors.fullName}</p>
@@ -245,7 +245,7 @@ export default function MultiSelect01() {
                 setEmail(e.target.value);
                 if (errors.email) setErrors((prev) => ({ ...prev, email: "" }));
               }}
-              className="h-11 rounded-2xl bg-muted/40 shadow-none focus-visible:ring-1"
+              className="h-11 bg-muted/40 shadow-none focus-visible:ring-1"
             />
             {errors.email && (
               <p className="text-destructive text-xs">{errors.email}</p>
@@ -263,7 +263,7 @@ export default function MultiSelect01() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-11 w-full justify-between rounded-2xl bg-muted/40 px-4 font-normal text-xs sm:text-sm shadow-none hover:bg-muted/60"
+                  className="h-11 w-full justify-between bg-muted/40 px-4 font-normal text-xs sm:text-sm shadow-none hover:bg-muted/60"
                 >
                   <span className={role ? "text-foreground font-medium truncate" : "text-muted-foreground truncate"}>
                     {role || "Select role domain..."}
@@ -271,7 +271,7 @@ export default function MultiSelect01() {
                   <ChevronDown className="ml-2 size-4 shrink-0 text-muted-foreground" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width) rounded-2xl p-1.5 shadow-lg">
+              <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width) p-1.5 shadow-lg">
                 {ROLE_OPTIONS.map((item) => (
                   <DropdownMenuItem
                     key={item}
@@ -300,7 +300,7 @@ export default function MultiSelect01() {
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-11 w-full justify-between rounded-2xl bg-muted/40 px-4 font-normal text-xs sm:text-sm shadow-none hover:bg-muted/60"
+                  className="h-11 w-full justify-between bg-muted/40 px-4 font-normal text-xs sm:text-sm shadow-none hover:bg-muted/60"
                 >
                   <span className={experience ? "text-foreground font-medium truncate" : "text-muted-foreground truncate"}>
                     {experience || "Select experience..."}
@@ -308,7 +308,7 @@ export default function MultiSelect01() {
                   <ChevronDown className="ml-2 size-4 shrink-0 text-muted-foreground" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width) rounded-2xl p-1.5 shadow-lg">
+              <DropdownMenuContent align="start" className="w-(--radix-dropdown-menu-trigger-width) p-1.5 shadow-lg">
                 {EXPERIENCE_OPTIONS.map((item) => (
                   <DropdownMenuItem
                     key={item}
@@ -356,7 +356,7 @@ export default function MultiSelect01() {
                 variant="outline"
                 role="combobox"
                 aria-expanded={popoverOpen}
-                className="h-auto min-h-12 w-full justify-between rounded-2xl bg-muted/40 p-3 text-left font-normal shadow-none hover:bg-muted/60"
+                className="h-auto min-h-12 w-full justify-between bg-muted/40 p-3 text-left font-normal shadow-none hover:bg-muted/60"
               >
                 <div className="flex flex-wrap items-center gap-2 pr-2">
                   {selectedOptions.length === 0 ? (
@@ -404,7 +404,7 @@ export default function MultiSelect01() {
             </PopoverTrigger>
 
             <PopoverContent
-              className="w-[calc(100vw-3rem)] max-w-sm rounded-2xl bg-card p-3 shadow-xl sm:w-96"
+              className="w-[calc(100vw-3rem)] max-w-sm bg-card p-3 shadow-xl sm:w-96"
               align="start"
             >
               {/* Search Field */}
@@ -506,7 +506,7 @@ export default function MultiSelect01() {
             placeholder="Briefly describe the systems you specialize in building and your key technical interests..."
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="rounded-2xl bg-muted/40 p-3.5 text-xs sm:text-sm shadow-none focus-visible:ring-1"
+            className="bg-muted/40 p-3.5 text-xs sm:text-sm shadow-none focus-visible:ring-1"
           />
         </div>
 
@@ -515,7 +515,7 @@ export default function MultiSelect01() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-11 w-full rounded-2xl font-medium shadow-none active:scale-[0.98] transition-transform"
+            className="h-11 w-full font-medium shadow-none active:scale-[0.98] transition-transform"
           >
             {isSubmitting ? (
               <>

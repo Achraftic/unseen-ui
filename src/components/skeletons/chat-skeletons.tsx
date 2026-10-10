@@ -5,7 +5,7 @@ export function Chat02Skeleton({ className }: BaseSkeletonProps) {
   return (
     <SkeletonLayout className={className} maxWidth="max-w-[220px]" cardClassName="space-y-2.5 p-3">
       {/* Prompt input row */}
-      <div className="flex items-center justify-between rounded-xl border border-border bg-muted/30 px-2.5 py-2">
+      <div className="flex items-center justify-between rounded-md border border-border bg-muted/30 px-2.5 py-2">
         <div className="flex items-center gap-1.5">
           <div className="size-2.5 rounded-full bg-muted-foreground/50" />
           <div className="h-2 w-20 rounded-xs bg-muted-foreground/40" />
@@ -28,7 +28,7 @@ export function PromptInput01Skeleton({ className }: BaseSkeletonProps) {
   return (
     <SkeletonLayout className={className} maxWidth="max-w-[220px]" cardClassName="space-y-2 p-3">
       {/* Textarea wireframe with toolbar */}
-      <div className="space-y-2 rounded-xl border border-border bg-muted/20 p-2">
+      <div className="space-y-2 rounded-md border border-border bg-muted/20 p-2">
         <div className="h-2 w-28 rounded-xs bg-muted-foreground/40" />
         <div className="flex items-center justify-between pt-1">
           <div className="flex gap-1">
@@ -83,7 +83,7 @@ export function ChatAssistant01Skeleton({ className }: BaseSkeletonProps) {
         </div>
 
         {/* Bottom input */}
-        <div className="flex items-center justify-between rounded-xl border border-border bg-muted/30 p-1">
+        <div className="flex items-center justify-between rounded-md border border-border bg-muted/30 p-1">
           <div className="h-2 w-14 rounded-xs bg-muted-foreground/40" />
           <div className="size-3.5 rounded-full bg-foreground" />
         </div>
@@ -145,9 +145,9 @@ export function AiModelSelector01Skeleton({ className }: BaseSkeletonProps) {
 export function ChatDefaultSkeleton({ className }: BaseSkeletonProps) {
   return (
     <SkeletonLayout className={className} maxWidth="max-w-[210px]" cardClassName="space-y-2.5 p-3">
-      <div className="h-3.5 w-20 rounded-xl rounded-tl-xs border border-border bg-muted" />
-      <div className="ml-auto h-3.5 w-24 rounded-xl rounded-tr-xs bg-foreground" />
-      <div className="mt-2 h-5 w-full rounded-xl border border-border bg-muted/30" />
+      <div className="h-3.5 w-20 rounded-md rounded-tl-xs border border-border bg-muted" />
+      <div className="ml-auto h-3.5 w-24 rounded-md rounded-tr-xs bg-foreground" />
+      <div className="mt-2 h-5 w-full rounded-md border border-border bg-muted/30" />
     </SkeletonLayout>
   );
 }

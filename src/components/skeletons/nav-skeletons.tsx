@@ -3,7 +3,7 @@ import type { BaseSkeletonProps } from "./types";
 export function Sidebar01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="flex h-44 w-full max-w-[280px] overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+      <div className="flex h-44 w-full max-w-[280px] overflow-hidden rounded-lg border border-border bg-card shadow-xs">
         {/* Sidebar */}
         <div className="flex w-24 flex-col justify-between border-border border-r p-2.5">
           <div className="space-y-2">
@@ -60,7 +60,7 @@ export function Sidebar01Skeleton({ className = "" }: BaseSkeletonProps) {
 export function SidebarDashboard01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="flex h-44 w-full max-w-[280px] overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+      <div className="flex h-44 w-full max-w-[280px] overflow-hidden rounded-lg border border-border bg-card shadow-xs">
         {/* Sidebar wireframe */}
         <div className="flex w-16 flex-col justify-between border-border border-r bg-muted/30 p-2">
           <div className="space-y-2">
@@ -129,7 +129,7 @@ export function Header02Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
       {/* Edge-to-edge navbar with search */}
-      <div className="flex w-full max-w-[240px] items-center justify-between rounded-xl border border-border bg-card px-3 py-1.5 shadow-xs">
+      <div className="flex w-full max-w-[240px] items-center justify-between rounded-lg border border-border bg-card px-3 py-1.5 shadow-xs">
         <div className="flex items-center gap-1.5">
           <div className="size-3.5 rounded-md bg-foreground" />
           <div className="h-2 w-8 rounded-xs bg-foreground" />
@@ -148,7 +148,7 @@ export function Header02Skeleton({ className = "" }: BaseSkeletonProps) {
 export function HeaderNotifications01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="w-full max-w-[210px] space-y-2 rounded-2xl border border-border bg-card p-3 shadow-xs">
+      <div className="w-full max-w-[210px] space-y-2 rounded-lg border border-border bg-card p-3 shadow-xs">
         <div className="flex items-center justify-between pb-1.5">
           <div className="flex items-center gap-1.5">
             <div className="h-2.5 w-14 rounded-xs bg-foreground" />

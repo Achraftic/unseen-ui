@@ -112,9 +112,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <div className="site-container site-section">
         {/* Back Link */}
         <div className="mb-6">
-          <Button asChild variant="secondary" size="icon-xs" className="group">
+          <Button asChild variant="secondary" size="icon-sm" className="group">
             <Link href="/" aria-label="Back to all component groups">
-              <ArrowLeft className="size-3.5 transition-transform duration-300 ease-out group-hover:-translate-x-0.5" />
+              <ArrowLeft className="size-3.5 transition-transform duration-300 ease-out  rotate-45 group-hover:-translate-y-0.5 group-hover:-translate-x-0.5 " />
             </Link>
           </Button>
         </div>

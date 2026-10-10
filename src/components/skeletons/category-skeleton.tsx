@@ -23,6 +23,7 @@ import {
   LoginGradientSkeleton,
   LoginWithEmailSkeleton,
   AuthCard01Skeleton,
+  ForgotPassword01Skeleton,
   LoginDefaultSkeleton,
 } from "./login-skeletons";
 import {
@@ -112,13 +113,15 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
     case "prompt-input-01":
       return <PromptInput01Skeleton className={className} />;
 
-    // ---------------- LOGIN CATEGORY ----------------
+    // ---------------- AUTH CATEGORY ----------------
     case "login-gradient":
       return <LoginGradientSkeleton className={className} />;
     case "login-with-email":
       return <LoginWithEmailSkeleton className={className} />;
     case "auth-card-01":
       return <AuthCard01Skeleton className={className} />;
+    case "forgot-password-01":
+      return <ForgotPassword01Skeleton className={className} />;
 
     // ---------------- NAVIGATION CATEGORY ----------------
     case "sidebar-01":
@@ -205,6 +208,7 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
 
   // 2. Fallback by Category if block name wasn't matched
   switch (normalizedCat) {
+    case "auth":
     case "login":
       return <LoginDefaultSkeleton className={className} />;
     case "ai-elements":

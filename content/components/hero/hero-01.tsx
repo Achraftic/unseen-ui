@@ -31,7 +31,7 @@ export default function Hero01() {
           <img
             src="https://images.unsplash.com/photo-1635776062127-d379bfcba9f8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Z3JhZGllbnQlMjBub2lzZXxlbnwwfHwwfHx8MA%3D%3D"
             alt="Gradient badge"
-            className="size-10 rounded-xl shadow-3xl ring-2 ring-primary/12"
+            className="size-10 rounded-lg shadow-3xl ring-2 ring-primary/12"
           />{" "}
           applications
           <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">

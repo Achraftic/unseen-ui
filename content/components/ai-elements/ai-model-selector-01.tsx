@@ -87,7 +87,7 @@ export function AiModelSelector({
           <ChevronDown className="size-3 text-muted-foreground" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" side="top" className="w-64 rounded-xl p-2 shadow-lg">
+      <PopoverContent align="end" side="top" className="w-64 p-2 shadow-lg">
         <div className="mb-1.5 px-2 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
           Select Model
         </div>

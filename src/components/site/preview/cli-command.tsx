@@ -61,7 +61,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
     return (
       <div
         className={cn(
-          "inline-flex items-center rounded-lg border border-border bg-card/60 shadow-2xs transition-colors hover:border-foreground/25",
+          "inline-flex items-center rounded-md border border-border transition-colors ",
           className,
         )}>
         <Button
@@ -151,7 +151,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
                 aria-selected={isActive}
                 onClick={() => setPackageManager(pm)}
                 className={cn(
-                  "h-5 rounded-[4px] px-2 text-[11px] transition-colors",
+                  "h-5 rounded-xs px-2 text-[11px] transition-colors",
                   isActive
                     ? "border border-border/60 bg-background font-medium text-foreground shadow-2xs"
                     : "text-muted-foreground hover:bg-transparent hover:text-foreground",

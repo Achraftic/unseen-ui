@@ -59,7 +59,7 @@ export function BlockPreviewWrapper({
         <div className="flex items-center gap-2">
           {/* Tabs List (Preview & Code) */}
           <TabsList variant="default">
-            <TabsTrigger className="border-none data-[state=active]:bg-background" value="preview">
+            <TabsTrigger className="border-none   data-[state=active]:bg-background" value="preview">
               Preview
             </TabsTrigger>
             <TabsTrigger className="border-none data-[state=active]:bg-background" value="code">
@@ -68,7 +68,7 @@ export function BlockPreviewWrapper({
           </TabsList>
 
           {/* Viewport size toggles for responsive testing */}
-          <div className="hidden items-center rounded-lg border border-border bg-muted/40 p-0.5 sm:flex">
+          <div className="hidden items-center rounded-md border border-border bg-muted p-0.5 sm:flex">
             <Button
               type="button"
               variant="ghost"
@@ -76,7 +76,7 @@ export function BlockPreviewWrapper({
               onClick={() => handleResizePreset(100)}
               className={cn(
                 "size-7 rounded-md",
-                activeSize >= 90 && "bg-background text-foreground shadow-xs",
+                activeSize >= 90 && "bg-background shadow-xs text-foreground shadow-xs",
               )}
               title="Desktop (100%)">
               <Monitor className="size-3.5" />
@@ -136,7 +136,7 @@ export function BlockPreviewWrapper({
       <TabsContent value="preview" className="mt-3">
         <ResizablePanelGroup
           orientation="horizontal"
-          className="preview-card relative min-h-[380px] w-full rounded-2xl">
+          className="preview-card relative min-h-[400px] w-full rounded-md">
           <ResizablePanel
             panelRef={panelRef}
             defaultSize="100%"
@@ -163,7 +163,7 @@ export function BlockPreviewWrapper({
 
       {/* Code Panel */}
       <TabsContent value="code" className="mt-3">
-        <div className="preview-card relative rounded-2xl border border-border bg-muted/20">
+        <div className="preview-card relative rounded-md border border-border bg-muted/20">
           <div className="absolute top-2.5 right-5.5 z-10">
             <CopyButton value={block.code} variant="ghost" className="bg-muted" size="icon" />
           </div>

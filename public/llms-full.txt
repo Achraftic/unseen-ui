@@ -5,7 +5,7 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
-Total Blocks Available: 53
+Total Blocks Available: 54
 
 ## All Component Blocks
 
@@ -40,6 +40,35 @@ Total Blocks Available: 53
 - URL: https://unseen-ui.vercel.app/ai-elements/prompt-input-01
 - Registry Dependencies: button
 - Dependencies: lucide-react, react-markdown, remark-gfm
+
+### Glassmorphic Auth Shell (`auth-card-01`)
+- Category: auth
+- Description: Frosted glass authentication container with centered brand mark, social sign-in, and divider.
+- Install Command: `npx shadcn@latest add @unseen-ui/auth-card-01`
+- URL: https://unseen-ui.vercel.app/auth/auth-card-01
+- Registry Dependencies: button, input, label, card
+
+### Minimalist Forgot Password (`forgot-password-01`)
+- Category: auth
+- Description: Clean and smooth password recovery card featuring state transitions, email validation, and countdown resend timer.
+- Install Command: `npx shadcn@latest add @unseen-ui/forgot-password-01`
+- URL: https://unseen-ui.vercel.app/auth/forgot-password-01
+- Registry Dependencies: button, input, label
+- Dependencies: lucide-react
+
+### Gradient Login (`login-gradient`)
+- Category: auth
+- Description: Centered authentication card with dual ambient glow lighting and clean form fields.
+- Install Command: `npx shadcn@latest add @unseen-ui/login-gradient`
+- URL: https://unseen-ui.vercel.app/auth/login-gradient
+- Registry Dependencies: checkbox, button, input, label
+
+### Split View Login (`login-with-email`)
+- Category: auth
+- Description: Two-column split view login card with promotional hero photography and social login.
+- Install Command: `npx shadcn@latest add @unseen-ui/login-with-email`
+- URL: https://unseen-ui.vercel.app/auth/login-with-email
+- Registry Dependencies: button, input
 
 ### Button Styles Collection (`button-collection-01`)
 - Category: buttons
@@ -279,27 +308,6 @@ Total Blocks Available: 53
 - URL: https://unseen-ui.vercel.app/hero/hero-01
 - Registry Dependencies: button
 - Dependencies: lucide-react
-
-### Glassmorphic Auth Shell (`auth-card-01`)
-- Category: login
-- Description: Frosted glass authentication container with centered brand mark, social sign-in, and divider.
-- Install Command: `npx shadcn@latest add @unseen-ui/auth-card-01`
-- URL: https://unseen-ui.vercel.app/login/auth-card-01
-- Registry Dependencies: button, input, label, card
-
-### Gradient Login (`login-gradient`)
-- Category: login
-- Description: Centered authentication card with dual ambient glow lighting and clean form fields.
-- Install Command: `npx shadcn@latest add @unseen-ui/login-gradient`
-- URL: https://unseen-ui.vercel.app/login/login-gradient
-- Registry Dependencies: checkbox, button, input, label
-
-### Split View Login (`login-with-email`)
-- Category: login
-- Description: Two-column split view login card with promotional hero photography and social login.
-- Install Command: `npx shadcn@latest add @unseen-ui/login-with-email`
-- URL: https://unseen-ui.vercel.app/login/login-with-email
-- Registry Dependencies: button, input
 
 ### Slanted Typography 404 (`not-found-01`)
 - Category: not-found

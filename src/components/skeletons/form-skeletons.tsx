@@ -34,7 +34,7 @@ export function MultiSelect01Skeleton({ className }: BaseSkeletonProps) {
         <div className="h-4.5 rounded-md border border-border bg-muted/30" />
         <div className="h-4.5 rounded-md border border-border bg-muted/30" />
       </div>
-      <div className="flex min-h-7 flex-wrap items-center gap-1 rounded-xl border border-border bg-muted/15 p-1.5">
+      <div className="flex min-h-7 flex-wrap items-center gap-1 rounded-md border border-border bg-muted/15 p-1.5">
         <div className="flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5">
           <div className="h-2 w-7 rounded-xs bg-foreground/80" />
           <div className="size-1 rounded-xs bg-muted-foreground/60" />
@@ -111,7 +111,7 @@ export function DropzoneForm01Skeleton({ className }: BaseSkeletonProps) {
         <div className="h-4.5 rounded-md border border-border bg-muted/30" />
         <div className="h-4.5 rounded-md border border-border bg-muted/30" />
       </div>
-      <div className="flex h-10 w-full flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/15 p-1">
+      <div className="flex h-10 w-full flex-col items-center justify-center rounded-md border border-dashed border-border bg-muted/15 p-1">
         <div className="size-3 rounded-xs bg-muted-foreground/40" />
         <div className="mt-1 h-1 w-16 rounded-xs bg-muted-foreground/30" />
       </div>

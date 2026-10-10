@@ -100,3 +100,22 @@ export function LoginDefaultSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
+
+export function ForgotPassword01Skeleton({ className }: BaseSkeletonProps) {
+  return (
+    <SkeletonLayout className={className} maxWidth="max-w-[200px]" cardClassName="space-y-2.5 p-4">
+      <div className="size-6 rounded-md bg-muted/80" />
+      <div className="space-y-1 pt-1">
+        <div className="h-2.5 w-20 rounded-xs bg-foreground" />
+        <div className="h-1.5 w-28 rounded-xs bg-muted-foreground/40" />
+      </div>
+      <div className="space-y-1.5 pt-1">
+        <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/40" />
+        <div className="h-4.5 w-full rounded-md border border-border bg-muted/20" />
+      </div>
+      <div className="h-4.5 w-full rounded-md bg-foreground" />
+      <div className="mx-auto h-2 w-14 rounded-xs bg-muted-foreground/30" />
+    </SkeletonLayout>
+  );
+}
+
