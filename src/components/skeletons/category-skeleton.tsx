@@ -33,7 +33,12 @@ import {
   HeaderNotifications01Skeleton,
 } from "./nav-skeletons";
 import { ButtonCollection01Skeleton } from "./button-skeletons";
-import { ContactForm01Skeleton, MultiSelect01Skeleton, OtpFormSkeleton } from "./form-skeletons";
+import {
+  ContactForm01Skeleton,
+  MultiSelect01Skeleton,
+  OtpFormSkeleton,
+  JobOnboardingFormSkeleton,
+} from "./form-skeletons";
 import {
   VideoDialog01Skeleton,
   Features01Skeleton,
@@ -138,6 +143,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <MultiSelect01Skeleton className={className} />;
     case "otp-form":
       return <OtpFormSkeleton className={className} />;
+    case "job-onboarding-form":
+      return <JobOnboardingFormSkeleton className={className} />;
 
     // ---------------- MARKETING & DISPLAY ----------------
     case "button-collection-01":

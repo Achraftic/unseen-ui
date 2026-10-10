@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, ArrowUpRight } from "lucide-react";
 
 export default function ContactForm01() {
   const [isSent, setIsSent] = React.useState(false);
@@ -27,9 +27,9 @@ export default function ContactForm01() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-xl rounded-3xl border border-border bg-card p-4 sm:p-8">
-      <div className="mb-6 space-y-1.5">
-        <h3 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
+    <div className="mx-auto w-full max-w-xl rounded-3xl bg-card p-8 shadow-none sm:p-12">
+      <div className="mb-8 space-y-2">
+        <h3 className="font-medium text-xl text-foreground tracking-tight sm:text-2xl">
           Get in Touch
         </h3>
         <p className="text-muted-foreground text-xs sm:text-sm">
@@ -39,51 +39,81 @@ export default function ContactForm01() {
       </div>
 
       {isSent ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-success/20 bg-success/10 p-8 text-center">
-          <CheckCircle2 className="size-10 text-success" />
-          <h4 className="mt-3 font-medium text-foreground text-lg">Message Received</h4>
-          <p className="mt-1 text-muted-foreground text-xs">
+        <div className="flex flex-col items-center justify-center rounded-2xl bg-muted/30 p-8 text-center sm:p-10">
+          <CheckCircle2 className="size-10 text-foreground" />
+          <h4 className="mt-4 font-medium text-foreground text-lg">Message Received</h4>
+          <p className="mt-1 text-muted-foreground text-xs sm:text-sm">
             Thank you for reaching out. We will get back to you shortly.
           </p>
           <Button
-            variant="outline"
-            size="sm"
+            type="button"
+            variant="secondary"
             onClick={() => setIsSent(false)}
-            className="mt-6 rounded-xl">
+            className="mt-6 h-11 rounded-xl px-6 text-sm font-medium shadow-none transition-transform active:scale-[0.97]">
             Send Another Message
           </Button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label htmlFor="contact-name">Full Name</Label>
-              <Input id="contact-name" type="text" placeholder="Alex Morgan" required />
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div className="space-y-2.5">
+              <Label htmlFor="contact-name" className="text-sm font-medium text-foreground">
+                Full Name
+              </Label>
+              <Input
+                id="contact-name"
+                type="text"
+                placeholder="Alex Morgan"
+                className="h-11 rounded-xl bg-muted/20 px-4 text-sm shadow-none transition-colors focus-visible:bg-transparent"
+                required
+              />
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="contact-email">Email Address</Label>
-              <Input id="contact-email" type="email" placeholder="alex@company.com" required />
+            <div className="space-y-2.5">
+              <Label htmlFor="contact-email" className="text-sm font-medium text-foreground">
+                Email Address
+              </Label>
+              <Input
+                id="contact-email"
+                type="email"
+                placeholder="alex@company.com"
+                className="h-11 rounded-xl bg-muted/20 px-4 text-sm shadow-none transition-colors focus-visible:bg-transparent"
+                required
+              />
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="contact-subject">Subject</Label>
-            <Input id="contact-subject" type="text" placeholder="How can we help you?" required />
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="contact-message">Message</Label>
-            <Textarea
-              id="contact-message"
-              rows={4}
-              placeholder="Tell us about your project or questions..."
+          <div className="space-y-2.5">
+            <Label htmlFor="contact-subject" className="text-sm font-medium text-foreground">
+              Subject
+            </Label>
+            <Input
+              id="contact-subject"
+              type="text"
+              placeholder="How can we help you?"
+              className="h-11 rounded-xl bg-muted/20 px-4 text-sm shadow-none transition-colors focus-visible:bg-transparent"
               required
             />
           </div>
 
-          <Button type="submit" className="w-full gap-2 rounded-xl" disabled={loading}>
-            <Send className="size-4" />
+          <div className="space-y-2.5">
+            <Label htmlFor="contact-message" className="text-sm font-medium text-foreground">
+              Message
+            </Label>
+            <Textarea
+              id="contact-message"
+              rows={4}
+              placeholder="Tell us about your project or questions..."
+              className="min-h-[110px] resize-none rounded-xl bg-muted/20 p-4 text-sm shadow-none transition-colors focus-visible:bg-transparent"
+              required
+            />
+          </div>
+
+          <Button
+            type="submit"
+            className="group h-11 w-full gap-2 rounded-xl text-sm font-medium shadow-none transition-transform active:scale-[0.97]"
+            disabled={loading}>
             <span>{loading ? "Sending..." : "Send Message"}</span>
+            <ArrowUpRight className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Button>
         </form>
       )}

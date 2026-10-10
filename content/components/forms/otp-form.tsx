@@ -1,38 +1,37 @@
 /**
- * @title "Otp Form"
- * @description "otp code input fields with verification button."
+ * @title "OTP Verification Form"
+ * @description "One-time passcode verification card with automatic focus progression and submission state."
  */
 
 "use client";
 
 import { cn } from "cn";
 import { motion } from "motion/react";
-import { type ChangeEvent, useEffect, useRef, useState } from "react";
+import * as React from "react";
+import { Button } from "@/components/ui/button";
+
 export default function OtpForm() {
   const correctOtp = "2562";
-  const [inputs, setInputs] = useState<string[]>(["", "", "", ""]);
-  const [otpIsCorrect, setOtpIsCorrect] = useState<boolean | null>(null);
-  const inputRefs = useRef<HTMLInputElement[]>([]);
+  const [inputs, setInputs] = React.useState<string[]>(["", "", "", ""]);
+  const [otpIsCorrect, setOtpIsCorrect] = React.useState<boolean | null>(null);
+  const inputRefs = React.useRef<(HTMLInputElement | null)[]>([]);
 
-  const handleChange = (index: number, e: ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    const { selectionStart, selectionEnd } = e.target;
+  const handleChange = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.replace(/\D/g, "");
+    const char = value.slice(-1);
+
     setInputs((prev) => {
-      const newInputs = [...prev];
-      newInputs[index] = e.target.value;
-      return newInputs;
+      const next = [...prev];
+      next[index] = char;
+      return next;
     });
-    if (value.length === 1) {
+
+    if (char) {
       inputRefs.current[index + 1]?.focus();
     }
-    window.requestAnimationFrame(() => {
-      if (inputRefs.current[index]) {
-        inputRefs.current[index]!.setSelectionRange(selectionStart, selectionEnd);
-      }
-    });
   };
+
   const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
-    console.log(e.key);
     if (e.key === "Backspace") {
       if (inputs[index].length === 0) {
         inputRefs.current[index - 1]?.focus();
@@ -46,50 +45,106 @@ export default function OtpForm() {
       inputRefs.current[index - 1]?.focus();
     }
   };
-  const verifyOtp = () => {
+
+  const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+    e.preventDefault();
+    const pasted = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 4);
+    if (!pasted) return;
+
+    const chars = pasted.split("");
+    setInputs((prev) => {
+      const next = [...prev];
+      for (let i = 0; i < 4; i++) {
+        next[i] = chars[i] || "";
+      }
+      return next;
+    });
+
+    const targetIndex = Math.min(chars.length, 3);
+    inputRefs.current[targetIndex]?.focus();
+  };
+
+  const verifyOtp = React.useCallback(() => {
     const otp = inputs.join("");
     if (otp === correctOtp) {
       setOtpIsCorrect(true);
       inputRefs.current[inputs.length - 1]?.blur();
-      console.log("Otp is correct");
     } else {
       setOtpIsCorrect(false);
-      console.log("Otp is incorrect");
-    }
-  };
-
-  useEffect(() => {
-    if (inputs.every((input) => input.length === 1)) {
-      verifyOtp();
     }
   }, [inputs]);
 
+  React.useEffect(() => {
+    if (inputs.every((input) => input.length === 1)) {
+      verifyOtp();
+    }
+  }, [inputs, verifyOtp]);
+
+  const handleResend = () => {
+    setInputs(["", "", "", ""]);
+    setOtpIsCorrect(null);
+    inputRefs.current[0]?.focus();
+  };
+
   return (
-    <div>
-      <div className="flex items-center justify-center gap-2">
-        {inputs.map((input, index) => {
-          return (
-            <motion.input
-              key={index}
-              ref={(el) => {
-                if (el) {
+    <div className="mx-auto w-full max-w-sm rounded-3xl bg-card p-8 text-center shadow-none sm:p-10">
+      <div className="mb-6 space-y-1.5">
+        <h3 className="font-medium text-xl text-foreground tracking-tight sm:text-2xl">
+          Enter Verification Code
+        </h3>
+        <p className="text-muted-foreground text-xs sm:text-sm">
+          We sent a 4-digit code to your email
+        </p>
+      </div>
+
+      <div className="space-y-6">
+        <div className="flex items-center justify-center gap-2.5">
+          {inputs.map((input, index) => {
+            return (
+              <motion.input
+                key={index}
+                ref={(el) => {
                   inputRefs.current[index] = el;
-                }
-              }}
-              type="text"
-              maxLength={1}
-              className={cn(
-                "size-10 rounded-md border-2 border-input text-center focus:outline-1",
-                otpIsCorrect && "border-green-500 outline-green-300",
-                otpIsCorrect === false && "border-red-500 outline-red-300",
-                otpIsCorrect == null && "border-input outline-input",
-              )}
-              value={input}
-              onChange={(e) => handleChange(index, e)}
-              onKeyDown={(e) => handleKeyDown(index, e)}
-            />
-          );
-        })}
+                }}
+                type="text"
+                inputMode="numeric"
+                maxLength={1}
+                aria-label={`Digit ${index + 1}`}
+                onPaste={handlePaste}
+                className={cn(
+                  "size-12 rounded-xl bg-muted text-center font-medium text-lg text-foreground shadow-none outline-none transition-all",
+                  "focus:bg-transparent focus:ring-2 focus:ring-ring/40",
+                  otpIsCorrect === true && "bg-emerald-500/15 text-emerald-600 focus:ring-emerald-500/40 dark:text-emerald-400",
+                  otpIsCorrect === false && "bg-destructive/10 text-destructive focus:ring-destructive/40",
+                )}
+                value={input}
+                onChange={(e) => handleChange(index, e)}
+                onKeyDown={(e) => handleKeyDown(index, e)}
+              />
+            );
+          })}
+        </div>
+
+        {otpIsCorrect === false ? (
+          <p className="text-xs text-destructive">Invalid code. Try again or resend.</p>
+        ) : null}
+
+        {otpIsCorrect === true ? (
+          <p className="text-xs text-emerald-600 dark:text-emerald-400">Code verified successfully.</p>
+        ) : null}
+
+        <div className="flex items-center justify-center gap-1.5 pt-1 text-xs text-muted-foreground">
+          <span>Didn&apos;t receive code?</span>
+          <Button
+            type="button"
+            variant="link"
+            size="sm"
+            onClick={handleResend}
+            className="h-auto p-0 text-xs font-medium text-foreground underline-offset-4 hover:underline">
+            Resend
+          </Button>
+        </div>
+        <p className="text-xs text-muted-foreground">the code is <span className="text-foreground">2562</span></p>
       </div>
     </div>
   );

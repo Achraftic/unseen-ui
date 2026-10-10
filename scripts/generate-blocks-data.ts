@@ -51,6 +51,9 @@ const KNOWN_PACKAGES: Record<string, string> = {
   "@lobehub/icons": "@lobehub/icons",
   "react-markdown": "react-markdown",
   "remark-gfm": "remark-gfm",
+  "react-hook-form": "react-hook-form",
+  zod: "zod",
+  "@hookform/resolvers": "@hookform/resolvers",
 };
 
 // Newly added components that get the "New" badge

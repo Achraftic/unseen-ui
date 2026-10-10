@@ -5,7 +5,7 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
-Total Blocks Available: 50
+Total Blocks Available: 51
 
 ## All Component Blocks
 
@@ -201,6 +201,14 @@ Total Blocks Available: 50
 - Registry Dependencies: button, input, label, textarea
 - Dependencies: lucide-react
 
+### Job Search Onboarding Form (`job-onboarding-form`)
+- Category: forms
+- Description: Multi-step job search onboarding with Zod validation, animated transitions, progress tracking, and selectable pill buttons.
+- Install Command: `npx shadcn@latest add @unseen-ui/job-onboarding-form`
+- URL: https://unseen-ui.vercel.app/forms/job-onboarding-form
+- Registry Dependencies: button, input, form
+- Dependencies: react-hook-form, @hookform/resolvers, zod, motion
+
 ### Multi-Select Tag Input (`multi-select-01`)
 - Category: forms
 - Description: Searchable multi-select input with tag chips, popover picker, remove buttons, and overflow counters.
@@ -376,7 +384,7 @@ Total Blocks Available: 50
 - Description: Three-column feedback grid displaying customer quotes, avatars, names, roles, and star ratings.
 - Install Command: `npx shadcn@latest add @unseen-ui/testimonials-01`
 - URL: https://unseen-ui.vercel.app/testimonials/testimonials-01
-- Dependencies: cn, lucide-react
+- Dependencies: cn
 
 ### Masonry Quote Testimonials (`testimonials-02`)
 - Category: testimonials

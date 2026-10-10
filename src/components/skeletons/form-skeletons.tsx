@@ -54,3 +54,36 @@ export function OtpFormSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
+
+export function JobOnboardingFormSkeleton({ className }: BaseSkeletonProps) {
+  return (
+    <SkeletonLayout className={className} maxWidth="max-w-[210px]" cardClassName="space-y-2.5 p-3.5">
+      <div className="space-y-1">
+        <div className="flex justify-between">
+          <div className="h-2 w-14 rounded-xs bg-foreground" />
+          <div className="h-2 w-6 rounded-xs bg-muted-foreground/40" />
+        </div>
+        <div className="h-1 w-full rounded-full bg-muted">
+          <div className="h-full w-1/3 rounded-full bg-foreground" />
+        </div>
+      </div>
+      <div className="space-y-1 pt-1">
+        <div className="h-2 w-12 rounded-xs bg-muted-foreground/60" />
+        <div className="h-5 w-full rounded-md border border-border bg-muted/20" />
+      </div>
+      <div className="space-y-1 pt-0.5">
+        <div className="h-2 w-10 rounded-xs bg-muted-foreground/60" />
+        <div className="flex flex-wrap gap-1">
+          <div className="h-3.5 w-10 rounded-full bg-foreground" />
+          <div className="h-3.5 w-11 rounded-full bg-muted" />
+          <div className="h-3.5 w-9 rounded-full bg-muted" />
+        </div>
+      </div>
+      <div className="flex justify-between pt-1">
+        <div className="h-4 w-10 rounded-md bg-muted/40" />
+        <div className="h-4 w-12 rounded-md bg-foreground" />
+      </div>
+    </SkeletonLayout>
+  );
+}
+
