@@ -1,15 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronDown, Copy, SquareTerminal } from "lucide-react";
+import { Check, Copy, SquareTerminal } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import {
   PACKAGE_MANAGERS,
@@ -61,61 +55,63 @@ export function CliCommand({ name, command, variant = "button", className = "" }
     return (
       <div
         className={cn(
-          "inline-flex items-center rounded-md border border-border transition-colors ",
+          "inline-flex items-center rounded-md border border-border bg-muted p-0.5 transition-colors",
           className,
         )}>
+        {/* Segmented Package Manager Switcher */}
+        <div className="flex items-center" role="tablist" aria-label="Package Manager selection">
+          {PACKAGE_MANAGERS.map((pm) => {
+            const isSelected = packageManager === pm;
+            return (
+              <Button
+                key={pm}
+                variant="ghost"
+                size="sm"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => handleSelectPm(pm)}
+                className={cn(
+                  "h-7 rounded-sm px-2 font-medium text-[11px] transition-colors",
+                  isSelected
+                    ? "bg-background hover:bg-background font-medium text-foreground shadow-sm border-none"
+                    : "text-muted-foreground hover:bg-transparent hover:text-foreground",
+                )}
+                title={`Select ${pm} and copy command`}>
+                {pm}
+              </Button>
+            );
+          })}
+        </div>
+
+        <div className="mx-1 h-3.5 w-px bg-border/70" aria-hidden="true" />
+
+        {/* Command Text */}
+        <div
+          onClick={onCopy}
+          className="flex cursor-pointer items-center gap-1.5 px-1.5 font-mono text-xs hover:text-foreground"
+          title={`Copy ${packageManager} command: ${activeCommand}`}>
+          <span className="select-none text-muted-foreground/50">$</span>
+          <span className="max-w-[180px] truncate select-all text-foreground sm:max-w-[260px] md:max-w-[320px]">
+            {activeCommand}
+          </span>
+        </div>
+
+        <div className="mx-1 h-3.5 w-px bg-border/70" aria-hidden="true" />
+
+        {/* Copy Button */}
         <Button
           variant="ghost"
-          size="sm"
+          size="icon"
           onClick={onCopy}
-          className="h-8 gap-1.5 rounded-r-none px-2.5 font-medium text-foreground text-xs hover:bg-muted/50"
+          className="size-7 shrink-0 text-muted-foreground hover:text-foreground"
           title={`Copy ${packageManager} command: ${activeCommand}`}>
           {copied ? (
-            <>
-              <Check className="size-3.5 text-success" />
-              <span className="font-medium text-success">Copied</span>
-            </>
+            <Check className="size-3.5 text-success" />
           ) : (
-            <>
-              <SquareTerminal className="size-3.5 text-muted-foreground" />
-              <span className="text-foreground/90 text-xs">{packageManager}</span>
-            </>
+            <Copy className="size-3.5" />
           )}
+          <span className="sr-only">Copy command</span>
         </Button>
-
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-8 rounded-l-none border-border/70 border-l text-muted-foreground hover:bg-muted/50 hover:text-foreground"
-              title="Select package manager">
-              <ChevronDown className="size-3" />
-              <span className="sr-only">Select package manager</span>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="end"
-            className="w-36 min-w-[9rem] rounded-lg border border-border bg-card p-1 shadow-xs">
-            {PACKAGE_MANAGERS.map((pm) => {
-              const isSelected = packageManager === pm;
-              return (
-                <DropdownMenuItem
-                  key={pm}
-                  onClick={() => handleSelectPm(pm)}
-                  className={cn(
-                    "flex cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors",
-                    isSelected
-                      ? "bg-muted font-medium text-foreground"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}>
-                  <span>{pm}</span>
-                  {isSelected && <Check className="size-3 text-foreground" />}
-                </DropdownMenuItem>
-              );
-            })}
-          </DropdownMenuContent>
-        </DropdownMenu>
       </div>
     );
   }
@@ -123,11 +119,11 @@ export function CliCommand({ name, command, variant = "button", className = "" }
   return (
     <div
       className={cn(
-        "w-full max-w-xl rounded-xl border border-border bg-card/70 p-2 shadow-2xs transition-colors",
+        "w-full max-w-xl rounded-xl  bg-muted p-2 shadow-2xs transition-colors",
         className,
       )}>
       {/* Top bar with terminal label and minimalist package manager switcher */}
-      <div className="flex items-center justify-between gap-2 border-border/60 border-b px-1 pb-2">
+      <div className="flex items-center justify-between gap-2 px-1 pb-1">
         <div className="flex items-center gap-1.5 text-muted-foreground">
           <SquareTerminal className="size-3.5 text-foreground/70" />
           <span className="font-medium text-[11px] text-foreground/80 tracking-tight">
@@ -151,9 +147,9 @@ export function CliCommand({ name, command, variant = "button", className = "" }
                 aria-selected={isActive}
                 onClick={() => setPackageManager(pm)}
                 className={cn(
-                  "h-5 rounded-xs px-2 text-[11px] transition-colors",
+                  "h-5 rounded-sm px-2 text-[11px] transition-colors",
                   isActive
-                    ? "border border-border/60 bg-background font-medium text-foreground shadow-2xs"
+                    ? "bg-background font-medium text-foreground shadow-2xs"
                     : "text-muted-foreground hover:bg-transparent hover:text-foreground",
                 )}>
                 {pm}

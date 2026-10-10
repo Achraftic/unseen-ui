@@ -73,9 +73,9 @@ export function BlockDependencies({
                   aria-selected={isActive}
                   onClick={() => setPackageManager(pm)}
                   className={cn(
-                    "h-5 rounded-xs px-2 font-mono text-[11px] transition-colors",
+                    "h-5 rounded-sm px-2 font-mono text-[11px] transition-colors",
                     isActive
-                      ? "border border-border/60 bg-background font-medium text-foreground shadow-2xs"
+                      ? "bg-background font-medium text-foreground shadow-2xs"
                       : "text-muted-foreground hover:bg-transparent hover:text-foreground",
                   )}>
                   {pm}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { GitHubDark } from "developer-icons";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
+import { Star } from "lucide-react";
 
 function formatStars(count: number): string {
   if (count >= 1000) {
@@ -53,7 +54,7 @@ export function GithubStarButton() {
         rel="noreferrer"
         aria-label={`Star ${siteConfig.name} on GitHub`}>
         <GitHubDark className="size-3.5 dark:invert" />
-
+        <Star className="size-3.5 text-[#FABF21]" fill="#FABF21"/>
         {stars && <span className="rounded py-0.5 text-xs">{stars}</span>}
       </Link>
     </Button>

@@ -1,0 +1,64 @@
+"use client";
+
+import * as React from "react";
+import type { PanelImperativeHandle } from "react-resizable-panels";
+import {
+  ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
+} from "@/components/ui/resizable";
+import { getBlockComponent } from "@/lib/block-components";
+import { cn } from "@/lib/utils";
+
+export interface BlockPreviewCanvasProps {
+  readonly blockName: string;
+  readonly panelRef: React.RefObject<PanelImperativeHandle | null>;
+  readonly onResize: (sizePercent: number) => void;
+  readonly className?: string;
+}
+
+export function BlockPreviewCanvas({
+  blockName,
+  panelRef,
+  onResize,
+  className = "",
+}: BlockPreviewCanvasProps) {
+  const Component = getBlockComponent(blockName);
+
+  const handlePanelResize = (
+    panelSize: { asPercentage: number; inPixels: number } | number,
+  ) => {
+    const percentage =
+      typeof panelSize === "number" ? panelSize : panelSize?.asPercentage;
+    if (typeof percentage === "number" && !Number.isNaN(percentage)) {
+      onResize(Math.round(percentage));
+    }
+  };
+
+  return (
+    <ResizablePanelGroup
+      orientation="horizontal"
+      className={cn(
+        "preview-card relative min-h-[400px] w-full rounded-md",
+        className,
+      )}>
+      <ResizablePanel
+        panelRef={panelRef}
+        defaultSize="100%"
+        minSize="30%"
+        onResize={handlePanelResize}>
+        <div className="flex min-h-[380px] w-full items-center justify-center overflow-x-auto p-4 sm:p-8">
+          {Component ? (
+            <Component />
+          ) : (
+            <div className="text-muted-foreground text-xs">Component loading...</div>
+          )}
+        </div>
+      </ResizablePanel>
+      <ResizableHandle withHandle className="hover:bg-primary/20" />
+      <ResizablePanel defaultSize="0%" minSize="0%" />
+    </ResizablePanelGroup>
+  );
+}
+
+export default BlockPreviewCanvas;
