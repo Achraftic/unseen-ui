@@ -88,10 +88,10 @@ export function CliCommand({ name, command, variant = "button", className = "" }
         {/* Command Text */}
         <div
           onClick={onCopy}
-          className="flex cursor-pointer items-center gap-1.5 px-1.5 font-mono text-xs hover:text-foreground"
+          className="flex cursor-pointer w-full items-center gap-1.5 px-1.5 font-mono text-xs hover:text-foreground"
           title={`Copy ${packageManager} command: ${activeCommand}`}>
           <span className="select-none text-muted-foreground/50">$</span>
-          <span className="max-w-[180px] truncate select-all text-foreground sm:max-w-[260px] md:max-w-[320px]">
+          <span className="max-w-[40px] truncate select-all text-foreground sm:max-w-[260px] md:max-w-[320px]">
             {activeCommand}
           </span>
         </div>
@@ -101,7 +101,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
         {/* Copy Button */}
         <Button
           variant="ghost"
-          size="icon"
+          size="icon-sm"
           onClick={onCopy}
           className="size-7 shrink-0 text-muted-foreground hover:text-foreground"
           title={`Copy ${packageManager} command: ${activeCommand}`}>

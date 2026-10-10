@@ -26,11 +26,11 @@ export function BlockPreviewToolbar({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-3",
+        "flex flex-wrap-reverse items-center justify-between gap-3",
         className,
       )}>
       {/* Left controls: Tabs (Preview & Code) + Responsive Viewport size presets */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 flex-1">
         <TabsList variant="default">
           <TabsTrigger value="preview">Preview</TabsTrigger>
           <TabsTrigger value="code">Code</TabsTrigger>
@@ -44,12 +44,12 @@ export function BlockPreviewToolbar({
       </div>
 
       {/* Right controls: CLI Command switcher/copy + Action buttons */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 justify-between  flex-1">
         <CliCommand
           name={block.name}
           command={cmd}
           variant="button"
-          className="hidden sm:inline-flex"
+          className=""
         />
 
         <BlockCopyActions block={block} variant="outline" size="sm" />

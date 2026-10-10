@@ -15,10 +15,10 @@ export const navItems: readonly NavItem[] = [
     href: "/templates",
     status: "soon",
   },
-  {
-    name: "Changelog",
-    href: "/changelog",
-  },
+  // {
+  //   name: "Changelog",
+  //   href: "/changelog",
+  // },
   {
     name: "Docs",
     href: "/docs",

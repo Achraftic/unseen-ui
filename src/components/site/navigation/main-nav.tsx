@@ -23,7 +23,7 @@ export function MainNav({ categories, items = navItems }: MainNavProps) {
   const pathname = usePathname();
 
   return (
-    <div className="flex items-center gap-5 md:gap-7">
+    <div className="flex items-center gap-5 md:gap-2 lg:gap-7">
       <Link
         href="/"
         className="flex items-center gap-2.5 font-medium text-foreground text-sm tracking-tight">
@@ -31,7 +31,7 @@ export function MainNav({ categories, items = navItems }: MainNavProps) {
         <span>{siteConfig.name}</span>
       </Link>
 
-      <nav className="hidden items-center gap-1 text-sm sm:gap-1.5 md:flex">
+      <nav className="hidden items-center gap-1 text-sm sm:gap-1 md:flex">
         {items.map((item) => {
           const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
 
