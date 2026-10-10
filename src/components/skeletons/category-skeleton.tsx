@@ -56,11 +56,7 @@ import {
   Testimonials03Skeleton,
   Timeline01Skeleton,
 } from "./content-skeletons";
-import {
-  Footer01Skeleton,
-  Footer02Skeleton,
-  FooterDefaultSkeleton,
-} from "./footer-skeletons";
+import { Footer01Skeleton, Footer02Skeleton, FooterDefaultSkeleton } from "./footer-skeletons";
 import {
   NotFound01Skeleton,
   NotFound02Skeleton,
@@ -209,4 +205,3 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <CardDefaultSkeleton className={className} />;
   }
 }
-

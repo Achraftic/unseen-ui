@@ -11,4 +11,3 @@ export * from "./content-skeletons";
 export * from "./footer-skeletons";
 export * from "./not-found-skeletons";
 export * from "./category-skeleton";
-

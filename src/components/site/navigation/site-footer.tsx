@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import Logo from "@/components/core/logo";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -37,7 +36,11 @@ const FOOTER_SECTIONS = [
       { label: "GitHub", href: siteConfig.links.github, external: true },
       { label: "X", href: siteConfig.socials.twitterUrl, external: true },
       { label: "Author", href: siteConfig.author.url, external: true },
-      { label: "CLI Package", href: "https://www.npmjs.com/package/@unseen-ui/cli", external: true },
+      {
+        label: "CLI Package",
+        href: "https://www.npmjs.com/package/@unseen-ui/cli",
+        external: true,
+      },
     ],
   },
 ];
@@ -64,8 +67,6 @@ export function SiteFooter({ className }: SiteFooterProps) {
             <p className="max-w-xs text-muted-foreground text-xs leading-relaxed sm:text-sm">
               Modern UI blocks for React & Next.js. Free to use, easy to customize.
             </p>
-
-          
           </div>
 
           {/* Directory Links */}
@@ -92,10 +93,10 @@ export function SiteFooter({ className }: SiteFooterProps) {
         </div>
 
         {/* Bottom Metadata Bar */}
-         <div className="pointer-events-none relative flex select-none justify-center overflow-hidden pb-0 mask-b-from-24">
-        <Logo className=" size-64 text-foreground/[0.04] transition-all sm:-mb-[28%] -mb-[4%] sm:size-84 md:-mb-[32%] md:size-96 lg:-mb-[18%] lg:size-[28rem] dark:text-foreground/[0.035]" />
-      </div>
-        <div className="mt-12 flex flex-col items-center justify-between gap-4  text-xs sm:flex-row">
+        <div className="mask-b-from-24 pointer-events-none relative flex select-none justify-center overflow-hidden pb-0">
+          <Logo className="-mb-[4%] size-64 text-foreground/[0.04] transition-all sm:-mb-[28%] sm:size-84 md:-mb-[32%] md:size-96 lg:-mb-[18%] lg:size-[28rem] dark:text-foreground/[0.035]" />
+        </div>
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 text-xs sm:flex-row">
           <p className="text-muted-foreground">
             &copy; {new Date().getFullYear()} {siteConfig.name}
           </p>
@@ -116,12 +117,9 @@ export function SiteFooter({ className }: SiteFooterProps) {
             </Link>
           </div>
         </div>
-
-        
       </div>
 
       {/* Giant Architectural Watermark Logo in Bottom - Half Submerged with Muted Low Opacity */}
-   
     </footer>
   );
 }

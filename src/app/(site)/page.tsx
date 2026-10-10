@@ -1,19 +1,13 @@
-import Link from "next/link";
 import { getAllBlocks, getCategories } from "@/lib/registry";
-import { PrimaryButton } from "@/components/core/primary-btn";
-import { React, ShadcnUI, TailwindCSS, NextJs } from "developer-icons";
-import { cn } from "cn";
 import {
   CategoryGallery,
   DotGrid,
+  HeroSection,
   JsonLd,
   getWebSiteSchema,
   getOrganizationSchema,
   getRegistryApplicationSchema,
 } from "@/components/site";
-import { SecondaryButton } from "@/components/core";
-
-const icons = [ShadcnUI, NextJs, React, TailwindCSS];
 
 export default function HomePage() {
   const blocks = getAllBlocks();
@@ -36,65 +30,8 @@ export default function HomePage() {
           className="absolute inset-x-0 -top-14 h-full w-full"
         />
 
-        <div className="site-container site-hero-section relative">
-          {/* Gallery Header */}
-          <div className="mb-14 space-y-4">
-            <div className="flex items-center gap-1.5 pt-2 pb-1">
-              {icons.map((Icon, i) => {
-                const offsets = [1, -4, -4, 2];
-                const yOffset = offsets[i] ?? 0;
-                return (
-                  <span
-                    key={i}
-                    style={{ transform: `translateY(${yOffset}px)` }}
-                    className={cn(
-                      "inset-shadow-foreground/4 inset-shadow-sm flex size-7 items-center gap-1 rounded-lg bg-muted p-1.5 transition-transform sm:size-8 dark:inset-shadow-foreground/30 dark:shadow-foreground/10",
-                    )}>
-                    <Icon className={i === 0 ? "dark:invert" : ""} />
-                  </span>
-                );
-              })}
-            </div>
-            <h1 className="bg-gradient-to-br from-foreground via-foreground/70 to-muted bg-clip-text font-medium text-2xl text-foreground text-transparent tracking-tight sm:text-3xl md:text-4xl">
-              Production-ready UI blocks crafted for modern web apps
-            </h1>
-
-            <p className="max-w-xl text-muted-foreground text-sm leading-relaxed sm:text-base">
-              A curated shelf of tactile, responsive component blocks built with React 19, Next.js,
-              and shadcn/ui. Copy clean code or install directly with the CLI.
-            </p>
-
-            <div className="flex items-center gap-3 pt-2">
-              <PrimaryButton size="sm" asChild>
-                <Link href="/docs/quick-start">Explore All Blocks</Link>
-              </PrimaryButton>
-              <div className="relative">
-                <div className="pointer-events-none absolute -bottom-8 left-1/2 z-20 flex w-max -translate-x-2 select-none items-start gap-1 text-muted-foreground">
-                  {/* Organic hand-drawn curved arrow pointing up-left towards button */}
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 64 64"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="size-5 -rotate-12 -scale-x-100 text-muted-foreground/80 transition-transform">
-                    <path d="M14 44 C 24 38, 38 28, 46 16" />
-                    <path d="M38 14 L 47 16 L 48 25" />
-                  </svg>
-                  <span className="-rotate-2 select-none font-handwriting text-lg text-muted-foreground tracking-wide">
-                    how it works
-                  </span>
-                </div>
-                <SecondaryButton size="sm" asChild>
-                  <Link href="/docs">Documentation</Link>
-                </SecondaryButton>
-              </div>
-            </div>
-          </div>
-
-          {/* Grouped Category Showcase */}
+        <div className="site-container relative flex flex-col gap-[var(--section-gap-relaxed)]">
+          <HeroSection />
           <CategoryGallery categories={categories} blocks={blocks} />
         </div>
       </div>

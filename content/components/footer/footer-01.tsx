@@ -57,7 +57,7 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export default function Footer01() {
   return (
-    <footer className="relative w-full overflow-hidden rounded-2xl  text-muted-foreground">
+    <footer className="relative w-full overflow-hidden rounded-2xl text-muted-foreground">
       <div className="relative z-10 grid grid-cols-1 items-start gap-8 px-6 pt-10 pb-8 sm:px-10 md:grid-cols-3">
         {/* Left section: Brand & Bio */}
         <div className="space-y-3">

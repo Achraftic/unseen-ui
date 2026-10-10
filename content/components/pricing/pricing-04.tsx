@@ -5,7 +5,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Sparkles, ArrowRight } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
 
@@ -61,13 +61,13 @@ export default function Pricing04() {
   ];
 
   return (
-    <div className="w-full max-w-6xl py-8 px-4 sm:px-6">
+    <div className="w-full max-w-6xl px-4 py-8 sm:px-6">
       {/* Header */}
-      <div className="mx-auto max-w-2xl text-center mb-10">
-        <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+      <div className="mx-auto mb-10 max-w-2xl text-center">
+        <h2 className="font-semibold text-3xl text-foreground tracking-tight sm:text-4xl">
           Predictable Plan
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground sm:text-base">
+        <p className="mt-1 text-muted-foreground text-sm sm:text-base">
           Choose the right plan for you needs.
         </p>
 
@@ -90,7 +90,7 @@ export default function Pricing04() {
             <span>Annual</span>
             <span
               className={cn(
-                "rounded-full px-1.5 py-0.5 text-[10px] font-semibold bg-secondary-foreground text-secondary",
+                "rounded-full bg-secondary-foreground px-1.5 py-0.5 font-semibold text-[10px] text-secondary",
               )}>
               Save 20%
             </span>
@@ -99,7 +99,7 @@ export default function Pricing04() {
       </div>
 
       {/* Cards Grid */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3 items-stretch">
+      <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
         {plans.map((plan) => {
           const price = billingCycle === "annually" ? plan.annualPrice : plan.monthlyPrice;
 
@@ -107,7 +107,7 @@ export default function Pricing04() {
             <div
               key={plan.name}
               className={cn(
-                "relative flex flex-col justify-between rounded-3xl border bg-card p-4  shadow-xs transition-all duration-300",
+                "relative flex flex-col justify-between rounded-3xl border bg-card p-4 shadow-xs transition-all duration-300",
               )}>
               <div>
                 <div
@@ -119,7 +119,7 @@ export default function Pricing04() {
                   )}>
                   <h3
                     className={cn(
-                      "text-xl font-medium",
+                      "font-medium text-xl",
                       plan.popular ? "text-black" : "text-foreground",
                     )}>
                     {plan.name}
@@ -135,7 +135,7 @@ export default function Pricing04() {
                   <div className="mt-6 flex items-baseline gap-1.5">
                     <span
                       className={cn(
-                        "text-4xl font-semibold tracking-tight",
+                        "font-semibold text-4xl tracking-tight",
                         plan.popular ? "text-black" : "text-foreground",
                       )}>
                       ${price}
@@ -153,7 +153,7 @@ export default function Pricing04() {
                     size="lg"
                     variant={plan.popular ? "default" : "outline"}
                     className={cn(
-                      "w-full mt-8 rounded-full group",
+                      "group mt-8 w-full rounded-full",
                       plan.popular &&
                         "bg-black text-white hover:bg-black/90 dark:bg-black dark:text-white dark:hover:bg-black/90",
                     )}>
@@ -162,13 +162,13 @@ export default function Pricing04() {
                   </Button>
                 </div>
 
-                <div className="mt-6 mb-10 space-y-3 pt-4  ">
+                <div className="mt-6 mb-10 space-y-3 pt-4">
                   <ul className="space-y-2.5">
                     {plan.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-center gap-2.5 text-xs text-foreground font-bold">
-                        <div className="flex size-4 shrink-0 items-center justify-center  text-foreground">
+                        className="flex items-center gap-2.5 font-bold text-foreground text-xs">
+                        <div className="flex size-4 shrink-0 items-center justify-center text-foreground">
                           <Check className="size-2.5 stroke-[2.5]" />
                         </div>
                         <span>{feature}</span>

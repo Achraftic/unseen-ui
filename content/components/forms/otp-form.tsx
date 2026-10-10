@@ -7,7 +7,7 @@
 
 import { cn } from "cn";
 import { motion } from "motion/react";
-import { ChangeEvent, useEffect, useRef, useState } from "react";
+import { type ChangeEvent, useEffect, useRef, useState } from "react";
 export default function OtpForm() {
   const correctOtp = "2562";
   const [inputs, setInputs] = useState<string[]>(["", "", "", ""]);
@@ -79,10 +79,10 @@ export default function OtpForm() {
               type="text"
               maxLength={1}
               className={cn(
-                "size-10 border-2 border-input text-center rounded-md focus:outline-1 ",
-                otpIsCorrect && "border-green-500  outline-green-300",
-                otpIsCorrect == false && "border-red-500  outline-red-300",
-                otpIsCorrect == null && "border-input  outline-input",
+                "size-10 rounded-md border-2 border-input text-center focus:outline-1",
+                otpIsCorrect && "border-green-500 outline-green-300",
+                otpIsCorrect === false && "border-red-500 outline-red-300",
+                otpIsCorrect == null && "border-input outline-input",
               )}
               value={input}
               onChange={(e) => handleChange(index, e)}

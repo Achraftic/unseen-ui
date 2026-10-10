@@ -17,7 +17,6 @@ import {
   Paperclip,
   Plus,
   Search,
-  SendHorizontal,
   Square,
   Trash2,
   X,
@@ -474,13 +473,9 @@ export default function ChatAssistant01() {
                             onClick={() => handleCopy(message.content, message.id)}
                             className=" ">
                             {copiedId === message.id ? (
-                              <>
-                                <Check className="size-3 text-emerald-500" />
-                              </>
+                              <Check className="size-3 text-emerald-500" />
                             ) : (
-                              <>
-                                <Copy className="size-3" />
-                              </>
+                              <Copy className="size-3" />
                             )}
                           </Button>
                         </div>

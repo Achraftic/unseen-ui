@@ -77,7 +77,7 @@ export default function PromptInput01() {
   const [prompt, setPrompt] = React.useState("");
   const [messages, setMessages] = React.useState<ThreadMessage[]>([]);
   const [isTyping, setIsTyping] = React.useState(false);
-  const [activeMode, setActiveMode] = React.useState<string | null>(null);
+  const [activeMode, _setActiveMode] = React.useState<string | null>(null);
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
   const [isAtBottom, setIsAtBottom] = React.useState(true);
 

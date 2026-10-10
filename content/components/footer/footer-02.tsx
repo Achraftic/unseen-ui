@@ -47,7 +47,7 @@ export default function Footer02() {
   };
 
   return (
-    <footer className="relative w-full overflow-hidden rounded-2xl  p-6 text-foreground sm:p-10">
+    <footer className="relative w-full overflow-hidden rounded-2xl p-6 text-foreground sm:p-10">
       <div className="relative z-10">
         {/* Large interactive CTA */}
         <div className="group mb-10 inline-flex items-center gap-3 font-medium text-3xl tracking-tight transition-colors hover:text-muted-foreground sm:text-5xl md:text-6xl">

@@ -5,7 +5,6 @@
 "use client";
 
 import { cn } from "cn";
-import { Star } from "lucide-react";
 
 const TESTIMONIALS = [
   {

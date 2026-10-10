@@ -314,4 +314,3 @@ export function CardJobSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
-

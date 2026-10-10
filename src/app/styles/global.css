@@ -100,7 +100,7 @@
 
   /* Interactivity & Muted */
   --muted: oklch(0.945 0 0);
-  --muted-foreground: oklch(0.50 0 0);
+  --muted-foreground: oklch(0.5 0 0);
 
   --accent: oklch(0.935 0 0);
   --accent-foreground: oklch(0.18 0 0);
@@ -129,7 +129,7 @@
   --chart-1: oklch(0.38 0 0);
   --chart-2: oklch(0.52 0 0);
   --chart-3: oklch(0.66 0 0);
-  --chart-4: oklch(0.80 0 0);
+  --chart-4: oklch(0.8 0 0);
   --chart-5: oklch(0.24 0 0);
 
   /* Sidebar */
@@ -148,10 +148,10 @@
   --shadow-md: 0px 2px 4px -1px hsl(0 0% 0% / 0.05), 0px 4px 6px -1px hsl(0 0% 0% / 0.06);
 
   /* Centralized Section Spacing & Visual Rhythm Tokens */
-  --section-py: clamp(5rem, 5.5vw, 4.5rem);
-  --section-py-hero: clamp(3.75rem, 6.5vw, 5.5rem);
+  --section-py: clamp(4rem, 5.5vw, 4.5rem);
+  --section-py-hero: clamp(4.5rem, 6.5vw, 5.5rem);
   --section-flow: clamp(2rem, 3.5vw, 3rem);
-  --section-gap-relaxed: clamp(10.5rem, 5.5vw, 5.5rem);
+  --section-gap-relaxed: clamp(3.5rem, 5.5vw, 5.5rem);
   --section-gap-cards: clamp(1.25rem, 2vw, 1.75rem);
 }
 
@@ -184,7 +184,7 @@
   --accent-subtle: oklch(0.29 0 0 / 0.5);
 
   /* Feedback */
-  --destructive: oklch(0.52 0.20 25);
+  --destructive: oklch(0.52 0.2 25);
   --destructive-foreground: oklch(0.935 0 0);
 
   --success: oklch(0.62 0.17 145);
@@ -199,13 +199,13 @@
   /* Borders & Focus */
   --border: oklch(0.28 0 0);
   --input: oklch(0.28 0 0);
-  --ring: oklch(0.70 0 0);
+  --ring: oklch(0.7 0 0);
 
   /* Charts */
   --chart-1: oklch(0.82 0 0);
   --chart-2: oklch(0.68 0 0);
   --chart-3: oklch(0.54 0 0);
-  --chart-4: oklch(0.40 0 0);
+  --chart-4: oklch(0.4 0 0);
   --chart-5: oklch(0.28 0 0);
 
   /* Sidebar */
@@ -216,7 +216,7 @@
   --sidebar-accent: oklch(0.26 0 0);
   --sidebar-accent-foreground: oklch(0.935 0 0);
   --sidebar-border: oklch(0.28 0 0);
-  --sidebar-ring: oklch(0.70 0 0);
+  --sidebar-ring: oklch(0.7 0 0);
 
   --radius: 0.5rem;
 }
@@ -352,19 +352,19 @@ html:not(.dark) .shiki span {
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.40 0 0);
+  background: oklch(0.4 0 0);
 }
 
 .dark * {
-  scrollbar-color: oklch(0.30 0 0) transparent;
+  scrollbar-color: oklch(0.3 0 0) transparent;
 }
 
 .dark *::-webkit-scrollbar-thumb {
-  background: oklch(0.30 0 0);
+  background: oklch(0.3 0 0);
 }
 
 .dark *::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.40 0 0);
+  background: oklch(0.4 0 0);
 }
 
 /* Reusable UI Block Patterns */
@@ -382,12 +382,16 @@ html:not(.dark) .shiki span {
 
 .btn-tactile {
   @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border/80 bg-background bg-linear-to-b from-background to-muted/30 font-medium text-foreground text-sm shadow-xs transition-all hover:border-border hover:bg-muted/70 active:translate-y-px;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.4),
+    0 1px 2px 0 rgba(0, 0, 0, 0.04);
 }
 
 .dark .btn-tactile {
   @apply border-border/60 bg-card/40 from-card/60 to-card/20 hover:bg-card/80;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 1px 2px 0 rgba(0, 0, 0, 0.3);
 }
 
 .badge-subtle {
@@ -395,7 +399,7 @@ html:not(.dark) .shiki span {
 }
 
 .text-gradient-subtle {
-  @apply bg-linear-to-b from-foreground via-foreground/90 to-foreground/60 bg-clip-text text-transparent;
+  @apply bg-linear-to-b from-foreground via-foreground/90 to-foreground/70 bg-clip-text text-transparent;
 }
 
 .mask-fade-b {
@@ -436,4 +440,3 @@ html:not(.dark) .shiki span {
   display: flex;
   flex-direction: column;
 }
-

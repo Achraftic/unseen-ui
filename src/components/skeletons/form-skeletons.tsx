@@ -54,4 +54,3 @@ export function OtpFormSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
-

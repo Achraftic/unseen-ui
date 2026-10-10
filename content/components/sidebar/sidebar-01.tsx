@@ -4,7 +4,6 @@
  */
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
 import {
   Home,
@@ -29,7 +28,6 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,

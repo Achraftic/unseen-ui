@@ -6,3 +6,5 @@ export * from "./category-card";
 export * from "./category-list";
 export * from "./block-dependencies";
 export * from "./skeleton-gallery";
+export * from "./home-hero";
+export { HeroSection as HomeHero } from "./home-hero";
