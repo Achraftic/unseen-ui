@@ -1,6 +1,6 @@
 /**
  * @title "Developer Stack & Profile Form"
- * @description "Full engineering profile form with searchable multi-select tag input, role selectors, experience level, and validation feedback."
+ * @description "Full engineering profile form with Zod validation, searchable multi-select tag input, role selectors, experience level, and validation feedback."
  */
 "use client";
 
@@ -27,7 +27,19 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { z } from "zod";
 import { cn } from "@/lib/utils";
+
+const developerProfileSchema = z.object({
+  fullName: z.string().trim().min(2, { error: "Full name is required (at least 2 characters)" }),
+  email: z.string().trim().pipe(z.email({ error: "Please enter a valid work email" })),
+  role: z.string().min(1, { error: "Please select your primary role" }),
+  experience: z.string().min(1, { error: "Please select experience level" }),
+  skills: z.array(z.string()).min(1, { error: "Please select at least one technology or skill" }),
+  bio: z.string().optional(),
+});
+
+type DeveloperProfileValues = z.infer<typeof developerProfileSchema>;
 
 interface OptionItem {
   id: string;
@@ -110,18 +122,29 @@ export default function MultiSelect01() {
   const selectedOptions = AVAILABLE_TECH_STACK.filter((opt) => selectedIds.includes(opt.id));
 
   const validate = () => {
-    const nextErrors: Record<string, string> = {};
-    if (!fullName.trim()) nextErrors.fullName = "Full name is required";
-    if (!email.trim() || !email.includes("@")) {
-      nextErrors.email = "Please enter a valid work email";
+    const result = developerProfileSchema.safeParse({
+      fullName,
+      email,
+      role,
+      experience,
+      skills: selectedIds,
+      bio,
+    });
+
+    if (!result.success) {
+      const flattened = z.flattenError(result.error);
+      const nextErrors: Record<string, string> = {};
+      for (const [key, msgs] of Object.entries(flattened.fieldErrors)) {
+        if (msgs && msgs[0]) {
+          nextErrors[key] = msgs[0];
+        }
+      }
+      setErrors(nextErrors);
+      return false;
     }
-    if (!role) nextErrors.role = "Please select your primary role";
-    if (!experience) nextErrors.experience = "Please select experience level";
-    if (selectedIds.length === 0) {
-      nextErrors.skills = "Please select at least one technology or skill";
-    }
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+
+    setErrors({});
+    return true;
   };
 
   const handleSubmit = (e: React.FormEvent) => {

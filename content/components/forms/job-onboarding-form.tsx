@@ -37,15 +37,15 @@ const EXPERIENCE_LEVELS = [
 ] as const;
 
 const formSchema = z.object({
-  roleTitle: z.string().trim().min(2, "Role title must be at least 2 characters"),
-  jobTypes: z.array(z.string()).min(1, "Select at least one job type"),
-  location: z.string().trim().min(2, "Location is required"),
-  experienceLevel: z.string().min(1, "Select your experience level"),
-  skills: z.string().trim().min(2, "List at least one primary skill"),
-  expectedSalary: z.string().trim().min(2, "Expected salary is required"),
-  fullName: z.string().trim().min(2, "Full name must be at least 2 characters"),
-  email: z.string().trim().email("Enter a valid email address"),
-  portfolioUrl: z.string().trim().min(3, "Portfolio or profile URL is required"),
+  roleTitle: z.string().trim().min(2, { error: "Role title must be at least 2 characters" }),
+  jobTypes: z.array(z.string()).min(1, { error: "Select at least one job type" }),
+  location: z.string().trim().min(2, { error: "Location is required" }),
+  experienceLevel: z.string().min(1, { error: "Select your experience level" }),
+  skills: z.string().trim().min(2, { error: "List at least one primary skill" }),
+  expectedSalary: z.string().trim().min(2, { error: "Expected salary is required" }),
+  fullName: z.string().trim().min(2, { error: "Full name must be at least 2 characters" }),
+  email: z.string().trim().pipe(z.email({ error: "Enter a valid email address" })),
+  portfolioUrl: z.string().trim().min(3, { error: "Portfolio or profile URL is required" }),
 });
 
 type FormValues = z.infer<typeof formSchema>;

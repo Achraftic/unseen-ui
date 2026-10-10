@@ -1,6 +1,6 @@
 /**
  * @title "OTP Verification Form"
- * @description "One-time passcode verification card with automatic focus progression and submission state."
+ * @description "One-time passcode verification card with Zod schema validation, automatic focus progression, and submission state."
  */
 
 "use client";
@@ -8,12 +8,19 @@
 import { cn } from "cn";
 import { motion } from "motion/react";
 import * as React from "react";
+import { z } from "zod";
 import { Button } from "@/components/ui/button";
+
+const otpSchema = z
+  .string()
+  .length(4, { error: "Code must be exactly 4 digits" })
+  .regex(/^\d{4}$/, { error: "Code must contain only numeric digits" });
 
 export default function OtpForm() {
   const correctOtp = "2562";
   const [inputs, setInputs] = React.useState<string[]>(["", "", "", ""]);
   const [otpIsCorrect, setOtpIsCorrect] = React.useState<boolean | null>(null);
+  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
   const inputRefs = React.useRef<(HTMLInputElement | null)[]>([]);
 
   const handleChange = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
@@ -26,6 +33,9 @@ export default function OtpForm() {
       return next;
     });
 
+    setErrorMessage(null);
+    setOtpIsCorrect(null);
+
     if (char) {
       inputRefs.current[index + 1]?.focus();
     }
@@ -37,6 +47,7 @@ export default function OtpForm() {
         inputRefs.current[index - 1]?.focus();
       }
       setOtpIsCorrect(null);
+      setErrorMessage(null);
     }
     if (e.key === "ArrowRight") {
       inputRefs.current[index + 1]?.focus();
@@ -60,17 +71,30 @@ export default function OtpForm() {
       return next;
     });
 
+    setErrorMessage(null);
+    setOtpIsCorrect(null);
+
     const targetIndex = Math.min(chars.length, 3);
     inputRefs.current[targetIndex]?.focus();
   };
 
   const verifyOtp = React.useCallback(() => {
     const otp = inputs.join("");
+    const validation = otpSchema.safeParse(otp);
+
+    if (!validation.success) {
+      setOtpIsCorrect(false);
+      setErrorMessage(validation.error.issues[0]?.message ?? "Invalid code");
+      return;
+    }
+
     if (otp === correctOtp) {
       setOtpIsCorrect(true);
+      setErrorMessage(null);
       inputRefs.current[inputs.length - 1]?.blur();
     } else {
       setOtpIsCorrect(false);
+      setErrorMessage("Invalid code. Try again or resend.");
     }
   }, [inputs]);
 
@@ -83,6 +107,7 @@ export default function OtpForm() {
   const handleResend = () => {
     setInputs(["", "", "", ""]);
     setOtpIsCorrect(null);
+    setErrorMessage(null);
     inputRefs.current[0]?.focus();
   };
 
@@ -125,8 +150,8 @@ export default function OtpForm() {
           })}
         </div>
 
-        {otpIsCorrect === false ? (
-          <p className="text-xs text-destructive">Invalid code. Try again or resend.</p>
+        {errorMessage ? (
+          <p className="text-xs text-destructive">{errorMessage}</p>
         ) : null}
 
         {otpIsCorrect === true ? (

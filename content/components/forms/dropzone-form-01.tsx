@@ -1,6 +1,6 @@
 /**
  * @title "Project Brief and Asset Dropzone Form"
- * @description "Full project request form featuring interactive dropdown selectors, drag-and-drop file upload zone, and real-time submission feedback."
+ * @description "Full project request form featuring Zod validation, interactive dropdown selectors, drag-and-drop file upload zone, and real-time submission feedback."
  */
 "use client";
 
@@ -18,6 +18,7 @@ import {
   Send,
   Loader2,
   Paperclip,
+  AlertCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,11 +30,49 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { z } from "zod";
+
+const MAX_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50MB
+const ALLOWED_EXTENSIONS = ["pdf", "png", "jpg", "jpeg", "svg", "webp", "zip", "doc", "docx"];
+
+const uploadedFileSchema = z
+  .object({
+    id: z.string(),
+    name: z.string().min(1, { error: "File name is required" }),
+    size: z.string(),
+    sizeBytes: z
+      .number()
+      .max(MAX_FILE_SIZE_BYTES, { error: "File size exceeds 50MB limit" }),
+    type: z.string(),
+    progress: z.number(),
+  })
+  .refine(
+    (file) => {
+      const ext = file.name.split(".").pop()?.toLowerCase() || "";
+      return ALLOWED_EXTENSIONS.includes(ext);
+    },
+    { error: "Unsupported file format. Please upload PDF, PNG, JPG, SVG, ZIP, or DOC." }
+  );
+
+const dropzoneFormSchema = z.object({
+  fullName: z.string().trim().min(2, { error: "Full name is required (at least 2 characters)" }),
+  email: z.string().trim().pipe(z.email({ error: "Please enter a valid work email" })),
+  service: z.string().min(1, { error: "Please select a service domain" }),
+  budget: z.string().min(1, { error: "Please select an estimated project timeline" }),
+  description: z.string().trim().min(10, { error: "Please describe your project (at least 10 characters)" }),
+  files: z
+    .array(uploadedFileSchema)
+    .min(1, { error: "Please attach at least one project asset or specification document" })
+    .max(10, { error: "You can attach a maximum of 10 files" }),
+});
+
+type DropzoneFormValues = z.infer<typeof dropzoneFormSchema>;
 
 interface UploadedFileItem {
   id: string;
   name: string;
   size: string;
+  sizeBytes: number;
   type: string;
   progress: number;
 }
@@ -90,15 +129,44 @@ export default function DropzoneForm01() {
   const handleProcessFiles = (newFiles: FileList | null) => {
     if (!newFiles || newFiles.length === 0) return;
 
-    const acceptedItems: UploadedFileItem[] = Array.from(newFiles).map((file) => ({
-      id: `${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      name: file.name,
-      size: formatFileSize(file.size),
-      type: file.type,
-      progress: 100,
-    }));
+    const fileList = Array.from(newFiles);
+    const acceptedItems: UploadedFileItem[] = [];
+    let fileError: string | null = null;
+
+    for (const file of fileList) {
+      const ext = file.name.split(".").pop()?.toLowerCase() || "";
+
+      if (!ALLOWED_EXTENSIONS.includes(ext)) {
+        fileError = `"${file.name}" has an unsupported format. Please upload PDF, PNG, JPG, SVG, ZIP, or DOC files.`;
+        break;
+      }
+
+      if (file.size > MAX_FILE_SIZE_BYTES) {
+        fileError = `"${file.name}" exceeds the 50MB size limit (${formatFileSize(file.size)}).`;
+        break;
+      }
+
+      acceptedItems.push({
+        id: `${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        name: file.name,
+        size: formatFileSize(file.size),
+        sizeBytes: file.size,
+        type: file.type || ext,
+        progress: 100,
+      });
+    }
+
+    if (fileError) {
+      setErrors((prev) => ({ ...prev, files: fileError }));
+      return;
+    }
 
     setFiles((prev) => [...prev, ...acceptedItems]);
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next.files;
+      return next;
+    });
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
@@ -121,20 +189,42 @@ export default function DropzoneForm01() {
   };
 
   const handleRemoveFile = (id: string) => {
-    setFiles((prev) => prev.filter((file) => file.id !== id));
+    setFiles((prev) => {
+      const remaining = prev.filter((file) => file.id !== id);
+      return remaining;
+    });
   };
 
   const validate = () => {
-    const nextErrors: Record<string, string> = {};
-    if (!fullName.trim()) nextErrors.fullName = "Full name is required";
-    if (!email.trim() || !email.includes("@")) {
-      nextErrors.email = "Please enter a valid work email";
+    const result = dropzoneFormSchema.safeParse({
+      fullName,
+      email,
+      service: selectedService,
+      budget: selectedBudget,
+      description,
+      files,
+    });
+
+    if (!result.success) {
+      const flattened = z.flattenError(result.error);
+      const nextErrors: Record<string, string> = {};
+
+      for (const [key, msgs] of Object.entries(flattened.fieldErrors)) {
+        if (msgs && msgs[0]) {
+          nextErrors[key] = msgs[0];
+        }
+      }
+
+      if (flattened.formErrors.length > 0 && !nextErrors.files) {
+        nextErrors.files = flattened.formErrors[0];
+      }
+
+      setErrors(nextErrors);
+      return false;
     }
-    if (!selectedService) nextErrors.service = "Please select a service";
-    if (!selectedBudget) nextErrors.budget = "Please select a project timeline";
-    if (!description.trim()) nextErrors.description = "Please describe your project";
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+
+    setErrors({});
+    return true;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -346,15 +436,21 @@ export default function DropzoneForm01() {
             <Label className="text-xs sm:text-sm">
               Supporting Assets & Guidelines
             </Label>
-            <span className="text-muted-foreground text-xs">Optional</span>
+            <span className="text-muted-foreground text-xs">
+              Required (min 1 file, max 50MB)
+            </span>
           </div>
 
           <input
             ref={fileInputRef}
             type="file"
             multiple
+            accept=".pdf,.png,.jpg,.jpeg,.svg,.webp,.zip,.doc,.docx"
             className="hidden"
-            onChange={(e) => handleProcessFiles(e.target.files)}
+            onChange={(e) => {
+              handleProcessFiles(e.target.files);
+              if (fileInputRef.current) fileInputRef.current.value = "";
+            }}
           />
 
           <div
@@ -363,21 +459,32 @@ export default function DropzoneForm01() {
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
             className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition-all duration-200 sm:p-8 ${
-              isDragging
-                ? "border-foreground bg-accent/30 scale-[1.01]"
-                : "border-border hover:border-foreground/30 hover:bg-muted/30"
+              errors.files
+                ? "border-destructive/60 bg-destructive/5 hover:border-destructive"
+                : isDragging
+                  ? "border-foreground bg-accent/30 scale-[1.01]"
+                  : "border-border hover:border-foreground/30 hover:bg-muted/30"
             }`}
           >
             <div className="flex size-12 items-center justify-center rounded-md bg-muted transition-transform duration-300 group-hover:scale-110">
-              <UploadCloud className="size-6 text-foreground" />
+              <UploadCloud
+                className={`size-6 ${errors.files ? "text-destructive" : "text-foreground"}`}
+              />
             </div>
             <p className="mt-3 font-medium text-foreground text-xs sm:text-sm">
               <span className="underline underline-offset-4">Click to browse</span> or drag and drop files here
             </p>
             <p className="mt-1 text-muted-foreground text-xs">
-              Supports PDF, PNG, JPG, SVG, or ZIP (up to 50MB per file)
+              Supports PDF, PNG, JPG, SVG, DOC, or ZIP (up to 50MB per file)
             </p>
           </div>
+
+          {errors.files && (
+            <p className="text-destructive text-xs flex items-center gap-1.5 mt-2">
+              <AlertCircle className="size-3.5 shrink-0" />
+              {errors.files}
+            </p>
+          )}
 
           {/* Uploaded Files List */}
           {files.length > 0 && (

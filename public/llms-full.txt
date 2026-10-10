@@ -231,19 +231,19 @@ Total Blocks Available: 54
 
 ### Contact Inquiry Form (`contact-form-01`)
 - Category: forms
-- Description: Full inquiry form with name, email, subject, message textarea, and submission feedback.
+- Description: Full inquiry form with Zod validation, react-hook-form, name, email, subject, message textarea, and submission feedback.
 - Install Command: `npx shadcn@latest add @unseen-ui/contact-form-01`
 - URL: https://unseen-ui.vercel.app/forms/contact-form-01
-- Registry Dependencies: button, input, label, textarea
-- Dependencies: lucide-react
+- Registry Dependencies: button, input, textarea, form
+- Dependencies: react-hook-form, @hookform/resolvers, zod, lucide-react
 
 ### Project Brief and Asset Dropzone Form (`dropzone-form-01`)
 - Category: forms
-- Description: Full project request form featuring interactive dropdown selectors, drag-and-drop file upload zone, and real-time submission feedback.
+- Description: Full project request form featuring Zod validation, interactive dropdown selectors, drag-and-drop file upload zone, and real-time submission feedback.
 - Install Command: `npx shadcn@latest add @unseen-ui/dropzone-form-01`
 - URL: https://unseen-ui.vercel.app/forms/dropzone-form-01
 - Registry Dependencies: button, input, label, textarea, dropdown-menu
-- Dependencies: lucide-react
+- Dependencies: lucide-react, zod
 
 ### Job Search Onboarding Form (`job-onboarding-form`)
 - Category: forms
@@ -255,19 +255,19 @@ Total Blocks Available: 54
 
 ### Developer Stack & Profile Form (`multi-select-01`)
 - Category: forms
-- Description: Full engineering profile form with searchable multi-select tag input, role selectors, experience level, and validation feedback.
+- Description: Full engineering profile form with Zod validation, searchable multi-select tag input, role selectors, experience level, and validation feedback.
 - Install Command: `npx shadcn@latest add @unseen-ui/multi-select-01`
 - URL: https://unseen-ui.vercel.app/forms/multi-select-01
 - Registry Dependencies: badge, button, input, label, textarea, popover, dropdown-menu
-- Dependencies: lucide-react
+- Dependencies: lucide-react, zod
 
 ### OTP Verification Form (`otp-form`)
 - Category: forms
-- Description: One-time passcode verification card with automatic focus progression and submission state.
+- Description: One-time passcode verification card with Zod schema validation, automatic focus progression, and submission state.
 - Install Command: `npx shadcn@latest add @unseen-ui/otp-form`
 - URL: https://unseen-ui.vercel.app/forms/otp-form
 - Registry Dependencies: button
-- Dependencies: cn, motion
+- Dependencies: cn, motion, zod
 
 ### Floating Pill Header (`header-01`)
 - Category: header
