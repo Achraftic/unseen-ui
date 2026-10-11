@@ -251,45 +251,51 @@ export default function DropzoneForm01() {
 
   if (isSuccess) {
     return (
-      <div className="mx-auto w-full max-w-2xl rounded-3xl bg-card p-8 text-center shadow-none sm:p-12">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-foreground text-background">
-          <CheckCircle2 className="size-7" />
+      <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-5 text-center shadow-none sm:rounded-3xl sm:p-8 md:p-12">
+        <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-foreground text-background sm:size-14">
+          <CheckCircle2 className="size-6 sm:size-7" />
         </div>
-        <h3 className="mt-6 font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
+        <h3 className="mt-4 font-medium text-foreground text-xl tracking-tight sm:mt-6 sm:text-2xl md:text-3xl">
           Brief & Assets Received
         </h3>
-        <p className="mx-auto mt-2 max-w-md text-muted-foreground text-sm sm:text-base">
+        <p className="mx-auto mt-2 max-w-md text-muted-foreground text-xs sm:text-sm md:text-base">
           Thank you for providing your project scope. Our engineering and design team will review
           your brief and attached files and respond within 24 hours.
         </p>
 
-        <div className="mt-8 space-y-3 rounded-2xl bg-muted/30 p-6 text-left">
-          <div className="flex justify-between text-xs sm:text-sm">
-            <span className="text-muted-foreground">Client:</span>
-            <span className="font-medium text-foreground">
+        <div className="mt-6 space-y-3 rounded-2xl bg-muted/30 p-4 text-left sm:mt-8 sm:p-6">
+          <div className="flex flex-col gap-0.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:text-sm">
+            <span className="shrink-0 text-muted-foreground">Client:</span>
+            <span className="break-all text-left font-medium text-foreground sm:text-right">
               {fullName} ({email})
             </span>
           </div>
-          <div className="flex justify-between text-xs sm:text-sm">
-            <span className="text-muted-foreground">Selected Service:</span>
-            <span className="font-medium text-foreground">{selectedService}</span>
+          <div className="flex flex-col gap-0.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:text-sm">
+            <span className="shrink-0 text-muted-foreground">Selected Service:</span>
+            <span className="text-left font-medium text-foreground sm:text-right">
+              {selectedService}
+            </span>
           </div>
-          <div className="flex justify-between text-xs sm:text-sm">
-            <span className="text-muted-foreground">Timeline & Scope:</span>
-            <span className="font-medium text-foreground">{selectedBudget}</span>
+          <div className="flex flex-col gap-0.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:text-sm">
+            <span className="shrink-0 text-muted-foreground">Timeline & Scope:</span>
+            <span className="text-left font-medium text-foreground sm:text-right">
+              {selectedBudget}
+            </span>
           </div>
-          <div className="flex justify-between text-xs sm:text-sm">
-            <span className="text-muted-foreground">Attached Assets:</span>
-            <span className="font-medium text-foreground">{files.length} document(s)</span>
+          <div className="flex flex-col gap-0.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:text-sm">
+            <span className="shrink-0 text-muted-foreground">Attached Assets:</span>
+            <span className="text-left font-medium text-foreground sm:text-right">
+              {files.length} document(s)
+            </span>
           </div>
         </div>
 
-        <div className="mt-8 flex justify-center">
+        <div className="mt-6 flex justify-center sm:mt-8">
           <Button
             type="button"
             variant="outline"
             onClick={handleReset}
-            className="rounded-full px-6 active:scale-[0.98]">
+            className="w-full rounded-full px-6 active:scale-[0.98] sm:w-auto">
             Submit Another Project Brief
           </Button>
         </div>
@@ -298,10 +304,10 @@ export default function DropzoneForm01() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl rounded-3xl bg-card p-8 shadow-none sm:p-12">
+    <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-5 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
       {/* Header */}
-      <div className="space-y-2">
-        <h3 className="font-medium text-2xl text-foreground tracking-tight">
+      <div className="space-y-1.5 sm:space-y-2">
+        <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
           Project Brief & Asset Upload
         </h3>
         <p className="text-muted-foreground text-xs sm:text-sm">
@@ -310,10 +316,10 @@ export default function DropzoneForm01() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4 sm:mt-8 sm:space-y-6">
         {/* Contact Details */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
+          <div className="space-y-1.5 sm:space-y-2">
             <Label htmlFor="full-name" className="text-xs sm:text-sm">
               Full Name
             </Label>
@@ -325,12 +331,12 @@ export default function DropzoneForm01() {
                 setFullName(e.target.value);
                 if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: "" }));
               }}
-              className="h-11 bg-muted/40 shadow-none focus-visible:ring-1"
+              className="h-11 bg-muted/40 px-3.5 text-base shadow-none focus-visible:ring-1 sm:px-4 sm:text-sm"
             />
             {errors.fullName && <p className="text-destructive text-xs">{errors.fullName}</p>}
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5 sm:space-y-2">
             <Label htmlFor="email" className="text-xs sm:text-sm">
               Work Email
             </Label>
@@ -343,23 +349,23 @@ export default function DropzoneForm01() {
                 setEmail(e.target.value);
                 if (errors.email) setErrors((prev) => ({ ...prev, email: "" }));
               }}
-              className="h-11 bg-muted/40 shadow-none focus-visible:ring-1"
+              className="h-11 bg-muted/40 px-3.5 text-base shadow-none focus-visible:ring-1 sm:px-4 sm:text-sm"
             />
             {errors.email && <p className="text-destructive text-xs">{errors.email}</p>}
           </div>
         </div>
 
         {/* Dropdown Zone: Two Dropdowns */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
           {/* Service Dropdown */}
-          <div className="space-y-2">
+          <div className="space-y-1.5 sm:space-y-2">
             <Label className="text-xs sm:text-sm">Project Service</Label>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-11 w-full justify-between bg-muted/40 px-4 font-normal text-xs shadow-none hover:bg-muted/60 sm:text-sm">
+                  className="h-11 w-full justify-between bg-muted/40 px-3.5 font-normal text-xs shadow-none hover:bg-muted/60 sm:px-4 sm:text-sm">
                   <span
                     className={
                       selectedService
@@ -373,7 +379,7 @@ export default function DropzoneForm01() {
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="start"
-                className="w-(--radix-dropdown-menu-trigger-width) p-1 shadow-lg">
+                className="w-(--radix-dropdown-menu-trigger-width) max-w-[calc(100vw-2.5rem)] p-1 shadow-lg">
                 {SERVICE_OPTIONS.map((service) => (
                   <DropdownMenuItem
                     key={service}
@@ -381,9 +387,11 @@ export default function DropzoneForm01() {
                       setSelectedService(service);
                       if (errors.service) setErrors((prev) => ({ ...prev, service: "" }));
                     }}
-                    className="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-xs sm:text-sm">
+                    className="flex cursor-pointer items-center justify-between whitespace-normal rounded-md px-3 py-2 text-xs sm:text-sm">
                     <span>{service}</span>
-                    {selectedService === service && <Check className="size-4 text-foreground" />}
+                    {selectedService === service && (
+                      <Check className="size-4 shrink-0 text-foreground" />
+                    )}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
@@ -392,14 +400,14 @@ export default function DropzoneForm01() {
           </div>
 
           {/* Budget & Timeline Dropdown */}
-          <div className="space-y-2">
+          <div className="space-y-1.5 sm:space-y-2">
             <Label className="text-xs sm:text-sm">Timeline & Scope</Label>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-11 w-full justify-between bg-muted/40 px-4 font-normal text-xs shadow-none hover:bg-muted/60 sm:text-sm">
+                  className="h-11 w-full justify-between bg-muted/40 px-3.5 font-normal text-xs shadow-none hover:bg-muted/60 sm:px-4 sm:text-sm">
                   <span
                     className={
                       selectedBudget
@@ -413,7 +421,7 @@ export default function DropzoneForm01() {
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="start"
-                className="w-(--radix-dropdown-menu-trigger-width) p-1 shadow-lg">
+                className="w-(--radix-dropdown-menu-trigger-width) max-w-[calc(100vw-2.5rem)] p-1 shadow-lg">
                 {BUDGET_OPTIONS.map((budget) => (
                   <DropdownMenuItem
                     key={budget}
@@ -421,9 +429,11 @@ export default function DropzoneForm01() {
                       setSelectedBudget(budget);
                       if (errors.budget) setErrors((prev) => ({ ...prev, budget: "" }));
                     }}
-                    className="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-xs sm:text-sm">
+                    className="flex cursor-pointer items-center justify-between whitespace-normal rounded-md px-3 py-2 text-xs sm:text-sm">
                     <span>{budget}</span>
-                    {selectedBudget === budget && <Check className="size-4 text-foreground" />}
+                    {selectedBudget === budget && (
+                      <Check className="size-4 shrink-0 text-foreground" />
+                    )}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
@@ -433,8 +443,8 @@ export default function DropzoneForm01() {
         </div>
 
         {/* Dropzone Area: Drag & Drop File Upload */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
+        <div className="space-y-1.5 sm:space-y-2">
+          <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between">
             <Label className="text-xs sm:text-sm">Supporting Assets & Guidelines</Label>
             <span className="text-muted-foreground text-xs">Required (min 1 file, max 50MB)</span>
           </div>
@@ -456,23 +466,23 @@ export default function DropzoneForm01() {
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition-all duration-200 sm:p-8 ${
+            className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-4 text-center transition-all duration-200 sm:rounded-2xl sm:p-6 md:p-8 ${
               errors.files
                 ? "border-destructive/60 bg-destructive/5 hover:border-destructive"
                 : isDragging
                   ? "scale-[1.01] border-foreground bg-accent/30"
                   : "border-border hover:border-foreground/30 hover:bg-muted/30"
             }`}>
-            <div className="flex size-12 items-center justify-center rounded-md bg-muted transition-transform duration-300 group-hover:scale-110">
+            <div className="flex size-10 items-center justify-center rounded-md bg-muted transition-transform duration-300 group-hover:scale-110 sm:size-12">
               <UploadCloud
-                className={`size-6 ${errors.files ? "text-destructive" : "text-foreground"}`}
+                className={`size-5 sm:size-6 ${errors.files ? "text-destructive" : "text-foreground"}`}
               />
             </div>
-            <p className="mt-3 font-medium text-foreground text-xs sm:text-sm">
+            <p className="mt-2.5 font-medium text-foreground text-xs sm:mt-3 sm:text-sm">
               <span className="underline underline-offset-4">Click to browse</span> or drag and drop
               files here
             </p>
-            <p className="mt-1 text-muted-foreground text-xs">
+            <p className="mt-1 text-[11px] text-muted-foreground sm:text-xs">
               Supports PDF, PNG, JPG, SVG, DOC, or ZIP (up to 50MB per file)
             </p>
           </div>
@@ -490,16 +500,16 @@ export default function DropzoneForm01() {
               {files.map((file) => (
                 <div
                   key={file.id}
-                  className="flex items-center justify-between rounded-md bg-muted/40 p-3 transition-colors hover:bg-muted/60">
-                  <div className="flex items-center gap-3 overflow-hidden">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-background">
+                  className="flex items-center justify-between gap-2 rounded-md bg-muted/40 p-2.5 transition-colors hover:bg-muted/60 sm:p-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden sm:gap-3">
+                    <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-background sm:size-9">
                       {getFileIcon(file.name)}
                     </div>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <p className="truncate font-medium text-foreground text-xs sm:text-sm">
                         {file.name}
                       </p>
-                      <p className="text-muted-foreground text-xs">{file.size}</p>
+                      <p className="text-[11px] text-muted-foreground sm:text-xs">{file.size}</p>
                     </div>
                   </div>
 
@@ -511,7 +521,7 @@ export default function DropzoneForm01() {
                       e.stopPropagation();
                       handleRemoveFile(file.id);
                     }}
-                    className="size-8 rounded-full text-muted-foreground hover:bg-background hover:text-foreground active:scale-95"
+                    className="size-8 shrink-0 rounded-full text-muted-foreground hover:bg-background hover:text-foreground active:scale-95"
                     aria-label={`Remove ${file.name}`}>
                     <X className="size-4" />
                   </Button>
@@ -522,7 +532,7 @@ export default function DropzoneForm01() {
         </div>
 
         {/* Textarea: Project Brief */}
-        <div className="space-y-2">
+        <div className="space-y-1.5 sm:space-y-2">
           <div className="flex items-center justify-between">
             <Label htmlFor="description" className="text-xs sm:text-sm">
               Project Scope & Requirements
@@ -539,7 +549,7 @@ export default function DropzoneForm01() {
               setDescription(e.target.value);
               if (errors.description) setErrors((prev) => ({ ...prev, description: "" }));
             }}
-            className="bg-muted/40 p-3 text-xs shadow-none focus-visible:ring-1 sm:text-sm"
+            className="bg-muted/40 p-3 text-base shadow-none focus-visible:ring-1 sm:text-sm"
           />
           {errors.description && <p className="text-destructive text-xs">{errors.description}</p>}
         </div>
@@ -549,7 +559,7 @@ export default function DropzoneForm01() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-11 w-full font-medium shadow-none transition-transform active:scale-[0.98]">
+            className="h-11 w-full font-medium text-sm shadow-none transition-transform active:scale-[0.98]">
             {isSubmitting ? (
               <>
                 <Loader2 className="mr-2 size-4 animate-spin" />

@@ -27,14 +27,14 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function LoginWithEmail() {
   return (
-    <div className="flex w-full items-center justify-center p-2 sm:p-4">
-      <div className="flex w-full max-w-6xl flex-col overflow-hidden rounded-3xl bg-card p-4 shadow-none md:min-h-[580px] md:flex-row">
+    <div className="flex w-full items-center justify-center p-1 sm:p-4">
+      <div className="flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-card p-3 shadow-none sm:rounded-3xl sm:p-4 md:min-h-[580px] md:flex-row">
         {/* Left column: Login form with relaxed airy spacing */}
-        <div className="flex flex-col justify-between p-8 sm:p-12 md:p-14">
+        <div className="flex flex-col justify-between p-4 sm:p-8 md:p-14">
           <div>
-            <Logo className="size-9 text-foreground" />
-            <div className="mt-8 mb-8 space-y-2">
-              <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
+            <Logo className="size-8 text-foreground sm:size-9" />
+            <div className="mt-6 mb-6 space-y-1.5 sm:mt-8 sm:mb-8 sm:space-y-2">
+              <h2 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl md:text-3xl">
                 Welcome back
               </h2>
               <p className="text-muted-foreground text-xs sm:text-sm">
@@ -47,13 +47,17 @@ export default function LoginWithEmail() {
               </p>
             </div>
 
-            <div className="w-full space-y-5">
+            <div className="w-full space-y-4 sm:space-y-5">
               <div className="space-y-2">
-                <Input type="email" placeholder="Your email address" className="h-10 text-sm" />
+                <Input
+                  type="email"
+                  placeholder="Your email address"
+                  className="h-11 text-base sm:text-sm"
+                />
               </div>
 
               <div className="space-y-3 pt-1">
-                <Button className="w-full" size="lg">
+                <Button className="h-11 w-full text-sm" size="lg">
                   Sign in
                 </Button>
 
@@ -61,7 +65,7 @@ export default function LoginWithEmail() {
                   <span>or continue with</span>
                 </div>
 
-                <Button variant="secondary" size="lg" className="w-full" type="button">
+                <Button variant="secondary" size="lg" className="h-11 w-full text-sm" type="button">
                   <GoogleIcon className="size-4" />
                   <span>Sign in with Google</span>
                 </Button>

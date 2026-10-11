@@ -64,8 +64,8 @@ export default function ContactForm01() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-xl rounded-3xl bg-card p-8 shadow-none sm:p-12">
-      <div className="mb-8 space-y-2">
+    <div className="mx-auto w-full max-w-xl rounded-2xl bg-card p-5 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
+      <div className="mb-6 space-y-1.5 sm:mb-8 sm:space-y-2">
         <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
           Get in Touch
         </h3>
@@ -76,9 +76,11 @@ export default function ContactForm01() {
       </div>
 
       {isSent ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl bg-muted/30 p-8 text-center sm:p-10">
-          <CheckCircle2 className="size-10 text-foreground" />
-          <h4 className="mt-4 font-medium text-foreground text-lg">Message Received</h4>
+        <div className="flex flex-col items-center justify-center rounded-2xl bg-muted/30 p-6 text-center sm:p-10">
+          <CheckCircle2 className="size-9 text-foreground sm:size-10" />
+          <h4 className="mt-3 font-medium text-base text-foreground sm:mt-4 sm:text-lg">
+            Message Received
+          </h4>
           <p className="mt-1 text-muted-foreground text-xs sm:text-sm">
             Thank you for reaching out. We will get back to you shortly.
           </p>
@@ -86,25 +88,27 @@ export default function ContactForm01() {
             type="button"
             variant="secondary"
             onClick={handleReset}
-            className="mt-6 h-11 rounded-xl px-6 font-medium text-sm shadow-none transition-transform active:scale-[0.97]">
+            className="mt-5 h-11 w-full rounded-xl px-6 font-medium text-sm shadow-none transition-transform active:scale-[0.97] sm:mt-6 sm:w-auto">
             Send Another Message
           </Button>
         </div>
       ) : (
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <div className="grid gap-6 sm:grid-cols-2">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
+            <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
               <FormField
                 control={form.control}
                 name="fullName"
                 render={({ field }) => (
-                  <FormItem className="space-y-2">
-                    <FormLabel className="font-medium text-foreground text-sm">Full Name</FormLabel>
+                  <FormItem className="space-y-1.5 sm:space-y-2">
+                    <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                      Full Name
+                    </FormLabel>
                     <FormControl>
                       <Input
                         type="text"
                         placeholder="Alex Morgan"
-                        className="h-11 rounded-xl bg-muted/20 px-4 text-sm shadow-none transition-colors focus-visible:bg-transparent"
+                        className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                         {...field}
                       />
                     </FormControl>
@@ -117,15 +121,15 @@ export default function ContactForm01() {
                 control={form.control}
                 name="email"
                 render={({ field }) => (
-                  <FormItem className="space-y-2">
-                    <FormLabel className="font-medium text-foreground text-sm">
+                  <FormItem className="space-y-1.5 sm:space-y-2">
+                    <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
                       Email Address
                     </FormLabel>
                     <FormControl>
                       <Input
                         type="email"
                         placeholder="alex@company.com"
-                        className="h-11 rounded-xl bg-muted/20 px-4 text-sm shadow-none transition-colors focus-visible:bg-transparent"
+                        className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                         {...field}
                       />
                     </FormControl>
@@ -139,13 +143,15 @@ export default function ContactForm01() {
               control={form.control}
               name="subject"
               render={({ field }) => (
-                <FormItem className="space-y-2">
-                  <FormLabel className="font-medium text-foreground text-sm">Subject</FormLabel>
+                <FormItem className="space-y-1.5 sm:space-y-2">
+                  <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                    Subject
+                  </FormLabel>
                   <FormControl>
                     <Input
                       type="text"
                       placeholder="How can we help you?"
-                      className="h-11 rounded-xl bg-muted/20 px-4 text-sm shadow-none transition-colors focus-visible:bg-transparent"
+                      className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                       {...field}
                     />
                   </FormControl>
@@ -158,13 +164,15 @@ export default function ContactForm01() {
               control={form.control}
               name="message"
               render={({ field }) => (
-                <FormItem className="space-y-2">
-                  <FormLabel className="font-medium text-foreground text-sm">Message</FormLabel>
+                <FormItem className="space-y-1.5 sm:space-y-2">
+                  <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                    Message
+                  </FormLabel>
                   <FormControl>
                     <Textarea
                       rows={4}
                       placeholder="Tell us about your project or questions..."
-                      className="min-h-[110px] resize-none rounded-xl bg-muted/20 p-4 text-sm shadow-none transition-colors focus-visible:bg-transparent"
+                      className="min-h-[100px] resize-none rounded-xl bg-muted/20 p-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:min-h-[110px] sm:p-4 sm:text-sm"
                       {...field}
                     />
                   </FormControl>

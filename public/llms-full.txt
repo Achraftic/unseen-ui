@@ -102,7 +102,7 @@ Total Blocks Available: 54
 
 ### Order Receipt Card (`card-order-receipt`)
 - Category: card
-- Description: Point of sale transaction card showing order number, cashier, line items, status badge, and total.
+- Description: Point of sale transaction card showing order number, cashier, line items, status badge, and total with scalloped ticket stub cutout effect.
 - Install Command: `npx shadcn@latest add @unseen-ui/card-order-receipt`
 - URL: https://unseen-ui.vercel.app/card/card-order-receipt
 - Dependencies: lucide-react

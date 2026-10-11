@@ -26,8 +26,8 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function AuthCard01() {
   return (
-    <Card className="relative z-10 w-full max-w-sm px-5 py-8 backdrop-blur-md sm:px-8 sm:py-12">
-      <div className="flex flex-col items-center gap-2 pb-6 text-center">
+    <Card className="relative z-10 w-full max-w-sm px-4 py-6 backdrop-blur-md sm:px-8 sm:py-12">
+      <div className="flex flex-col items-center gap-2 pb-5 text-center sm:pb-6">
         <div className="inset-shadow-[#e9e8e5] inset-shadow-xs flex size-10 items-center justify-center rounded-xl border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs">
           <Logo className="size-6 text-white" />
         </div>
@@ -42,19 +42,19 @@ export default function AuthCard01() {
 
       <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
         <div className="space-y-1.5">
-          <Label htmlFor="auth-shell-email" className="text-xs">
+          <Label htmlFor="auth-shell-email" className="text-xs sm:text-sm">
             Email Address
           </Label>
           <Input
             id="auth-shell-email"
             type="email"
             placeholder="name@example.com"
-            className="h-9"
+            className="h-10 text-base sm:text-sm"
             required
           />
         </div>
 
-        <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-9 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
+        <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-10 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
           Continue with Email
         </Button>
 

@@ -55,34 +55,34 @@ export default function ForgotPassword01() {
   };
 
   return (
-    <div className="w-full max-w-md overflow-hidden p-6 shadow-none sm:p-8 md:p-12">
+    <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-card p-5 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
       {isSubmitted ? (
         /* Success / Verification Link Sent State */
         <div className="flex flex-col items-center text-center">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-foreground text-background">
-            <Mail className="size-7" />
+          <div className="flex size-12 items-center justify-center rounded-2xl bg-foreground text-background sm:size-14">
+            <Mail className="size-6 sm:size-7" />
           </div>
 
-          <div className="mt-6 space-y-2">
-            <h3 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
+          <div className="mt-5 space-y-1.5 sm:mt-6 sm:space-y-2">
+            <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl md:text-3xl">
               Check your email
             </h3>
             <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
               We sent a password reset link to{" "}
-              <span className="font-medium text-foreground">{email}</span>. Click the link to set a
-              new password.
+              <span className="break-all font-medium text-foreground">{email}</span>. Click the link
+              to set a new password.
             </p>
           </div>
 
           {/* Resend Action */}
-          <div className="mt-8 w-full space-y-3">
+          <div className="mt-6 w-full space-y-3 sm:mt-8">
             <Button
               type="button"
               variant="outline"
               size="lg"
               disabled={resendCooldown > 0}
               onClick={handleResend}
-              className="w-full">
+              className="w-full text-xs sm:text-sm">
               {resendCooldown > 0 ? (
                 <>
                   <RotateCw className="mr-2 size-3.5 animate-spin" />
@@ -106,22 +106,20 @@ export default function ForgotPassword01() {
       ) : (
         /* Initial Request State */
         <div>
-          {/* Header Icon */}
-
           {/* Titles */}
-          <div className="mt-6 space-y-2">
-            <h3 className="font-medium text-2xl text-foreground tracking-tight">
+          <div className="space-y-1.5 sm:space-y-2">
+            <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
               Forgot password?
             </h3>
-            <p className="text-muted-foreground text-xs leading-relaxed">
+            <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
               No worries, enter your account email and we will send you secure instructions to reset
               your password.
             </p>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-            <div className="space-y-2">
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4 sm:mt-8 sm:space-y-5">
+            <div className="space-y-1.5 sm:space-y-2">
               <Label htmlFor="forgot-email" className="text-xs sm:text-sm">
                 Email address
               </Label>
@@ -134,13 +132,17 @@ export default function ForgotPassword01() {
                   setEmail(e.target.value);
                   if (error) setError("");
                 }}
-                className="h-10 bg-muted/40 shadow-none focus-visible:ring-1"
+                className="h-11 bg-muted/40 px-3.5 text-base shadow-none focus-visible:ring-1 sm:px-4 sm:text-sm"
               />
               {error && <p className="text-destructive text-xs">{error}</p>}
             </div>
 
             <div className="space-y-3 pt-2">
-              <Button type="submit" size="lg" disabled={isSubmitting} className="] w-full">
+              <Button
+                type="submit"
+                size="lg"
+                disabled={isSubmitting}
+                className="h-11 w-full text-sm">
                 {isSubmitting ? (
                   <>
                     <Loader2 className="mr-2 size-4 animate-spin" />
@@ -154,7 +156,12 @@ export default function ForgotPassword01() {
                 )}
               </Button>
 
-              <Button type="button" variant="link" size="xs" className="w-full">
+              <Button
+                type="button"
+                variant="link"
+                size="xs"
+                onClick={handleResetForm}
+                className="w-full">
                 Back to log in
               </Button>
             </div>

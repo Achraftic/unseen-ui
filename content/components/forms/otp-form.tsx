@@ -112,8 +112,8 @@ export default function OtpForm() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-sm rounded-3xl bg-card p-8 text-center shadow-none sm:p-10">
-      <div className="mb-6 space-y-1.5">
+    <div className="mx-auto w-full max-w-sm rounded-2xl bg-card p-5 text-center shadow-none sm:rounded-3xl sm:p-8 md:p-10">
+      <div className="mb-5 space-y-1.5 sm:mb-6">
         <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
           Enter Verification Code
         </h3>
@@ -122,8 +122,8 @@ export default function OtpForm() {
         </p>
       </div>
 
-      <div className="space-y-6">
-        <div className="flex items-center justify-center gap-2.5">
+      <div className="space-y-5 sm:space-y-6">
+        <div className="flex items-center justify-center gap-2 sm:gap-2.5">
           {inputs.map((input, index) => {
             return (
               <motion.input
@@ -137,7 +137,7 @@ export default function OtpForm() {
                 aria-label={`Digit ${index + 1}`}
                 onPaste={handlePaste}
                 className={cn(
-                  "size-12 rounded-xl bg-muted text-center font-medium text-foreground text-lg shadow-none outline-none transition-all",
+                  "size-10 rounded-xl bg-muted text-center font-medium text-base text-foreground shadow-none outline-none transition-all sm:size-12 sm:text-lg",
                   "focus:bg-transparent focus:ring-2 focus:ring-ring/40",
                   otpIsCorrect === true &&
                     "bg-emerald-500/15 text-emerald-600 focus:ring-emerald-500/40 dark:text-emerald-400",
