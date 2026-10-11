@@ -3,7 +3,7 @@
 import { TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BlockViewportControls } from "./block-viewport-controls";
 import { CliCommand } from "./cli-command";
-import { BlockCopyActions } from "./copy-button";
+import { BlockCopyActions } from "./block-copy-actions";
 import type { BlockData } from "@/lib/registry";
 import { cn } from "@/lib/utils";
 

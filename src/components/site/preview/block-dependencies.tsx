@@ -11,6 +11,7 @@ import {
   getRegistryDepsCommand,
   usePackageManager,
 } from "@/hooks/use-package-manager";
+import { PackageManagerIcon } from "./package-manager-icons";
 
 export interface BlockDependenciesProps {
   readonly dependencies: readonly string[];
@@ -73,12 +74,19 @@ export function BlockDependencies({
                   aria-selected={isActive}
                   onClick={() => setPackageManager(pm)}
                   className={cn(
-                    "h-5 rounded-sm px-2 font-mono text-[11px] transition-colors",
+                    "h-5 gap-1.5 rounded-sm px-2 font-mono text-[11px] transition-colors",
                     isActive
                       ? "bg-background font-medium text-foreground shadow-2xs"
                       : "text-muted-foreground hover:bg-transparent hover:text-foreground",
                   )}>
-                  {pm}
+                  <PackageManagerIcon
+                    pm={pm}
+                    className={cn(
+                      "size-3",
+                      isActive ? "text-foreground" : "text-muted-foreground/80",
+                    )}
+                  />
+                  <span>{pm}</span>
                 </Button>
               );
             })}

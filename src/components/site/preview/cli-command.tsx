@@ -19,6 +19,7 @@ import {
   usePackageManager,
   type PackageManager,
 } from "@/hooks/use-package-manager";
+import { PackageManagerIcon } from "./package-manager-icons";
 
 export interface CliCommandProps {
   readonly name: string;
@@ -71,22 +72,30 @@ export function CliCommand({ name, command, variant = "button", className = "" }
           <DropdownMenuTrigger className="focus:ring-1!" asChild>
             <Button
               variant="ghost"
-              className="h-7 rounded-sm border-none bg-background px-2 font-medium font-medium text-[11px] text-foreground shadow-sm transition-colors hover:bg-background">
-              {packageManager}{" "}
+              className="h-7 gap-1.5 rounded-sm border-none bg-background px-2 font-medium text-[11px] text-foreground shadow-2xs transition-colors hover:bg-background">
+              <PackageManagerIcon pm={packageManager} className="size-3" />
+              <span>{packageManager}</span>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent>
+          <DropdownMenuContent align="start" className="min-w-[120px]">
             <DropdownMenuGroup>
               {PACKAGE_MANAGERS.map((pm) => (
-                <DropdownMenuItem key={pm} onClick={() => handleSelectPm(pm)}>
-                  {pm}
+                <DropdownMenuItem
+                  key={pm}
+                  onClick={() => handleSelectPm(pm)}
+                  className="flex cursor-pointer items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-2">
+                    <PackageManagerIcon pm={pm} className="size-3.5 text-muted-foreground" />
+                    <span>{pm}</span>
+                  </div>
+                  {pm === packageManager && <Check className="size-3 text-foreground" />}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <div className="h-3.5 w-px bg-border/70" aria-hidden="true" />
+        <div className="ml-1 h-3.5 w-px bg-border/70" aria-hidden="true" />
 
         {/* Command Text */}
         <div
@@ -94,7 +103,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
           className="flex w-full cursor-pointer items-center gap-1.5 px-1.5 font-mono text-xs hover:text-foreground"
           title={`Copy ${packageManager} command: ${activeCommand}`}>
           <span className="select-none text-muted-foreground/50">$</span>
-          <span className="max-w-[40px] select-all truncate text-foreground sm:max-w-[260px] md:max-w-[320px]">
+          <span className="max-w-[100px] select-all truncate text-foreground sm:max-w-[260px] md:max-w-[320px]">
             {activeCommand}
           </span>
         </div>
@@ -146,12 +155,19 @@ export function CliCommand({ name, command, variant = "button", className = "" }
                 aria-selected={isActive}
                 onClick={() => setPackageManager(pm)}
                 className={cn(
-                  "h-5 rounded-sm px-2 text-[11px] transition-colors",
+                  "h-5 gap-1.5 rounded-sm px-2 text-[11px] transition-colors",
                   isActive
                     ? "bg-background font-medium text-foreground shadow-2xs"
                     : "text-muted-foreground hover:bg-transparent hover:text-foreground",
                 )}>
-                {pm}
+                <PackageManagerIcon
+                  pm={pm}
+                  className={cn(
+                    "size-3",
+                    isActive ? "text-foreground" : "text-muted-foreground/80",
+                  )}
+                />
+                <span>{pm}</span>
               </Button>
             );
           })}
