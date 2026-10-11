@@ -5,7 +5,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ArrowRight, AlertCircle } from "lucide-react";
+import { ArrowRight, AlertCircle, ArrowUpRight } from "lucide-react";
 
 export default function ButtonCollection01() {
   return (
@@ -23,16 +23,8 @@ export default function ButtonCollection01() {
         {/* Tactile Gradient */}
         <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
           <span className="text-muted-foreground text-xs">Tactile Gradient</span>
-          <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-9 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] px-4 text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
+          <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] px-4 text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
             <span>Primary Action</span>
-          </Button>
-        </div>
-
-        {/* Elevated Inset */}
-        <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
-          <span className="text-muted-foreground text-xs">Elevated Inset</span>
-          <Button className="inset-shadow-background/90 inset-shadow-sm h-9 rounded-lg bg-gradient-to-b from-foreground to-foreground/90 px-4 text-background shadow-md shadow-muted-foreground/40 hover:from-foreground/95 hover:to-foreground dark:inset-shadow-background/40">
-            <span>Confirm Order</span>
           </Button>
         </div>
 
@@ -41,7 +33,7 @@ export default function ButtonCollection01() {
           <span className="text-muted-foreground text-xs">Frosted Glass</span>
           <Button
             variant="ghost"
-            className="inset-shadow-muted-foreground/35 inset-shadow-sm h-9 rounded-3xl bg-gradient-to-l from-muted/50 to-background px-5 text-foreground shadow-xs backdrop-blur hover:shadow-md">
+            className="inset-shadow-muted-foreground/35 inset-shadow-sm rounded-3xl bg-gradient-to-l from-muted/50 to-background px-5 text-foreground shadow-md backdrop-blur">
             <span>View Details</span>
           </Button>
         </div>
@@ -49,30 +41,19 @@ export default function ButtonCollection01() {
         {/* Ambient Radiant */}
         <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
           <span className="text-muted-foreground text-xs">Ambient Radiant</span>
-          <Button className="relative h-9 overflow-hidden rounded-lg bg-gradient-to-tr from-white via-[#8347E9] to-white px-4 text-white ring-1 ring-[#8347E9]">
+          <Button className="relative overflow-hidden rounded-lg bg-gradient-to-tr from-white via-[#8347E9] to-white px-4 text-white ring-1 ring-[#8347E9]">
             <span>Upgrade Plan</span>
           </Button>
         </div>
 
         {/* Tactile Pill */}
 
-        {/* Pill Secondary */}
-        <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
-          <span className="text-muted-foreground text-xs">Pill Secondary</span>
-          <Button
-            variant="secondary"
-            className="inset-shadow-foreground/10 inset-shadow-sm h-10 gap-1.5 rounded-full border border-border/80 px-6 text-secondary-foreground shadow-xs hover:bg-secondary/80 active:translate-y-px">
-            <span>Book a Demo</span>
-            <ArrowRight className="size-3.5" />
-          </Button>
-        </div>
-
         {/* Soft Destructive */}
         <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
           <span className="text-muted-foreground text-xs">Soft Destructive</span>
           <Button
             variant="destructive"
-            className="h-9 gap-1.5 rounded-lg border border-destructive/20 bg-destructive/10 px-4 text-destructive shadow-xs hover:bg-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30">
+            className="inset-shadow-destructive/20 inset-shadow-sm gap-1.5 rounded-lg border border-destructive/10 bg-destructive/10 px-4 text-destructive shadow-destructive/5 shadow-md hover:bg-destructive/13 dark:inset-shadow-destructive/60 dark:bg-destructive/20 dark:hover:bg-destructive/30">
             <AlertCircle className="size-4" />
             <span>Delete Account</span>
           </Button>
@@ -100,6 +81,22 @@ export default function ButtonCollection01() {
             <span className="pointer-events-none absolute bottom-0 h-2 w-16 rotate-0 rounded-t-full bg-white blur-sm" />
             <span>Get Started Free</span>
           </Button>
+        </div>
+        {/* Solar Beam */}
+        <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
+          <span className="text-muted-foreground text-xs">Solar Beam</span>
+          <button className="group relative flex inline-flex h-max cursor-pointer items-center gap-0.5 rounded-full border border-primary p-1! dark:border-primary">
+            <span className="rounded-full bg-primary p-3 px-4 font-serif text-primary-foreground text-sm italic">
+              Book a call
+            </span>
+
+            <div className="flex aspect-square w-max items-center justify-center rounded-full border border-primary bg-primary p-2 text-primary-foreground">
+              <ArrowUpRight
+                size={20}
+                className="transition-transform duration-200 group-hover:translate-x-px group-hover:-translate-y-px"
+              />
+            </div>
+          </button>
         </div>
       </div>
     </div>

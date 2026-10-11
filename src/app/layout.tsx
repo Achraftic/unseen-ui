@@ -1,6 +1,6 @@
 import "@/app/styles/global.css";
 import type { Metadata } from "next";
-import { Inter, La_Belle_Aurore, Geist, Geist_Mono } from "next/font/google";
+import { Inter, La_Belle_Aurore, Geist, Geist_Mono, Merriweather } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import { GlobalLoadingProvider } from "@/components/site";
@@ -19,6 +19,14 @@ const geistMono = Geist_Mono({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const merriweather = Merriweather({
+  subsets: ["latin"],
+  weight: ["300", "400", "700", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -92,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${laBelleAurore.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${inter.variable} ${merriweather.variable} ${laBelleAurore.variable} ${geist.variable} ${geistMono.variable}`}
       suppressHydrationWarning>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-foreground selection:text-background">
         <ThemeProvider
