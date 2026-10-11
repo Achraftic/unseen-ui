@@ -1,6 +1,6 @@
 /**
  * @title "Order Receipt Card"
- * @description "Point of sale transaction card showing order number, cashier, line items, status badge, and total."
+ * @description "Point of sale transaction card showing order number, cashier, line items, status badge, and total with scalloped ticket stub cutout effect."
  */
 "use client";
 
@@ -24,7 +24,7 @@ export default function CardOrderReceipt() {
   };
 
   return (
-    <div className="w-full max-w-sm rounded-2xl border-2 border-border border-dashed bg-card p-4 sm:p-5">
+    <div className="w-full max-w-sm rounded-t-2xl rounded-b-none  bg-card p-4 pb-8 [-webkit-mask-image:radial-gradient(circle_at_50%_100%,transparent_8px,#000_8.5px)] [-webkit-mask-repeat:repeat-x] [-webkit-mask-size:24px_100%] [mask-image:radial-gradient(circle_at_50%_100%,transparent_8px,#000_8.5px)] [mask-repeat:repeat-x] [mask-size:24px_100%] sm:p-5 sm:pb-9">
       <div className="flex items-center justify-between pb-2">
         <div>
           <span className="font-medium text-base text-foreground">Order #{order.id}</span>
