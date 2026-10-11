@@ -17,7 +17,7 @@ const Logo = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 const IMAGE_URL =
-  "https://images.unsplash.com/photo-1765873360461-bcb05dd82e7b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0";
+  "https://images.unsplash.com/photo-1687618054629-db5a49e630e5?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
@@ -27,10 +27,10 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function LoginWithEmail() {
   return (
-    <div className="flex w-full items-center justify-center p-4 sm:p-6">
-      <div className="flex w-full max-w-6xl flex-col overflow-hidden rounded-3xl bg-card shadow-none md:min-h-[580px] md:flex-row">
+    <div className="flex w-full items-center justify-center p-2 sm:p-4">
+      <div className="flex w-full max-w-6xl flex-col overflow-hidden rounded-3xl bg-card shadow-none md:min-h-[580px] md:flex-row p-4">
         {/* Left column: Login form with relaxed airy spacing */}
-        <div className="flex flex-1 flex-col justify-between p-8 sm:p-12 md:p-14">
+        <div className="flex  flex-col justify-between p-8 sm:p-12 md:p-14 ">
           <div>
             <Logo className="size-9 text-foreground" />
             <div className="mt-8 mb-8 space-y-2">
@@ -52,12 +52,12 @@ export default function LoginWithEmail() {
                 <Input
                   type="email"
                   placeholder="Your email address"
-                  className="h-11 rounded-xl bg-muted/20 px-4 text-sm shadow-none transition-colors focus-visible:bg-transparent"
+                  className="h-10 text-sm"
                 />
               </div>
 
               <div className="space-y-3 pt-1">
-                <Button className="h-11 w-full rounded-xl font-medium text-sm shadow-none transition-transform active:scale-[0.97]">
+                <Button className="w-full" size="lg">
                   Sign in
                 </Button>
 
@@ -67,7 +67,8 @@ export default function LoginWithEmail() {
 
                 <Button
                   variant="secondary"
-                  className="h-11 w-full gap-2.5 rounded-xl font-medium text-xs shadow-none transition-transform active:scale-[0.97]"
+                  size="lg"
+                  className=" w-full"
                   type="button">
                   <GoogleIcon className="size-4" />
                   <span>Sign in with Google</span>
@@ -82,20 +83,22 @@ export default function LoginWithEmail() {
         </div>
 
         {/* Right column: Promotional hero cover photo with seamless rounded corners */}
-        <div className="relative hidden min-h-[360px] flex-1 overflow-hidden bg-muted md:block">
+        <div className="relative hidden min-h-[360px] flex-1 overflow-hidden bg-muted md:block rounded-3xl overflow-hidden">
           <Image
             src={IMAGE_URL}
             alt="Login Showcase"
             fill
             sizes="(max-width: 768px) 0px, 50vw"
-            className="object-cover"
+            className="object-cover "
           />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-8 text-white/90">
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-8 text-white/90 ">
             <p className="font-medium text-sm italic leading-relaxed">
               &ldquo;The journey of a thousand miles begins with a single step.&rdquo;
             </p>
           </div>
         </div>
+
+
       </div>
     </div>
   );

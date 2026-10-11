@@ -55,8 +55,8 @@ export default function ForgotPassword01() {
   };
 
   return (
-    <div className="flex w-full items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-md overflow-hidden p-8 shadow-none sm:p-12">
+  
+      <div className="w-full max-w-md  overflow-hidden p-6 sm:p-8 shadow-none md:p-12">
         {isSubmitted ? (
           /* Success / Verification Link Sent State */
           <div className="flex flex-col items-center text-center">
@@ -80,9 +80,10 @@ export default function ForgotPassword01() {
               <Button
                 type="button"
                 variant="outline"
+                size="lg"
                 disabled={resendCooldown > 0}
                 onClick={handleResend}
-                className="h-11 w-full font-normal text-xs shadow-none transition-transform active:scale-[0.98] sm:text-sm">
+                className=" w-full ">
                 {resendCooldown > 0 ? (
                   <>
                     <RotateCw className="mr-2 size-3.5 animate-spin" />
@@ -134,7 +135,7 @@ export default function ForgotPassword01() {
                     setEmail(e.target.value);
                     if (error) setError("");
                   }}
-                  className="h-11 bg-muted/40 shadow-none focus-visible:ring-1"
+                  className="h-10 bg-muted/40 shadow-none focus-visible:ring-1"
                 />
                 {error && <p className="text-destructive text-xs">{error}</p>}
               </div>
@@ -142,16 +143,17 @@ export default function ForgotPassword01() {
               <div className="space-y-3 pt-2">
                 <Button
                   type="submit"
+                  size="lg"
                   disabled={isSubmitting}
-                  className="h-11 w-full font-medium shadow-none transition-transform active:scale-[0.98]">
+                  className=" w-full ]">
                   {isSubmitting ? (
                     <>
                       <Loader2 className="mr-2 size-4 animate-spin" />
-                      Sending instructions...
+                      Sending...
                     </>
                   ) : (
                     <>
-                      Send Reset Instructions
+                       Reset 
                       <ArrowRight className="ml-2 size-4" />
                     </>
                   )}
@@ -159,9 +161,10 @@ export default function ForgotPassword01() {
 
                 <Button
                   type="button"
-                  variant="ghost"
-                  className="h-10 w-full text-muted-foreground text-xs hover:text-foreground active:scale-[0.98]">
-                  <ArrowLeft className="mr-2 size-4" />
+                  variant="link"
+                  size="xs"
+                  className=" w-full">
+    
                   Back to log in
                 </Button>
               </div>
@@ -169,6 +172,6 @@ export default function ForgotPassword01() {
           </div>
         )}
       </div>
-    </div>
+  
   );
 }
