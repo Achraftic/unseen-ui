@@ -26,52 +26,50 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function AuthCard01() {
   return (
-   
-     
-      <Card className="relative z-10 w-full max-w-sm px-5 py-8 backdrop-blur-md sm:px-8 sm:py-12">
-        <div className="flex flex-col items-center gap-2 pb-6 text-center">
-          <div className="inset-shadow-[#e9e8e5] inset-shadow-xs flex size-10 items-center justify-center rounded-xl border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs">
-            <Logo className="size-6 text-white" />
-          </div>
-
-          <h2 className="mt-2 font-medium text-foreground text-xl tracking-tight sm:text-2xl">
-            Welcome to UnseenUI
-          </h2>
-          <p className="text-muted-foreground text-xs">
-            Sign in to start creating and previewing blocks
-          </p>
+    <Card className="relative z-10 w-full max-w-sm px-5 py-8 backdrop-blur-md sm:px-8 sm:py-12">
+      <div className="flex flex-col items-center gap-2 pb-6 text-center">
+        <div className="inset-shadow-[#e9e8e5] inset-shadow-xs flex size-10 items-center justify-center rounded-xl border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs">
+          <Logo className="size-6 text-white" />
         </div>
 
-        <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="auth-shell-email" className="text-xs">
-              Email Address
-            </Label>
-            <Input
-              id="auth-shell-email"
-              type="email"
-              placeholder="name@example.com"
-              className="h-9"
-              required
-            />
-          </div>
+        <h2 className="mt-2 font-medium text-foreground text-xl tracking-tight sm:text-2xl">
+          Welcome to UnseenUI
+        </h2>
+        <p className="text-muted-foreground text-xs">
+          Sign in to start creating and previewing blocks
+        </p>
+      </div>
 
-          <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-9 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
-            Continue with Email
-          </Button>
+      <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+        <div className="space-y-1.5">
+          <Label htmlFor="auth-shell-email" className="text-xs">
+            Email Address
+          </Label>
+          <Input
+            id="auth-shell-email"
+            type="email"
+            placeholder="name@example.com"
+            className="h-9"
+            required
+          />
+        </div>
 
-          <div className="my-2 flex items-center justify-center">
-            <span className="text-[11px] text-muted-foreground uppercase tracking-wider">or</span>
-          </div>
+        <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-9 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
+          Continue with Email
+        </Button>
 
-          <Button
-            variant="outline"
-            className="inset-shadow-white inset-shadow-xs h-9 w-full gap-2 rounded-lg border border-border/80 bg-background bg-linear-to-b from-background to-muted/25 font-medium text-foreground text-xs shadow-xs hover:border-border hover:bg-muted/70 hover:text-foreground active:translate-y-px dark:inset-shadow-white/10 dark:border-border/60 dark:bg-card/40 dark:from-card/60 dark:to-card/20 dark:hover:bg-card/80"
-            type="button">
-            <GoogleIcon className="size-3.5" />
-            <span>Continue with Google</span>
-          </Button>
-        </form>
-      </Card>
+        <div className="my-2 flex items-center justify-center">
+          <span className="text-[11px] text-muted-foreground uppercase tracking-wider">or</span>
+        </div>
+
+        <Button
+          variant="outline"
+          className="inset-shadow-white inset-shadow-xs h-9 w-full gap-2 rounded-lg border border-border/80 bg-background bg-linear-to-b from-background to-muted/25 font-medium text-foreground text-xs shadow-xs hover:border-border hover:bg-muted/70 hover:text-foreground active:translate-y-px dark:inset-shadow-white/10 dark:border-border/60 dark:bg-card/40 dark:from-card/60 dark:to-card/20 dark:hover:bg-card/80"
+          type="button">
+          <GoogleIcon className="size-3.5" />
+          <span>Continue with Google</span>
+        </Button>
+      </form>
+    </Card>
   );
 }

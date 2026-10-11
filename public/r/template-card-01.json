@@ -4,12 +4,8 @@
   "type": "registry:block",
   "title": "Article Preview Card",
   "description": "Clean editorial showcase card with image preview, publish date metadata, and direct case study action trigger.",
-  "registryDependencies": [
-    "button"
-  ],
-  "dependencies": [
-    "lucide-react"
-  ],
+  "registryDependencies": ["button"],
+  "dependencies": ["lucide-react"],
   "files": [
     {
       "path": "content/components/card/template-card-01.tsx",
@@ -18,7 +14,5 @@
       "content": "\"use client\";\n\nimport * as React from \"react\";\nimport Image from \"next/image\";\nimport { ArrowRight, Calendar } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\n\ninterface ArticleItem {\n  id: string;\n  title: string;\n  date: string;\n  description: string;\n  image: string;\n}\n\nconst ARTICLE: ArticleItem = {\n  id: \"tactile-design-systems\",\n  title: \"Building Tactile Interfaces\",\n  date: \"Oct 14, 2026\",\n  description:\n    \"How directional lighting, physical weight, and micro-elevations transform flat web screens into tangible tools.\",\n  image:\n    \"https://images.unsplash.com/photo-1698327615546-7f30183aa4e3?w=800&h=500&fit=crop&auto=format&q=80\",\n};\n\nexport default function TemplatePreviewCard() {\n  const [_isSelected, setIsSelected] = React.useState(false);\n\n  return (\n    <div className=\"flex w-full items-center justify-center p-4 sm:p-6\">\n      <div className=\"relative flex w-full max-w-sm flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card\">\n        {/* Image Thumbnail Preview */}\n        <div className=\"p-3 pb-0\">\n          <div className=\"relative aspect-4/3 w-full overflow-hidden rounded-xl border border-border/40 bg-muted/40\">\n            <Image\n              src={ARTICLE.image}\n              alt={ARTICLE.title}\n              fill\n              sizes=\"(max-width: 768px) 100vw, 400px\"\n              className=\"object-cover object-center\"\n            />\n          </div>\n        </div>\n\n        {/* Bottom Actions & Meta */}\n        <div className=\"flex flex-col space-y-5 p-4 pt-3.5 sm:p-5 sm:pt-4\">\n          <div className=\"space-y-3\">\n            <h3 className=\"font-medium text-foreground text-xl tracking-tight\">{ARTICLE.title}</h3>\n            <p className=\"line-clamp-2 text-muted-foreground text-sm leading-relaxed\">\n              {ARTICLE.description}\n            </p>\n          </div>\n\n          <div className=\"flex items-center justify-between gap-2 pt-1\">\n            <div className=\"flex items-center gap-1.5 text-[11px] text-muted-foreground\">\n              <Calendar className=\"size-3 text-muted-foreground/70\" />\n              <span>{ARTICLE.date}</span>\n            </div>\n\n            <Button\n              size=\"sm\"\n              className=\"inset-shadow-[#e9e8e5] inset-shadow-xs h-7 gap-1 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] px-2.5 font-medium text-[11px] text-white shadow-2xs hover:bg-[#004BD9] active:translate-y-px\"\n              onClick={() => setIsSelected(true)}>\n              <span>Read Case Study</span>\n              <ArrowRight className=\"size-3\" />\n            </Button>\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n}\n"
     }
   ],
-  "categories": [
-    "card"
-  ]
+  "categories": ["card"]
 }

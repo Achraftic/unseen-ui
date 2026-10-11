@@ -5,6 +5,14 @@ import { Check, Copy, SquareTerminal } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   PACKAGE_MANAGERS,
   getBlockInstallCommand,
@@ -59,31 +67,26 @@ export function CliCommand({ name, command, variant = "button", className = "" }
           className,
         )}>
         {/* Segmented Package Manager Switcher */}
-        <div className="flex items-center" role="tablist" aria-label="Package Manager selection">
-          {PACKAGE_MANAGERS.map((pm) => {
-            const isSelected = packageManager === pm;
-            return (
-              <Button
-                key={pm}
-                variant="ghost"
-                size="sm"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => handleSelectPm(pm)}
-                className={cn(
-                  "h-7 rounded-sm px-2 font-medium text-[11px] transition-colors",
-                  isSelected
-                    ? "border-none bg-background font-medium text-foreground shadow-sm hover:bg-background"
-                    : "text-muted-foreground hover:bg-transparent hover:text-foreground",
-                )}
-                title={`Select ${pm} and copy command`}>
-                {pm}
-              </Button>
-            );
-          })}
-        </div>
+        <DropdownMenu>
+          <DropdownMenuTrigger className="focus:ring-1!" asChild>
+            <Button
+              variant="ghost"
+              className="h-7 rounded-sm border-none bg-background px-2 font-medium font-medium text-[11px] text-foreground shadow-sm transition-colors hover:bg-background">
+              {packageManager}{" "}
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuGroup>
+              {PACKAGE_MANAGERS.map((pm) => (
+                <DropdownMenuItem key={pm} onClick={() => handleSelectPm(pm)}>
+                  {pm}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
 
-        <div className="mx-1 h-3.5 w-px bg-border/70" aria-hidden="true" />
+        <div className="h-3.5 w-px bg-border/70" aria-hidden="true" />
 
         {/* Command Text */}
         <div
@@ -101,7 +104,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
         {/* Copy Button */}
         <Button
           variant="ghost"
-          size="icon-sm"
+          size="icon-xs"
           onClick={onCopy}
           className="size-7 shrink-0 text-muted-foreground hover:text-foreground"
           title={`Copy ${packageManager} command: ${activeCommand}`}>

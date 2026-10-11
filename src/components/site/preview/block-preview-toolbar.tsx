@@ -39,7 +39,7 @@ export function BlockPreviewToolbar({
       </div>
 
       {/* Right controls: CLI Command switcher/copy + Action buttons */}
-      <div className="flex flex-1 items-center justify-between gap-2">
+      <div className="flex flex-1 items-center justify-end gap-2">
         <CliCommand name={block.name} command={cmd} variant="button" className="" />
 
         <BlockCopyActions block={block} variant="outline" size="sm" />

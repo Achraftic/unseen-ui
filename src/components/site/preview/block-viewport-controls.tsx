@@ -21,10 +21,7 @@ export function BlockViewportControls({
 }: BlockViewportControlsProps) {
   return (
     <div
-      className={cn(
-        "hidden items-center rounded-md border border-border bg-muted p-0.5 sm:flex",
-        className,
-      )}>
+      className={cn("flex items-center rounded-md border border-border bg-muted p-0.5", className)}>
       {/* Desktop (100%) */}
       <Button
         type="button"
@@ -32,7 +29,7 @@ export function BlockViewportControls({
         size="icon"
         onClick={() => onResizePreset(100)}
         className={cn(
-          "size-7 rounded-sm transition-colors",
+          "size-7 rounded-sm transition-colors max-sm:hidden",
           activeSize >= 90
             ? "bg-background font-medium text-foreground shadow-xs"
             : "text-muted-foreground hover:text-foreground",
@@ -49,7 +46,7 @@ export function BlockViewportControls({
         size="icon"
         onClick={() => onResizePreset(65)}
         className={cn(
-          "size-7 rounded-sm transition-colors",
+          "size-7 rounded-sm transition-colors max-sm:hidden",
           activeSize >= 50 && activeSize < 90
             ? "bg-background font-medium text-foreground shadow-xs"
             : "text-muted-foreground hover:text-foreground",
@@ -66,7 +63,7 @@ export function BlockViewportControls({
         size="icon"
         onClick={() => onResizePreset(35)}
         className={cn(
-          "size-7 rounded-sm transition-colors",
+          "size-7 rounded-sm transition-colors max-sm:hidden",
           activeSize < 50
             ? "bg-background font-medium text-foreground shadow-xs"
             : "text-muted-foreground hover:text-foreground",
@@ -76,7 +73,10 @@ export function BlockViewportControls({
         <span className="sr-only">Mobile (35%)</span>
       </Button>
 
-      <Separator orientation="vertical" className="mx-1 data-[orientation=vertical]:h-4" />
+      <Separator
+        orientation="vertical"
+        className="mx-1 data-[orientation=vertical]:h-4 max-sm:hidden"
+      />
 
       {/* Fullscreen Preview */}
       <Button
