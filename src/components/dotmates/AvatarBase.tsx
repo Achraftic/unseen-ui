@@ -20,7 +20,13 @@ export type AvatarConfig = {
 
 function normalizeHex(hex: string): string {
   const h = hex.trim().replace("#", "");
-  const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const full =
+    h.length === 3
+      ? h
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : h;
   return /^[0-9a-fA-F]{6}$/.test(full) ? `#${full}` : "#888888";
 }
 
@@ -46,7 +52,11 @@ function Eye({ kind, x, side }: { kind: EyeKind; x: number; side: -1 | 1 }): Rea
     case "sleepy":
       return <path d={`M${x - 7} -6Q${x} 3 ${x + 7} -6`} {...stroke} />;
     case "wink":
-      return side < 0 ? <Eye kind="dot" x={x} side={side} /> : <Eye kind="happy" x={x} side={side} />;
+      return side < 0 ? (
+        <Eye kind="dot" x={x} side={side} />
+      ) : (
+        <Eye kind="happy" x={x} side={side} />
+      );
     default:
       return <circle cx={x} cy={-6} r={5.5} fill={INK} />;
   }
@@ -97,8 +107,7 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-labelledby={title ? titleId : undefined}
-      {...rest}
-    >
+      {...rest}>
       {title ? <title id={titleId}>{title}</title> : null}
       <defs>
         <radialGradient id={gradId} gradientUnits="userSpaceOnUse" cx={-24} cy={-32} r={118}>
@@ -111,8 +120,7 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
           gradientUnits="userSpaceOnUse"
           cx={0}
           cy={bounce.cy + 14}
-          r={bounce.rx}
-        >
+          r={bounce.rx}>
           <stop offset={0} stopColor="#fff" stopOpacity={0.3} />
           <stop offset={1} stopColor="#fff" stopOpacity={0} />
         </radialGradient>
@@ -134,7 +142,13 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
           fill="#fff"
           opacity={0.55}
         />
-        <circle cx={gloss.cx + gloss.rx + 8} cy={gloss.cy + gloss.ry + 6} r={3} fill="#fff" opacity={0.5} />
+        <circle
+          cx={gloss.cx + gloss.rx + 8}
+          cy={gloss.cy + gloss.ry + 6}
+          r={3}
+          fill="#fff"
+          opacity={0.5}
+        />
         <g transform={`translate(0 ${activeFace.dy})`}>
           <Eye kind={activeFace.eyes} x={-20} side={-1} />
           <Eye kind={activeFace.eyes} x={20} side={1} />

@@ -304,7 +304,7 @@ export default function DropzoneForm01() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card shadow-none sm:rounded-3xl p-4 sm:p-8 md:p-12">
+    <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-4 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
       {/* Header */}
       <div className="space-y-1.5 sm:space-y-2">
         <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">

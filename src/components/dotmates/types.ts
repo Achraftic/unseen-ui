@@ -19,4 +19,3 @@ export type AvatarProps = Omit<ComponentPropsWithoutRef<"svg">, "color" | "title
   /** Optional expression overrides for eyes and mouth. */
   face?: AvatarFace;
 };
-

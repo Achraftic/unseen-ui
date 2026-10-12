@@ -73,7 +73,8 @@ export function PresenceAvatar() {
         size={60}
         className="transition-transform duration-200 hover:scale-110 active:scale-95"
       />
-      <span className="absolute bottom-0 right-0 size-3 rounded-full bg-emerald-500 ring-2 ring-background" />
+      <span className="absolute bottom-0 right-0 size-3 rounded-full
+       bg-emerald-500 ring-2 ring-background" />
     </div>
   );
 }`,

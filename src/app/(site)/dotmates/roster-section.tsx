@@ -37,9 +37,9 @@ export interface DotmatesRosterSectionProps {
 
 export function DotmatesRosterSection({ highlightedCodeMap }: DotmatesRosterSectionProps = {}) {
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
-  const [copiedSuite, setCopiedSuite] = React.useState(false);
+  const [_copiedSuite, setCopiedSuite] = React.useState(false);
 
-  const handleCopySuiteCli = () => {
+  const _handleCopySuiteCli = () => {
     navigator.clipboard.writeText("npx shadcn@latest add @unseen-ui/dotmates");
     setCopiedSuite(true);
     setTimeout(() => setCopiedSuite(false), 2000);
@@ -59,43 +59,9 @@ export function DotmatesRosterSection({ highlightedCodeMap }: DotmatesRosterSect
 
   return (
     <div className="space-y-10">
-      {/* Installation Banner */}
-      <div className="flex flex-col items-center justify-between gap-4 rounded-3xl bg-card p-6 shadow-none sm:flex-row sm:p-8">
-        <div className="flex items-center gap-3.5">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground">
-            <Terminal className="size-5" />
-          </div>
-          <div className="space-y-0.5">
-            <p className="font-medium text-foreground text-sm">Install Complete DotMates Suite</p>
-            <p className="font-mono text-muted-foreground text-xs">
-              npx shadcn@latest add @unseen-ui/dotmates
-            </p>
-          </div>
-        </div>
-
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={handleCopySuiteCli}
-          className="gap-2 text-xs shadow-none"
-        >
-          {copiedSuite ? (
-            <>
-              <Check className="size-3.5 text-success" />
-              <span>Copied Command</span>
-            </>
-          ) : (
-            <>
-              <Copy className="size-3.5" />
-              <span>Copy Suite CLI</span>
-            </>
-          )}
-        </Button>
-      </div>
-
       {/* Roster Header */}
       <div className="space-y-1">
-        <h2 className="font-medium text-foreground text-2xl tracking-tight">
+        <h2 className="font-medium text-2xl text-foreground tracking-tight">
           Individual Avatar Blocks
         </h2>
         <p className="text-muted-foreground text-sm">
@@ -113,8 +79,7 @@ export function DotmatesRosterSection({ highlightedCodeMap }: DotmatesRosterSect
           return (
             <div
               key={meta.id}
-              className="group flex flex-col justify-between rounded-3xl bg-card p-6 shadow-none transition-colors hover:bg-muted/30"
-            >
+              className="group flex flex-col justify-between rounded-3xl bg-card p-6 shadow-none outline-border transition-colors hover:outline-1">
               {/* Avatar Preview */}
               <div className="flex min-h-[140px] items-center justify-center rounded-2xl bg-muted/30 p-6">
                 <div className="transition-transform duration-300 group-hover:scale-110">
@@ -144,8 +109,7 @@ export function DotmatesRosterSection({ highlightedCodeMap }: DotmatesRosterSect
                   size="sm"
                   onClick={() => handleCopyCli(meta.id)}
                   className="flex-1 gap-1 text-[11px] shadow-none"
-                  title={`Copy CLI command for ${meta.name}`}
-                >
+                  title={`Copy CLI command for ${meta.name}`}>
                   {isCliCopied ? (
                     <>
                       <Check className="size-3 text-success" />
@@ -164,8 +128,7 @@ export function DotmatesRosterSection({ highlightedCodeMap }: DotmatesRosterSect
                   size="sm"
                   onClick={() => handleCopyJsx(meta.id, meta.name)}
                   className="flex-1 gap-1 text-[11px] shadow-none"
-                  title={`Copy JSX for ${meta.name}`}
-                >
+                  title={`Copy JSX for ${meta.name}`}>
                   {isJsxCopied ? (
                     <>
                       <Check className="size-3 text-success" />

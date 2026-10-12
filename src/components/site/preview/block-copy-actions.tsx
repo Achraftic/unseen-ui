@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronDown, Copy, FileText, Sparkles } from "lucide-react";
+import { Check, Copy, FileText, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -86,22 +86,21 @@ Instructions:
 
   return (
     <div className={cn("inline-flex items-center -space-x-px", className)}>
-     
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
-        variant={variant}
-        size={size}
-        onClick={handleCopyCode}
-        className="h-8 gap-1.5 rounded-r-none px-2.5 font-medium text-muted-foreground text-xs hover:text-foreground"
-        title="Copy raw code">
-        {copiedType === "code" ? (
-          <Check className="size-3.5 text-success" />
-        ) : (
-          <Copy className="size-3.5" />
-        )}
-        <span>{copiedType === "code" ? "Copied" : "Code"}</span>
-      </Button>
+            variant={variant}
+            size={size}
+            onClick={handleCopyCode}
+            className="h-8 gap-1.5 rounded-r-none px-2.5 font-medium text-muted-foreground text-xs hover:text-foreground"
+            title="Copy raw code">
+            {copiedType === "code" ? (
+              <Check className="size-3.5 text-success" />
+            ) : (
+              <Copy className="size-3.5" />
+            )}
+            <span>{copiedType === "code" ? "Copied" : "Code"}</span>
+          </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-[160px]">
           <DropdownMenuGroup>

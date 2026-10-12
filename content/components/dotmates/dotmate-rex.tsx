@@ -38,8 +38,7 @@ export function DotmateRexDemo() {
               variant={size === s ? "default" : "secondary"}
               size="sm"
               onClick={() => setSize(s)}
-              className="h-7 px-2.5 text-xs shadow-none"
-            >
+              className="h-7 px-2.5 text-xs shadow-none">
               {s}px
             </Button>
           ))}
@@ -47,8 +46,7 @@ export function DotmateRexDemo() {
             variant="outline"
             size="sm"
             onClick={handleCopy}
-            className="h-7 gap-1 px-2.5 text-xs shadow-none"
-          >
+            className="h-7 gap-1 px-2.5 text-xs shadow-none">
             {copied ? <Check className="size-3 text-success" /> : <Copy className="size-3" />}
             <span>{copied ? "Copied" : "JSX"}</span>
           </Button>

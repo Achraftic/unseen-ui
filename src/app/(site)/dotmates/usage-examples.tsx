@@ -4,6 +4,7 @@ import * as React from "react";
 import { Check, Copy } from "lucide-react";
 import { Pip, Bea, Juno, Nova, Otto, Rex } from "@/components/dotmates";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { USAGE_EXAMPLES_DATA } from "./examples-data";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +18,7 @@ export function DotmatesUsageExamples({ highlightedCodeMap = {} }: DotmatesUsage
 
   const activeExample = React.useMemo(
     () => USAGE_EXAMPLES_DATA.find((ex) => ex.id === activeTab) ?? USAGE_EXAMPLES_DATA[0],
-    [activeTab]
+    [activeTab],
   );
 
   const handleCopyCode = () => {
@@ -37,28 +38,16 @@ export function DotmatesUsageExamples({ highlightedCodeMap = {} }: DotmatesUsage
           <p className="text-muted-foreground text-xs">Preview and code examples.</p>
         </div>
 
-        {/* Minimalist Tabs */}
-        <div className="inline-flex items-center gap-1 rounded-xl bg-muted/40 p-1">
-          {USAGE_EXAMPLES_DATA.map((ex) => {
-            const isActive = activeTab === ex.id;
-            return (
-              <Button
-                key={ex.id}
-                variant={isActive ? "default" : "ghost"}
-                size="sm"
-                onClick={() => setActiveTab(ex.id)}
-                className={cn(
-                  "h-7 rounded-lg px-2.5 font-medium text-xs shadow-none transition-all",
-                  isActive
-                    ? "bg-card text-foreground shadow-none"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
+        {/* Tabs List */}
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <TabsList variant="default">
+            {USAGE_EXAMPLES_DATA.map((ex) => (
+              <TabsTrigger key={ex.id} value={ex.id}>
                 {ex.title}
-              </Button>
-            );
-          })}
-        </div>
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
       </div>
 
       {/* Main Minimalist Split Card: Preview & Real IDE Code */}
@@ -87,7 +76,7 @@ export function DotmatesUsageExamples({ highlightedCodeMap = {} }: DotmatesUsage
                   title="Bea Expression"
                 />
               </div>
-              <span className="text-[11px] text-muted-foreground">Bea · #8B5CF6</span>
+              <span className="text-[11px] text-muted-foreground ">Bea · #8B5CF6</span>
             </div>
           )}
 
@@ -132,8 +121,7 @@ export function DotmatesUsageExamples({ highlightedCodeMap = {} }: DotmatesUsage
               size="sm"
               onClick={handleCopyCode}
               className="h-6 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground"
-              title="Copy code"
-            >
+              title="Copy code">
               {copied ? (
                 <>
                   <Check className="size-3 text-success" />

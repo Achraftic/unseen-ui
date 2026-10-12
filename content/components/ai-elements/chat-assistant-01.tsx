@@ -295,8 +295,7 @@ export default function ChatAssistant01() {
           isMobile
             ? "absolute inset-y-0 left-0 z-30 flex w-72 max-w-[85%] flex-col bg-card p-3 shadow-2xl"
             : "static flex w-64 shrink-0 flex-col bg-muted/40 p-3",
-          isMobile &&
-            (isSidebarOpen ? "translate-x-0" : "pointer-events-none -translate-x-full"),
+          isMobile && (isSidebarOpen ? "translate-x-0" : "pointer-events-none -translate-x-full"),
           !isMobile &&
             !isSidebarOpen &&
             "pointer-events-none w-0 overflow-hidden border-r-0 p-0 opacity-0",
@@ -382,7 +381,7 @@ export default function ChatAssistant01() {
                     size="icon"
                     onClick={(e) => handleDeleteConversation(conv.id, e)}
                     aria-label={`Delete conversation ${conv.title}`}
-                    className="size-6 p-0 opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 active:scale-90">
+                    className="size-6 p-0 opacity-0 transition-opacity hover:text-destructive focus-visible:opacity-100 active:scale-90 group-focus-within:opacity-100 group-hover:opacity-100">
                     <Trash2 className="size-3" />
                   </Button>
                 </div>

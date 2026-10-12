@@ -22,7 +22,7 @@ export function CategoryDropdown({ categories }: CategoryDropdownProps) {
   const pathname = usePathname();
   const filteredCategories = React.useMemo(
     () => categories.filter((cat) => cat.name !== "dotmates"),
-    [categories]
+    [categories],
   );
 
   const isCategoryActive = filteredCategories.some(

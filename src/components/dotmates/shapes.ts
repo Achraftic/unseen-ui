@@ -30,7 +30,7 @@ export function roundedPolygon(points: readonly Pt[], t = 0.25): string {
     const b = [p[0] + (next[0] - p[0]) * t, p[1] + (next[1] - p[1]) * t];
     d += `${i === 0 ? "M" : "L"}${f(a[0])} ${f(a[1])}Q${p[0]} ${p[1]} ${f(b[0])} ${f(b[1])}`;
   });
-  return d + "Z";
+  return `${d}Z`;
 }
 
 /** Regular polygon, pointing up. */
@@ -50,7 +50,7 @@ export function flower(lobes: number, base: number, amp: number, steps = 96): st
     const r = base + amp * Math.cos(lobes * (a + Math.PI / 2));
     d += `${i === 0 ? "M" : "L"}${f(Math.cos(a) * r)} ${f(Math.sin(a) * r)}`;
   }
-  return d + "Z";
+  return `${d}Z`;
 }
 
 /** Egg: narrower at the top, wider at the bottom. */

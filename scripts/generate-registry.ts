@@ -246,7 +246,8 @@ export function generateRegistry() {
       name: "dotmates",
       type: "registry:block",
       title: "DotMates Vector Avatars",
-      description: "Complete collection of 10 expressive vector avatar characters with customizable colors and expressions.",
+      description:
+        "Complete collection of 10 expressive vector avatar characters with customizable colors and expressions.",
       registryDependencies: [],
       dependencies: [],
       files: bundleFiles,
@@ -256,7 +257,7 @@ export function generateRegistry() {
     fs.writeFileSync(
       path.join(PUBLIC_R_DIR, "dotmates.json"),
       JSON.stringify(dotmatesBundleItem, null, 2),
-      "utf-8"
+      "utf-8",
     );
     allItems.push(dotmatesBundleItem);
     totalBlocks++;

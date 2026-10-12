@@ -70,16 +70,16 @@ export function DotmatesCollection() {
   const [selectedId, setSelectedId] = React.useState<string>("pip");
   const selectedMeta = React.useMemo(
     () => DOTMATES_METADATA.find((m) => m.id === selectedId) ?? DOTMATES_METADATA[0],
-    [selectedId]
+    [selectedId],
   );
 
   const [activeColor, setActiveColor] = React.useState<string>(selectedMeta.defaultColor);
   const [activeSize, setActiveSize] = React.useState<number>(112);
   const [activeEyes, setActiveEyes] = React.useState<EyeKind>(
-    (selectedMeta.defaultEyes as EyeKind) ?? "dot"
+    (selectedMeta.defaultEyes as EyeKind) ?? "dot",
   );
   const [activeMouth, setActiveMouth] = React.useState<MouthKind>(
-    (selectedMeta.defaultMouth as MouthKind) ?? "smile"
+    (selectedMeta.defaultMouth as MouthKind) ?? "smile",
   );
   const [copiedType, setCopiedType] = React.useState<string | null>(null);
 
@@ -136,8 +136,7 @@ export function DotmatesCollection() {
               variant="outline"
               size="sm"
               onClick={handleCopyJsx}
-              className="gap-1.5 text-xs shadow-none"
-            >
+              className="gap-1.5 text-xs shadow-none">
               {copiedType === "jsx" ? (
                 <>
                   <Check className="size-3.5 text-success" />
@@ -161,16 +160,15 @@ export function DotmatesCollection() {
               variant="ghost"
               size="sm"
               onClick={handleReset}
-              className="h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground"
-            >
+              className="h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground">
               <RefreshCw className="size-3" />
               <span>Reset</span>
             </Button>
           </div>
 
           {/* Color Palettes */}
-          <div className="flex flex-col gap-2">
-            <label className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
+          <div className="flex flex-col gap-2 ">
+            <label className="font-medium text-muted-foreground text-xs  tracking-wider">
               Body Color
             </label>
             <div className="flex flex-wrap items-center gap-2">
@@ -187,7 +185,7 @@ export function DotmatesCollection() {
                       "size-7 rounded-full p-0 transition-transform active:scale-95",
                       isSelected
                         ? "ring-2 ring-foreground ring-offset-2 ring-offset-card"
-                        : "opacity-80 hover:opacity-100"
+                        : "opacity-80 hover:opacity-100",
                     )}
                     aria-label={`Select color ${color}`}
                   />
@@ -196,101 +194,97 @@ export function DotmatesCollection() {
             </div>
           </div>
 
-          {/* Eyes Expressions */}
-          <div className="flex flex-col gap-2">
-            <label className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
-              Eye Expression
-            </label>
-            <div className="flex flex-wrap gap-1.5">
-              {EYE_OPTIONS.map((eye) => (
-                <Button
-                  key={eye.id}
-                  variant={activeEyes === eye.id ? "default" : "secondary"}
-                  size="sm"
-                  onClick={() => setActiveEyes(eye.id)}
-                  className="h-7 text-xs shadow-none"
-                >
-                  {eye.label}
-                </Button>
-              ))}
-            </div>
-          </div>
+          <div className=" flex gap-7  ">
+            <div className="space-y-6">
+              {/* Eyes Expressions */}
+              <div className="flex flex-col gap-2">
+                <label className="font-medium text-muted-foreground text-xs  tracking-wider">
+                  Eye Expression
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {EYE_OPTIONS.map((eye) => (
+                    <Button
+                      key={eye.id}
+                      variant={activeEyes === eye.id ? "default" : "secondary"}
+                      size="xs"
+                      onClick={() => setActiveEyes(eye.id)}>
+                      {eye.label}
+                    </Button>
+                  ))}
+                </div>
+              </div>
 
-          {/* Mouth Expressions */}
-          <div className="flex flex-col gap-2">
-            <label className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
-              Mouth Expression
-            </label>
-            <div className="flex flex-wrap gap-1.5">
-              {MOUTH_OPTIONS.map((mouth) => (
-                <Button
-                  key={mouth.id}
-                  variant={activeMouth === mouth.id ? "default" : "secondary"}
-                  size="sm"
-                  onClick={() => setActiveMouth(mouth.id)}
-                  className="h-7 text-xs shadow-none"
-                >
-                  {mouth.label}
-                </Button>
-              ))}
-            </div>
-          </div>
+              {/* Mouth Expressions */}
+              <div className="flex flex-col gap-2">
+                <label className="font-medium text-muted-foreground text-xs  tracking-wider">
+                  Mouth Expression
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {MOUTH_OPTIONS.map((mouth) => (
+                    <Button
+                      key={mouth.id}
+                      variant={activeMouth === mouth.id ? "default" : "secondary"}
+                      size="xs"
+                      onClick={() => setActiveMouth(mouth.id)}>
+                      {mouth.label}
+                    </Button>
+                  ))}
+                </div>
+              </div>
 
-          {/* Size Scaling */}
-          <div className="flex flex-col gap-2">
-            <label className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
-              Scale Preview ({activeSize}px)
-            </label>
-            <div className="flex items-center gap-2">
-              {[48, 64, 96, 112, 128].map((s) => (
-                <Button
-                  key={s}
-                  variant={activeSize === s ? "default" : "secondary"}
-                  size="sm"
-                  onClick={() => setActiveSize(s)}
-                  className="h-7 text-xs shadow-none"
-                >
-                  {s}px
-                </Button>
-              ))}
+              {/* Size Scaling */}
+              <div className="flex flex-col gap-2">
+                <label className="font-medium text-muted-foreground text-xs  tracking-wider">
+                  Scale Preview ({activeSize}px)
+                </label>
+                <div className="flex items-center gap-2">
+                  {[48, 64, 96, 112, 128].map((s) => (
+                    <Button
+                      key={s}
+                      variant={activeSize === s ? "default" : "secondary"}
+                      size="xs"
+                      onClick={() => setActiveSize(s)}>
+                      {s}px
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label className="font-medium text-muted-foreground text-xs  tracking-wider">
+                Characters
+              </label>
+
+              <div className="flex flex-wrap gap-2 ">
+                {DOTMATES_METADATA.map((meta) => {
+                  const Comp = AVATAR_MAP[meta.id as keyof typeof AVATAR_MAP];
+                  const isSelected = selectedId === meta.id;
+
+                  return (
+                    <div
+                      key={meta.id}
+                      onClick={() => setSelectedId(meta.id)}
+                      className={cn(
+                        "group  w-12  flex cursor-pointer flex-col items-center justify-center gap-px rounded-md bg-card px-0 py-px transition-all duration-200 shadow-none ",
+                        isSelected ? "ring-2 ring-foreground/80" : "",
+                      )}>
+                      <div className="transition-transform duration-200 group-hover:scale-110">
+                        <Comp size={30} />
+                      </div>
+                      <div className="text-center">
+                        <span className="font-medium  text-foreground text-xs">{meta.name}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Characters Roster Row */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <span className="font-medium text-foreground text-sm">All Characters (10)</span>
-          <span className="text-muted-foreground text-xs">Click to customize</span>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-          {DOTMATES_METADATA.map((meta) => {
-            const Comp = AVATAR_MAP[meta.id as keyof typeof AVATAR_MAP];
-            const isSelected = selectedId === meta.id;
-
-            return (
-              <div
-                key={meta.id}
-                onClick={() => setSelectedId(meta.id)}
-                className={cn(
-                  "group flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl bg-card p-4 transition-all duration-200 shadow-none hover:bg-muted/50",
-                  isSelected ? "ring-2 ring-foreground" : ""
-                )}
-              >
-                <div className="transition-transform duration-200 group-hover:scale-110">
-                  <Comp size={54} />
-                </div>
-                <div className="text-center">
-                  <span className="font-medium text-foreground text-xs">{meta.name}</span>
-                  <p className="text-[10px] text-muted-foreground">{meta.shapeName}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
     </div>
   );
 }

@@ -137,4 +137,3 @@ export const DOTMATES_METADATA: readonly DotMateInfo[] = [
     defaultMouth: "smile",
   },
 ];
-

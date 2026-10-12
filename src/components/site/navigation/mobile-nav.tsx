@@ -101,26 +101,28 @@ export function MobileNav({ categories }: MobileNavProps) {
                 Categories
               </div>
               <div className="grid grid-cols-2 gap-1">
-                {categories.filter((cat) => cat.name !== "dotmates").map((cat) => {
-                  const isActive =
-                    pathname === `/${cat.name}` || pathname.startsWith(`/${cat.name}/`);
+                {categories
+                  .filter((cat) => cat.name !== "dotmates")
+                  .map((cat) => {
+                    const isActive =
+                      pathname === `/${cat.name}` || pathname.startsWith(`/${cat.name}/`);
 
-                  return (
-                    <Link
-                      key={cat.name}
-                      href={`/${cat.name}`}
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors",
-                        isActive
-                          ? "bg-accent font-medium text-foreground"
-                          : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-                      )}>
-                      <span className="truncate">{cat.title}</span>
-                      <span className="text-[10px] text-muted-foreground">{cat.count}</span>
-                    </Link>
-                  );
-                })}
+                    return (
+                      <Link
+                        key={cat.name}
+                        href={`/${cat.name}`}
+                        onClick={() => setOpen(false)}
+                        className={cn(
+                          "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors",
+                          isActive
+                            ? "bg-accent font-medium text-foreground"
+                            : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
+                        )}>
+                        <span className="truncate">{cat.title}</span>
+                        <span className="text-[10px] text-muted-foreground">{cat.count}</span>
+                      </Link>
+                    );
+                  })}
               </div>
             </div>
           )}
