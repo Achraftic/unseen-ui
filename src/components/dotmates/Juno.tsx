@@ -1,0 +1,18 @@
+import { forwardRef } from "react";
+import { AvatarBase } from "./AvatarBase";
+import type { AvatarConfig } from "./AvatarBase";
+import { roundedRect } from "./shapes";
+import type { AvatarProps } from "./types";
+
+const config: AvatarConfig = {
+  shape: roundedRect(100, 140, 50),
+  defaultColor: "#6AA6FF",
+  face: { eyes: "wide", mouth: "o", dy: -10 },
+  gloss: { cx: -22, cy: -52, rx: 14, ry: 22, rotate: -12 },
+  bounce: { cy: 66, rx: 42 },
+};
+
+/** Juno: tall capsule avatar. Accepts any <svg> prop plus size, title and color. */
+export const Juno = forwardRef<SVGSVGElement, AvatarProps>(function Juno(props, ref) {
+  return <AvatarBase ref={ref} config={config} {...props} />;
+});

@@ -17,6 +17,7 @@ import {
   Chat02Skeleton,
   ChatAssistant01Skeleton,
   PromptInput01Skeleton,
+  FloatingChatButtonSkeleton,
   ChatDefaultSkeleton,
 } from "./chat-skeletons";
 import {
@@ -72,6 +73,7 @@ import {
   NotFound04Skeleton,
   NotFoundDefaultSkeleton,
 } from "./not-found-skeletons";
+import { DotmatesCollectionSkeleton, DotmateSingleSkeleton } from "./dotmates-skeletons";
 
 export type { SkeletonProps };
 
@@ -112,6 +114,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <ChatAssistant01Skeleton className={className} />;
     case "prompt-input-01":
       return <PromptInput01Skeleton className={className} />;
+    case "floating-chat-button":
+      return <FloatingChatButtonSkeleton className={className} />;
 
     // ---------------- AUTH CATEGORY ----------------
     case "login-gradient":
@@ -204,6 +208,21 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <NotFound03Skeleton className={className} />;
     case "not-found-04":
       return <NotFound04Skeleton className={className} />;
+
+    // ---------------- DOTMATES CATEGORY ----------------
+    case "dotmates-collection":
+      return <DotmatesCollectionSkeleton className={className} />;
+    case "dotmate-pip":
+    case "dotmate-bea":
+    case "dotmate-juno":
+    case "dotmate-kai":
+    case "dotmate-lio":
+    case "dotmate-moss":
+    case "dotmate-nova":
+    case "dotmate-otto":
+    case "dotmate-rex":
+    case "dotmate-zuri":
+      return <DotmateSingleSkeleton className={className} />;
   }
 
   // 2. Fallback by Category if block name wasn't matched
@@ -214,6 +233,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
     case "ai-elements":
     case "chat":
       return <ChatDefaultSkeleton className={className} />;
+    case "dotmates":
+      return <DotmatesCollectionSkeleton className={className} />;
     case "footer":
       return <FooterDefaultSkeleton className={className} />;
     case "not-found":

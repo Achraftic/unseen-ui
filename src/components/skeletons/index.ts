@@ -10,4 +10,5 @@ export * from "./marketing-skeletons";
 export * from "./content-skeletons";
 export * from "./footer-skeletons";
 export * from "./not-found-skeletons";
+export * from "./dotmates-skeletons";
 export * from "./category-skeleton";

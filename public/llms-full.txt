@@ -5,7 +5,7 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
-Total Blocks Available: 54
+Total Blocks Available: 66
 
 ## All Component Blocks
 
@@ -32,6 +32,14 @@ Total Blocks Available: 54
 - URL: https://unseen-ui.vercel.app/ai-elements/chat-assistant-01
 - Registry Dependencies: button, badge, popover, input
 - Dependencies: lucide-react, @lobehub/icons, react-markdown, remark-gfm
+
+### Floating Chat Button (`floating-chat-button`)
+- Category: ai-elements
+- Description: A floating action button that toggles an AI assistant chat popover or drawer widget.
+- Install Command: `npx shadcn@latest add @unseen-ui/floating-chat-button`
+- URL: https://unseen-ui.vercel.app/ai-elements/floating-chat-button
+- Registry Dependencies: button
+- Dependencies: lucide-react
 
 ### Interactive Chat Thread (`prompt-input-01`)
 - Category: ai-elements
@@ -161,6 +169,94 @@ Total Blocks Available: 54
 - Install Command: `npx shadcn@latest add @unseen-ui/video-dialog-01`
 - URL: https://unseen-ui.vercel.app/dialog/video-dialog-01
 - Registry Dependencies: button, dialog
+- Dependencies: lucide-react
+
+### Bea DotMate Avatar (`dotmate-bea`)
+- Category: dotmates
+- Description: Bea: a rounded diamond vector avatar (Radiant Dreamer) with expressive styling.
+- Install Command: `npx shadcn@latest add @unseen-ui/dotmate-bea`
+- URL: https://unseen-ui.vercel.app/dotmates/dotmate-bea
+- Registry Dependencies: button
+- Dependencies: lucide-react
+
+### Juno DotMate Avatar (`dotmate-juno`)
+- Category: dotmates
+- Description: Juno: a tall bean vector avatar (Curious Observer) with expressive styling.
+- Install Command: `npx shadcn@latest add @unseen-ui/dotmate-juno`
+- URL: https://unseen-ui.vercel.app/dotmates/dotmate-juno
+- Registry Dependencies: button
+- Dependencies: lucide-react
+
+### Kai DotMate Avatar (`dotmate-kai`)
+- Category: dotmates
+- Description: Kai: a teardrop vector avatar (Calm Sage) with expressive styling.
+- Install Command: `npx shadcn@latest add @unseen-ui/dotmate-kai`
+- URL: https://unseen-ui.vercel.app/dotmates/dotmate-kai
+- Registry Dependencies: button
+- Dependencies: lucide-react
+
+### Lio DotMate Avatar (`dotmate-lio`)
+- Category: dotmates
+- Description: Lio: a squircle vector avatar (Steady Guardian) with expressive styling.
+- Install Command: `npx shadcn@latest add @unseen-ui/dotmate-lio`
+- URL: https://unseen-ui.vercel.app/dotmates/dotmate-lio
+- Registry Dependencies: button
+- Dependencies: lucide-react
+
+### Moss DotMate Avatar (`dotmate-moss`)
+- Category: dotmates
+- Description: Moss: a soft blob vector avatar (Friendly Sprout) with expressive styling.
+- Install Command: `npx shadcn@latest add @unseen-ui/dotmate-moss`
+- URL: https://unseen-ui.vercel.app/dotmates/dotmate-moss
+- Registry Dependencies: button
+- Dependencies: lucide-react
+
+### Nova DotMate Avatar (`dotmate-nova`)
+- Category: dotmates
+- Description: Nova: a starburst vector avatar (Cosmic Spark) with expressive styling.
+- Install Command: `npx shadcn@latest add @unseen-ui/dotmate-nova`
+- URL: https://unseen-ui.vercel.app/dotmates/dotmate-nova
+- Registry Dependencies: button
+- Dependencies: lucide-react
+
+### Otto DotMate Avatar (`dotmate-otto`)
+- Category: dotmates
+- Description: Otto: a capsule vector avatar (Warm Optimist) with expressive styling.
+- Install Command: `npx shadcn@latest add @unseen-ui/dotmate-otto`
+- URL: https://unseen-ui.vercel.app/dotmates/dotmate-otto
+- Registry Dependencies: button
+- Dependencies: lucide-react
+
+### Pip DotMate Avatar (`dotmate-pip`)
+- Category: dotmates
+- Description: Pip: a round ball vector avatar (Playful Explorer) with expressive styling.
+- Install Command: `npx shadcn@latest add @unseen-ui/dotmate-pip`
+- URL: https://unseen-ui.vercel.app/dotmates/dotmate-pip
+- Registry Dependencies: button
+- Dependencies: lucide-react
+
+### Rex DotMate Avatar (`dotmate-rex`)
+- Category: dotmates
+- Description: Rex: a rounded hexagon vector avatar (Bold Builder) with expressive styling.
+- Install Command: `npx shadcn@latest add @unseen-ui/dotmate-rex`
+- URL: https://unseen-ui.vercel.app/dotmates/dotmate-rex
+- Registry Dependencies: button
+- Dependencies: lucide-react
+
+### Zuri DotMate Avatar (`dotmate-zuri`)
+- Category: dotmates
+- Description: Zuri: a scalloped flower vector avatar (Gentle Blossom) with expressive styling.
+- Install Command: `npx shadcn@latest add @unseen-ui/dotmate-zuri`
+- URL: https://unseen-ui.vercel.app/dotmates/dotmate-zuri
+- Registry Dependencies: button
+- Dependencies: lucide-react
+
+### DotMates Avatar Collection (`dotmates-collection`)
+- Category: dotmates
+- Description: An expressive collection of 10 vector avatar characters with interactive expressions and color customizer.
+- Install Command: `npx shadcn@latest add @unseen-ui/dotmates-collection`
+- URL: https://unseen-ui.vercel.app/dotmates/dotmates-collection
+- Registry Dependencies: button, badge
 - Dependencies: lucide-react
 
 ### Accordion FAQ (`faq-01`)

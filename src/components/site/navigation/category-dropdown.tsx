@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
@@ -19,8 +20,12 @@ export interface CategoryDropdownProps {
 
 export function CategoryDropdown({ categories }: CategoryDropdownProps) {
   const pathname = usePathname();
+  const filteredCategories = React.useMemo(
+    () => categories.filter((cat) => cat.name !== "dotmates"),
+    [categories]
+  );
 
-  const isCategoryActive = categories.some(
+  const isCategoryActive = filteredCategories.some(
     (cat) => pathname === `/${cat.name}` || pathname.startsWith(`/${cat.name}/`),
   );
 
@@ -43,7 +48,7 @@ export function CategoryDropdown({ categories }: CategoryDropdownProps) {
       <DropdownMenuContent
         align="start"
         className="grid w-[320px] grid-cols-2 gap-0.5 rounded-lg p-2">
-        {categories.map((cat) => (
+        {filteredCategories.map((cat) => (
           <DropdownMenuItem key={cat.name} asChild className="cursor-pointer">
             <Link
               href={`/${cat.name}`}

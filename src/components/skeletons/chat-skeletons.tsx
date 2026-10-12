@@ -151,3 +151,12 @@ export function ChatDefaultSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
+
+export function FloatingChatButtonSkeleton({ className }: BaseSkeletonProps) {
+  return (
+    <SkeletonLayout className={className} maxWidth="max-w-[220px]" cardClassName="flex min-h-[120px] items-end justify-end p-3">
+      <div className="size-8 rounded-full bg-foreground/80" />
+    </SkeletonLayout>
+  );
+}
+

@@ -190,11 +190,76 @@ export function generateRegistry() {
         categories: [category],
       };
 
+      // For dotmate-* blocks, attach the core dotmates dependencies
+      if (category === "dotmates") {
+        const avatarCompName = name.replace("dotmate-", "");
+        const pascalName = avatarCompName.charAt(0).toUpperCase() + avatarCompName.slice(1);
+        const DOTMATES_SRC_DIR = path.join(ROOT_DIR, "src/components/dotmates");
+
+        if (fs.existsSync(DOTMATES_SRC_DIR)) {
+          const requiredFiles = ["AvatarBase.tsx", "shapes.ts", "types.ts"];
+          if (fs.existsSync(path.join(DOTMATES_SRC_DIR, `${pascalName}.tsx`))) {
+            requiredFiles.push(`${pascalName}.tsx`);
+          }
+
+          const extraFiles: RegistryFile[] = requiredFiles
+            .filter((rf) => fs.existsSync(path.join(DOTMATES_SRC_DIR, rf)))
+            .map((rf) => ({
+              path: `src/components/dotmates/${rf}`,
+              type: "registry:component",
+              target: `components/dotmates/${rf}`,
+              content: fs.readFileSync(path.join(DOTMATES_SRC_DIR, rf), "utf-8"),
+            }));
+
+          registryItem.files.push(...extraFiles);
+        }
+      }
+
       const outPath = path.join(PUBLIC_R_DIR, `${name}.json`);
       fs.writeFileSync(outPath, JSON.stringify(registryItem, null, 2), "utf-8");
       allItems.push(registryItem);
       totalBlocks++;
     }
+  }
+
+  // Generate unified dotmates suite bundle
+  const DOTMATES_SRC_DIR = path.join(ROOT_DIR, "src/components/dotmates");
+  if (fs.existsSync(DOTMATES_SRC_DIR)) {
+    const dotmatesFiles = fs.readdirSync(DOTMATES_SRC_DIR);
+    const bundleFiles: RegistryFile[] = [];
+
+    for (const f of dotmatesFiles) {
+      if (f.endsWith(".tsx") || f.endsWith(".ts")) {
+        const filePath = path.join(DOTMATES_SRC_DIR, f);
+        const fileContent = fs.readFileSync(filePath, "utf-8");
+        bundleFiles.push({
+          path: `src/components/dotmates/${f}`,
+          type: "registry:component",
+          target: `components/dotmates/${f}`,
+          content: fileContent,
+        });
+      }
+    }
+
+    const dotmatesBundleItem: RegistryItem = {
+      $schema: "https://ui.shadcn.com/schema/registry-item.json",
+      name: "dotmates",
+      type: "registry:block",
+      title: "DotMates Vector Avatars",
+      description: "Complete collection of 10 expressive vector avatar characters with customizable colors and expressions.",
+      registryDependencies: [],
+      dependencies: [],
+      files: bundleFiles,
+      categories: ["dotmates"],
+    };
+
+    fs.writeFileSync(
+      path.join(PUBLIC_R_DIR, "dotmates.json"),
+      JSON.stringify(dotmatesBundleItem, null, 2),
+      "utf-8"
+    );
+    allItems.push(dotmatesBundleItem);
+    totalBlocks++;
   }
 
   // Generate official shadcn registry catalog manifest

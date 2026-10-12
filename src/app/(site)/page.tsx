@@ -10,8 +10,8 @@ import {
 } from "@/components/site";
 
 export default function HomePage() {
-  const blocks = getAllBlocks();
-  const categories = getCategories();
+  const blocks = getAllBlocks().filter((block) => block.category !== "dotmates");
+  const categories = getCategories().filter((cat) => cat.name !== "dotmates");
 
   const homeStructuredData = {
     "@context": "https://schema.org",

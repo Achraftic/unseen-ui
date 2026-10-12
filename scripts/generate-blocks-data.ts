@@ -75,6 +75,10 @@ const NEW_BLOCK_NAMES = new Set([
   "otp-form",
   "footer-01",
   "footer-02",
+  "dotmates-collection",
+  "dotmate-pip",
+  "dotmate-bea",
+  "dotmate-juno",
 ]);
 
 function extractMetadata(

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Box, FileText, LayoutTemplate, ExternalLink } from "lucide-react";
+import { Menu, Box, FileText, LayoutTemplate, Smile, ExternalLink } from "lucide-react";
 import Logo from "@/components/core/logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -63,9 +63,11 @@ export function MobileNav({ categories }: MobileNavProps) {
               const Icon =
                 item.href === "/"
                   ? Box
-                  : item.href.startsWith("/templates")
-                    ? LayoutTemplate
-                    : FileText;
+                  : item.href.startsWith("/dotmates")
+                    ? Smile
+                    : item.href.startsWith("/templates")
+                      ? LayoutTemplate
+                      : FileText;
 
               return (
                 <Link
@@ -99,7 +101,7 @@ export function MobileNav({ categories }: MobileNavProps) {
                 Categories
               </div>
               <div className="grid grid-cols-2 gap-1">
-                {categories.map((cat) => {
+                {categories.filter((cat) => cat.name !== "dotmates").map((cat) => {
                   const isActive =
                     pathname === `/${cat.name}` || pathname.startsWith(`/${cat.name}/`);
 
