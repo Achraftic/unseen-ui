@@ -116,7 +116,7 @@ export default function JobOnboardingForm() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-xl rounded-2xl bg-card p-8 shadow-none sm:rounded-3xl md:p-12">
+    <div className="mx-auto w-full max-w-xl rounded-2xl bg-card sm:p-8 p-4 shadow-none sm:rounded-3xl md:p-12">
       {submittedData ? (
         <motion.div
           initial={{ opacity: 0, y: 10, filter: "blur(2px)" }}

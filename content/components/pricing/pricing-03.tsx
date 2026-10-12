@@ -46,7 +46,7 @@ const PACKAGES = [
 
 export default function Pricing03() {
   return (
-    <section className="w-full max-w-5xl px-4 py-8 sm:px-6">
+    <section className="w-full max-w-5xl px-1 py-8 sm:px-6">
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
           Hardware & Equipment Packages

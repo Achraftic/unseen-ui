@@ -61,7 +61,7 @@ export default function Pricing04() {
   ];
 
   return (
-    <div className="w-full max-w-6xl px-4 py-8 sm:px-6">
+    <div className="w-full max-w-6xl px-1 py-8 sm:px-6">
       {/* Header */}
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <h2 className="font-semibold text-3xl text-foreground tracking-tight sm:text-4xl">

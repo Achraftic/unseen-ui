@@ -64,7 +64,7 @@ export default function ContactForm01() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-xl rounded-2xl bg-card p-8 shadow-none sm:rounded-3xl md:p-12">
+    <div className="mx-auto w-full max-w-xl rounded-2xl bg-card sm:p-8 p-4 shadow-none sm:rounded-3xl md:p-12">
       <div className="mb-6 space-y-1.5 sm:mb-8 sm:space-y-2">
         <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
           Get in Touch
