@@ -12,8 +12,9 @@ import {
   ChevronDown,
   Copy,
   FileText,
-  History,
   Mic,
+  PanelLeftClose,
+  PanelLeftOpen,
   Paperclip,
   Plus,
   Search,
@@ -26,9 +27,18 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+
+const Logo = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 101 109" fill="currentColor" {...props}>
+    <path d="M53.71.72c-1.64-.96-3.66-.96-5.3,0l-25.19,14.74,49.26,28.78v58.27l25.13-14.7c1.61-.94,2.6-2.66,2.6-4.53V27.93L53.71.72Z" />
+    <path d="M23.27,30.91L0,44.28l36.57,21.36v43.25l23.22-13.35c1.19-.7,1.93-1.98,1.93-3.36v-41.08L27.2,30.91c-1.21-.71-2.72-.71-3.93,0Z" />
+    <polygon points="25.5 100.82 25.5 71.64 .56 86.23 25.5 100.82" />
+  </svg>
+);
 
 interface Conversation {
   id: string;
@@ -160,6 +170,7 @@ export default function ChatAssistant01() {
   const [inputText, setInputText] = React.useState("");
   const [selectedModel, setSelectedModel] = React.useState<AiModel>(AI_MODELS[0]);
   const SelectedModelIcon = selectedModel.icon;
+  const isMobile = useIsMobile();
   const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
   const [isSending, setIsSending] = React.useState(false);
   const [attachedFiles, setAttachedFiles] = React.useState<{ name: string; size: string }[]>([]);
@@ -169,12 +180,17 @@ export default function ChatAssistant01() {
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const messagesEndRef = React.useRef<HTMLDivElement>(null);
 
-  const filteredConversations = conversations.filter((c) =>
-    c.title.toLowerCase().includes(searchQuery.toLowerCase()),
+  React.useEffect(() => {
+    setIsSidebarOpen(!isMobile);
+  }, [isMobile]);
+
+  const filteredConversations = React.useMemo(
+    () => conversations.filter((c) => c.title.toLowerCase().includes(searchQuery.toLowerCase())),
+    [conversations, searchQuery],
   );
 
   const handleSendMessage = () => {
-    if (!inputText.trim() && attachedFiles.length === 0) return;
+    if (isSending || (!inputText.trim() && attachedFiles.length === 0)) return;
 
     const userMessage: Message = {
       id: `user-${Date.now()}`,
@@ -206,7 +222,9 @@ export default function ChatAssistant01() {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      handleSendMessage();
+      if (!isSending) {
+        handleSendMessage();
+      }
     }
   };
 
@@ -220,7 +238,9 @@ export default function ChatAssistant01() {
     setConversations((prev) => [newConv, ...prev]);
     setActiveChatId(newId);
     setMessages([]);
-    setIsSidebarOpen(false);
+    if (isMobile) {
+      setIsSidebarOpen(false);
+    }
   };
 
   const handleDeleteConversation = (id: string, e: React.MouseEvent) => {
@@ -253,9 +273,9 @@ export default function ChatAssistant01() {
   };
 
   return (
-    <div className="relative mx-auto flex h-[600px] max-h-[85vh] w-full max-w-5xl overflow-hidden rounded-2xl border border-border/80 bg-background sm:h-[680px]">
+    <div className="relative mx-auto flex w-full overflow-hidden rounded-2xl bg-background sm:h-[780px]">
       {/* Mobile Drawer Backdrop */}
-      {isSidebarOpen && (
+      {isMobile && isSidebarOpen && (
         <div
           role="button"
           tabIndex={0}
@@ -263,43 +283,58 @@ export default function ChatAssistant01() {
           onKeyDown={(e) => {
             if (e.key === "Escape") setIsSidebarOpen(false);
           }}
-          className="fixed inset-0 z-20 bg-black/40 backdrop-blur-xs md:hidden"
+          className="absolute inset-0 z-20 bg-black/50 backdrop-blur-xs"
           aria-label="Close conversation sidebar"
         />
       )}
 
-      {/* ── Left Sidebar (Desktop & Mobile Drawer) ── */}
+      {/* ── Left Sidebar (Desktop Static / Mobile Drawer) ── */}
       <aside
         className={cn(
-          "absolute inset-y-0 left-0 z-30 flex w-72 max-w-[85vw] flex-col border-border/60 border-r bg-muted/40 p-3 backdrop-blur-xl transition-transform duration-300 md:static md:translate-x-0",
-          isSidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0",
+          "rounded-xl transition-all duration-300 motion-reduce:transition-none",
+          isMobile
+            ? "absolute inset-y-0 left-0 z-30 flex w-72 max-w-[85%] flex-col bg-card p-3 shadow-2xl"
+            : "static flex w-64 shrink-0 flex-col bg-muted/40 p-3",
+          isMobile &&
+            (isSidebarOpen ? "translate-x-0" : "pointer-events-none -translate-x-full"),
+          !isMobile &&
+            !isSidebarOpen &&
+            "pointer-events-none w-0 overflow-hidden border-r-0 p-0 opacity-0",
         )}>
         {/* Sidebar Header */}
-        <div className="flex items-center justify-between pb-3">
+        <div className="flex flex-col items-center justify-between gap-2 pb-3">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={() => setIsSidebarOpen(false)}
+            className="self-end transition-transform active:scale-95"
+            aria-label="Close sidebar">
+            <PanelLeftClose className="size-3.5" />
+          </Button>
           <Button
             onClick={handleNewChat}
             variant="outline"
             size="sm"
-            className="w-full justify-start gap-2 border-border/60 bg-background/80 font-normal hover:bg-background">
+            className="w-full justify-start gap-2 border-border/60 bg-background/80 font-normal transition-transform hover:bg-background active:scale-[0.98]">
             <Plus className="size-4 text-foreground" />
             <span>New Chat</span>
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsSidebarOpen(false)}
-            className="ml-1 size-8 md:hidden">
-            <X className="size-4" />
           </Button>
         </div>
 
         {/* Search Chats */}
         <div className="relative mb-3">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 select-none text-muted-foreground" />
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 select-none text-muted-foreground"
+          />
           <Input
+            type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search conversations..."
+            placeholder="Search conversations…"
+            aria-label="Search conversations"
+            autoComplete="off"
+            spellCheck={false}
             className="pl-8"
           />
         </div>
@@ -315,12 +350,25 @@ export default function ChatAssistant01() {
               return (
                 <div
                   key={conv.id}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => {
                     setActiveChatId(conv.id);
-                    setIsSidebarOpen(false);
+                    if (isMobile) {
+                      setIsSidebarOpen(false);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveChatId(conv.id);
+                      if (isMobile) {
+                        setIsSidebarOpen(false);
+                      }
+                    }
                   }}
                   className={cn(
-                    "group flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs transition-colors",
+                    "group flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
                     isActive
                       ? "border border-border/60 bg-background font-medium text-foreground"
                       : "text-muted-foreground hover:bg-background/60 hover:text-foreground",
@@ -333,7 +381,8 @@ export default function ChatAssistant01() {
                     variant="ghost"
                     size="icon"
                     onClick={(e) => handleDeleteConversation(conv.id, e)}
-                    className="size-6 p-0 opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100">
+                    aria-label={`Delete conversation ${conv.title}`}
+                    className="size-6 p-0 opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 active:scale-90">
                     <Trash2 className="size-3" />
                   </Button>
                 </div>
@@ -346,29 +395,26 @@ export default function ChatAssistant01() {
       {/* ── Main Chat Area ── */}
       <main className="flex flex-1 flex-col overflow-hidden bg-background">
         {/* Top Navbar */}
-        <header className="flex h-14 items-center justify-between px-4">
-          <div className="flex items-center gap-2">
+        <div className="absolute top-2 left-2 z-10 flex items-center gap-2">
+          {(isMobile || !isSidebarOpen) && (
             <Button
               variant="ghost"
-              size="icon"
+              size="icon-sm"
               onClick={() => setIsSidebarOpen(true)}
-              className="size-8 rounded-lg md:hidden">
-              <History className="size-4" />
+              aria-label="Open conversation history"
+              className="transition-transform active:scale-95">
+              <PanelLeftOpen className="size-3.5" />
             </Button>
-            <div className="flex items-center gap-2">
-              <span className="size-2 rounded-full bg-emerald-500/80" />
-              <span className="font-medium text-foreground text-sm">Assistant</span>
-            </div>
-          </div>
-        </header>
+          )}
+        </div>
 
         {/* Message Stream */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-6">
           {messages.length === 0 ? (
             /* Empty State */
             <div className="flex h-full flex-col items-center justify-center text-center">
               <div className="flex size-11 items-center justify-center rounded-xl border border-border/70 bg-card shadow-xs">
-                <span className="font-medium font-serif text-foreground text-lg">S</span>
+                <Logo className="size-6 text-foreground" />
               </div>
               <h2 className="mt-4 font-normal text-2xl text-foreground tracking-tight">
                 Ready when you are.
@@ -388,7 +434,7 @@ export default function ChatAssistant01() {
                     onClick={() => {
                       setInputText(text);
                     }}
-                    className="h-auto rounded-md border-border/60 bg-muted/30 px-3 py-1.5 text-[11px] text-foreground hover:border-border hover:bg-muted/60">
+                    className="h-auto rounded-md border-border/60 bg-muted/30 px-3 py-1.5 text-[11px] text-foreground transition-transform hover:border-border hover:bg-muted/60 active:scale-[0.98]">
                     {text}
                   </Button>
                 ))}
@@ -433,7 +479,7 @@ export default function ChatAssistant01() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-7 gap-1.5 rounded-md border border-border/40 bg-muted/25 px-2.5 font-normal text-muted-foreground text-xs hover:bg-muted/50 hover:text-foreground">
+                              className="h-7 gap-1.5 rounded-md border border-border/40 bg-muted/25 px-2.5 font-normal text-muted-foreground text-xs transition-transform hover:bg-muted/50 hover:text-foreground active:scale-[0.98]">
                               <span className="size-1.5 rounded-full bg-muted-foreground/50" />
                               <span className="font-medium font-sans text-xs tracking-tight">
                                 Thought Process
@@ -445,7 +491,7 @@ export default function ChatAssistant01() {
                             align="start"
                             side="bottom"
                             sideOffset={4}
-                            className="w-80 max-w-[90vw] rounded-xl border border-border/70 bg-popover/95 p-3 shadow-md backdrop-blur-md sm:w-96">
+                            className="w-80 max-w-[90vw] origin-top-left rounded-xl border border-border/70 bg-popover/95 p-3 shadow-md backdrop-blur-md sm:w-96">
                             <div className="mb-2 flex items-center justify-between pb-1.5 font-sans">
                               <span className="font-medium text-foreground text-xs">
                                 Reasoning Process
@@ -460,8 +506,8 @@ export default function ChatAssistant01() {
                       )}
 
                       {/* Main Message Content */}
-                      <div className="w-full rounded-xl border border-border/40 bg-card/60 p-4">
-                        <div className="typeset typeset-docs w-full max-w-none">
+                      <div className="w-full rounded-xl bg-card p-4">
+                        <div className="typeset typeset-chat w-full max-w-none text-sm">
                           <MarkdownContent content={message.content} />
                         </div>
 
@@ -471,7 +517,13 @@ export default function ChatAssistant01() {
                             variant="ghost"
                             size="icon-xs"
                             onClick={() => handleCopy(message.content, message.id)}
-                            className=" ">
+                            aria-label={
+                              copiedId === message.id
+                                ? "Copied response to clipboard"
+                                : "Copy response"
+                            }
+                            title={copiedId === message.id ? "Copied" : "Copy response"}
+                            className="transition-transform active:scale-90">
                             {copiedId === message.id ? (
                               <Check className="size-3 text-emerald-500" />
                             ) : (
@@ -486,9 +538,12 @@ export default function ChatAssistant01() {
               ))}
 
               {isSending && (
-                <div className="flex items-center gap-2 text-muted-foreground text-xs">
-                  <div className="size-2 animate-pulse rounded-full bg-primary" />
-                  <span>Thinking and generating response...</span>
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="flex items-center gap-2 text-muted-foreground text-xs">
+                  <div className="size-2 rounded-full bg-primary motion-safe:animate-pulse" />
+                  <span>Thinking and generating response…</span>
                 </div>
               )}
               <div ref={messagesEndRef} />
@@ -497,8 +552,8 @@ export default function ChatAssistant01() {
         </div>
 
         {/* ── Tactile Chat Input Area ── */}
-        <div className="p-4 pt-0">
-          <div className="relative rounded-xl border border-border/60 bg-muted/30 p-3 shadow-xs backdrop-blur-xl dark:border-border dark:bg-muted/20">
+        <div className="p-3 pt-0 sm:p-4 sm:pt-0">
+          <div className="relative rounded-xl border border-border/60 bg-muted/30 p-3 shadow-xs backdrop-blur-xl transition-[border-color,box-shadow] focus-within:border-border/90 focus-within:ring-1 focus-within:ring-ring/20 dark:border-border dark:bg-muted/20">
             {/* Attachment preview chips */}
             {attachedFiles.length > 0 && (
               <div className="mb-2 flex flex-wrap gap-1.5">
@@ -512,7 +567,8 @@ export default function ChatAssistant01() {
                       variant="ghost"
                       size="icon"
                       onClick={() => setAttachedFiles((prev) => prev.filter((_, i) => i !== idx))}
-                      className="size-4 p-0 hover:text-destructive">
+                      aria-label={`Remove attachment ${file.name}`}
+                      className="size-4 p-0 transition-transform hover:text-destructive active:scale-90">
                       <X className="size-3" />
                     </Button>
                   </span>
@@ -527,6 +583,8 @@ export default function ChatAssistant01() {
               onChange={handleFileAttach}
               multiple
               className="hidden"
+              aria-label="Upload file attachments"
+              tabIndex={-1}
             />
 
             {/* Input Textarea */}
@@ -535,7 +593,10 @@ export default function ChatAssistant01() {
               onChange={(e) => setInputText(e.target.value)}
               onKeyDown={handleKeyDown}
               rows={2}
-              placeholder="Draft an outreach email, analyze a lead file, or ask anything..."
+              name="prompt"
+              aria-label="Ask assistant or draft prompt"
+              autoComplete="off"
+              placeholder="Draft an outreach email, analyze a lead file, or ask anything…"
               className="w-full resize-none border-0 bg-transparent px-2 text-foreground outline-none placeholder:text-muted-foreground/60 focus:ring-0"
             />
 
@@ -548,14 +609,15 @@ export default function ChatAssistant01() {
                   size="icon"
                   onClick={() => fileInputRef.current?.click()}
                   title="Attach lead files or briefs"
-                  className="size-8 border-border/60 bg-background hover:bg-background/80">
+                  aria-label="Attach files"
+                  className="size-8 border-border/60 bg-background transition-transform hover:bg-background/80 active:scale-95">
                   <Paperclip className="size-3.5 text-muted-foreground" />
                 </Button>
 
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 gap-1.5 border-border/60 bg-background px-3 font-normal text-xs hover:bg-background/80">
+                  className="h-8 gap-1.5 border-border/60 bg-background px-3 font-normal text-xs transition-transform hover:bg-background/80 active:scale-[0.98]">
                   <ArchiveIcon className="size-3.5 text-muted-foreground" />
                   <span>Tools</span>
                 </Button>
@@ -569,13 +631,16 @@ export default function ChatAssistant01() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-8 gap-1.5 border-border/60 bg-background px-2.5 font-normal text-xs shadow-2xs hover:bg-muted/40">
+                      className="h-8 gap-1.5 border-border/60 bg-background px-2.5 font-normal text-xs shadow-2xs transition-transform hover:bg-muted/40 active:scale-[0.98]">
                       <SelectedModelIcon size={14} />
                       <span className="font-medium text-foreground">{selectedModel.name}</span>
-                      <ChevronDown className="size-3 text-muted-foreground" />
+                      <ChevronDown className="size-3 text-muted-foreground/70" />
                     </Button>
                   </PopoverTrigger>
-                  <PopoverContent align="end" side="top" className="w-64 p-2 shadow-lg">
+                  <PopoverContent
+                    align="end"
+                    side="top"
+                    className="w-64 max-w-[calc(100vw-2rem)] origin-bottom-right p-2 shadow-lg">
                     <div className="mb-1.5 px-2 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
                       Select Model
                     </div>
@@ -586,9 +651,17 @@ export default function ChatAssistant01() {
                         return (
                           <div
                             key={model.id}
+                            role="button"
+                            tabIndex={0}
                             onClick={() => setSelectedModel(model)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                setSelectedModel(model);
+                              }
+                            }}
                             className={cn(
-                              "flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs transition-colors",
+                              "flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
                               isSelected
                                 ? "bg-muted font-medium text-foreground"
                                 : "hover:bg-muted/50",
@@ -625,14 +698,17 @@ export default function ChatAssistant01() {
                     size="icon"
                     variant="destructive"
                     onClick={() => setIsSending(false)}
-                    className="size-8">
+                    aria-label="Stop generating response"
+                    className="size-8 transition-transform active:scale-95">
                     <Square className="size-3.5 fill-current" />
                   </Button>
                 ) : !inputText.trim() && attachedFiles.length === 0 ? (
                   <Button
                     size="icon"
                     variant="outline"
-                    className="size-8 border-border/60 bg-background hover:bg-background/80">
+                    aria-label="Voice input"
+                    title="Voice input"
+                    className="size-8 border-border/60 bg-background transition-transform hover:bg-background/80 active:scale-95">
                     <Mic className="size-4 text-muted-foreground" />
                   </Button>
                 ) : (
@@ -640,7 +716,8 @@ export default function ChatAssistant01() {
                   <Button
                     size="icon"
                     onClick={handleSendMessage}
-                    className="relative size-8 overflow-hidden bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 active:scale-95">
+                    aria-label="Send message"
+                    className="relative size-8 overflow-hidden bg-primary text-primary-foreground shadow-xs transition-transform hover:bg-primary/90 active:scale-95">
                     <span className="absolute bottom-0 -z-10 h-2 w-full rotate-8 bg-white/20 blur-xs" />
                     <ArrowUp className="size-4" />
                   </Button>

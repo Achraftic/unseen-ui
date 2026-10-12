@@ -26,7 +26,7 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function AuthCard01() {
   return (
-    <Card className="relative z-10 w-full max-w-sm px-4 py-6 backdrop-blur-md sm:px-8 sm:py-12">
+    <Card className="relative z-10 w-full max-w-sm px-6 py-12 backdrop-blur-md sm:px-8">
       <div className="flex flex-col items-center gap-2 pb-5 text-center sm:pb-6">
         <div className="inset-shadow-[#e9e8e5] inset-shadow-xs flex size-10 items-center justify-center rounded-xl border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs">
           <Logo className="size-6 text-white" />

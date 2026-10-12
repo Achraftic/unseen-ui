@@ -112,7 +112,7 @@ export default function OtpForm() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-sm rounded-2xl bg-card p-5 text-center shadow-none sm:rounded-3xl sm:p-8 md:p-10">
+    <div className="mx-auto w-full max-w-sm rounded-2xl bg-card p-8 text-center shadow-none sm:rounded-3xl md:p-10">
       <div className="mb-5 space-y-1.5 sm:mb-6">
         <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
           Enter Verification Code

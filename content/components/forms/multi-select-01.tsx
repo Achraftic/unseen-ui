@@ -163,7 +163,7 @@ export default function MultiSelect01() {
 
   if (isSuccess) {
     return (
-      <div className="mx-auto w-full max-w-xl rounded-2xl bg-card p-5 text-center shadow-none sm:rounded-3xl sm:p-8 md:p-12">
+      <div className="mx-auto w-full max-w-xl rounded-2xl bg-card p-8 text-center shadow-none sm:rounded-3xl md:p-12">
         <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-foreground text-background sm:size-14">
           <CheckCircle2 className="size-6 sm:size-7" />
         </div>
@@ -220,7 +220,7 @@ export default function MultiSelect01() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-5 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
+    <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-8 shadow-none sm:rounded-3xl md:p-12">
       {/* Header */}
       <div className="space-y-1.5 sm:space-y-2">
         <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
@@ -232,7 +232,7 @@ export default function MultiSelect01() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-5 sm:mt-8 sm:space-y-7">
+      <form onSubmit={handleSubmit} className="mt-8 space-y-7">
         {/* Contact Info */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
           <div className="space-y-1.5 sm:space-y-2.5">

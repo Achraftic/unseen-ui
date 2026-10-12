@@ -30,7 +30,7 @@ export default function LoginWithEmail() {
     <div className="flex w-full items-center justify-center p-1 sm:p-4">
       <div className="flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-card p-3 shadow-none sm:rounded-3xl sm:p-4 md:min-h-[580px] md:flex-row">
         {/* Left column: Login form with relaxed airy spacing */}
-        <div className="flex flex-col justify-between p-4 sm:p-8 md:p-14">
+        <div className="flex flex-col justify-between p-8 md:p-14">
           <div>
             <Logo className="size-8 text-foreground sm:size-9" />
             <div className="mt-6 mb-6 space-y-1.5 sm:mt-8 sm:mb-8 sm:space-y-2">

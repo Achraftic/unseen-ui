@@ -87,7 +87,10 @@ export function AiModelSelector({
           <ChevronDown className="size-3 text-muted-foreground" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" side="top" className="w-64 p-2 shadow-lg">
+      <PopoverContent
+        align="end"
+        side="top"
+        className="w-64 max-w-[calc(100vw-2rem)] p-2 shadow-lg">
         <div className="mb-1.5 px-2 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
           Select Model
         </div>
@@ -96,12 +99,13 @@ export function AiModelSelector({
             const isSelected = currentModel.id === model.id;
             const ModelIcon = model.icon;
             return (
-              <button
+              <Button
                 type="button"
+                variant="ghost"
                 key={model.id}
                 onClick={() => handleSelect(model)}
                 className={cn(
-                  "flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-left text-xs transition-colors",
+                  "h-auto w-full cursor-pointer justify-between rounded-md px-2.5 py-2 text-left font-normal text-xs transition-colors",
                   isSelected ? "bg-muted font-medium text-foreground" : "hover:bg-muted/50",
                 )}>
                 <div className="flex items-center gap-2.5">
@@ -122,7 +126,7 @@ export function AiModelSelector({
                     {model.badge}
                   </Badge>
                 )}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -133,7 +137,7 @@ export function AiModelSelector({
 
 export default function AiModelSelector01() {
   return (
-    <div className="flex w-full items-center justify-center p-6">
+    <div className="flex w-full items-center justify-center p-3 sm:p-6">
       <AiModelSelector />
     </div>
   );

@@ -39,7 +39,7 @@ const TEAM = [
 
 export default function Team01() {
   return (
-    <section className="w-full py-12">
+    <section className="w-full px-2 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
           <span className="rounded-md bg-primary/10 px-2 py-1 font-medium text-primary text-xs uppercase tracking-wider">
@@ -57,7 +57,7 @@ export default function Team01() {
           {TEAM.map((member) => (
             <div
               key={member.name}
-              className="group overflow-hidden rounded-2xl bg-card p-4 transition-all duration-300 hover:border-foreground/30">
+              className="group overflow-hidden rounded-2xl bg-card p-3.5 transition-all duration-300 sm:p-4">
               <div className="relative h-60 w-full overflow-hidden rounded-lg">
                 <Image
                   src={member.imageUrl}

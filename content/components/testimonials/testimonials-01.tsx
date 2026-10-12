@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 const TESTIMONIALS = [
   {
@@ -38,7 +38,7 @@ const TESTIMONIALS = [
 
 export default function Testimonials01() {
   return (
-    <section className="w-full py-12">
+    <section className="w-full px-2 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
           <span className="font-medium text-primary text-xs uppercase tracking-wider">
@@ -54,13 +54,19 @@ export default function Testimonials01() {
             <div
               key={item.author}
               className={cn(
-                "flex flex-col justify-between rounded-2xl bg-card p-3 sm:p-4",
+                "flex flex-col justify-between rounded-2xl bg-card p-4 sm:p-5",
                 index === 1 && "md:col-start-2 md:row-start-2",
                 index === 2 && "md:col-start-3",
               )}>
-              <img src={item.image_url} alt="" className="mb-24 size-22 rounded-xl object-cover" />
+              <img
+                src={item.image_url}
+                alt=""
+                className="mb-8 size-20 rounded-xl object-cover sm:mb-24 sm:size-22"
+              />
 
-              <p className="font-semibold text-foreground/90 leading-relaxed">"{item.quote}"</p>
+              <p className="font-medium text-foreground/90 text-sm leading-relaxed sm:text-base">
+                "{item.quote}"
+              </p>
 
               <div className="mt-4 pt-1">
                 <span className="block font-medium text-foreground text-sm">{item.author}</span>

@@ -28,7 +28,7 @@ export default function Header03() {
   }, []);
 
   return (
-    <header className="sticky top-4 z-50 w-full max-w-5xl px-4 py-2">
+    <header className="sticky top-4 z-50 w-full max-w-5xl px-2 py-2 sm:px-4">
       <nav className="relative mx-auto flex flex-col">
         {/* Dual Capsule Top Row */}
         <div className="flex items-center justify-between gap-3">

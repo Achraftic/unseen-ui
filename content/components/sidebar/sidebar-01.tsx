@@ -184,7 +184,7 @@ function DashboardContent() {
   const { toggleSidebar } = useSidebar();
 
   return (
-    <main className="flex flex-1 flex-col gap-4 overflow-y-auto p-4 transition-all duration-300 sm:p-6">
+    <main className="flex flex-1 flex-col gap-4 overflow-y-auto p-3 transition-all duration-300 sm:p-6">
       {/* Header Bar */}
       <div className="flex items-center justify-between pb-1">
         <div className="flex items-center gap-3">
@@ -206,7 +206,7 @@ function DashboardContent() {
       </div>
 
       {/* Skeleton Squares */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         <div className="aspect-video rounded-xl border border-border/60 bg-muted/30" />
         <div className="aspect-video rounded-xl border border-border/60 bg-muted/30" />
         <div className="aspect-video rounded-xl border border-border/60 bg-muted/30" />
@@ -220,9 +220,9 @@ function DashboardContent() {
 
 export default function Sidebar01() {
   return (
-    <div className="min-h-screen w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
-      <SidebarProvider defaultOpen={true} className="min-h-screen">
-        <div className="flex min-h-screen w-full flex-col md:flex-row">
+    <div className="min-h-[500px] w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xs sm:min-h-screen">
+      <SidebarProvider defaultOpen={true} className="min-h-[500px] sm:min-h-screen">
+        <div className="flex min-h-[500px] w-full flex-col sm:min-h-screen md:flex-row">
           <AppSidebar />
           <DashboardContent />
         </div>

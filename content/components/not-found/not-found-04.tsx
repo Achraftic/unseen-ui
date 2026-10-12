@@ -10,9 +10,9 @@ import { Button } from "@/components/ui/button";
 
 export default function NotFound04() {
   return (
-    <div className="relative flex min-h-[540px] w-full select-none flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background p-6 sm:p-10 md:p-14 lg:min-h-[620px]">
+    <div className="relative flex min-h-max w-full select-none flex-col justify-between overflow-hidden rounded-2xl bg-background p-4 sm:p-10 md:p-14 lg:min-h-[620px]">
       <div className="space-y-2 text-start">
-        <h1 className="font-medium text-3xl text-foreground tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+        <h1 className="font-medium text-4xl text-foreground tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
           The page you&apos;re looking for doesn&apos;t exist
         </h1>
         <p className="font-normal text-muted-foreground text-sm capitalize sm:text-base">
@@ -21,7 +21,7 @@ export default function NotFound04() {
       </div>
 
       <div
-        className="my-4 font-bold text-7xl leading-none sm:text-9xl md:text-[14rem] lg:text-[18rem]"
+        className="my-4 font-bold text-8xl sm:text-9xl md:text-[14rem] md:leading-none lg:text-[18rem]"
         style={{
           color: "transparent",
           WebkitTextStroke: "2px var(--foreground)",

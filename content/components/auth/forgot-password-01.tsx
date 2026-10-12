@@ -55,7 +55,7 @@ export default function ForgotPassword01() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-card p-5 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
+    <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-card p-8 shadow-none sm:rounded-3xl md:p-12">
       {isSubmitted ? (
         /* Success / Verification Link Sent State */
         <div className="flex flex-col items-center text-center">

@@ -66,9 +66,9 @@ export default function Timeline01() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-14">
+    <div className="mx-auto w-full max-w-4xl px-2 py-6 sm:px-6 sm:py-14">
       {/* Header */}
-      <div className="mb-12 flex flex-col items-center justify-between gap-6 text-center sm:mb-16">
+      <div className="mb-10 flex flex-col items-center justify-between gap-6 text-center sm:mb-16">
         <div className="space-y-1.5">
           <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
             Experience and Milestones
@@ -112,7 +112,7 @@ export default function Timeline01() {
             <div
               key={item.id}
               className={cn(
-                "relative flex flex-col pl-12 md:pl-0",
+                "relative flex flex-col pl-10 sm:pl-12 md:pl-0",
                 "md:flex-row md:items-center",
                 isEven ? "md:flex-row-reverse" : "md:flex-row",
               )}>
@@ -134,7 +134,7 @@ export default function Timeline01() {
                   "w-full md:w-[calc(50%-2.5rem)]",
                   isEven ? "md:mr-auto" : "md:ml-auto",
                 )}>
-                <div className="rounded-3xl border border-border bg-card p-6 shadow-none transition-colors duration-200 hover:border-foreground/20 sm:p-8">
+                <div className="rounded-3xl border border-border bg-card p-4 shadow-none transition-colors duration-200 hover:border-foreground/20 sm:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
                       <span className="font-medium text-foreground text-lg tracking-tight sm:text-xl">

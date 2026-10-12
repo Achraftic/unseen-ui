@@ -197,7 +197,7 @@ export default function Chat02() {
             onScroll={handleScroll}
             role="region"
             aria-label="Messages"
-            className="max-h-[360px] overflow-y-auto rounded-3xl p-4 outline-none transition-colors">
+            className="max-h-[360px] overflow-y-auto rounded-3xl p-3 outline-none transition-colors sm:p-4">
             <div
               role="log"
               aria-relevant="additions"
@@ -212,7 +212,7 @@ export default function Chat02() {
                   )}>
                   <div
                     className={cn(
-                      "max-w-[88%] rounded-2xl px-4 py-2.5 transition-all",
+                      "max-w-[92%] rounded-2xl px-3.5 py-2.5 transition-all sm:max-w-[88%] sm:px-4",
                       msg.role === "user"
                         ? "rounded-tr-xs bg-foreground text-background"
                         : "rounded-tl-xs border border-border bg-muted/40 text-foreground shadow-xs",
@@ -246,7 +246,7 @@ export default function Chat02() {
                       </div>
                     )}
 
-                    <div className="typeset typeset-chat max-w-none text-inherit">
+                    <div className="typeset typeset-chat max-w-none text-inherit text-sm">
                       <MarkdownContent content={msg.content} />
                     </div>
 
@@ -307,7 +307,7 @@ export default function Chat02() {
 
         {/* Gradient AI Input Bar */}
         <div
-          className="relative w-full rounded-3xl border border-transparent p-4 shadow-none transition-all focus-within:ring-2 focus-within:ring-[#6366F1]/30"
+          className="relative w-full rounded-3xl border border-transparent p-3 shadow-none transition-all focus-within:ring-2 focus-within:ring-[#6366F1]/30 sm:p-4"
           style={{
             background:
               "linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(to right, #6366F1, #8B5CF6) border-box",

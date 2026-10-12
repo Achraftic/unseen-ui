@@ -139,7 +139,7 @@ export default function CardSocialProfile() {
   };
 
   return (
-    <div className="flex w-full items-center justify-center p-4 sm:p-8">
+    <div className="flex w-full items-center justify-center p-2 sm:p-8">
       <div className="w-full max-w-md overflow-hidden rounded-4xl bg-card shadow-none">
         {/* Cover Banner */}
         <div className="relative h-32 w-full overflow-hidden sm:h-36">
@@ -168,11 +168,11 @@ export default function CardSocialProfile() {
         </div>
 
         {/* Profile Info Header */}
-        <div className="relative px-6 pt-0 pb-6 sm:px-8">
+        <div className="relative px-4 pt-0 pb-6 sm:px-8">
           {/* Avatar with Story Ring */}
-          <div className="-mt-12 flex items-end justify-between sm:-mt-14">
+          <div className="-mt-12 flex flex-wrap items-end justify-between gap-3 sm:-mt-14 sm:flex-nowrap">
             <div className="group relative">
-              <div className="relative size-22 overflow-hidden rounded-full bg-muted ring-4 ring-card sm:size-24">
+              <div className="relative size-20 overflow-hidden rounded-full bg-muted ring-4 ring-card sm:size-24">
                 <Image
                   src="https://images.unsplash.com/photo-1740252117012-bb53ad05e370?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D0"
                   alt="Elena Rostova"
@@ -187,12 +187,12 @@ export default function CardSocialProfile() {
             </div>
 
             {/* Quick Actions */}
-            <div className="mb-1 flex items-center gap-2">
+            <div className="mb-1 flex flex-wrap items-center gap-1.5 sm:gap-2">
               <Button
                 type="button"
                 variant={isFollowing ? "secondary" : "default"}
                 onClick={toggleFollow}
-                className="h-9 px-5 font-medium text-xs shadow-none transition-all active:scale-95">
+                className="h-8 px-3.5 font-medium text-xs shadow-none transition-all active:scale-95 sm:h-9 sm:px-5">
                 {isFollowing ? (
                   <>
                     <Check className="mr-1.5 size-3.5" />
@@ -206,7 +206,7 @@ export default function CardSocialProfile() {
               <Button
                 type="button"
                 variant="secondary"
-                className="h-9 px-4 font-medium text-xs shadow-none active:scale-95">
+                className="h-8 px-3 font-medium text-xs shadow-none active:scale-95 sm:h-9 sm:px-4">
                 Message
               </Button>
 
@@ -214,7 +214,7 @@ export default function CardSocialProfile() {
                 type="button"
                 variant="secondary"
                 size="icon"
-                className="size-9 shadow-none active:scale-95"
+                className="size-8 shadow-none active:scale-95 sm:size-9"
                 aria-label="Share profile">
                 <Share2 className="size-4" />
               </Button>

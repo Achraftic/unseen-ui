@@ -93,7 +93,7 @@ export default function HeaderNotifications01() {
   };
 
   return (
-    <div className="flex w-full items-center justify-center p-8">
+    <div className="flex w-full items-center justify-center p-3 sm:p-8">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button

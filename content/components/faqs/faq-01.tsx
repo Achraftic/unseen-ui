@@ -48,7 +48,7 @@ export default function FAQ01() {
     <section className="w-full py-8">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12">
         {/* Intro Card */}
-        <div className="flex flex-col justify-between rounded-3xl bg-card p-5 sm:p-8 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-3xl bg-card p-4 sm:p-8 lg:col-span-5">
           <div className="space-y-4">
             <h2 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
               Frequently Asked <span className="text-primary">Questions</span>

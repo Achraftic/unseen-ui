@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 
 export default function Hero01() {
   return (
-    <section className="relative py-16 md:py-24">
+    <section className="relative py-10 sm:py-16 md:py-24">
       {/* Background Ambient Glow */}
 
       <img
@@ -24,9 +24,9 @@ export default function Hero01() {
         className="absolute top-20 right-0 z-0 hidden h-40 w-32 -rotate-8 rounded-2xl object-cover sm:block md:-right-20 md:h-52 md:w-44 lg:-right-40 lg:h-70 lg:w-60"
       />
 
-      <div className="relative z-50 mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <div className="relative z-50 mx-auto max-w-3xl px-3 text-center sm:px-6">
         {/* Hero Title */}
-        <h1 className="flex flex-wrap items-center justify-center gap-2 font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+        <h1 className="flex flex-wrap items-center justify-center gap-2 font-medium text-2xl text-foreground tracking-tight sm:text-4xl">
           Build polished
           <img
             src="https://images.unsplash.com/photo-1635776062127-d379bfcba9f8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Z3JhZGllbnQlMjBub2lzZXxlbnwwfHwwfHx8MA%3D%3D"

@@ -13,9 +13,11 @@
 }
 
 .typeset-chat {
+  --typeset-size: 14px;
   --typeset-flow: 0.85em;
   --typeset-leading: 1.55;
   --color-foreground: currentColor;
+  font-size: 14px;
 }
 
 @custom-variant dark (&:is(.dark *));

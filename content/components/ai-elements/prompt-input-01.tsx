@@ -251,7 +251,7 @@ export default function PromptInput01() {
         )}
 
         {/* Prompt Input Box */}
-        <div className="rounded-3xl border border-border bg-muted/40 p-4">
+        <div className="rounded-3xl border border-border bg-muted/40 p-3 sm:p-4">
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
@@ -305,7 +305,7 @@ export default function PromptInput01() {
         </div>
 
         {/* Suggestion list without borders or shadows */}
-        <div className="flex flex-col gap-3 rounded-3xl bg-card/60 p-4">
+        <div className="flex flex-col gap-3 rounded-3xl bg-card/60 p-3 sm:p-4">
           <div className="flex flex-col gap-1.5">
             {SUGGESTIONS.map((suggestion) => (
               <Button

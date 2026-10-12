@@ -82,10 +82,12 @@ export default function ButtonCollection01() {
             <span>Get Started Free</span>
           </Button>
         </div>
-        {/* Solar Beam */}
+        {/* Editorial Pill */}
         <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
-          <span className="text-muted-foreground text-xs">Solar Beam</span>
-          <button className="group relative flex inline-flex h-max cursor-pointer items-center gap-0.5 rounded-full border border-primary p-1! dark:border-primary">
+          <span className="text-muted-foreground text-xs">Editorial Pill</span>
+          <Button
+            variant="ghost"
+            className="group relative h-auto cursor-pointer items-center gap-0.5 rounded-full border border-primary p-1! hover:bg-transparent dark:border-primary">
             <span className="rounded-full bg-primary p-3 px-4 font-serif text-primary-foreground text-sm italic">
               Book a call
             </span>
@@ -96,7 +98,7 @@ export default function ButtonCollection01() {
                 className="transition-transform duration-200 group-hover:translate-x-px group-hover:-translate-y-px"
               />
             </div>
-          </button>
+          </Button>
         </div>
       </div>
     </div>

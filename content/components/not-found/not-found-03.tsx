@@ -38,11 +38,11 @@ function LogoIcon({ className }: { className?: string }) {
 
 export default function NotFound03() {
   return (
-    <div className="relative flex min-h-[540px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background p-6 sm:p-12 md:p-16 lg:min-h-[640px]">
+    <div className="relative flex min-h-[480px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background p-4 sm:p-12 md:p-16 lg:min-h-[640px]">
       <SkyGlow />
 
       <div className="pointer-events-none flex w-full select-none justify-end">
-        <span className="font-light text-[120px] text-foreground/15 leading-none sm:text-[180px] md:text-[240px] lg:text-[280px]">
+        <span className="font-light text-[80px] text-foreground/15 leading-none sm:text-[180px] md:text-[240px] lg:text-[280px]">
           404
         </span>
       </div>

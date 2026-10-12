@@ -133,7 +133,7 @@ function NavUser() {
         <DropdownMenu>
           <DropdownMenuTrigger
             asChild
-            className="inset-shadow-sm inset-shadow-stone-100/60 bg-sidebar-accent dark:inset-shadow-white/5">
+            className="inset-shadow-sm bg-sidebar-accent dark:inset-shadow-white/5">
             <SidebarMenuButton
               size="lg"
               className={cn(
@@ -318,12 +318,12 @@ function AppSidebar({
 
 function Header() {
   return (
-    <div className="flex items-center justify-between bg-sidebar px-4 py-4 sm:px-5.5">
+    <div className="flex items-center justify-between bg-sidebar px-3 py-3 sm:px-5.5 sm:py-4">
       <SidebarTrigger />
       <div className="flex items-center gap-2">
-        <Button size="sm" variant="outline">
+        <Button size="sm" variant="outline" className="px-2.5 sm:px-3">
           <Plus className="size-4" />
-          <span>New Project</span>
+          <span className="hidden sm:inline">New Project</span>
         </Button>
         <Button size="icon-sm" variant="outline">
           <Bell className="size-4" />
@@ -361,36 +361,36 @@ export default function SidebarDashboard01() {
 
   return (
     <div className="relative w-full max-w-full overflow-hidden rounded-3xl bg-sidebar text-sidebar-foreground">
-      <SidebarProvider defaultOpen={true} className="min-h-[880px]">
+      <SidebarProvider defaultOpen={true} className="min-h-[600px] sm:min-h-[880px]">
         <AppSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
         <main className="w-full flex-1 overflow-hidden bg-sidebar">
           <Header />
 
           {/* Dashboard Container with Inset Shadow White */}
-          <div className="mt-2 px-3 pb-4 sm:px-4">
-            <div className="@container inset-shadow-sm inset-shadow-white min-h-screen rounded-4xl bg-background px-4.5 py-8 sm:px-6 md:px-10 dark:inset-shadow-white/20">
+          <div className="mt-2 px-2 pb-4 sm:px-4">
+            <div className="@container inset-shadow-sm inset-shadow-white min-h-[500px] rounded-3xl bg-background px-3.5 py-6 sm:min-h-screen sm:rounded-4xl sm:px-6 md:px-10 dark:inset-shadow-white/20">
               <div className="space-y-4">
                 {/* Welcome Section */}
                 <div className="space-y-6">
-                  <div className="flex flex-col gap-2 py-4">
-                    <h2 className="font-medium text-2xl text-foreground capitalize md:text-3xl">
+                  <div className="flex flex-col gap-2 py-3 sm:py-4">
+                    <h2 className="font-medium text-foreground text-xl capitalize sm:text-2xl md:text-3xl">
                       Welcome back, Achraf 👋
                     </h2>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="max-w-xl text-foreground/60 md:text-lg">
+                      <p className="max-w-xl text-foreground/60 text-sm sm:text-base md:text-lg">
                         Here&apos;s what&apos;s happening with your portfolio today. You have 3
                         tasks due and 2 projects in progress.
                       </p>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <Button variant="outline" size="sm" className="h-8">
                           <Calendar className="mr-2 size-4" />
-                          Schedule
+                          <span>Schedule</span>
                         </Button>
                         <Button
                           size="sm"
                           className="-foreground/50 inset-shadow-sm inset-shadow-white h-8 bg-[#FB4623] font-medium text-white shadow-[#FB4623]/30 hover:bg-[#FB4623]/90">
                           <Plus className="mr-2 size-4" />
-                          New Project
+                          <span>New Project</span>
                         </Button>
                       </div>
                     </div>
@@ -405,7 +405,7 @@ export default function SidebarDashboard01() {
                       <Card
                         key={stat.label}
                         className="relative overflow-hidden rounded-xl bg-card">
-                        <CardContent className="px-6">
+                        <CardContent className="p-4 sm:p-6">
                           <div className="flex flex-col gap-3">
                             <div className="flex items-center justify-between">
                               <Icon className="size-5" />
@@ -414,7 +414,7 @@ export default function SidebarDashboard01() {
                                   className={cn(
                                     "font-medium",
                                     stat.trend === "up"
-                                      ? "text-green-600"
+                                      ? "text-[#16a34a]"
                                       : "text-muted-foreground",
                                   )}>
                                   {stat.change !== "0" && "↗"} {stat.change}

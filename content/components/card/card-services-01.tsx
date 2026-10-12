@@ -17,7 +17,7 @@ const service = {
 
 export default function CardServices01() {
   return (
-    <Card className="flex h-full max-w-md flex-col justify-between gap-4 rounded-3xl border border-border/50 bg-card/60 p-4 outline-4 outline-muted/60 sm:p-6 dark:outline-muted/90">
+    <Card className="flex h-full w-full max-w-md flex-col justify-between gap-4 rounded-3xl border border-border/50 bg-card/60 p-4 outline-4 outline-muted/60 sm:p-6 dark:outline-muted/90">
       <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/50 bg-secondary/50 p-2 px-4">
         <h3 className="font-medium text-base text-foreground">{service.title}</h3>
         <Button

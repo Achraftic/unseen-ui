@@ -31,7 +31,7 @@ export default function TemplatePreviewCard() {
   const [_isSelected, setIsSelected] = React.useState(false);
 
   return (
-    <div className="flex w-full items-center justify-center p-4 sm:p-6">
+    <div className="flex w-full items-center justify-center p-2 sm:p-6">
       <div className="relative flex w-full max-w-sm flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card">
         {/* Image Thumbnail Preview */}
         <div className="p-3 pb-0">
@@ -55,7 +55,7 @@ export default function TemplatePreviewCard() {
             </p>
           </div>
 
-          <div className="flex items-center justify-between gap-2 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
               <Calendar className="size-3 text-muted-foreground/70" />
               <span>{ARTICLE.date}</span>

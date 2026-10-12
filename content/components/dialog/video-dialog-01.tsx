@@ -34,7 +34,7 @@ export default function VideoDialog01({
   duration = "2 min walkthrough",
 }: VideoDialog01Props) {
   return (
-    <div className="flex w-full items-center justify-center p-4 sm:p-8">
+    <div className="flex w-full items-center justify-center p-2 sm:p-8">
       <Dialog>
         <DialogTrigger asChild>
           <div className="group relative w-full max-w-4xl cursor-pointer overflow-hidden rounded-3xl bg-card shadow-none transition-transform duration-300 ease-out hover:scale-[1.01] lg:max-w-5xl">
@@ -56,7 +56,7 @@ export default function VideoDialog01({
               </div>
 
               {/* Caption Bar */}
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 sm:p-8">
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 sm:p-8">
                 <div className="space-y-1">
                   <p className="font-medium text-base text-white tracking-tight sm:text-xl">
                     {title}

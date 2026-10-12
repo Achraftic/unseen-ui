@@ -304,7 +304,7 @@ export default function DropzoneForm01() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-5 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
+    <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-8 shadow-none sm:rounded-3xl md:p-12">
       {/* Header */}
       <div className="space-y-1.5 sm:space-y-2">
         <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
@@ -318,8 +318,8 @@ export default function DropzoneForm01() {
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4 sm:mt-8 sm:space-y-6">
         {/* Contact Details */}
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
-          <div className="space-y-1.5 sm:space-y-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="space-y-2">
             <Label htmlFor="full-name" className="text-xs sm:text-sm">
               Full Name
             </Label>
@@ -336,7 +336,7 @@ export default function DropzoneForm01() {
             {errors.fullName && <p className="text-destructive text-xs">{errors.fullName}</p>}
           </div>
 
-          <div className="space-y-1.5 sm:space-y-2">
+          <div className="space-y-2">
             <Label htmlFor="email" className="text-xs sm:text-sm">
               Work Email
             </Label>
@@ -356,9 +356,9 @@ export default function DropzoneForm01() {
         </div>
 
         {/* Dropdown Zone: Two Dropdowns */}
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {/* Service Dropdown */}
-          <div className="space-y-1.5 sm:space-y-2">
+          <div className="space-y-2">
             <Label className="text-xs sm:text-sm">Project Service</Label>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -400,7 +400,7 @@ export default function DropzoneForm01() {
           </div>
 
           {/* Budget & Timeline Dropdown */}
-          <div className="space-y-1.5 sm:space-y-2">
+          <div className="space-y-2">
             <Label className="text-xs sm:text-sm">Timeline & Scope</Label>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -443,7 +443,7 @@ export default function DropzoneForm01() {
         </div>
 
         {/* Dropzone Area: Drag & Drop File Upload */}
-        <div className="space-y-1.5 sm:space-y-2">
+        <div className="space-y-2">
           <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between">
             <Label className="text-xs sm:text-sm">Supporting Assets & Guidelines</Label>
             <span className="text-muted-foreground text-xs">Required (min 1 file, max 50MB)</span>
@@ -532,7 +532,7 @@ export default function DropzoneForm01() {
         </div>
 
         {/* Textarea: Project Brief */}
-        <div className="space-y-1.5 sm:space-y-2">
+        <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label htmlFor="description" className="text-xs sm:text-sm">
               Project Scope & Requirements

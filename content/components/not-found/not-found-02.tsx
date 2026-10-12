@@ -15,7 +15,7 @@ function Empty({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="empty"
       className={cn(
-        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 text-balance rounded-lg p-8 text-center sm:p-12",
+        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 text-balance rounded-lg p-4 text-center sm:p-12",
         className,
       )}
       {...props}
@@ -91,7 +91,7 @@ function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
 
 export default function NotFound02() {
   return (
-    <div className="relative flex min-h-[460px] w-full flex-col items-center justify-center rounded-2xl border border-border bg-card p-6 text-center shadow-xs">
+    <div className="relative flex min-h-[460px] w-full flex-col items-center justify-center rounded-2xl border border-border bg-card p-4 text-center shadow-xs sm:p-6">
       <Empty className="h-full">
         <EmptyHeader>
           <EmptyMedia variant="icon">

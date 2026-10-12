@@ -81,7 +81,7 @@ function MarqueeRow({ items, reverse = false }: { items: TechItem[]; reverse?: b
 
 export default function TechMarquee01() {
   return (
-    <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-background p-4 sm:p-8 md:p-10">
+    <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-background p-3 sm:p-8 md:p-10">
       {/* Header */}
       <div className="mb-8 text-center">
         <h3 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">

@@ -65,9 +65,9 @@ const TESTIMONIALS = [
 
 export default function Testimonials02() {
   return (
-    <section className="w-full max-w-6xl px-4 py-8 sm:px-6">
+    <section className="w-full max-w-6xl px-3 py-8 sm:px-6">
       <div className="mx-auto max-w-2xl text-center">
-        <h2 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+        <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-4xl">
           Loved by Growing Businesses
         </h2>
         <p className="mt-3 text-muted-foreground text-sm leading-relaxed sm:text-base">
@@ -76,21 +76,21 @@ export default function Testimonials02() {
         </p>
       </div>
 
-      <div className="mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3">
+      <div className="mt-10 columns-1 gap-4 sm:mt-12 sm:columns-2 sm:gap-6 lg:columns-3">
         {TESTIMONIALS.map((item, idx) => (
           <div
             key={idx}
-            className="relative mb-6 flex break-inside-avoid flex-col justify-between gap-8 rounded-2xl bg-card bg-gradient-to-bl p-6 shadow-xs">
+            className="relative mb-4 flex break-inside-avoid flex-col justify-between gap-6 rounded-2xl bg-card bg-gradient-to-bl p-4.5 shadow-xs sm:mb-6 sm:gap-8 sm:p-6">
             {/* Large Stylized Watermark Quote */}
-            <span className="pointer-events-none absolute top-2 left-4 select-none font-serif text-6xl text-muted-foreground/15">
+            <span className="pointer-events-none absolute top-2 left-4 select-none font-serif text-5xl text-muted-foreground/15 sm:text-6xl">
               &ldquo;
             </span>
 
-            <blockquote className="relative z-10 mt-2 pt-4 font-semibold text-foreground text-sm leading-relaxed sm:text-base">
+            <blockquote className="relative z-10 mt-2 pt-3 font-medium text-foreground text-sm leading-relaxed sm:pt-4 sm:text-base">
               {item.quote}
             </blockquote>
 
-            <div className="relative z-10 mt-4 flex items-center gap-3 pt-1">
+            <div className="relative z-10 mt-3 flex items-center gap-3 pt-1 sm:mt-4">
               <div className="relative size-10 overflow-hidden rounded-full">
                 <Image
                   src={item.avatar}

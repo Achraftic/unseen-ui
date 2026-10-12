@@ -26,7 +26,7 @@ export default function Header01() {
   ];
 
   return (
-    <header className="sticky top-4 z-40 w-full px-4">
+    <header className="sticky top-4 z-40 w-full px-2 sm:px-4">
       <div className="mx-auto max-w-6xl">
         <div className="flex items-center justify-between gap-4">
           {/* Brand Pill */}
@@ -97,7 +97,7 @@ export default function Header01() {
                   {item.name}
                 </Link>
               ))}
-              <div className="flex items-center justify-between pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                 <Button
                   type="button"
                   variant="ghost"
@@ -107,7 +107,7 @@ export default function Header01() {
                   {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
                   <span className="text-xs">{dark ? "Light Mode" : "Dark Mode"}</span>
                 </Button>
-                <Button size="sm" className="rounded-xl px-4">
+                <Button size="sm" className="w-full rounded-xl px-4 sm:w-auto">
                   Explore Components
                 </Button>
               </div>

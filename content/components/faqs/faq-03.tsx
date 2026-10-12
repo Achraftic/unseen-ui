@@ -50,10 +50,10 @@ export default function Faq03() {
   };
 
   return (
-    <section className="w-full max-w-6xl p-4 sm:p-6 lg:p-8">
+    <section className="w-full max-w-6xl p-2 sm:p-6 lg:p-8">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
         {/* Editorial Left Card */}
-        <div className="flex flex-1 flex-col justify-between gap-6 rounded-3xl border border-border/60 bg-card p-6 sm:p-8 md:p-10">
+        <div className="flex flex-1 flex-col justify-between gap-6 rounded-3xl border border-border/60 bg-card p-4 sm:p-8 md:p-10">
           <div className="space-y-3">
             <span className="font-medium text-[#FB4623] text-xs uppercase tracking-widest">
               FAQ
@@ -78,7 +78,7 @@ export default function Faq03() {
         </div>
 
         {/* Right Accordion */}
-        <div className="flex flex-1 flex-col gap-4 rounded-3xl border border-border/50 bg-muted/40 p-4 sm:p-6 md:p-8">
+        <div className="flex flex-1 flex-col gap-4 rounded-3xl border border-border/50 bg-muted/40 p-3 sm:p-6 md:p-8">
           <p className="text-center font-medium text-foreground text-lg sm:text-xl md:text-2xl">
             Your Questions, Answered
           </p>

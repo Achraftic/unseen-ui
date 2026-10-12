@@ -82,9 +82,9 @@ const PRODUCTS: ProductRow[] = [
 export default function Table01() {
   return (
     <div className="w-full overflow-hidden rounded-2xl border border-border bg-card">
-      <div className="p-4 pb-2 sm:p-5 sm:pb-3">
-        <h3 className="font-medium text-foreground text-lg">Recent Inventory</h3>
-        <p className="text-muted-foreground">
+      <div className="p-3.5 pb-2 sm:p-5 sm:pb-3">
+        <h3 className="font-medium text-base text-foreground sm:text-lg">Recent Inventory</h3>
+        <p className="text-muted-foreground text-xs sm:text-sm">
           Monitor your catalog, warehouse availability, and unit pricing.
         </p>
       </div>
@@ -92,12 +92,15 @@ export default function Table01() {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-[80px]">Item</TableHead>
+            <TableHead className="w-[60px] sm:w-[80px]">Item</TableHead>
             <TableHead>Product Name</TableHead>
             <TableHead>Category</TableHead>
             <TableHead>Status</TableHead>
             <TableHead className="text-right">Stock</TableHead>
             <TableHead className="text-right">Price</TableHead>
+            <TableHead className="w-8 text-right">
+              <span className="sr-only">Actions</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

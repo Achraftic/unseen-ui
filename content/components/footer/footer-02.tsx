@@ -7,6 +7,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
   { name: "Overview", href: "#" },
@@ -47,21 +48,21 @@ export default function Footer02() {
   };
 
   return (
-    <footer className="relative w-full overflow-hidden rounded-2xl p-6 text-foreground sm:p-10">
+    <footer className="relative w-full overflow-hidden rounded-2xl p-4 text-foreground sm:p-10">
       <div className="relative z-10">
         {/* Large interactive CTA */}
-        <div className="group mb-10 inline-flex items-center gap-3 font-medium text-3xl tracking-tight transition-colors hover:text-muted-foreground sm:text-5xl md:text-6xl">
+        <div className="group mb-10 inline-flex flex-wrap items-center gap-2 font-medium text-2xl tracking-tight transition-colors hover:text-muted-foreground sm:gap-3 sm:text-5xl md:text-6xl">
           <a href="#contact" className="cursor-pointer uppercase">
             Get In Touch
           </a>
           <ArrowUpRight
-            className="size-7 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5 sm:size-10"
+            className="size-6 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5 sm:size-10"
             strokeWidth={1.5}
           />
         </div>
 
         {/* Directory columns */}
-        <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 sm:gap-12">
+        <div className="grid grid-cols-1 gap-8 text-sm sm:grid-cols-3 sm:gap-12">
           {/* Navigate */}
           <div className="space-y-2">
             <p className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
@@ -101,7 +102,7 @@ export default function Footer02() {
           </div>
 
           {/* Location & Time */}
-          <div className="col-span-2 space-y-2 sm:col-span-1">
+          <div className="space-y-2 sm:col-span-1">
             <p className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
               Location
             </p>
@@ -129,13 +130,15 @@ export default function Footer02() {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 pt-6 text-muted-foreground text-xs sm:flex-row">
           <p>© {new Date().getFullYear()} Achraf. All rights reserved.</p>
 
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="sm"
             onClick={scrollToTop}
-            className="inline-flex cursor-pointer items-center gap-1 transition-colors hover:text-foreground">
-            Back to top
+            className="h-auto p-0 font-normal text-muted-foreground transition-colors hover:bg-transparent hover:text-foreground">
+            <span>Back to top</span>
             <ArrowUpRight size={14} strokeWidth={1.5} />
-          </button>
+          </Button>
         </div>
       </div>
     </footer>

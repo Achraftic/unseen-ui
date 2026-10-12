@@ -103,7 +103,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
           className="flex w-full cursor-pointer items-center gap-1.5 px-1.5 font-mono text-xs hover:text-foreground"
           title={`Copy ${packageManager} command: ${activeCommand}`}>
           <span className="select-none text-muted-foreground/50">$</span>
-          <span className="max-w-[100px] select-all truncate text-foreground sm:max-w-[260px] md:max-w-[320px]">
+          <span className="max-w-[60px] select-all truncate text-foreground sm:max-w-[260px] md:max-w-[320px]">
             {activeCommand}
           </span>
         </div>
