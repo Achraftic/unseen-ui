@@ -86,8 +86,10 @@ Instructions:
 
   return (
     <div className={cn("inline-flex items-center -space-x-px", className)}>
-      {/* Primary Action Button: Copy Code */}
-      <Button
+     
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
         variant={variant}
         size={size}
         onClick={handleCopyCode}
@@ -100,17 +102,6 @@ Instructions:
         )}
         <span>{copiedType === "code" ? "Copied" : "Code"}</span>
       </Button>
-
-      {/* Dropdown Menu for additional copy options */}
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant={variant}
-            size={size}
-            className="h-8 w-7 rounded-l-none border-l-0 px-0 text-muted-foreground hover:text-foreground focus:ring-1"
-            title="More copy options">
-            <ChevronDown className="size-3" />
-          </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-[160px]">
           <DropdownMenuGroup>
