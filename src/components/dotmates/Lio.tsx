@@ -8,7 +8,7 @@ const config: AvatarConfig = {
   shape: roundedRect(144, 104, 52),
   defaultColor: "#8C9EFF",
   face: { eyes: "dot", mouth: "flat", dy: 0 },
-  gloss: { cx: -40, cy: -30, rx: 26, ry: 10, rotate: -12 },
+  gloss: { cx: -36, cy: -28, rx: 22, ry: 9, rotate: -12 },
   bounce: { cy: 48, rx: 58 },
 };
 

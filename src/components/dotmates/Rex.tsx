@@ -8,7 +8,7 @@ const config: AvatarConfig = {
   shape: egg(124, 144),
   defaultColor: "#FF9F43",
   face: { eyes: "sleepy", mouth: "smile", dy: 6 },
-  gloss: { cx: -26, cy: -36, rx: 11, ry: 20, rotate: 22 },
+  gloss: { cx: -20, cy: -30, rx: 10, ry: 16, rotate: 20 },
   bounce: { cy: 64, rx: 44 },
 };
 

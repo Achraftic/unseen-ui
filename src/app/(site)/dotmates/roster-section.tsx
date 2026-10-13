@@ -61,7 +61,7 @@ export function DotmatesRosterSection({ highlightedCodeMap }: DotmatesRosterSect
                   <span className="font-medium text-foreground text-sm">{meta.name}</span>
                   <div
                     className="size-3.5 rounded-full "
-                    style={{ backgroundColor: meta.defaultColor }}
+                    style={{ backgroundColor: meta.defaultColor,outline: `1px solid ${meta.defaultColor}`,outlineOffset: "1px" }}
                     title={`Default color: ${meta.defaultColor}`}
                   />
                 </div>
