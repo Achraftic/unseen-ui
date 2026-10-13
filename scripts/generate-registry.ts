@@ -197,7 +197,7 @@ export function generateRegistry() {
         const DOTMATES_SRC_DIR = path.join(ROOT_DIR, "src/components/dotmates");
 
         if (fs.existsSync(DOTMATES_SRC_DIR)) {
-          const requiredFiles = ["AvatarBase.tsx", "shapes.ts", "types.ts"];
+          const requiredFiles = ["AvatarBase.tsx", "shapes.ts", "types.ts", "faces.tsx", "accessories.tsx"];
           if (fs.existsSync(path.join(DOTMATES_SRC_DIR, `${pascalName}.tsx`))) {
             requiredFiles.push(`${pascalName}.tsx`);
           }
@@ -247,7 +247,7 @@ export function generateRegistry() {
       type: "registry:block",
       title: "DotMates Vector Avatars",
       description:
-        "Complete collection of 10 expressive vector avatar characters with customizable colors and expressions.",
+        "Complete collection of 20 expressive vector avatar characters with customizable colors, expressions, and accessories.",
       registryDependencies: [],
       dependencies: [],
       files: bundleFiles,

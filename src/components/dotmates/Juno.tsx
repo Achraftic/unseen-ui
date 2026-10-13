@@ -10,6 +10,7 @@ const config: AvatarConfig = {
   face: { eyes: "wide", mouth: "o", dy: -10 },
   gloss: { cx: -18, cy: -46, rx: 12, ry: 18, rotate: -12 },
   bounce: { cy: 66, rx: 42 },
+  anchors: { top: [0, -70], left: [-50, -10], right: [50, -10], chest: [0, 34], eyeLine: -16 },
 };
 
 /** Juno: tall capsule avatar. Accepts any <svg> prop plus size, title and color. */

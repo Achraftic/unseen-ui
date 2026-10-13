@@ -28,16 +28,23 @@ const MOUTH_OPTIONS: { id: MouthKind; label: string }[] = [
 ];
 
 const COLOR_PRESETS = [
-  "#FF7F6B", // Coral
-  "#B488F5", // Lavender
-  "#6AA6FF", // Sky
-  "#3FC1C9", // Teal
-  "#8C9EFF", // Indigo
-  "#6FCB8A", // Mint
-  "#FF8FC2", // Pink
-  "#FFC93C", // Amber
-  "#FF9F43", // Tangerine
-  "#B7D94C", // Lime
+  "#FF7F6B", // Coral (Pip)
+  "#B488F5", // Lavender (Bea)
+  "#6AA6FF", // Sky (Juno)
+  "#3FC1C9", // Teal (Kai)
+  "#8C9EFF", // Indigo (Lio)
+  "#6FCB8A", // Mint (Moss)
+  "#FF8FC2", // Pink (Nova)
+  "#FFC93C", // Amber (Otto)
+  "#FF9F43", // Tangerine (Rex)
+  "#B7D94C", // Lime (Zuri)
+  "#7DD3FC", // Sky Blue (Nimbus)
+  "#84CC16", // Pistachio (Bo)
+  "#06B6D4", // Cyan (Dew)
+  "#4F46E5", // Royal (Aegis)
+  "#FACC15", // Gold (Stella)
+  "#8B5CF6", // Violet (Octo)
+  "#FB923C", // Peach (Mochi)
 ];
 
 export function DotmatesCollection() {

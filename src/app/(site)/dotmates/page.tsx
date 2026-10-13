@@ -42,7 +42,7 @@ const FLOATING_DOTMATES = [
 export const metadata: Metadata = {
   title: "DotMates | Expressive Vector Avatars | UnseenUI",
   description:
-    "10 expressive SVG character avatars with parametric shapes, customizable color palettes, and emotional expressions for React 19 and Next.js.",
+    "20 expressive SVG character avatars with parametric shapes, customizable color palettes, and emotional expressions for React 19 and Next.js.",
   keywords: [
     "dotmates",
     "avatar components",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `DotMates Vector Avatars | ${siteConfig.name}`,
     description:
-      "10 expressive SVG character avatars with parametric shapes, customizable color palettes, and emotional expressions for React 19 and Next.js.",
+      "20 expressive SVG character avatars with parametric shapes, customizable color palettes, and emotional expressions for React 19 and Next.js.",
     url: `${siteConfig.url}/dotmates`,
     type: "website",
     images: [

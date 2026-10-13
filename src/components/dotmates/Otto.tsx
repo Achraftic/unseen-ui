@@ -10,6 +10,7 @@ const config: AvatarConfig = {
   face: { eyes: "wink", mouth: "smirk", dy: 8 },
   gloss: { cx: -8, cy: -30, rx: 9, ry: 15, rotate: 22 },
   bounce: { cy: 56, rx: 56 },
+  anchors: { top: [0, -78], left: [-52, 24], right: [52, 24], chest: [0, 36], eyeLine: 2 },
 };
 
 /** Otto: rounded triangle avatar. Accepts any <svg> prop plus size, title and color. */

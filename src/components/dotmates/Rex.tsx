@@ -10,6 +10,7 @@ const config: AvatarConfig = {
   face: { eyes: "sleepy", mouth: "smile", dy: 6 },
   gloss: { cx: -20, cy: -30, rx: 10, ry: 16, rotate: 20 },
   bounce: { cy: 64, rx: 44 },
+  anchors: { top: [0, -72], left: [-60, 10], right: [60, 10], chest: [0, 38], eyeLine: 0 },
 };
 
 /** Rex: egg avatar. Accepts any <svg> prop plus size, title and color. */

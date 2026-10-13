@@ -10,6 +10,7 @@ const config: AvatarConfig = {
   face: { eyes: "dot", mouth: "smirk", dy: 8 },
   gloss: { cx: -34, cy: -34, rx: 22, ry: 10, rotate: -30 },
   bounce: { cy: 62, rx: 52 },
+  anchors: { top: [0, -68], left: [-62, 8], right: [62, 8], chest: [0, 38], eyeLine: 2 },
 };
 
 /** Zuri: arch avatar. Accepts any <svg> prop plus size, title and color. */

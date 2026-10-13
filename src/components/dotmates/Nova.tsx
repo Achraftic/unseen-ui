@@ -10,6 +10,7 @@ const config: AvatarConfig = {
   face: { eyes: "happy", mouth: "smile", dy: 0 },
   gloss: { cx: -18, cy: -26, rx: 15, ry: 8, rotate: -35 },
   bounce: { cy: 56, rx: 46 },
+  anchors: { top: [0, -67], left: [-62, 0], right: [62, 0], chest: [0, 36], eyeLine: -6 },
 };
 
 /** Nova: six-lobed flower avatar. Accepts any <svg> prop plus size, title and color. */
