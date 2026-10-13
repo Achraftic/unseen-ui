@@ -156,6 +156,9 @@ export function DotmatesHeroSection() {
           </motion.div>
         ))}
       </motion.div>
+
+
+      
     </motion.section>
   );
 }

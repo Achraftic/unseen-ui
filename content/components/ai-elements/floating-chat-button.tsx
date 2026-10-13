@@ -149,7 +149,7 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                 ease: [0.16, 1, 0.3, 1],
               }}
               style={{ transformOrigin: "bottom right", zIndex: isOpen ? 20 : 0 }}
-              className="absolute  right-0 bottom-0 overflow-hidden rounded-2xl bg-muted shadow-none">
+              className="absolute right-0 bottom-0 overflow-hidden rounded-2xl bg-muted shadow-none">
               <motion.div
                 initial={{ opacity: 1 }}
                 animate={{ opacity: 1 }}
@@ -166,10 +166,10 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                       <span className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full bg-emerald-500" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-medium leading-tight text-foreground">
+                      <h4 className="font-medium text-foreground text-xs leading-tight">
                         Bea Assistant
                       </h4>
-                      <p className="text-[10px] leading-none text-muted-foreground">Online</p>
+                      <p className="text-[10px] text-muted-foreground leading-none">Online</p>
                     </div>
                   </div>
                   <Button
@@ -192,14 +192,14 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                 {/* Body: Discussion list or Empty State */}
                 <div className="flex flex-1 flex-col overflow-y-auto py-2">
                   {messages.length === 0 ? (
-                    <div className="flex flex-1 flex-col  justify-center p-3 ">
+                    <div className="flex flex-1 flex-col justify-center p-3">
                      
-                    <h5 className="font-serif text-base font-medium text-foreground">
+                    <h5 className="font-medium font-serif text-base text-foreground">
   How can I make
   <br />
   your experience easier?
 </h5>
-                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                      <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
                         Ask about UnseenUI blocks, copy component code, or pick a starter template.
                       </p>
                     </div>
@@ -217,7 +217,7 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                               "max-w-[85%] p-3 text-xs shadow-none",
                               message.sender === "user"
                                 ? "rounded-2xl rounded-tr-sm bg-primary text-primary-foreground"
-                                : "rounded-2xl rounded-tl-sm bg-card shadow-xs text-foreground",
+                                : "rounded-2xl rounded-tl-sm bg-card text-foreground shadow-xs",
                             )}>
                             <p className="leading-relaxed">{message.content}</p>
                           </div>
