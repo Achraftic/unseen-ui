@@ -92,10 +92,10 @@ export function DotmatesCollection() {
 
   return (
     <>
-      <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-card p-6 shadow-none md:p-10 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-center gap-10 rounded-3xl bg-card p-6 shadow-none sm:p-8 md:p-12 lg:grid-cols-12 lg:gap-12 xl:gap-14">
         {/* Left: Live Avatar Canvas */}
-        <div className="flex flex-col items-center justify-center gap-6 lg:col-span-5">
-          <div className="relative flex min-h-[220px] w-full items-center justify-center rounded-2xl bg-muted/40 p-8 sm:min-h-[260px]">
+        <div className="flex flex-col items-center justify-center gap-6 sm:gap-7 lg:col-span-4">
+          <div className="relative flex min-h-[240px] w-full items-center justify-center rounded-2xl bg-muted/40 p-8 sm:min-h-[280px]">
             <div className="transition-transform duration-300 hover:scale-105">
               <ActiveComponent
                 size={activeSize}
@@ -133,7 +133,7 @@ export function DotmatesCollection() {
         </div>
 
         {/* Right: Studio Customizer Controls */}
-        <div className="space-y-6 lg:col-span-7">
+        <div className="space-y-7 sm:space-y-8 lg:col-span-8">
           <div className="flex items-center justify-between">
             <span className="font-medium text-foreground text-sm">Character Studio</span>
             <Button
@@ -146,11 +146,11 @@ export function DotmatesCollection() {
           </div>
 
           {/* Color Palettes */}
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2.5">
             <label className="font-medium text-muted-foreground text-xs tracking-wider">
               Body Color
             </label>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
               {COLOR_PRESETS.map((color) => {
                 const isSelected = activeColor.toLowerCase() === color.toLowerCase();
                 return (
@@ -173,14 +173,15 @@ export function DotmatesCollection() {
             </div>
           </div>
 
-          <div className="flex gap-7 max-sm:flex-wrap">
-            <div className="flex-wrap gap-4 gap-y-6 max-sm:flex max-sm:basis-full sm:space-y-6">
+          {/* Side-by-side split (preserving original positioning) */}
+          <div className="flex gap-8 max-sm:flex-wrap lg:gap-10">
+            <div className="flex-wrap gap-5 gap-y-7 max-sm:flex max-sm:basis-full sm:space-y-7">
               {/* Eyes Expressions */}
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2.5">
                 <label className="font-medium text-muted-foreground text-xs tracking-wider">
                   Eye Expression
                 </label>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {EYE_OPTIONS.map((eye) => (
                     <Button
                       key={eye.id}
@@ -194,11 +195,11 @@ export function DotmatesCollection() {
               </div>
 
               {/* Mouth Expressions */}
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2.5">
                 <label className="font-medium text-muted-foreground text-xs tracking-wider">
                   Mouth Expression
                 </label>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {MOUTH_OPTIONS.map((mouth) => (
                     <Button
                       key={mouth.id}
@@ -212,7 +213,7 @@ export function DotmatesCollection() {
               </div>
 
               {/* Size Scaling */}
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2.5">
                 <label className="font-medium text-muted-foreground text-xs tracking-wider">
                   Scale Preview ({activeSize}px)
                 </label>
@@ -230,12 +231,13 @@ export function DotmatesCollection() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-2">
+            {/* Characters on the right */}
+            <div className="flex flex-1 flex-col gap-2.5">
               <label className="font-medium text-muted-foreground text-xs tracking-wider">
                 Characters
               </label>
 
-              <div className="flex flex-wrap gap-2 max-sm:justify-between">
+              <div className="flex flex-wrap gap-2 sm:gap-2.5 max-sm:justify-between">
                 {DOTMATES_METADATA.map((meta) => {
                   const Comp = AVATAR_MAP[meta.id as keyof typeof AVATAR_MAP];
                   const isSelected = selectedId === meta.id;
@@ -245,14 +247,18 @@ export function DotmatesCollection() {
                       key={meta.id}
                       onClick={() => setSelectedId(meta.id)}
                       className={cn(
-                        "group flex w-12 cursor-pointer flex-col items-center justify-center gap-px rounded-md bg-card px-0 py-px shadow-none transition-all duration-200",
-                        isSelected ? "ring-2 ring-foreground/80" : "",
+                        "group flex w-13 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl bg-muted/20 px-1 py-1.5 shadow-none transition-all duration-200 hover:bg-muted/50",
+                        isSelected
+                          ? "bg-muted/60 ring-2 ring-foreground/80"
+                          : "opacity-80 hover:opacity-100",
                       )}>
                       <div className="transition-transform duration-200 group-hover:scale-110">
-                        <Comp size={30} />
+                        {Comp ? <Comp size={30} /> : null}
                       </div>
                       <div className="text-center">
-                        <span className="font-medium text-foreground text-xs">{meta.name}</span>
+                        <span className="font-medium text-foreground text-[11px] leading-tight">
+                          {meta.name}
+                        </span>
                       </div>
                     </div>
                   );

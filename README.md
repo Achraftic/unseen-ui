@@ -11,7 +11,7 @@
   [![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Registry-black?style=flat-square&logo=shadcnui)](https://ui.shadcn.com/)
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
-  [Explore Live Blocks](https://unseen-ui.vercel.app) • [Quick Start](#quick-start) • [Registry Configuration](#registry-configuration) • [Component Catalog](#component-catalog) • [Local Development](#local-development) • [Pipeline & Scripts](#pipeline-and-build-scripts)
+  [Explore Live Blocks](https://unseen-ui.vercel.app) • [Quick Start](#quick-start) • [DotMates Avatars](#dotmates--expressive-vector-avatars) • [Registry Configuration](#registry-configuration) • [Component Catalog](#component-catalog) • [Local Development](#local-development) • [Pipeline & Scripts](#pipeline-and-build-scripts)
 
 </div>
 
@@ -19,7 +19,7 @@
 
 ![UnseenUI Preview](public/images/screen-shot-hero.png)
 
-UnseenUI is an open-source shadcn/ui block . It provides a single source of truth for production-ready, beautifully designed React 19 components and Next.js 16 App Router blocks that developers can inspect, preview live, and install directly into any application via the `shadcn` CLI.
+UnseenUI is an open-source shadcn/ui block registry. It provides a single source of truth for production-ready, beautifully designed React 19 components and Next.js 16 App Router blocks that developers can inspect, preview live, and install directly into any application via the `shadcn` CLI.
 
 ## Quick Start
 
@@ -39,6 +39,25 @@ bunx --bun shadcn@latest add https://unseen-ui.vercel.app/r/card-master.json
 > [!TIP]
 > You do not need to clone the repository to use UnseenUI blocks. The commands above fetch component code and automatically install required dependencies directly into your project.
 
+## DotMates | Expressive Vector Avatars
+
+UnseenUI includes **DotMates**, a collection of expressive, customizable SVG character avatars crafted for modern React 19 and Next.js applications:
+
+- **Interactive Character Studio**: Full studio playground block with live expression tuning (eyes, mouth, scale), palette customization, and instant JSX copy (`@unseen-ui/dotmates-collection`).
+- **Individual Avatar Blocks**: Each avatar character is packaged as an independent block ready to install on demand (`@unseen-ui/dotmate-pip`, `@unseen-ui/dotmate-bea`, `@unseen-ui/dotmate-juno`, etc.).
+- **Zero External Dependencies**: Pure SVG geometry and parametric shapes with full dark mode and OKLCH color token compatibility.
+- **Avatar Stacks & Status Presence**: Clean occlusion for overlapping avatar stacks and online indicator badges.
+
+```bash
+# Install the complete interactive studio collection
+npx shadcn@latest add https://unseen-ui.vercel.app/r/dotmates-collection.json
+
+# Install an individual avatar block (e.g. Pip)
+npx shadcn@latest add https://unseen-ui.vercel.app/r/dotmate-pip.json
+```
+
+Preview all avatars and test interactive expressions live at [/dotmates](https://unseen-ui.vercel.app/dotmates).
+
 ## Registry Configuration
 
 To install blocks using the `@unseen-ui` namespace instead of full URLs, register the source in your project's `components.json`:
@@ -55,6 +74,7 @@ Once configured, install any block by its identifier:
 
 ```bash
 pnpm dlx shadcn@latest add @unseen-ui/card-master
+pnpm dlx shadcn@latest add @unseen-ui/dotmates-collection
 ```
 
 ## Technical Highlights
@@ -69,26 +89,28 @@ pnpm dlx shadcn@latest add @unseen-ui/card-master
 
 ## Component Catalog
 
-UnseenUI includes 46 production-ready component blocks across 16 domains:
+UnseenUI includes **66 production-ready component blocks across 18 categories**:
 
 | Category | Blocks | Description |
 |---|:---:|---|
-| **Buttons** | 1 | Tactile button collection with aurora refractions, elevated insets, and wrap pills |
-| **Card** | 8 | Spotlight cursor cards, inverted cards, stat metrics, hover cards, order receipts |
-| **Chat** | 3 | AI assistant shells, prompt input bars, model reasoning selectors |
+| **AI Elements** | 5 | Model selectors, floating chat triggers, prompt inputs, reasoning shells |
+| **Auth** | 4 | Glassmorphic authentication cards, email magic links, gradient backdrops |
+| **Buttons** | 1 | Tactile button collection with aurora refractions, elevated insets, wrap pills |
+| **Card** | 10 | Spotlight cursor cards, inverted cards, stat metrics, hover cards, social cards |
 | **Dialog** | 1 | Video lightbox modal with fluid triggers |
+| **DotMates** | 11 | Expressive SVG character avatars, expression studio playground, individual avatar blocks |
 | **FAQs** | 3 | Smooth collapsible accordion question sections |
-| **Features** | 5 | Interactive feature grids, timelines, technology marquee carousels |
-| **Forms** | 2 | Validated contact forms, multi-select primitives |
+| **Features** | 4 | Interactive feature grids, timelines, technology marquee carousels |
+| **Footer** | 2 | Minimalist and multi-column clean footer layouts |
+| **Forms** | 5 | Validated contact forms, dropzones, onboarding flows, multi-select primitives |
 | **Header** | 4 | Floating dual-pill navbars, responsive headers, notification popovers |
 | **Hero** | 1 | Typography hero banners with callout badges |
-| **Login** | 4 | Glassmorphic authentication cards, email magic link inputs, gradient backdrops |
 | **Not Found** | 4 | Minimal and interactive 404 error layouts with return navigation |
-| **Pricing** | 3 | Tiered subscription pricing cards, annual billing toggles |
-| **Sidebar** | 3 | Collapsible dashboard shell navigation and compact sidebars |
+| **Pricing** | 4 | Tiered subscription pricing cards, annual billing toggles |
+| **Sidebar** | 2 | Collapsible dashboard shell navigation and compact sidebars |
 | **Table** | 1 | Data tables with sortable columns and pagination |
 | **Team** | 1 | Member profile grid showcases |
-| **Testimonials** | 2 | Social proof cards and testimonial review grids |
+| **Testimonials** | 3 | Social proof cards and testimonial review grids |
 
 ## Local Development
 
