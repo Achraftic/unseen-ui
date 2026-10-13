@@ -34,8 +34,22 @@ export function Accessory({
           {/* Bridge */}
           <path d={`M-10 ${eyeLine - 2}Q0 ${eyeLine - 5} 10 ${eyeLine - 2}`} />
           {/* Subtle frame glints */}
-          <line x1={-26} y1={eyeLine - 7} x2={-20} y2={eyeLine - 7} stroke="#ffffff" strokeWidth={2} />
-          <line x1={16} y1={eyeLine - 7} x2={22} y2={eyeLine - 7} stroke="#ffffff" strokeWidth={2} />
+          <line
+            x1={-26}
+            y1={eyeLine - 7}
+            x2={-20}
+            y2={eyeLine - 7}
+            stroke="#ffffff"
+            strokeWidth={2}
+          />
+          <line
+            x1={16}
+            y1={eyeLine - 7}
+            x2={22}
+            y2={eyeLine - 7}
+            stroke="#ffffff"
+            strokeWidth={2}
+          />
         </g>
       );
 
@@ -52,22 +66,8 @@ export function Accessory({
             strokeLinecap="round"
           />
           {/* Ear pads */}
-          <rect
-            x={left[0] - 6}
-            y={padY - 14}
-            width={12}
-            height={28}
-            rx={6}
-            fill={ink}
-          />
-          <rect
-            x={right[0] - 6}
-            y={padY - 14}
-            width={12}
-            height={28}
-            rx={6}
-            fill={ink}
-          />
+          <rect x={left[0] - 6} y={padY - 14} width={12} height={28} rx={6} fill={ink} />
+          <rect x={right[0] - 6} y={padY - 14} width={12} height={28} rx={6} fill={ink} />
         </g>
       );
     }
@@ -76,10 +76,7 @@ export function Accessory({
       return (
         <g transform={`translate(${top[0]} ${top[1]})`} aria-hidden="true">
           {/* Beanie crown */}
-          <path
-            d="M-24 2C-24 -24 24 -24 24 2Z"
-            fill={ink}
-          />
+          <path d="M-24 2C-24 -24 24 -24 24 2Z" fill={ink} />
           {/* Folded brim */}
           <rect
             x={-28}

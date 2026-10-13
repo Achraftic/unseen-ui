@@ -1,30 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { Check, Copy } from "lucide-react";
-import { DOTMATES_METADATA, AVATAR_MAP } from "@/components/dotmates";
-import { Button } from "@/components/ui/button";
-import { DotmatesUsageExamples } from "./usage-examples";
+import { DOTMATES_METADATA } from "@/components/dotmates";
+import { DotmateRosterCard } from "./roster-card";
 
 export interface DotmatesRosterSectionProps {
+  /**
+   * @deprecated Pass directly to DotmatesUsageExamples. Kept for backwards compatibility.
+   */
   highlightedCodeMap?: Record<string, string>;
 }
 
-export function DotmatesRosterSection({ highlightedCodeMap }: DotmatesRosterSectionProps = {}) {
-  const [copiedId, setCopiedId] = React.useState<string | null>(null);
-
-  const handleCopyCli = (id: string) => {
-    navigator.clipboard.writeText(`npx shadcn@latest add @unseen-ui/dotmate-${id}`);
-    setCopiedId(`cli-${id}`);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
-
-  const handleCopyJsx = (id: string, name: string) => {
-    navigator.clipboard.writeText(`<${name} size={64} />`);
-    setCopiedId(`jsx-${id}`);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
-
+export function DotmatesRosterSection(_props: DotmatesRosterSectionProps = {}) {
   return (
     <div className="space-y-10">
       {/* Roster Header */}
@@ -39,84 +26,10 @@ export function DotmatesRosterSection({ highlightedCodeMap }: DotmatesRosterSect
 
       {/* Avatars Grid */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-        {DOTMATES_METADATA.map((meta) => {
-          const Comp = AVATAR_MAP[meta.id as keyof typeof AVATAR_MAP];
-          const isCliCopied = copiedId === `cli-${meta.id}`;
-          const isJsxCopied = copiedId === `jsx-${meta.id}`;
-
-          return (
-            <div
-              key={meta.id}
-              className="group flex flex-col justify-between rounded-3xl bg-card p-6 shadow-none outline-border transition-colors hover:outline-1">
-              {/* Avatar Preview */}
-              <div className="flex min-h-[140px] items-center justify-center rounded-2xl bg-muted/30 p-6">
-                <div className="transition-transform duration-300 group-hover:scale-110">
-                  <Comp size={76} />
-                </div>
-              </div>
-
-              {/* Meta details */}
-              <div className="mt-4 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-foreground text-sm">{meta.name}</span>
-                  <div
-                    className="size-3.5 rounded-full "
-                    style={{ backgroundColor: meta.defaultColor,outline: `1px solid ${meta.defaultColor}`,outlineOffset: "1px" }}
-                    title={`Default color: ${meta.defaultColor}`}
-                  />
-                </div>
-                <p className="text-muted-foreground text-xs">
-                  {meta.shapeName} · {meta.personality}
-                </p>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="mt-6 flex items-center gap-2 pt-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handleCopyCli(meta.id)}
-                  className="flex-1 gap-1 text-[11px] shadow-none"
-                  title={`Copy CLI command for ${meta.name}`}>
-                  {isCliCopied ? (
-                    <>
-                      <Check className="size-3 text-success" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="size-3" />
-                      <span>CLI</span>
-                    </>
-                  )}
-                </Button>
-
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => handleCopyJsx(meta.id, meta.name)}
-                  className="flex-1 gap-1 text-[11px] shadow-none"
-                  title={`Copy JSX for ${meta.name}`}>
-                  {isJsxCopied ? (
-                    <>
-                      <Check className="size-3 text-success" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="size-3" />
-                      <span>JSX</span>
-                    </>
-                  )}
-                </Button>
-              </div>
-            </div>
-          );
-        })}
+        {DOTMATES_METADATA.map((meta) => (
+          <DotmateRosterCard key={meta.id} meta={meta} />
+        ))}
       </div>
-
-      {/* Usage & Code Examples Section */}
-      <DotmatesUsageExamples highlightedCodeMap={highlightedCodeMap} />
     </div>
   );
 }

@@ -1,40 +1,14 @@
 import type { ComponentPropsWithoutRef } from "react";
 
-export type EyeKind =
-  | "dot"
-  | "wide"
-  | "happy"
-  | "sleepy"
-  | "wink"
-  | "cross"
-  | "squint";
+export type EyeKind = "dot" | "wide" | "happy" | "sleepy" | "wink" | "cross" | "squint";
 
-export type MouthKind =
-  | "smile"
-  | "flat"
-  | "o"
-  | "smirk"
-  | "grin"
-  | "frown"
-  | "wavy";
+export type MouthKind = "smile" | "flat" | "o" | "smirk" | "grin" | "frown" | "wavy";
 
-export type ExpressionKind =
-  | "default"
-  | "happy"
-  | "thinking"
-  | "sleeping"
-  | "error";
+export type ExpressionKind = "default" | "happy" | "thinking" | "sleeping" | "error";
 
 export type GlossKind = "plastic" | "soft" | "matte" | "none";
 
-export type AccessoryKind =
-  | "none"
-  | "glasses"
-  | "headphones"
-  | "hat"
-  | "bow"
-  | "antenna"
-  | "badge";
+export type AccessoryKind = "none" | "glasses" | "headphones" | "hat" | "bow" | "antenna" | "badge";
 
 export type PatternKind = "none" | "stripes" | "dots" | "spots";
 
@@ -57,10 +31,7 @@ export type AvatarAnchors = {
   chest?: readonly [number, number];
 };
 
-export type AvatarProps = Omit<
-  ComponentPropsWithoutRef<"svg">,
-  "color" | "title" | "seed"
-> & {
+export type AvatarProps = Omit<ComponentPropsWithoutRef<"svg">, "color" | "title" | "seed"> & {
   /** Optional seed string to derive a deterministic avatar look (e.g. "agent-42"). */
   seed?: string;
   /** Rendered width and height. Number = px, string = any CSS length. Default 64. */

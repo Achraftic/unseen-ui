@@ -46,9 +46,7 @@ export function CategoryDropdown({ categories }: CategoryDropdownProps) {
           <ChevronDown className="size-3.5 opacity-60" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="start"
-        className="w-[320px] rounded-lg p-2">
+      <DropdownMenuContent align="start" className="w-[320px] rounded-lg p-2">
         <DropdownMenuGroup className="grid grid-cols-2 gap-0.5">
           {filteredCategories.map((cat) => (
             <DropdownMenuItem key={cat.name} asChild className="cursor-pointer">

@@ -1,10 +1,5 @@
 import { forwardRef, useId } from "react";
-import type {
-  AvatarProps,
-  AvatarAnchors,
-  EyeKind,
-  MouthKind,
-} from "./types";
+import type { AvatarProps, AvatarAnchors, EyeKind, MouthKind } from "./types";
 import { Eye, Mouth, Blush, DEFAULT_INK, EXPRESSION_PRESETS } from "./faces";
 import { Accessory } from "./accessories";
 
@@ -115,9 +110,7 @@ function mixHex(hexA: string, hexB: string, k: number): string {
   const a = normalizeHex(hexA);
   const b = normalizeHex(hexB);
   const ch = (s: string, i: number) => parseInt(s.slice(i, i + 2), 16);
-  const out = [1, 3, 5].map((i) =>
-    Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * k),
-  );
+  const out = [1, 3, 5].map((i) => Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * k));
   return `#${out.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 }
 
@@ -126,11 +119,7 @@ function deriveShadingColors(hex: string) {
 
   // Warm highlight shift: shift hue slightly towards golden/warm
   const warmHueShift = h > 50 && h < 230 ? -8 : +8;
-  const highlight = hslToHex(
-    h + warmHueShift,
-    Math.max(0.25, s * 0.72),
-    Math.min(0.96, l + 0.3),
-  );
+  const highlight = hslToHex(h + warmHueShift, Math.max(0.25, s * 0.72), Math.min(0.96, l + 0.3));
 
   const base = normalizeHex(hex);
 
@@ -141,25 +130,13 @@ function deriveShadingColors(hex: string) {
     Math.min(1, s * 1.15),
     Math.max(0.2, l * 0.74),
   );
-  const deepShadow = hslToHex(
-    h + coolHueShift,
-    Math.min(1, s * 1.25),
-    Math.max(0.12, l * 0.46),
-  );
+  const deepShadow = hslToHex(h + coolHueShift, Math.min(1, s * 1.25), Math.max(0.12, l * 0.46));
 
   // Ambient occlusion edge darkening
-  const edgeAO = hslToHex(
-    h + coolHueShift,
-    Math.min(1, s * 1.2),
-    Math.max(0.08, l * 0.35),
-  );
+  const edgeAO = hslToHex(h + coolHueShift, Math.min(1, s * 1.2), Math.max(0.08, l * 0.35));
 
   // Subsurface glow in lower-middle area
-  const sssGlow = hslToHex(
-    h,
-    Math.min(1, s * 1.35),
-    Math.min(0.75, l * 1.08 + 0.05),
-  );
+  const sssGlow = hslToHex(h, Math.min(1, s * 1.35), Math.min(0.75, l * 1.08 + 0.05));
 
   // Rim light opposite main light
   const rimLight = hslToHex(
@@ -169,11 +146,7 @@ function deriveShadingColors(hex: string) {
   );
 
   // Tinted bounce light: body color lightened and desaturated slightly
-  const bounceColor = hslToHex(
-    h,
-    Math.max(0.15, s * 0.52),
-    Math.min(0.92, l + 0.36),
-  );
+  const bounceColor = hslToHex(h, Math.max(0.15, s * 0.52), Math.min(0.92, l + 0.36));
 
   return {
     h,
@@ -240,12 +213,8 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
   const baseHex = normalizeHex(baseColorInput);
   const derived = deriveShadingColors(baseHex);
 
-  const highlightColor = isGradientTuple
-    ? normalizeHex(gradient[0])
-    : derived.highlight;
-  const deepShadowColor = isGradientTuple
-    ? normalizeHex(gradient[1])
-    : derived.deepShadow;
+  const highlightColor = isGradientTuple ? normalizeHex(gradient[0]) : derived.highlight;
+  const deepShadowColor = isGradientTuple ? normalizeHex(gradient[1]) : derived.deepShadow;
   const baseBodyColor = isGradientTuple
     ? mixHex(highlightColor, deepShadowColor, 0.42)
     : derived.base;
@@ -257,10 +226,8 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
 
   // Face resolution: explicit prop > faceProp > expression preset > avatar default
   const exprPreset = EXPRESSION_PRESETS[expression] ?? {};
-  const activeEyes =
-    eyesProp ?? faceProp?.eyes ?? exprPreset.eyes ?? defaultFace.eyes;
-  const activeMouth =
-    mouthProp ?? faceProp?.mouth ?? exprPreset.mouth ?? defaultFace.mouth;
+  const activeEyes = eyesProp ?? faceProp?.eyes ?? exprPreset.eyes ?? defaultFace.eyes;
+  const activeMouth = mouthProp ?? faceProp?.mouth ?? exprPreset.mouth ?? defaultFace.mouth;
   const activeDy = faceProp?.dy ?? defaultFace.dy ?? 0;
 
   // Secondary reflection coordinates
@@ -270,8 +237,7 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
   const glintRy = Math.max(2.5, gloss.ry * 0.32);
 
   // Sticker outline
-  const outlineWidth =
-    typeof outline === "number" ? outline : outline ? 3.5 : 0;
+  const outlineWidth = typeof outline === "number" ? outline : outline ? 3.5 : 0;
   const outlineStrokeColor = hslToHex(
     derived.h,
     Math.min(1, derived.s * 1.25),
@@ -292,12 +258,7 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
       {title ? <title id={titleId}>{title}</title> : null}
       <defs>
         {/* Base 4-stop volumetric radial gradient from top-left */}
-        <radialGradient
-          id={gradId}
-          gradientUnits="userSpaceOnUse"
-          cx={-26}
-          cy={-34}
-          r={122}>
+        <radialGradient id={gradId} gradientUnits="userSpaceOnUse" cx={-26} cy={-34} r={122}>
           <stop offset="0%" stopColor={highlightColor} />
           <stop offset="38%" stopColor={baseBodyColor} />
           <stop offset="72%" stopColor={midShadowColor} />
@@ -305,12 +266,7 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
         </radialGradient>
 
         {/* Ambient occlusion edge darkening */}
-        <radialGradient
-          id={aoId}
-          gradientUnits="userSpaceOnUse"
-          cx={0}
-          cy={0}
-          r={76}>
+        <radialGradient id={aoId} gradientUnits="userSpaceOnUse" cx={0} cy={0} r={76}>
           <stop offset="0%" stopColor={derived.edgeAO} stopOpacity={0} />
           <stop offset="55%" stopColor={derived.edgeAO} stopOpacity={0} />
           <stop offset="85%" stopColor={derived.edgeAO} stopOpacity={0.18} />
@@ -318,24 +274,14 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
         </radialGradient>
 
         {/* Subsurface glow in lower-middle area */}
-        <radialGradient
-          id={sssId}
-          gradientUnits="userSpaceOnUse"
-          cx={4}
-          cy={18}
-          r={58}>
+        <radialGradient id={sssId} gradientUnits="userSpaceOnUse" cx={4} cy={18} r={58}>
           <stop offset="0%" stopColor={derived.sssGlow} stopOpacity={0.22} />
           <stop offset="50%" stopColor={derived.sssGlow} stopOpacity={0.1} />
           <stop offset="100%" stopColor={derived.sssGlow} stopOpacity={0} />
         </radialGradient>
 
         {/* Rim light along bottom-right edge */}
-        <radialGradient
-          id={rimId}
-          gradientUnits="userSpaceOnUse"
-          cx={44}
-          cy={44}
-          r={58}>
+        <radialGradient id={rimId} gradientUnits="userSpaceOnUse" cx={44} cy={44} r={58}>
           <stop offset="0%" stopColor={derived.rimLight} stopOpacity={0.32} />
           <stop offset="35%" stopColor={derived.rimLight} stopOpacity={0.16} />
           <stop offset="70%" stopColor={derived.rimLight} stopOpacity={0.04} />
@@ -385,32 +331,16 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
             height="16"
             patternTransform="rotate(45 0 0)"
             patternUnits="userSpaceOnUse">
-            <line
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="16"
-              stroke="#ffffff"
-              strokeWidth="4"
-              opacity="0.15"
-            />
+            <line x1="0" y1="0" x2="0" y2="16" stroke="#ffffff" strokeWidth="4" opacity="0.15" />
           </pattern>
         )}
         {pattern === "dots" && (
-          <pattern
-            id={patId}
-            width="16"
-            height="16"
-            patternUnits="userSpaceOnUse">
+          <pattern id={patId} width="16" height="16" patternUnits="userSpaceOnUse">
             <circle cx="8" cy="8" r="3" fill="#ffffff" opacity="0.15" />
           </pattern>
         )}
         {pattern === "spots" && (
-          <pattern
-            id={patId}
-            width="26"
-            height="26"
-            patternUnits="userSpaceOnUse">
+          <pattern id={patId} width="26" height="26" patternUnits="userSpaceOnUse">
             <circle cx="6" cy="7" r="3.5" fill="#ffffff" opacity="0.14" />
             <circle cx="19" cy="18" r="2.8" fill="#ffffff" opacity="0.16" />
             <circle cx="18" cy="6" r="1.6" fill="#ffffff" opacity="0.13" />
@@ -443,24 +373,15 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
               )}
 
               {/* Rim light in soft mode */}
-              {glossProp === "soft" && (
-                <path d={shape} fill={`url(#${rimId})`} opacity={0.5} />
-              )}
+              {glossProp === "soft" && <path d={shape} fill={`url(#${rimId})`} opacity={0.5} />}
 
               {/* Tinted bounce light (plastic & soft modes) */}
               {(glossProp === "plastic" || glossProp === "soft") && (
-                <circle
-                  cx={0}
-                  cy={bounce.cy + 14}
-                  r={bounce.rx}
-                  fill={`url(#${bounceId})`}
-                />
+                <circle cx={0} cy={bounce.cy + 14} r={bounce.rx} fill={`url(#${bounceId})`} />
               )}
 
               {/* Pattern texture overlay */}
-              {pattern !== "none" && (
-                <path d={shape} fill={`url(#${patId})`} />
-              )}
+              {pattern !== "none" && <path d={shape} fill={`url(#${patId})`} />}
 
               {/* Main specular highlight */}
               {glossProp === "plastic" && (
@@ -509,8 +430,9 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
           )}
 
           {/* Pattern overlay for flat/matte mode if active */}
-          {(glossProp === "none" || glossProp === "matte") &&
-            pattern !== "none" && <path d={shape} fill={`url(#${patId})`} />}
+          {(glossProp === "none" || glossProp === "matte") && pattern !== "none" && (
+            <path d={shape} fill={`url(#${patId})`} />
+          )}
         </g>
 
         {/* Sticker outline (drawn outside clipPath so it stays whole) */}
@@ -534,12 +456,7 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
         </g>
 
         {/* Wearable accessory layered on top */}
-        <Accessory
-          kind={accessory}
-          anchors={anchors}
-          faceDy={activeDy}
-          ink={ink}
-        />
+        <Accessory kind={accessory} anchors={anchors} faceDy={activeDy} ink={ink} />
       </g>
     </svg>
   );

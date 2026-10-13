@@ -3,10 +3,7 @@ import type { EyeKind, MouthKind, ExpressionKind } from "./types";
 
 export const DEFAULT_INK = "#1A1A1A";
 
-export const EXPRESSION_PRESETS: Record<
-  ExpressionKind,
-  { eyes?: EyeKind; mouth?: MouthKind }
-> = {
+export const EXPRESSION_PRESETS: Record<ExpressionKind, { eyes?: EyeKind; mouth?: MouthKind }> = {
   default: {},
   happy: { eyes: "happy", mouth: "grin" },
   thinking: { eyes: "squint", mouth: "wavy" },
@@ -89,16 +86,7 @@ export function Mouth({
     case "flat":
       return <path d="M-9 18H9" {...stroke} />;
     case "o":
-      return (
-        <circle
-          cx={0}
-          cy={19}
-          r={5}
-          fill="none"
-          stroke={ink}
-          strokeWidth={4.5}
-        />
-      );
+      return <circle cx={0} cy={19} r={5} fill="none" stroke={ink} strokeWidth={4.5} />;
     case "smirk":
       return <path d="M-10 17Q4 24 13 12" {...stroke} />;
     case "grin":

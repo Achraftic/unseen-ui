@@ -168,4 +168,3 @@ export function mochi(): string {
     `C10 -44 -10 -44 -18 -48Z`
   );
 }
-

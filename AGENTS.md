@@ -229,7 +229,7 @@ When extracting custom buttons:
 
 ### Principle 4: Self-Containment & Isolation
 - **No External State or Routers**: Strip out proprietary routers (`@tanstack/react-router`, custom hooks), replacing navigation triggers with standard `<Button asChild><Link href="...">` or local demo state.
-- **Icons**: Replace proprietary or external icon sets with standard `lucide-react` equivalents.
+- **Icons**: Replace proprietary or external icon sets with standard `lucide-react` equivalents (not use sparkles icon ).
 - **Do NOT Alter UnseenUI's Host Theme**: Never alter `src/app/styles/global.css` or the host site's core variables just to make an extracted block look right. The block itself must encapsulate its design.
 
 ### Principle 5: Standard Verification Workflow

@@ -52,10 +52,10 @@ export function ExpressiveAvatar() {
 export function AvatarStack() {
   return (
     <div className="flex items-center -space-x-3">
-      <Pip size={44} className="rounded-full ring-2 ring-background" />
-      <Juno size={44} className="rounded-full ring-2 ring-background" />
-      <Nova size={44} className="rounded-full ring-2 ring-background" />
-      <Otto size={44} className="rounded-full ring-2 ring-background" />
+      <Pip size={44} className="rounded-full bg-background ring-2 ring-background" />
+      <Juno size={44} className="rounded-full bg-background ring-2 ring-background" />
+      <Nova size={44} className="rounded-full bg-background ring-2 ring-background" />
+      <Otto size={44} className="rounded-full bg-background ring-2 ring-background" />
     </div>
   );
 }`,

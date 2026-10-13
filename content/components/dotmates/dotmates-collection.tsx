@@ -92,7 +92,7 @@ export function DotmatesCollection() {
 
   return (
     <>
-       <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-card p-6 shadow-none md:p-10 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-card p-6 shadow-none md:p-10 lg:grid-cols-12">
         {/* Left: Live Avatar Canvas */}
         <div className="flex flex-col items-center justify-center gap-6 lg:col-span-5">
           <div className="relative flex min-h-[220px] w-full items-center justify-center rounded-2xl bg-muted/40 p-8 sm:min-h-[260px]">
@@ -142,13 +142,12 @@ export function DotmatesCollection() {
               onClick={handleReset}
               className="h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground">
               <RefreshCw className="size-3" />
-           
             </Button>
           </div>
 
           {/* Color Palettes */}
-          <div className="flex flex-col gap-2  ">
-            <label className="font-medium text-muted-foreground text-xs  tracking-wider">
+          <div className="flex flex-col gap-2">
+            <label className="font-medium text-muted-foreground text-xs tracking-wider">
               Body Color
             </label>
             <div className="flex flex-wrap items-center gap-2">
@@ -174,11 +173,11 @@ export function DotmatesCollection() {
             </div>
           </div>
 
-          <div className=" flex gap-7 max-sm:flex-wrap  ">
-            <div className=" max-sm:flex flex-wrap max-sm:basis-full gap-4 gap-y-6 sm:space-y-6    ">
+          <div className="flex gap-7 max-sm:flex-wrap">
+            <div className="flex-wrap gap-4 gap-y-6 max-sm:flex max-sm:basis-full sm:space-y-6">
               {/* Eyes Expressions */}
               <div className="flex flex-col gap-2">
-                <label className="font-medium text-muted-foreground text-xs  tracking-wider">
+                <label className="font-medium text-muted-foreground text-xs tracking-wider">
                   Eye Expression
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -196,7 +195,7 @@ export function DotmatesCollection() {
 
               {/* Mouth Expressions */}
               <div className="flex flex-col gap-2">
-                <label className="font-medium text-muted-foreground text-xs  tracking-wider">
+                <label className="font-medium text-muted-foreground text-xs tracking-wider">
                   Mouth Expression
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -214,7 +213,7 @@ export function DotmatesCollection() {
 
               {/* Size Scaling */}
               <div className="flex flex-col gap-2">
-                <label className="font-medium text-muted-foreground text-xs  tracking-wider">
+                <label className="font-medium text-muted-foreground text-xs tracking-wider">
                   Scale Preview ({activeSize}px)
                 </label>
                 <div className="flex items-center gap-2">
@@ -232,11 +231,11 @@ export function DotmatesCollection() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="font-medium text-muted-foreground text-xs  tracking-wider">
+              <label className="font-medium text-muted-foreground text-xs tracking-wider">
                 Characters
               </label>
 
-              <div className="flex flex-wrap gap-2 max-sm:justify-between ">
+              <div className="flex flex-wrap gap-2 max-sm:justify-between">
                 {DOTMATES_METADATA.map((meta) => {
                   const Comp = AVATAR_MAP[meta.id as keyof typeof AVATAR_MAP];
                   const isSelected = selectedId === meta.id;
@@ -246,14 +245,14 @@ export function DotmatesCollection() {
                       key={meta.id}
                       onClick={() => setSelectedId(meta.id)}
                       className={cn(
-                        "group  w-12  flex cursor-pointer flex-col items-center justify-center gap-px rounded-md bg-card px-0 py-px transition-all duration-200 shadow-none ",
+                        "group flex w-12 cursor-pointer flex-col items-center justify-center gap-px rounded-md bg-card px-0 py-px shadow-none transition-all duration-200",
                         isSelected ? "ring-2 ring-foreground/80" : "",
                       )}>
                       <div className="transition-transform duration-200 group-hover:scale-110">
                         <Comp size={30} />
                       </div>
                       <div className="text-center">
-                        <span className="font-medium  text-foreground text-xs">{meta.name}</span>
+                        <span className="font-medium text-foreground text-xs">{meta.name}</span>
                       </div>
                     </div>
                   );
@@ -263,7 +262,6 @@ export function DotmatesCollection() {
           </div>
         </div>
       </div>
-
     </>
   );
 }

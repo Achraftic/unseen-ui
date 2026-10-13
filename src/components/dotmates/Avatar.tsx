@@ -136,13 +136,7 @@ export function avatarFromSeed(seed: string): AvatarSeedConfig {
   const shape = SHAPE_NAMES[h % SHAPE_NAMES.length];
   const color = SEED_PALETTE[(h >> 4) % SEED_PALETTE.length];
 
-  const expressions: ExpressionKind[] = [
-    "default",
-    "happy",
-    "thinking",
-    "sleeping",
-    "error",
-  ];
+  const expressions: ExpressionKind[] = ["default", "happy", "thinking", "sleeping", "error"];
   const expression = expressions[(h >> 8) % expressions.length];
 
   const glossModes: GlossKind[] = ["plastic", "soft", "matte", "none"];
@@ -223,20 +217,12 @@ export function parseAvatar(raw: string): AvatarProps & { shape: RegisteredShape
 
   if (parts.length >= 4) {
     const eyeCandidate = parts[1] as EyeKind;
-    if (
-      ["dot", "wide", "happy", "sleepy", "wink", "cross", "squint"].includes(
-        eyeCandidate,
-      )
-    ) {
+    if (["dot", "wide", "happy", "sleepy", "wink", "cross", "squint"].includes(eyeCandidate)) {
       result.eyes = eyeCandidate;
     }
 
     const mouthCandidate = parts[2] as MouthKind;
-    if (
-      ["smile", "flat", "o", "smirk", "grin", "frown", "wavy"].includes(
-        mouthCandidate,
-      )
-    ) {
+    if (["smile", "flat", "o", "smirk", "grin", "frown", "wavy"].includes(mouthCandidate)) {
       result.mouth = mouthCandidate;
     }
 
@@ -247,9 +233,7 @@ export function parseAvatar(raw: string): AvatarProps & { shape: RegisteredShape
 
     for (let i = 4; i < parts.length; i++) {
       const p = parts[i];
-      if (
-        ["glasses", "headphones", "hat", "bow", "antenna", "badge"].includes(p)
-      ) {
+      if (["glasses", "headphones", "hat", "bow", "antenna", "badge"].includes(p)) {
         result.accessory = p as AccessoryKind;
       } else if (["stripes", "dots", "spots"].includes(p)) {
         result.pattern = p as PatternKind;
@@ -264,9 +248,7 @@ export function parseAvatar(raw: string): AvatarProps & { shape: RegisteredShape
       const p = parts[i];
       if (/^[0-9a-f]{3,6}$/i.test(p)) {
         result.color = `#${p.toUpperCase()}`;
-      } else if (
-        ["default", "happy", "thinking", "sleeping", "error"].includes(p)
-      ) {
+      } else if (["default", "happy", "thinking", "sleeping", "error"].includes(p)) {
         result.expression = p as ExpressionKind;
       }
     }
@@ -289,22 +271,23 @@ export type GenericAvatarProps = AvatarProps & {
  * <Avatar shape="egg" color="#FF9F43" />
  * <Avatar seed="agent-42" size={96} />
  */
-export const Avatar = forwardRef<SVGSVGElement, GenericAvatarProps>(
-  function Avatar({ shape, seed, ...props }, ref) {
-    const seedConfig = seed ? avatarFromSeed(seed) : undefined;
-    const selectedShape = shape ?? seedConfig?.shape ?? "circle";
-    const Component = AVATAR_REGISTRY[selectedShape] ?? Pip;
+export const Avatar = forwardRef<SVGSVGElement, GenericAvatarProps>(function Avatar(
+  { shape, seed, ...props },
+  ref,
+) {
+  const seedConfig = seed ? avatarFromSeed(seed) : undefined;
+  const selectedShape = shape ?? seedConfig?.shape ?? "circle";
+  const Component = AVATAR_REGISTRY[selectedShape] ?? Pip;
 
-    const resolvedProps: AvatarProps = {
-      color: props.color ?? seedConfig?.color,
-      expression: props.expression ?? seedConfig?.expression,
-      gloss: props.gloss ?? seedConfig?.gloss,
-      accessory: props.accessory ?? seedConfig?.accessory,
-      pattern: props.pattern ?? seedConfig?.pattern,
-      blush: props.blush ?? seedConfig?.blush,
-      ...props,
-    };
+  const resolvedProps: AvatarProps = {
+    color: props.color ?? seedConfig?.color,
+    expression: props.expression ?? seedConfig?.expression,
+    gloss: props.gloss ?? seedConfig?.gloss,
+    accessory: props.accessory ?? seedConfig?.accessory,
+    pattern: props.pattern ?? seedConfig?.pattern,
+    blush: props.blush ?? seedConfig?.blush,
+    ...props,
+  };
 
-    return <Component ref={ref} {...resolvedProps} />;
-  },
-);
+  return <Component ref={ref} {...resolvedProps} />;
+});

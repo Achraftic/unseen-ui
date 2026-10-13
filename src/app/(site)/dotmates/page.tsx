@@ -3,41 +3,10 @@ import { codeToHtml } from "shiki";
 import { DotGrid, JsonLd, getBreadcrumbSchema } from "@/components/site";
 import { siteConfig } from "@/lib/site";
 import { DotmatesCollection } from "@content/components/dotmates/dotmates-collection";
+import { DotmatesHeroSection } from "./hero-section";
 import { DotmatesRosterSection } from "./roster-section";
+import { DotmatesUsageExamples } from "./usage-examples";
 import { USAGE_EXAMPLES_DATA } from "./examples-data";
-import { Bea, Juno, Moss, Otto, Pip, Rex,Nova, Zuri } from "@/components/dotmates";
-
-
-const FLOATING_DOTMATES = [
-  {
-    Component: Moss,
-    className: "-rotate-12 -translate-y-4 sm:-translate-y-7 md:-translate-y-10",
-  },
-  {
-    Component: Bea,
-    className: "rotate-12 -translate-y-3 sm:-translate-y-5 md:-translate-y-7",
-  },
-  {
-    Component: Juno,
-    className: "-rotate-6 -translate-y-1.5 sm:-translate-y-2 md:-translate-y-3",
-  },
-  {
-    Component: Rex,
-    className: "rotate-8 translate-y-1.5 sm:translate-y-2 md:translate-y-3",
-  },
-  {
-    Component: Zuri,
-    className: "rotate-6 -translate-y-1.5 sm:-translate-y-2 md:-translate-y-3",
-  },
-  {
-    Component: Nova,
-    className: "-rotate-12 -translate-y-3 sm:-translate-y-5 md:-translate-y-7",
-  },
-  {
-    Component: Pip,
-    className: "rotate-3 -translate-y-4 sm:-translate-y-7 md:-translate-y-10",
-  },
-];
 
 export const metadata: Metadata = {
   title: "DotMates | Expressive Vector Avatars | UnseenUI",
@@ -125,28 +94,7 @@ export default async function DotmatesPage() {
 
         <div className="site-container relative flex flex-col gap-12 py-12 sm:gap-16 sm:py-16">
           {/* Hero Section */}
-          <section className="mx-auto max-w-4xl text-center">
-            <h1 className="mt-2 text-4xl tracking-tight sm:text-5xl md:text-6xl">
-              Meet the DotMates
-            </h1>
-
-            <p className="mx-auto mt-4 max-w-xl text-muted-foreground text-sm leading-relaxed md:text-base">
-              10 charming, customizable SVG characters built for React 19 and Next.js. Parametric
-              geometry, playful facial expressions, and zero external dependencies.
-            </p>
-
-            {/* Aligned Row of DotMates */}
-            <div className="mt-8 flex items-center justify-center gap-1.5 sm:gap-3 md:gap-5">
-              {FLOATING_DOTMATES.map(({ Component, className }, index) => (
-                <div
-                  key={index}
-                  className={`size-11 sm:size-14 md:size-16 transition-transform duration-300 hover:scale-110 ${className}`}
-                >
-                  <Component className="size-full" />
-                </div>
-              ))}
-            </div>
-          </section>
+          <DotmatesHeroSection />
 
           {/* Interactive Studio Playground Section */}
           <section className="w-full">
@@ -155,7 +103,12 @@ export default async function DotmatesPage() {
 
           {/* Individual Avatar Roster Cards Section */}
           <section className="w-full">
-            <DotmatesRosterSection highlightedCodeMap={highlightedCodeMap} />
+            <DotmatesRosterSection />
+          </section>
+
+          {/* Usage & Code Examples Section */}
+          <section className="w-full">
+            <DotmatesUsageExamples highlightedCodeMap={highlightedCodeMap} />
           </section>
         </div>
       </div>
