@@ -5,7 +5,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, Copy, RefreshCw } from "lucide-react";
+import { Check, Copy, Pause, Play, RefreshCw } from "lucide-react";
 import { DOTMATES_METADATA, AVATAR_MAP, Pip } from "@/components/dotmates";
 import type { EyeKind, MouthKind } from "@/components/dotmates";
 import { Button } from "@/components/ui/button";
@@ -62,6 +62,7 @@ export function DotmatesCollection() {
   const [activeMouth, setActiveMouth] = React.useState<MouthKind>(
     (selectedMeta.defaultMouth as MouthKind) ?? "smile",
   );
+  const [isAnimated, setIsAnimated] = React.useState<boolean>(true);
   const [copiedType, setCopiedType] = React.useState<string | null>(null);
 
   // Sync color & expressions when avatar changes
@@ -77,7 +78,8 @@ export function DotmatesCollection() {
     const componentName = selectedMeta.name;
     const isDefaultColor = activeColor === selectedMeta.defaultColor;
     const colorProp = isDefaultColor ? "" : ` color="${activeColor}"`;
-    const jsxCode = `<${componentName} size={${activeSize}}${colorProp} face={{ eyes: "${activeEyes}", mouth: "${activeMouth}" }} />`;
+    const animProp = isAnimated ? " animated" : "";
+    const jsxCode = `<${componentName} size={${activeSize}}${colorProp} face={{ eyes: "${activeEyes}", mouth: "${activeMouth}" }}${animProp} />`;
     navigator.clipboard.writeText(jsxCode);
     setCopiedType("jsx");
     setTimeout(() => setCopiedType(null), 2000);
@@ -88,6 +90,7 @@ export function DotmatesCollection() {
     setActiveEyes((selectedMeta.defaultEyes as EyeKind) ?? "dot");
     setActiveMouth((selectedMeta.defaultMouth as MouthKind) ?? "smile");
     setActiveSize(112);
+    setIsAnimated(true);
   };
 
   return (
@@ -101,6 +104,7 @@ export function DotmatesCollection() {
                 size={activeSize}
                 color={activeColor}
                 face={{ eyes: activeEyes, mouth: activeMouth }}
+                animated={isAnimated}
               />
             </div>
           </div>
@@ -135,7 +139,26 @@ export function DotmatesCollection() {
         {/* Right: Studio Customizer Controls */}
         <div className="space-y-7 sm:space-y-8 lg:col-span-8">
           <div className="flex items-center justify-between">
-            <span className="font-medium text-foreground text-sm">Character Studio</span>
+            <div className="flex items-center gap-2.5">
+              <span className="font-medium text-foreground text-sm">Character Studio</span>
+              <Button
+                variant={isAnimated ? "secondary" : "outline"}
+                size="xs"
+                onClick={() => setIsAnimated((v) => !v)}
+                className="h-6 gap-1 px-2 text-[11px] shadow-none">
+                {isAnimated ? (
+                  <>
+                    <Pause className="size-3 text-foreground" />
+                    <span>Blink & Idle ON</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="size-3 text-muted-foreground" />
+                    <span>Blink & Idle OFF</span>
+                  </>
+                )}
+              </Button>
+            </div>
             <Button
               variant="ghost"
               size="icon-sm"
@@ -238,7 +261,7 @@ export function DotmatesCollection() {
               </label>
 
               <div className="flex flex-wrap gap-2 sm:gap-2.5 max-sm:justify-between">
-                {DOTMATES_METADATA.map((meta) => {
+                {DOTMATES_METADATA.map((meta, idx) => {
                   const Comp = AVATAR_MAP[meta.id as keyof typeof AVATAR_MAP];
                   const isSelected = selectedId === meta.id;
 
@@ -253,7 +276,7 @@ export function DotmatesCollection() {
                           : "opacity-80 hover:opacity-100",
                       )}>
                       <div className="transition-transform duration-200 group-hover:scale-110">
-                        {Comp ? <Comp size={30} /> : null}
+                        {Comp ? <Comp size={30} animated={isAnimated} /> : null}
                       </div>
                       <div className="text-center">
                         <span className="font-medium text-foreground text-[11px] leading-tight">

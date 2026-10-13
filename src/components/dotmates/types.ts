@@ -62,4 +62,6 @@ export type AvatarProps = Omit<ComponentPropsWithoutRef<"svg">, "color" | "title
   ink?: string;
   /** Custom body gradient override: single hex or [highlight, shadow] tuple. */
   gradient?: string | readonly [string, string] | [string, string];
+  /** Whether the avatar's face is animated with smooth blinking and idle breathing. Default false. */
+  animated?: boolean;
 };

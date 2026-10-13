@@ -2,6 +2,7 @@ import { forwardRef, useId } from "react";
 import type { AvatarProps, AvatarAnchors, EyeKind, MouthKind } from "./types";
 import { Eye, Mouth, Blush, DEFAULT_INK, EXPRESSION_PRESETS } from "./faces";
 import { Accessory } from "./accessories";
+import { AnimatedFace } from "./AnimatedFace";
 
 export type { EyeKind, MouthKind };
 
@@ -182,6 +183,7 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
     outline,
     ink = DEFAULT_INK,
     gradient,
+    animated,
     ...rest
   },
   ref,
@@ -448,12 +450,14 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
         )}
 
         {/* Face remains outside clipPath */}
-        <g transform={`translate(0 ${activeDy})`}>
-          {blush && <Blush />}
-          <Eye kind={activeEyes} x={-20} side={-1} ink={ink} />
-          <Eye kind={activeEyes} x={20} side={1} ink={ink} />
-          <Mouth kind={activeMouth} ink={ink} />
-        </g>
+        <AnimatedFace
+          eyes={activeEyes}
+          mouth={activeMouth}
+          ink={ink}
+          blush={blush}
+          faceDy={activeDy}
+          animated={animated}
+        />
 
         {/* Wearable accessory layered on top */}
         <Accessory kind={accessory} anchors={anchors} faceDy={activeDy} ink={ink} />

@@ -8,9 +8,15 @@ import { Button } from "@/components/ui/button";
 
 export interface DotmateRosterCardProps {
   meta: DotMateInfo;
+  index?: number;
+  isAnimated?: boolean;
 }
 
-export function DotmateRosterCard({ meta }: DotmateRosterCardProps) {
+export function DotmateRosterCard({
+  meta,
+  index = 0,
+  isAnimated = true,
+}: DotmateRosterCardProps) {
   const [copiedAction, setCopiedAction] = React.useState<"cli" | "jsx" | null>(null);
 
   const handleCopyCli = () => {
@@ -20,7 +26,10 @@ export function DotmateRosterCard({ meta }: DotmateRosterCardProps) {
   };
 
   const handleCopyJsx = () => {
-    navigator.clipboard.writeText(`<${meta.name} size={64} />`);
+    const code = isAnimated
+      ? `<${meta.name} size={64} animated />`
+      : `<${meta.name} size={64} />`;
+    navigator.clipboard.writeText(code);
     setCopiedAction("jsx");
     setTimeout(() => setCopiedAction(null), 2000);
   };
@@ -34,7 +43,7 @@ export function DotmateRosterCard({ meta }: DotmateRosterCardProps) {
       {/* Avatar Preview */}
       <div className="flex min-h-[140px] items-center justify-center rounded-2xl bg-muted/30 p-6">
         <div className="transition-transform duration-300 group-hover:scale-110">
-          {Comp ? <Comp size={76} /> : null}
+          {Comp ? <Comp size={76} animated={isAnimated} /> : null}
         </div>
       </div>
 

@@ -66,6 +66,20 @@ export type {
   PatternKind,
 } from "./types";
 
+export { AnimatedFace } from "./AnimatedFace";
+export type { AnimatedFaceProps } from "./AnimatedFace";
+
+export {
+  AnimatedDotmate,
+  DOTMATES_ANIMATION_STATES,
+  getDotmatePersonalityTiming,
+} from "./motion";
+export type {
+  DotmateAnimationState,
+  AnimationStateDefinition,
+  AnimatedDotmateProps,
+} from "./motion";
+
 export interface DotMateInfo {
   id: string;
   name: string;

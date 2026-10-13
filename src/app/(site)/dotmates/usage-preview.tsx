@@ -11,7 +11,7 @@ export function DotmatesUsagePreview({ activeTab }: DotmatesUsagePreviewProps) {
       {activeTab === "basic" && (
         <div className="flex items-center gap-3.5">
           <div className="transition-transform duration-200 hover:scale-105">
-            <Pip size={52} title="Pip Profile" />
+            <Pip size={52} animated title="Pip Profile" />
           </div>
           <div className="space-y-0.5 text-left">
             <span className="font-medium text-foreground text-sm">Pip</span>
@@ -27,6 +27,7 @@ export function DotmatesUsagePreview({ activeTab }: DotmatesUsagePreviewProps) {
               size={64}
               color="#8B5CF6"
               face={{ eyes: "wink", mouth: "grin" }}
+              animated
               title="Bea Expression"
             />
           </div>
@@ -37,16 +38,16 @@ export function DotmatesUsagePreview({ activeTab }: DotmatesUsagePreviewProps) {
       {activeTab === "stack" && (
         <div className="flex items-center -space-x-3">
           <div className="relative size-11 rounded-full bg-background ring-2 ring-background transition-transform duration-200 hover:z-10 hover:scale-110">
-            <Pip size={44} />
+            <Pip size={44} animated />
           </div>
           <div className="relative size-11 rounded-full bg-background ring-2 ring-background transition-transform duration-200 hover:z-10 hover:scale-110">
-            <Juno size={44} />
+            <Juno size={44} animated />
           </div>
           <div className="relative size-11 rounded-full bg-background ring-2 ring-background transition-transform duration-200 hover:z-10 hover:scale-110">
-            <Nova size={44} />
+            <Nova size={44} animated />
           </div>
           <div className="relative size-11 rounded-full bg-background ring-2 ring-background transition-transform duration-200 hover:z-10 hover:scale-110">
-            <Otto size={44} />
+            <Otto size={44} animated />
           </div>
         </div>
       )}
@@ -55,6 +56,7 @@ export function DotmatesUsagePreview({ activeTab }: DotmatesUsagePreviewProps) {
         <div className="relative inline-flex">
           <Rex
             size={60}
+            animated
             className="cursor-pointer transition-transform duration-200 hover:scale-110 active:scale-95"
             title="Rex Presence"
           />

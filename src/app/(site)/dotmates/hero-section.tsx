@@ -152,7 +152,10 @@ export function DotmatesHeroSection() {
                     }
               }
               className="size-full">
-              <Component className="size-full" />
+              <Component
+                className="size-full"
+                animated={!shouldReduceMotion}
+              />
             </motion.div>
           </motion.div>
         ))}
