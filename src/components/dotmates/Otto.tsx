@@ -7,7 +7,7 @@ import type { AvatarProps } from "./types";
 const config: AvatarConfig = {
   shape: regularPolygon(3, 80, 0.3),
   defaultColor: "#FFC93C",
-  face: { eyes: "wink", mouth: "smirk", dy: 18 },
+  face: { eyes: "wink", mouth: "smirk", dy: 8 },
   gloss: { cx: -10, cy: -34, rx: 10, ry: 18, rotate: 25 },
   bounce: { cy: 56, rx: 56 },
 };

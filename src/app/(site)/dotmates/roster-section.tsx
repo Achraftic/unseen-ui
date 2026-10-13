@@ -60,7 +60,7 @@ export function DotmatesRosterSection({ highlightedCodeMap }: DotmatesRosterSect
                 <div className="flex items-center justify-between">
                   <span className="font-medium text-foreground text-sm">{meta.name}</span>
                   <div
-                    className="size-3.5 rounded-full ring-1 ring-border"
+                    className="size-3.5 rounded-full "
                     style={{ backgroundColor: meta.defaultColor }}
                     title={`Default color: ${meta.defaultColor}`}
                   />
