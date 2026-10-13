@@ -137,3 +137,16 @@ export const DOTMATES_METADATA: readonly DotMateInfo[] = [
     defaultMouth: "smile",
   },
 ];
+
+export const AVATAR_MAP: Record<string, ComponentType<AvatarProps>> = {
+  pip: Pip,
+  bea: Bea,
+  juno: Juno,
+  kai: Kai,
+  lio: Lio,
+  moss: Moss,
+  nova: Nova,
+  otto: Otto,
+  rex: Rex,
+  zuri: Zuri,
+};

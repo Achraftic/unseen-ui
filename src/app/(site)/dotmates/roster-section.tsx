@@ -1,35 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { Check, Copy, Terminal } from "lucide-react";
-import {
-  DOTMATES_METADATA,
-  Pip,
-  Bea,
-  Juno,
-  Kai,
-  Lio,
-  Moss,
-  Nova,
-  Otto,
-  Rex,
-  Zuri,
-} from "@/components/dotmates";
+import { Check, Copy } from "lucide-react";
+import { DOTMATES_METADATA, AVATAR_MAP } from "@/components/dotmates";
 import { Button } from "@/components/ui/button";
 import { DotmatesUsageExamples } from "./usage-examples";
-
-const AVATAR_MAP = {
-  pip: Pip,
-  bea: Bea,
-  juno: Juno,
-  kai: Kai,
-  lio: Lio,
-  moss: Moss,
-  nova: Nova,
-  otto: Otto,
-  rex: Rex,
-  zuri: Zuri,
-};
 
 export interface DotmatesRosterSectionProps {
   highlightedCodeMap?: Record<string, string>;
@@ -37,13 +12,6 @@ export interface DotmatesRosterSectionProps {
 
 export function DotmatesRosterSection({ highlightedCodeMap }: DotmatesRosterSectionProps = {}) {
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
-  const [_copiedSuite, setCopiedSuite] = React.useState(false);
-
-  const _handleCopySuiteCli = () => {
-    navigator.clipboard.writeText("npx shadcn@latest add @unseen-ui/dotmates");
-    setCopiedSuite(true);
-    setTimeout(() => setCopiedSuite(false), 2000);
-  };
 
   const handleCopyCli = (id: string) => {
     navigator.clipboard.writeText(`npx shadcn@latest add @unseen-ui/dotmate-${id}`);
@@ -117,7 +85,7 @@ export function DotmatesRosterSection({ highlightedCodeMap }: DotmatesRosterSect
                     </>
                   ) : (
                     <>
-                      <Terminal className="size-3" />
+                      <Copy className="size-3" />
                       <span>CLI</span>
                     </>
                   )}

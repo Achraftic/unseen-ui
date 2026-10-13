@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -47,17 +48,19 @@ export function CategoryDropdown({ categories }: CategoryDropdownProps) {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"
-        className="grid w-[320px] grid-cols-2 gap-0.5 rounded-lg p-2">
-        {filteredCategories.map((cat) => (
-          <DropdownMenuItem key={cat.name} asChild className="cursor-pointer">
-            <Link
-              href={`/${cat.name}`}
-              className="flex items-center justify-between rounded-md px-2 py-1.5 text-foreground text-xs hover:bg-accent">
-              <span className="truncate">{cat.title}</span>
-              <span className="text-[10px] text-muted-foreground">{cat.count}</span>
-            </Link>
-          </DropdownMenuItem>
-        ))}
+        className="w-[320px] rounded-lg p-2">
+        <DropdownMenuGroup className="grid grid-cols-2 gap-0.5">
+          {filteredCategories.map((cat) => (
+            <DropdownMenuItem key={cat.name} asChild className="cursor-pointer">
+              <Link
+                href={`/${cat.name}`}
+                className="flex items-center justify-between rounded-md px-2 py-1.5 text-foreground text-xs hover:bg-accent">
+                <span className="truncate">{cat.title}</span>
+                <span className="text-[10px] text-muted-foreground">{cat.count}</span>
+              </Link>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

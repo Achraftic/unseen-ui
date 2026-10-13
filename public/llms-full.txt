@@ -256,7 +256,7 @@ Total Blocks Available: 66
 - Description: An expressive collection of 10 vector avatar characters with interactive expressions and color customizer.
 - Install Command: `npx shadcn@latest add @unseen-ui/dotmates-collection`
 - URL: https://unseen-ui.vercel.app/dotmates/dotmates-collection
-- Registry Dependencies: button, badge
+- Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Accordion FAQ (`faq-01`)

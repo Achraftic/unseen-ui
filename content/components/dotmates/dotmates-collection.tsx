@@ -6,22 +6,9 @@
 
 import * as React from "react";
 import { Check, Copy, RefreshCw } from "lucide-react";
-import {
-  DOTMATES_METADATA,
-  Pip,
-  Bea,
-  Juno,
-  Kai,
-  Lio,
-  Moss,
-  Nova,
-  Otto,
-  Rex,
-  Zuri,
-} from "@/components/dotmates";
+import { DOTMATES_METADATA, AVATAR_MAP, Pip } from "@/components/dotmates";
 import type { EyeKind, MouthKind } from "@/components/dotmates";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 const EYE_OPTIONS: { id: EyeKind; label: string }[] = [
@@ -52,19 +39,6 @@ const COLOR_PRESETS = [
   "#FF9F43", // Tangerine
   "#B7D94C", // Lime
 ];
-
-const AVATAR_MAP = {
-  pip: Pip,
-  bea: Bea,
-  juno: Juno,
-  kai: Kai,
-  lio: Lio,
-  moss: Moss,
-  nova: Nova,
-  otto: Otto,
-  rex: Rex,
-  zuri: Zuri,
-};
 
 export function DotmatesCollection() {
   const [selectedId, setSelectedId] = React.useState<string>("pip");
@@ -110,9 +84,8 @@ export function DotmatesCollection() {
   };
 
   return (
-    <div className="w-full space-y-8 p-6 sm:p-10">
-      {/* Interactive Studio Card */}
-      <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-card p-6 shadow-none md:p-10 lg:grid-cols-12">
+    <>
+       <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-card p-6 shadow-none md:p-10 lg:grid-cols-12">
         {/* Left: Live Avatar Canvas */}
         <div className="flex flex-col items-center justify-center gap-6 lg:col-span-5">
           <div className="relative flex min-h-[220px] w-full items-center justify-center rounded-2xl bg-muted/40 p-8 sm:min-h-[260px]">
@@ -158,16 +131,16 @@ export function DotmatesCollection() {
             <span className="font-medium text-foreground text-sm">Character Studio</span>
             <Button
               variant="ghost"
-              size="sm"
+              size="icon-sm"
               onClick={handleReset}
               className="h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground">
               <RefreshCw className="size-3" />
-              <span>Reset</span>
+           
             </Button>
           </div>
 
           {/* Color Palettes */}
-          <div className="flex flex-col gap-2 ">
+          <div className="flex flex-col gap-2  ">
             <label className="font-medium text-muted-foreground text-xs  tracking-wider">
               Body Color
             </label>
@@ -194,8 +167,8 @@ export function DotmatesCollection() {
             </div>
           </div>
 
-          <div className=" flex gap-7  ">
-            <div className="space-y-6">
+          <div className=" flex gap-7 max-sm:flex-wrap  ">
+            <div className=" max-sm:flex flex-wrap max-sm:basis-full gap-4 gap-y-6 sm:space-y-6    ">
               {/* Eyes Expressions */}
               <div className="flex flex-col gap-2">
                 <label className="font-medium text-muted-foreground text-xs  tracking-wider">
@@ -256,7 +229,7 @@ export function DotmatesCollection() {
                 Characters
               </label>
 
-              <div className="flex flex-wrap gap-2 ">
+              <div className="flex flex-wrap gap-2 max-sm:justify-between ">
                 {DOTMATES_METADATA.map((meta) => {
                   const Comp = AVATAR_MAP[meta.id as keyof typeof AVATAR_MAP];
                   const isSelected = selectedId === meta.id;
@@ -284,8 +257,7 @@ export function DotmatesCollection() {
         </div>
       </div>
 
-      {/* Characters Roster Row */}
-    </div>
+    </>
   );
 }
 
