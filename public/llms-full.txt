@@ -38,8 +38,8 @@ Total Blocks Available: 66
 - Description: A floating action button that toggles an AI assistant chat popover or drawer widget.
 - Install Command: `npx shadcn@latest add @unseen-ui/floating-chat-button`
 - URL: https://unseen-ui.vercel.app/ai-elements/floating-chat-button
-- Registry Dependencies: button
-- Dependencies: lucide-react
+- Registry Dependencies: button, input
+- Dependencies: lucide-react, motion
 
 ### Interactive Chat Thread (`prompt-input-01`)
 - Category: ai-elements

@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { Bea, Juno, Moss, Nova, Pip, Rex, Zuri } from "@/components/dotmates";
 import { cn } from "@/lib/utils";
@@ -152,10 +151,7 @@ export function DotmatesHeroSection() {
                     }
               }
               className="size-full">
-              <Component
-                className="size-full"
-                animated={!shouldReduceMotion}
-              />
+              <Component className="size-full" animated={!shouldReduceMotion} />
             </motion.div>
           </motion.div>
         ))}

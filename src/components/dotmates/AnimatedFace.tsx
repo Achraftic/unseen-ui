@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { EyeKind, MouthKind } from "./types";
 import { Eye, Mouth, Blush, DEFAULT_INK } from "./faces";

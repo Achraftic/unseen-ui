@@ -26,7 +26,7 @@ export function Accessory({
   switch (kind) {
     case "glasses":
       return (
-        <g stroke={ink} strokeWidth={4} fill="none" strokeLinecap="round" aria-hidden="true">
+        <g stroke={ink} strokeWidth={4} fill="none" strokeLinecap="round">
           {/* Left Frame */}
           <rect x={-32} y={eyeLine - 11} width={22} height={20} rx={6} />
           {/* Right Frame */}
@@ -56,7 +56,7 @@ export function Accessory({
     case "headphones": {
       const padY = (left[1] + right[1]) / 2;
       return (
-        <g aria-hidden="true">
+        <g>
           {/* Headband */}
           <path
             d={`M${left[0] + 4} ${left[1]}C${left[0] + 6} ${top[1] - 12} ${right[0] - 6} ${top[1] - 12} ${right[0] - 4} ${right[1]}`}
@@ -74,7 +74,7 @@ export function Accessory({
 
     case "hat":
       return (
-        <g transform={`translate(${top[0]} ${top[1]})`} aria-hidden="true">
+        <g transform={`translate(${top[0]} ${top[1]})`}>
           {/* Beanie crown */}
           <path d="M-24 2C-24 -24 24 -24 24 2Z" fill={ink} />
           {/* Folded brim */}
@@ -96,7 +96,7 @@ export function Accessory({
 
     case "bow":
       return (
-        <g transform={`translate(${chest[0]} ${chest[1]})`} aria-hidden="true">
+        <g transform={`translate(${chest[0]} ${chest[1]})`}>
           {/* Left wing */}
           <path d="M0 0L-17 -9Q-21 0 -17 9Z" fill={ink} />
           {/* Right wing */}
@@ -108,7 +108,7 @@ export function Accessory({
 
     case "antenna":
       return (
-        <g transform={`translate(${top[0]} ${top[1]})`} aria-hidden="true">
+        <g transform={`translate(${top[0]} ${top[1]})`}>
           <path
             d="M0 2Q5 -12 0 -22"
             fill="none"
@@ -123,7 +123,7 @@ export function Accessory({
 
     case "badge":
       return (
-        <g transform={`translate(${chest[0] + 24} ${chest[1] - 4})`} aria-hidden="true">
+        <g transform={`translate(${chest[0] + 24} ${chest[1] - 4})`}>
           {/* Star badge plate */}
           <circle cx={0} cy={0} r={10} fill={ink} />
           {/* Inner gold/white star */}

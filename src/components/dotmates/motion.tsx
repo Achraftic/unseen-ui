@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 import {
   motion,
   useReducedMotion,
@@ -10,13 +10,7 @@ import {
   type HTMLMotionProps,
 } from "motion/react";
 
-export type DotmateAnimationState =
-  | "float"
-  | "breathe"
-  | "bounce"
-  | "sway"
-  | "wobble"
-  | "sleep";
+export type DotmateAnimationState = "float" | "breathe" | "bounce" | "sway" | "wobble" | "sleep";
 
 export interface AnimationStateDefinition {
   id: DotmateAnimationState;
@@ -27,10 +21,7 @@ export interface AnimationStateDefinition {
   ease: Easing | Easing[];
 }
 
-export const DOTMATES_ANIMATION_STATES: Record<
-  DotmateAnimationState,
-  AnimationStateDefinition
-> = {
+export const DOTMATES_ANIMATION_STATES: Record<DotmateAnimationState, AnimationStateDefinition> = {
   float: {
     id: "float",
     label: "Float",

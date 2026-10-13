@@ -1,4 +1,3 @@
-import * as React from "react";
 import { Bea, Juno, Nova, Otto, Pip, Rex } from "@/components/dotmates";
 
 export interface DotmatesUsagePreviewProps {

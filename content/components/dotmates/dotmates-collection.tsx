@@ -94,204 +94,202 @@ export function DotmatesCollection() {
   };
 
   return (
-    <>
-      <div className="grid grid-cols-1 items-center gap-10 rounded-3xl bg-card p-6 shadow-none sm:p-8 md:p-12 lg:grid-cols-12 lg:gap-12 xl:gap-14">
-        {/* Left: Live Avatar Canvas */}
-        <div className="flex flex-col items-center justify-center gap-6 sm:gap-7 lg:col-span-4">
-          <div className="relative flex min-h-[240px] w-full items-center justify-center rounded-2xl bg-muted/40 p-8 sm:min-h-[280px]">
-            <div className="transition-transform duration-300 hover:scale-105">
-              <ActiveComponent
-                size={activeSize}
-                color={activeColor}
-                face={{ eyes: activeEyes, mouth: activeMouth }}
-                animated={isAnimated}
-              />
-            </div>
+    <div className="grid grid-cols-1 items-center gap-10 rounded-3xl bg-card p-6 shadow-none sm:p-8 md:p-12 lg:grid-cols-12 lg:gap-12 xl:gap-14">
+      {/* Left: Live Avatar Canvas */}
+      <div className="flex flex-col items-center justify-center gap-6 sm:gap-7 lg:col-span-4">
+        <div className="relative flex min-h-[240px] w-full items-center justify-center rounded-2xl bg-muted/40 p-8 sm:min-h-[280px]">
+          <div className="transition-transform duration-300 hover:scale-105">
+            <ActiveComponent
+              size={activeSize}
+              color={activeColor}
+              face={{ eyes: activeEyes, mouth: activeMouth }}
+              animated={isAnimated}
+            />
           </div>
+        </div>
 
-          <div className="flex w-full items-center justify-between px-1">
-            <div className="space-y-0.5">
-              <h3 className="font-medium text-foreground text-lg">{selectedMeta.name}</h3>
-              <p className="text-muted-foreground text-xs">
-                {selectedMeta.shapeName} · {selectedMeta.personality}
-              </p>
-            </div>
+        <div className="flex w-full items-center justify-between px-1">
+          <div className="space-y-0.5">
+            <h3 className="font-medium text-foreground text-lg">{selectedMeta.name}</h3>
+            <p className="text-muted-foreground text-xs">
+              {selectedMeta.shapeName} · {selectedMeta.personality}
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleCopyJsx}
+            className="gap-1.5 text-xs shadow-none">
+            {copiedType === "jsx" ? (
+              <>
+                <Check className="size-3.5 text-success" />
+                <span>Copied JSX</span>
+              </>
+            ) : (
+              <>
+                <Copy className="size-3.5" />
+                <span>Copy JSX</span>
+              </>
+            )}
+          </Button>
+        </div>
+      </div>
+
+      {/* Right: Studio Customizer Controls */}
+      <div className="space-y-7 sm:space-y-8 lg:col-span-8">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <span className="font-medium text-foreground text-sm">Character Studio</span>
             <Button
-              variant="outline"
-              size="sm"
-              onClick={handleCopyJsx}
-              className="gap-1.5 text-xs shadow-none">
-              {copiedType === "jsx" ? (
+              variant={isAnimated ? "secondary" : "outline"}
+              size="xs"
+              onClick={() => setIsAnimated((v) => !v)}
+              className="h-6 gap-1 px-2 text-[11px] shadow-none">
+              {isAnimated ? (
                 <>
-                  <Check className="size-3.5 text-success" />
-                  <span>Copied JSX</span>
+                  <Pause className="size-3 text-foreground" />
+                  <span>Blink & Idle ON</span>
                 </>
               ) : (
                 <>
-                  <Copy className="size-3.5" />
-                  <span>Copy JSX</span>
+                  <Play className="size-3 text-muted-foreground" />
+                  <span>Blink & Idle OFF</span>
                 </>
               )}
             </Button>
           </div>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={handleReset}
+            className="h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground">
+            <RefreshCw className="size-3" />
+          </Button>
         </div>
 
-        {/* Right: Studio Customizer Controls */}
-        <div className="space-y-7 sm:space-y-8 lg:col-span-8">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="font-medium text-foreground text-sm">Character Studio</span>
-              <Button
-                variant={isAnimated ? "secondary" : "outline"}
-                size="xs"
-                onClick={() => setIsAnimated((v) => !v)}
-                className="h-6 gap-1 px-2 text-[11px] shadow-none">
-                {isAnimated ? (
-                  <>
-                    <Pause className="size-3 text-foreground" />
-                    <span>Blink & Idle ON</span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="size-3 text-muted-foreground" />
-                    <span>Blink & Idle OFF</span>
-                  </>
-                )}
-              </Button>
+        {/* Color Palettes */}
+        <div className="flex flex-col gap-2.5">
+          <label className="font-medium text-muted-foreground text-xs tracking-wider">
+            Body Color
+          </label>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            {COLOR_PRESETS.map((color) => {
+              const isSelected = activeColor.toLowerCase() === color.toLowerCase();
+              return (
+                <Button
+                  key={color}
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setActiveColor(color)}
+                  style={{ backgroundColor: color }}
+                  className={cn(
+                    "size-7 rounded-full p-0 transition-transform active:scale-95",
+                    isSelected
+                      ? "ring-2 ring-foreground ring-offset-2 ring-offset-card"
+                      : "opacity-80 hover:opacity-100",
+                  )}
+                  aria-label={`Select color ${color}`}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Side-by-side split (preserving original positioning) */}
+        <div className="flex gap-8 max-sm:flex-wrap lg:gap-10">
+          <div className="flex-wrap gap-5 gap-y-7 max-sm:flex max-sm:basis-full sm:space-y-7">
+            {/* Eyes Expressions */}
+            <div className="flex flex-col gap-2.5">
+              <label className="font-medium text-muted-foreground text-xs tracking-wider">
+                Eye Expression
+              </label>
+              <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                {EYE_OPTIONS.map((eye) => (
+                  <Button
+                    key={eye.id}
+                    variant={activeEyes === eye.id ? "default" : "secondary"}
+                    size="xs"
+                    onClick={() => setActiveEyes(eye.id)}>
+                    {eye.label}
+                  </Button>
+                ))}
+              </div>
             </div>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={handleReset}
-              className="h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground">
-              <RefreshCw className="size-3" />
-            </Button>
+
+            {/* Mouth Expressions */}
+            <div className="flex flex-col gap-2.5">
+              <label className="font-medium text-muted-foreground text-xs tracking-wider">
+                Mouth Expression
+              </label>
+              <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                {MOUTH_OPTIONS.map((mouth) => (
+                  <Button
+                    key={mouth.id}
+                    variant={activeMouth === mouth.id ? "default" : "secondary"}
+                    size="xs"
+                    onClick={() => setActiveMouth(mouth.id)}>
+                    {mouth.label}
+                  </Button>
+                ))}
+              </div>
+            </div>
+
+            {/* Size Scaling */}
+            <div className="flex flex-col gap-2.5">
+              <label className="font-medium text-muted-foreground text-xs tracking-wider">
+                Scale Preview ({activeSize}px)
+              </label>
+              <div className="flex items-center gap-2">
+                {[48, 64, 96, 112, 128].map((s) => (
+                  <Button
+                    key={s}
+                    variant={activeSize === s ? "default" : "secondary"}
+                    size="xs"
+                    onClick={() => setActiveSize(s)}>
+                    {s}px
+                  </Button>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Color Palettes */}
-          <div className="flex flex-col gap-2.5">
+          {/* Characters on the right */}
+          <div className="flex flex-1 flex-col gap-2.5">
             <label className="font-medium text-muted-foreground text-xs tracking-wider">
-              Body Color
+              Characters
             </label>
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-              {COLOR_PRESETS.map((color) => {
-                const isSelected = activeColor.toLowerCase() === color.toLowerCase();
+
+            <div className="flex flex-wrap gap-2 max-sm:justify-between sm:gap-2.5">
+              {DOTMATES_METADATA.map((meta, _idx) => {
+                const Comp = AVATAR_MAP[meta.id as keyof typeof AVATAR_MAP];
+                const isSelected = selectedId === meta.id;
+
                 return (
-                  <Button
-                    key={color}
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setActiveColor(color)}
-                    style={{ backgroundColor: color }}
+                  <div
+                    key={meta.id}
+                    onClick={() => setSelectedId(meta.id)}
                     className={cn(
-                      "size-7 rounded-full p-0 transition-transform active:scale-95",
+                      "group flex w-13 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl bg-muted/20 px-1 py-1.5 shadow-none transition-all duration-200 hover:bg-muted/50",
                       isSelected
-                        ? "ring-2 ring-foreground ring-offset-2 ring-offset-card"
+                        ? "bg-muted/60 ring-2 ring-foreground/80"
                         : "opacity-80 hover:opacity-100",
-                    )}
-                    aria-label={`Select color ${color}`}
-                  />
+                    )}>
+                    <div className="transition-transform duration-200 group-hover:scale-110">
+                      {Comp ? <Comp size={30} animated={isAnimated} /> : null}
+                    </div>
+                    <div className="text-center">
+                      <span className="font-medium text-[11px] text-foreground leading-tight">
+                        {meta.name}
+                      </span>
+                    </div>
+                  </div>
                 );
               })}
             </div>
           </div>
-
-          {/* Side-by-side split (preserving original positioning) */}
-          <div className="flex gap-8 max-sm:flex-wrap lg:gap-10">
-            <div className="flex-wrap gap-5 gap-y-7 max-sm:flex max-sm:basis-full sm:space-y-7">
-              {/* Eyes Expressions */}
-              <div className="flex flex-col gap-2.5">
-                <label className="font-medium text-muted-foreground text-xs tracking-wider">
-                  Eye Expression
-                </label>
-                <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                  {EYE_OPTIONS.map((eye) => (
-                    <Button
-                      key={eye.id}
-                      variant={activeEyes === eye.id ? "default" : "secondary"}
-                      size="xs"
-                      onClick={() => setActiveEyes(eye.id)}>
-                      {eye.label}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Mouth Expressions */}
-              <div className="flex flex-col gap-2.5">
-                <label className="font-medium text-muted-foreground text-xs tracking-wider">
-                  Mouth Expression
-                </label>
-                <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                  {MOUTH_OPTIONS.map((mouth) => (
-                    <Button
-                      key={mouth.id}
-                      variant={activeMouth === mouth.id ? "default" : "secondary"}
-                      size="xs"
-                      onClick={() => setActiveMouth(mouth.id)}>
-                      {mouth.label}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Size Scaling */}
-              <div className="flex flex-col gap-2.5">
-                <label className="font-medium text-muted-foreground text-xs tracking-wider">
-                  Scale Preview ({activeSize}px)
-                </label>
-                <div className="flex items-center gap-2">
-                  {[48, 64, 96, 112, 128].map((s) => (
-                    <Button
-                      key={s}
-                      variant={activeSize === s ? "default" : "secondary"}
-                      size="xs"
-                      onClick={() => setActiveSize(s)}>
-                      {s}px
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Characters on the right */}
-            <div className="flex flex-1 flex-col gap-2.5">
-              <label className="font-medium text-muted-foreground text-xs tracking-wider">
-                Characters
-              </label>
-
-              <div className="flex flex-wrap gap-2 sm:gap-2.5 max-sm:justify-between">
-                {DOTMATES_METADATA.map((meta, idx) => {
-                  const Comp = AVATAR_MAP[meta.id as keyof typeof AVATAR_MAP];
-                  const isSelected = selectedId === meta.id;
-
-                  return (
-                    <div
-                      key={meta.id}
-                      onClick={() => setSelectedId(meta.id)}
-                      className={cn(
-                        "group flex w-13 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl bg-muted/20 px-1 py-1.5 shadow-none transition-all duration-200 hover:bg-muted/50",
-                        isSelected
-                          ? "bg-muted/60 ring-2 ring-foreground/80"
-                          : "opacity-80 hover:opacity-100",
-                      )}>
-                      <div className="transition-transform duration-200 group-hover:scale-110">
-                        {Comp ? <Comp size={30} animated={isAnimated} /> : null}
-                      </div>
-                      <div className="text-center">
-                        <span className="font-medium text-foreground text-[11px] leading-tight">
-                          {meta.name}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 

@@ -1,6 +1,6 @@
 import { forwardRef, useId } from "react";
 import type { AvatarProps, AvatarAnchors, EyeKind, MouthKind } from "./types";
-import { Eye, Mouth, Blush, DEFAULT_INK, EXPRESSION_PRESETS } from "./faces";
+import { DEFAULT_INK, EXPRESSION_PRESETS } from "./faces";
 import { Accessory } from "./accessories";
 import { AnimatedFace } from "./AnimatedFace";
 
@@ -445,7 +445,6 @@ export const AvatarBase = forwardRef<SVGSVGElement, BaseProps>(function AvatarBa
             stroke={outlineStrokeColor}
             strokeWidth={outlineWidth}
             strokeLinejoin="round"
-            aria-hidden="true"
           />
         )}
 

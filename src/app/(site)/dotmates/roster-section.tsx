@@ -53,12 +53,7 @@ export function DotmatesRosterSection(_props: DotmatesRosterSectionProps = {}) {
       {/* Avatars Grid */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {DOTMATES_METADATA.map((meta, index) => (
-          <DotmateRosterCard
-            key={meta.id}
-            meta={meta}
-            index={index}
-            isAnimated={isAllAnimated}
-          />
+          <DotmateRosterCard key={meta.id} meta={meta} index={index} isAnimated={isAllAnimated} />
         ))}
       </div>
     </div>

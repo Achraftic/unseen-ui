@@ -102,7 +102,7 @@ export function Mouth({
 
 export function Blush({ dy = 0 }: { dy?: number }): ReactElement {
   return (
-    <g transform={`translate(0 ${dy})`} opacity={0.35} aria-hidden="true">
+    <g transform={`translate(0 ${dy})`} opacity={0.35}>
       <ellipse cx={-30} cy={1} rx={7} ry={4.5} fill="#FF6584" />
       <ellipse cx={30} cy={1} rx={7} ry={4.5} fill="#FF6584" />
     </g>
