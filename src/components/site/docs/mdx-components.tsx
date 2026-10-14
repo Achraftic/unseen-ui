@@ -1,7 +1,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { codeToHtml } from "shiki";
-import { CopyButton } from "@/components/site/preview/copy-button";
+import { CodeSnippet } from "@/components/site/preview/code-snippet";
 import {
   Table,
   TableBody,
@@ -78,30 +78,18 @@ async function MdxPre({ children, className, ...props }: React.ComponentProps<"p
   }
 
   return (
-    <div className="group relative my-5 overflow-hidden rounded-xl border border-border bg-muted/20">
-      {textContent && (
-        <div className="absolute top-2.5 right-3 z-10 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
-          <CopyButton
-            value={textContent}
-            variant="ghost"
-            size="icon"
-            className="size-7 bg-muted/80 backdrop-blur-xs hover:bg-muted"
-          />
-        </div>
+    <CodeSnippet
+      code={textContent}
+      codeHtml={codeHtml}
+      className="my-5"
+      maxHeight="max-h-[550px]"
+    >
+      {!codeHtml && (
+        <pre className="overflow-x-auto font-mono text-foreground text-xs" {...props}>
+          {children}
+        </pre>
       )}
-      <div className="max-h-[550px] overflow-x-auto p-4 font-mono text-xs leading-relaxed">
-        {codeHtml ? (
-          <div
-            className="[&_.shiki]:bg-transparent [&_pre]:bg-transparent [&_pre]:p-0 [&_code]:font-mono [&_code]:text-xs"
-            dangerouslySetInnerHTML={{ __html: codeHtml }}
-          />
-        ) : (
-          <pre className="overflow-x-auto font-mono text-foreground text-xs" {...props}>
-            {children}
-          </pre>
-        )}
-      </div>
-    </div>
+    </CodeSnippet>
   );
 }
 

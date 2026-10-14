@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CopyButton } from "./copy-button";
+import { CodeSnippet } from "./code-snippet";
 import type { BlockData } from "@/lib/registry";
 import { generateBasicUsageCode, extractBlockProps } from "@/lib/block-usage";
 import { cn } from "@/lib/utils";
@@ -23,23 +23,7 @@ export function BlockUsagePanel({ block, usageHtml, className = "" }: BlockUsage
   return (
     <div className={cn("space-y-6 pt-1", className)}>
       {/* Code card: Example of calling the component */}
-      <div className="preview-card relative rounded-md border border-border bg-muted/20">
-        <div className="absolute top-2.5 right-5.5 z-10">
-          <CopyButton value={usageCode} variant="ghost" className="bg-muted" size="icon" />
-        </div>
-        <div className="max-h-[500px] overflow-y-auto">
-          {usageHtml ? (
-            <div
-              className="overflow-x-auto p-4 text-sm leading-relaxed [&_.shiki]:bg-transparent [&_.shiki]:p-0 [&_pre]:bg-transparent [&_pre]:p-0"
-              dangerouslySetInnerHTML={{ __html: usageHtml }}
-            />
-          ) : (
-            <pre className="overflow-x-auto p-4 font-mono text-foreground text-sm leading-relaxed">
-              <code>{usageCode}</code>
-            </pre>
-          )}
-        </div>
-      </div>
+      <CodeSnippet code={usageCode} codeHtml={usageHtml} />
 
       {/* Dependencies Section */}
       {hasDependencies && (

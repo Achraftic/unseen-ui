@@ -146,7 +146,7 @@ export function BlockCopyActions({
             variant={variant}
             size={size}
             onClick={handleCopyCode}
-            className="h-8 gap-1.5 px-2.5 font-medium text-muted-foreground text-xs hover:text-foreground"
+          className="h-8 gap-1.5 px-2.5 font-medium text-muted-foreground text-xs bg-card border-none shadow-sm hover:bg-card/90 hover:text-foreground"
             title="Copy raw code">
             {copiedType === "code" ? (
               <Check className="size-3.5 text-success" />

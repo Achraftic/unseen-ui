@@ -17,7 +17,7 @@ export function CategoryCard({ category, blockTitleMap, className }: CategoryCar
 
   return (
     <Link
-      href={`/${category.name}`}
+      href={`/${category.name}/${primaryBlockName}`}
       className={cn(
         "group preview-card flex flex-col justify-between overflow-hidden rounded-2xl bg-card text-card-foreground",
         className,

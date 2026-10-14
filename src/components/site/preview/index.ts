@@ -7,6 +7,7 @@ export * from "./block-usage-panel";
 export * from "./block-viewport-controls";
 export * from "./cli-command";
 export * from "./copy-button";
+export * from "./code-snippet";
 export * from "./block-copy-actions";
 export * from "./category-gallery";
 export * from "./category-gallery-header";

@@ -4,6 +4,7 @@ import * as React from "react";
 import { Check, Copy, SquareTerminal } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
 import {
@@ -72,7 +73,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
           <DropdownMenuTrigger className="focus:ring-1!" asChild>
             <Button
               variant="ghost"
-              className="h-7 gap-1.5 rounded-sm border-none bg-background px-2 font-medium text-[11px] text-foreground shadow-2xs transition-colors hover:bg-background">
+              className="h-7 gap-1.5 rounded-sm border-none bg-background px-2 font-semibold text-[11px] text-foreground shadow-sm transition-colors hover:bg-background">
               <PackageManagerIcon pm={packageManager} className="size-3" />
               <span>{packageManager}</span>
             </Button>
@@ -140,38 +141,22 @@ export function CliCommand({ name, command, variant = "button", className = "" }
         </div>
 
         {/* Minimalist Segmented Tabs */}
-        <div
-          className="inline-flex items-center rounded-md border border-border/70 bg-muted/40 p-0.5"
-          role="tablist"
-          aria-label="Package Manager">
-          {PACKAGE_MANAGERS.map((pm) => {
-            const isActive = packageManager === pm;
-            return (
-              <Button
+        <Tabs
+          value={packageManager}
+          onValueChange={(val) => setPackageManager(val as PackageManager)}
+          className="w-auto">
+          <TabsList>
+            {PACKAGE_MANAGERS.map((pm) => (
+              <TabsTrigger
                 key={pm}
-                variant="ghost"
-                size="sm"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setPackageManager(pm)}
-                className={cn(
-                  "h-5 gap-1.5 rounded-sm px-2 text-[11px] transition-colors",
-                  isActive
-                    ? "bg-background font-medium text-foreground shadow-2xs"
-                    : "text-muted-foreground hover:bg-transparent hover:text-foreground",
-                )}>
-                <PackageManagerIcon
-                  pm={pm}
-                  className={cn(
-                    "size-3",
-                    isActive ? "text-foreground" : "text-muted-foreground/80",
-                  )}
-                />
+                value={pm}
+                className=" text-xs">
+                <PackageManagerIcon pm={pm} className="size-3" />
                 <span>{pm}</span>
-              </Button>
-            );
-          })}
-        </div>
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
       </div>
 
       {/* Terminal Command Output */}

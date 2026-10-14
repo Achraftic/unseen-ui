@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { codeToHtml } from "shiki";
 import { getAllBlocks, getBlock, getRelatedBlocks, getExploreMoreBlocks } from "@/lib/registry";
 
@@ -132,16 +132,17 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
   return (
     <>
       <JsonLd data={blockStructuredData} />
-      <div className="site-container site-section">
+      <div className="w-full">
         {/* Breadcrumbs / Back navigation */}
         <div className="mb-6 flex items-center gap-2 text-muted-foreground text-xs">
           <Link
             href={`/${block.category}`}
             className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">
-            <ArrowLeft className="size-3.5" />
             <span className="capitalize">{block.category}</span>
           </Link>
-          <span>/</span>
+          <span>
+            <ChevronRight className="size-3.5"/>
+          </span>
           <span className="font-medium text-foreground">{block.name}</span>
         </div>
 
@@ -151,9 +152,6 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
             <h1 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
               {block.title}
             </h1>
-            <span className="rounded-md border border-border bg-muted px-2.5 py-0.5 font-medium text-muted-foreground text-xs capitalize">
-              {block.category}
-            </span>
             {block.isNew && (
               <span className="rounded-full border border-border bg-muted/60 px-2.5 py-0.5 font-medium text-[10px] text-foreground uppercase tracking-wider">
                 New
@@ -164,8 +162,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
             {block.description}
           </p>
 
-          {/* CLI Install Box */}
-          <CliCommand name={block.name} variant="box" className="mt-5" />
+
         </div>
 
         {/* Main Interactive Block View */}

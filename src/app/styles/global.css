@@ -254,7 +254,7 @@
 }
 
 .preview-card {
-  @apply outline! outline-4! outline-muted/80!;
+  @apply outline! outline-3! outline-muted/80!;
 }
 
 .inverted-radius {
@@ -302,10 +302,6 @@
       #0000 0 calc(var(--p) + var(--_d)),
       #000 0
     );
-}
-
-div[role="tablist"] button[aria-selected="true"] {
-  @apply border-b-primary text-primary border-b-2 font-medium;
 }
 
 a {
@@ -373,6 +369,15 @@ html:not(.dark) .shiki span {
 
 .dark *::-webkit-scrollbar-thumb:hover {
   background: oklch(0.4 0 0);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Reusable UI Block Patterns */

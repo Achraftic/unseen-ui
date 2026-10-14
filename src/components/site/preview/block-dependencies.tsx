@@ -4,6 +4,7 @@ import * as React from "react";
 import { Check, Copy } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import {
   PACKAGE_MANAGERS,
@@ -59,38 +60,23 @@ export function BlockDependencies({
 
         {/* Minimalist Package Manager Switcher */}
         {hasAnyDeps && (
-          <div
-            className="inline-flex items-center rounded-md border border-border/70 bg-muted/40 p-0.5"
-            role="tablist"
-            aria-label="Package Manager Selector">
-            {PACKAGE_MANAGERS.map((pm) => {
-              const isActive = packageManager === pm;
-              return (
-                <Button
+          <Tabs
+            value={packageManager}
+            onValueChange={(val) => setPackageManager(val as (typeof PACKAGE_MANAGERS)[number])}
+            className="w-auto">
+            <TabsList  variant="default">
+              {PACKAGE_MANAGERS.map((pm) => (
+                <TabsTrigger
                   key={pm}
-                  variant="ghost"
-                  size="sm"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setPackageManager(pm)}
-                  className={cn(
-                    "h-5 gap-1.5 rounded-sm px-2 font-mono text-[11px] transition-colors",
-                    isActive
-                      ? "bg-background font-medium text-foreground shadow-2xs"
-                      : "text-muted-foreground hover:bg-transparent hover:text-foreground",
-                  )}>
-                  <PackageManagerIcon
-                    pm={pm}
-                    className={cn(
-                      "size-3",
-                      isActive ? "text-foreground" : "text-muted-foreground/80",
-                    )}
-                  />
+                  value={pm}
+                  className="text-xs"
+                  >
+                  <PackageManagerIcon pm={pm} className="size-3" />
                   <span>{pm}</span>
-                </Button>
-              );
-            })}
-          </div>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
         )}
       </div>
 

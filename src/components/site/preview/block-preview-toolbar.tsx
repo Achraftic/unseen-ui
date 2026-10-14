@@ -43,7 +43,7 @@ export function BlockPreviewToolbar({
       <div className="flex flex-1 items-center justify-end gap-2">
         <CliCommand name={block.name} command={cmd} variant="button" className="basis-full" />
 
-        <BlockCopyActions block={block} variant="outline" size="sm" />
+        <BlockCopyActions block={block} variant="ghost" size="sm" />
       </div>
     </div>
   );

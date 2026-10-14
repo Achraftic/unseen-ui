@@ -15,6 +15,7 @@ export interface BlockPreviewWrapperProps {
   readonly codeHtml?: string;
   readonly usageHtml?: string;
   readonly showDetailsLink?: boolean;
+  readonly showTitle?: boolean;
   readonly cmd?: string;
 }
 
@@ -23,6 +24,7 @@ export function BlockPreviewWrapper({
   codeHtml,
   usageHtml,
   showDetailsLink = true,
+  showTitle = false,
   cmd,
 }: BlockPreviewWrapperProps) {
   const panelRef = React.useRef<PanelImperativeHandle>(null);
@@ -37,8 +39,8 @@ export function BlockPreviewWrapper({
 
   return (
     <Tabs defaultValue="preview" className="w-full space-y-4">
-      {/* Title & Badges */}
-      <BlockPreviewHeader block={block} showDetailsLink={showDetailsLink} />
+      {/* Title & Badges (rendered only when explicitly requested) */}
+      {showTitle && <BlockPreviewHeader block={block} showDetailsLink={showDetailsLink} />}
 
       {/* Toolbar: Tabs, Viewport Presets, CLI Switcher & Copy Actions */}
       <BlockPreviewToolbar
