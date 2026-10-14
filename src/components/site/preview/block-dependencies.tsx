@@ -29,21 +29,8 @@ export function BlockDependencies({
       <h3 className="font-medium text-foreground text-base tracking-tight">
         Dependencies
       </h3>
-
       {uniqueDeps.length > 0 ? (
-        <div className="flex flex-wrap items-center gap-3">
           <CliCommand packages={uniqueDeps} />
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            {uniqueDeps.map((dep) => (
-              <span
-                key={dep}
-                className="rounded-md border border-border/80 bg-muted/50 px-2 py-0.5 font-mono text-muted-foreground text-xs">
-                {dep}
-              </span>
-            ))}
-          </div>
-        </div>
       ) : (
         <p className="text-muted-foreground text-xs">No external package dependencies required.</p>
       )}
