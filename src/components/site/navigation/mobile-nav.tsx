@@ -7,8 +7,18 @@ import { Menu, Box, FileText, LayoutTemplate, Smile, ExternalLink } from "lucide
 import Logo from "@/components/core/logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  DrawerHandle,
+} from "@/components/ui/drawer";
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { DocsSidebar } from "@/components/site/docs/docs-sidebar";
 import { siteConfig } from "@/lib/site";
-import type { SearchCategoryItem } from "@/lib/registry";
+import { getCategories, type SearchCategoryItem, type CategorySummary } from "@/lib/registry";
 import { cn } from "@/lib/utils";
 import { navItems } from "@/lib/nav";
 
@@ -16,15 +26,78 @@ export interface MobileNavProps {
   readonly categories?: SearchCategoryItem[];
 }
 
-export function MobileNav({ categories }: MobileNavProps) {
+export function MobileNav({ categories = [] }: MobileNavProps) {
   const [open, setOpen] = React.useState(false);
   const pathname = usePathname();
 
-  // Close sheet on route change
+  // Close navigation on route change
   React.useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
+  // Determine if user is in documentation / component block route:
+  // e.g., /docs, /docs/*, or /[category]/[name]
+  const isDocRoute = React.useMemo(() => {
+    if (!pathname) return false;
+    if (pathname === "/docs" || pathname.startsWith("/docs/")) return true;
+
+    // Component detail pages: /<category>/<name> (two path segments, e.g., /buttons/button-01)
+    const segments = pathname.split("/").filter(Boolean);
+    if (segments.length === 2 && segments[0] !== "templates" && segments[0] !== "dotmates") {
+      return true;
+    }
+    return false;
+  }, [pathname]);
+
+  // Get full CategorySummary items (with blocks list) for DocsSidebar
+  const docsCategories: CategorySummary[] = React.useMemo(() => {
+    return getCategories();
+  }, []);
+
+  // When inside the doc experience, open a bottom Drawer with swipe handle
+  if (isDocRoute) {
+    return (
+      <Drawer open={open} onOpenChange={setOpen}>
+        <DrawerTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-8 text-muted-foreground hover:text-foreground md:hidden"
+            title="Open documentation menu">
+            <Menu className="size-4.5" />
+            <span className="sr-only">Toggle navigation menu</span>
+          </Button>
+        </DrawerTrigger>
+
+        <DrawerContent className="max-h-[85vh] p-0">
+          <DrawerHandle />
+
+          <DrawerHeader className="border-b border-border/70 p-4 text-left">
+            <DrawerTitle asChild>
+              <Link
+                href="/"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2.5 font-medium text-foreground text-sm tracking-tight">
+                <Logo className="size-5 text-foreground" />
+                <span>{siteConfig.name} Docs</span>
+              </Link>
+            </DrawerTitle>
+          </DrawerHeader>
+
+          <div className="h-[calc(85vh-7rem)] overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-2 pb-6">
+            <SidebarProvider className="min-h-0 w-full">
+              <DocsSidebar
+                categories={docsCategories}
+                onNavigate={() => setOpen(false)}
+              />
+            </SidebarProvider>
+          </div>
+        </DrawerContent>
+      </Drawer>
+    );
+  }
+
+  // Standard Sheet menu for marketing pages (home, changelog, templates, dotmates, etc.)
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
@@ -153,3 +226,6 @@ export function MobileNav({ categories }: MobileNavProps) {
     </Sheet>
   );
 }
+
+export default MobileNav;
+

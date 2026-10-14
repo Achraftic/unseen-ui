@@ -1,7 +1,6 @@
 import type * as React from "react";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { DocsSidebar } from "./docs-sidebar";
-import { MobileDocsNav } from "./mobile-docs-nav";
 import type { CategorySummary } from "@/lib/registry";
 
 export interface DocsShellProps {
@@ -20,11 +19,6 @@ export function DocsShell({ categories, children }: DocsShellProps) {
 
         {/* Fluid Main Content Container (No Max Width Restriction) */}
         <div className="flex-1 min-w-0 w-full px-4 py-6 sm:px-8 sm:py-8 lg:px-12">
-          {/* Mobile Navigation Trigger Bar */}
-          <div className="mb-6 lg:hidden">
-            <MobileDocsNav categories={categories} />
-          </div>
-
           {children}
         </div>
       </div>
