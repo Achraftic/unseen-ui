@@ -17,3 +17,4 @@ export * from "./skeleton-gallery";
 export * from "./home-hero";
 export { HeroSection as HomeHero } from "./home-hero";
 export * from "./package-manager-icons";
+export * from "./ai-chat-icons";
