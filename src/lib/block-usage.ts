@@ -1,3 +1,4 @@
+import { BRAND_NAME, CLI_PACKAGE_PREFIX, SITE_URL } from "./constants";
 import type { BlockData } from "./registry";
 
 export interface BlockExportInfo {
@@ -110,4 +111,67 @@ export function extractBlockProps(code: string): ComponentPropItem[] {
   }
 
   return props;
+}
+
+/**
+ * Generates the standardized LLM prompt for redirecting to ChatGPT, Claude, Cursor, and v0,
+ * formatted with docs link, registry JSON URL, shadcn CLI install command, usage snippet, and library index.
+ */
+export function generateBlockLlmPrompt(
+  block: {
+    readonly name: string;
+    readonly title: string;
+    readonly code: string;
+    readonly category?: string;
+  },
+  origin: string = SITE_URL,
+): string {
+  const { exportName, isDefaultExport } = getBlockExportInfo(block as unknown as BlockData);
+  const category = block.category || "components";
+  const docsUrl = `${origin}/${category}/${block.name}`;
+  const registryJsonUrl = `${origin}/r/${block.name}.json`;
+  const installCmd = `npx shadcn@latest add ${CLI_PACKAGE_PREFIX}/${block.name}`;
+  const importLine = isDefaultExport
+    ? `import ${exportName} from "@/components/${block.name}";`
+    : `import { ${exportName} } from "@/components/${block.name}";`;
+
+  const props = extractBlockProps(block.code).filter(
+    (p) => p.name !== "className" && !p.name.startsWith("on") && !p.name.startsWith("ref"),
+  );
+
+  let componentJsx = `<${exportName} />`;
+  if (props.length > 0) {
+    const propLines = props
+      .slice(0, 5)
+      .map((p) => {
+        if (p.type.includes("boolean")) return `    ${p.name}={true}`;
+        if (p.type.includes("number")) return `    ${p.name}={10}`;
+        if (p.type.includes("string")) return `    ${p.name}="${p.name}"`;
+        if (p.type.includes("[]")) return `    ${p.name}={[]}`;
+        return `    ${p.name}={/* ... */}`;
+      })
+      .join("\n");
+    componentJsx = `<${exportName}\n${propLines}\n  />`;
+  }
+
+  const usageSnippet = `${importLine}
+
+<div className="flex min-h-[400px] items-center justify-center p-6">
+  ${componentJsx}
+</div>`;
+
+  return `Help me add the <${exportName} /> component from ${BRAND_NAME} to my project.
+
+Variant: TS-TW (TypeScript, Tailwind)
+Docs: ${docsUrl}
+Component source + dependencies (JSON): ${registryJsonUrl}
+
+Install it with:
+${installCmd}
+
+Use this configuration:
+${usageSnippet}
+
+Please fetch the registry JSON above for the exact source, install any listed dependencies, add the component to my project, and wire it into the right place.
+If this is not the right component, the full library index is at ${origin}/llms.txt.`;
 }

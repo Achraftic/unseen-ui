@@ -13,7 +13,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { CLI_PACKAGE_PREFIX } from "@/lib/constants";
+import { generateBlockLlmPrompt } from "@/lib/block-usage";
+import { SITE_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { ChatGptIcon, ClaudeIcon, CursorIcon, V0Icon } from "./ai-chat-icons";
 
@@ -27,6 +28,18 @@ export interface BlockCopyActionsProps {
   readonly variant?: "outline" | "ghost" | "default";
   readonly size?: "sm" | "icon";
   readonly className?: string;
+}
+
+function getSiteOrigin(): string {
+  if (typeof window !== "undefined") {
+    const hostname = window.location.hostname;
+    const isLocal =
+      hostname === "localhost" || hostname === "127.0.0.1" || hostname.endsWith(".local");
+    if (!isLocal && window.location.origin) {
+      return window.location.origin;
+    }
+  }
+  return SITE_URL;
 }
 
 export function BlockCopyActions({
@@ -64,19 +77,7 @@ export function BlockCopyActions({
 
   const handleCopyPrompt = React.useCallback(async () => {
     try {
-      const promptContent = `Use this React / Next.js component in my application.
-
-Component: ${block.title} (${CLI_PACKAGE_PREFIX}/${block.name})
-
-\`\`\`tsx
-${block.code}
-\`\`\`
-
-Instructions:
-1. Adapt this component to fit my existing design and theme.
-2. Ensure all imports, props, and dependencies are properly configured.
-3. Keep the code clean, modular, and fully accessible.`;
-
+      const promptContent = generateBlockLlmPrompt(block, getSiteOrigin());
       await navigator.clipboard.writeText(promptContent);
       setCopiedType("prompt");
       toast.success("AI Prompt copied to clipboard");
@@ -85,53 +86,39 @@ Instructions:
       console.error("Failed to copy prompt:", err);
       toast.error("Failed to copy prompt");
     }
-  }, [block.name, block.title, block.code]);
+  }, [block]);
 
   const handleOpenIn = React.useCallback(
     async (platform: "chatgpt" | "claude" | "cursor" | "v0") => {
-      const promptContent = `Use this React / Next.js component in my application.
+      const promptContent = generateBlockLlmPrompt(block, getSiteOrigin());
 
-Component: ${block.title} (${CLI_PACKAGE_PREFIX}/${block.name})
-
-\`\`\`tsx
-${block.code}
-\`\`\`
-
-Instructions:
-1. Adapt this component to fit my existing design and theme.
-2. Ensure all imports, props, and dependencies are properly configured.
-3. Keep the code clean, modular, and fully accessible.`;
-
-      // 1. Copy full prompt to clipboard
+      // 1. Copy prompt to clipboard
       try {
         await navigator.clipboard.writeText(promptContent);
       } catch (err) {
         console.error("Failed to copy prompt to clipboard:", err);
       }
 
-      // 2. Prepare query string (staying within safe URL query limits)
-      const conciseQuery = `Help me implement this ${block.title} component (${CLI_PACKAGE_PREFIX}/${block.name}) in my React/Next.js application. I have copied the full component code to my clipboard.`;
-      const query = promptContent.length > 1800 ? conciseQuery : promptContent;
-
+      // 2. Prepare query string
       let targetUrl = "";
       let platformName = "";
 
       switch (platform) {
         case "chatgpt":
           platformName = "ChatGPT";
-          targetUrl = `https://chatgpt.com/?q=${encodeURIComponent(query)}`;
+          targetUrl = `https://chatgpt.com/?q=${encodeURIComponent(promptContent)}`;
           break;
         case "claude":
           platformName = "Claude";
-          targetUrl = `https://claude.ai/new?q=${encodeURIComponent(query)}`;
+          targetUrl = `https://claude.ai/new?q=${encodeURIComponent(promptContent)}`;
           break;
         case "cursor":
           platformName = "Cursor";
-          targetUrl = `cursor://composer?text=${encodeURIComponent(conciseQuery)}`;
+          targetUrl = `cursor://composer?text=${encodeURIComponent(promptContent)}`;
           break;
         case "v0":
           platformName = "v0";
-          targetUrl = `https://v0.dev/chat?q=${encodeURIComponent(query)}`;
+          targetUrl = `https://v0.dev/chat?q=${encodeURIComponent(promptContent)}`;
           break;
       }
 
@@ -148,7 +135,7 @@ Instructions:
         });
       }
     },
-    [block.name, block.title, block.code],
+    [block],
   );
 
   return (
