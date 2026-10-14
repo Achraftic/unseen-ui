@@ -81,7 +81,7 @@ const PRODUCTS: ProductRow[] = [
 
 export default function Table01() {
   return (
-    <div className="w-full overflow-hidden rounded-2xl border border-border bg-card">
+    <div className="w-full overflow-hidden rounded-2xl border border-border bg-card text-card-foreground">
       <div className="p-3.5 pb-2 sm:p-5 sm:pb-3">
         <h3 className="font-medium text-base text-foreground sm:text-lg">Recent Inventory</h3>
         <p className="text-muted-foreground text-xs sm:text-sm">

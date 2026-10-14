@@ -213,7 +213,7 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                               "max-w-[85%] p-3 text-xs shadow-none",
                               message.sender === "user"
                                 ? "rounded-2xl rounded-tr-sm bg-primary text-primary-foreground"
-                                : "rounded-2xl rounded-tl-sm bg-card text-foreground shadow-xs",
+                                : "rounded-2xl rounded-tl-sm bg-card text-card-foreground shadow-xs",
                             )}>
                             <p className="leading-relaxed">{message.content}</p>
                           </div>
@@ -233,7 +233,7 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                         variant="secondary"
                         size="xs"
                         onClick={() => handleSend(suggestion)}
-                        className="h-6 rounded-full bg-card px-2.5 text-[11px] text-muted-foreground shadow-xs hover:bg-card/80 hover:text-foreground">
+                        className="h-6 rounded-full bg-card px-2.5 text-[11px] text-muted-foreground shadow-xs hover:bg-card/80 hover:text-card-foreground">
                         {suggestion}
                       </Button>
                     ))}
@@ -249,7 +249,7 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                       placeholder="Type your message..."
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
-                      className="h-10 rounded-full bg-card pr-11 text-xs shadow-none"
+                      className="h-10 rounded-full bg-card text-card-foreground pr-11 text-xs shadow-none"
                       type="text"
                     />
                     <Button

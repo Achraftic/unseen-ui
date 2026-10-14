@@ -53,7 +53,7 @@ function AppSidebar() {
   return (
     <Sidebar
       collapsible="icon"
-      className="relative z-0 h-full border-border border-r bg-card [&_[data-slot=sidebar-container]]:relative [&_[data-slot=sidebar-container]]:inset-auto [&_[data-slot=sidebar-container]]:h-full [&_[data-slot=sidebar-container]]:w-full [&_[data-slot=sidebar-gap]]:hidden">
+      className="relative z-0 h-full border-border border-r bg-card text-card-foreground [&_[data-slot=sidebar-container]]:relative [&_[data-slot=sidebar-container]]:inset-auto [&_[data-slot=sidebar-container]]:h-full [&_[data-slot=sidebar-container]]:w-full [&_[data-slot=sidebar-gap]]:hidden">
       {/* Brand Header */}
       <SidebarHeader className="p-4 pb-2">
         <div
@@ -220,7 +220,7 @@ function DashboardContent() {
 
 export default function Sidebar01() {
   return (
-    <div className="min-h-[500px] w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xs sm:min-h-screen">
+    <div className="min-h-[500px] w-full overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-xs sm:min-h-screen">
       <SidebarProvider defaultOpen={true} className="min-h-[500px] sm:min-h-screen">
         <div className="flex min-h-[500px] w-full flex-col sm:min-h-screen md:flex-row">
           <AppSidebar />

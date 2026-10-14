@@ -94,7 +94,7 @@ export function DotmatesCollection() {
   };
 
   return (
-    <div className="grid grid-cols-1 items-center gap-10 rounded-3xl bg-card p-6 shadow-none sm:p-8 md:p-12 lg:grid-cols-12 lg:gap-12 xl:gap-14">
+    <div className="grid grid-cols-1 items-center gap-10 rounded-3xl bg-card text-card-foreground p-6 shadow-none sm:p-8 md:p-12 lg:grid-cols-12 lg:gap-12 xl:gap-14">
       {/* Left: Live Avatar Canvas */}
       <div className="flex flex-col items-center justify-center gap-6 sm:gap-7 lg:col-span-4">
         <div className="relative flex min-h-[240px] w-full items-center justify-center rounded-2xl bg-muted/40 p-8 sm:min-h-[280px]">

@@ -19,7 +19,7 @@ export function CategoryCard({ category, blockTitleMap, className }: CategoryCar
     <Link
       href={`/${category.name}`}
       className={cn(
-        "group preview-card flex flex-col justify-between overflow-hidden rounded-2xl bg-card",
+        "group preview-card flex flex-col justify-between overflow-hidden rounded-2xl bg-card text-card-foreground",
         className,
       )}>
       {/* Representative Wireframe Skeleton Preview */}

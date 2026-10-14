@@ -21,7 +21,7 @@ export function DotmateOttoDemo() {
 
   return (
     <div className="flex flex-col items-center justify-center gap-6 p-8 sm:p-12">
-      <div className="group relative flex size-40 items-center justify-center rounded-3xl bg-card shadow-none transition-transform duration-300 hover:scale-105">
+      <div className="group relative flex size-40 items-center justify-center rounded-3xl bg-card text-card-foreground shadow-none transition-transform duration-300 hover:scale-105">
         <Otto size={size} className="transition-transform duration-300" />
       </div>
 

@@ -163,7 +163,7 @@ export default function MultiSelect01() {
 
   if (isSuccess) {
     return (
-      <div className="mx-auto w-full max-w-xl rounded-2xl bg-card p-8 text-center shadow-none sm:rounded-3xl md:p-12">
+      <div className="mx-auto w-full max-w-xl rounded-2xl bg-card text-card-foreground p-8 text-center shadow-none sm:rounded-3xl md:p-12">
         <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-foreground text-background sm:size-14">
           <CheckCircle2 className="size-6 sm:size-7" />
         </div>
@@ -220,7 +220,7 @@ export default function MultiSelect01() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-4 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
+    <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card text-card-foreground p-4 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
       {/* Header */}
       <div className="space-y-1.5 sm:space-y-2">
         <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
@@ -388,7 +388,7 @@ export default function MultiSelect01() {
                       <Badge
                         key={item.id}
                         variant="secondary"
-                        className="max-w-[130px] gap-1.5 truncate rounded-xl bg-card py-1 pr-1.5 pl-2.5 font-medium text-xs sm:max-w-none sm:py-1.5 sm:pr-2 sm:pl-3">
+                        className="max-w-[130px] gap-1.5 truncate rounded-xl bg-card text-card-foreground py-1 pr-1.5 pl-2.5 font-medium text-xs sm:max-w-none sm:py-1.5 sm:pr-2 sm:pl-3">
                         <span className="truncate">{item.name}</span>
                         <span
                           role="button"
@@ -421,7 +421,7 @@ export default function MultiSelect01() {
             </PopoverTrigger>
 
             <PopoverContent
-              className="w-[calc(100vw-2.5rem)] max-w-sm bg-card p-3 shadow-xl sm:w-96"
+              className="w-[calc(100vw-2.5rem)] max-w-sm bg-card text-card-foreground p-3 shadow-xl sm:w-96"
               align="start">
               {/* Search Field */}
               <div className="mb-3 flex items-center gap-2.5 rounded-xl bg-muted/50 px-3 py-2 sm:px-3.5 sm:py-2.5">

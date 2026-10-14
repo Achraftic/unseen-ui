@@ -93,7 +93,7 @@ export function HeroSection({ className }: HeroSectionProps) {
               <span
                 role="img"
                 aria-label="React 19, Next.js 16, Tailwind CSS, and shadcn/ui"
-                className="group/capsule inset-shadow-muted-foreground/16 inset-shadow-sm inline-flex items-center gap-1 rounded-full bg-card px-1.5 py-0.5 shadow-foreground/10 shadow-sm">
+                className="group/capsule inset-shadow-muted-foreground/16 inset-shadow-sm inline-flex items-center gap-1 rounded-full bg-card text-card-foreground px-1.5 py-0.5 shadow-foreground/10 shadow-sm">
                 {TECH_STACK.map(({ name, Icon, invertDark }) => (
                   <span
                     key={name}

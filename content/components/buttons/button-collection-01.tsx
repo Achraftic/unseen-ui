@@ -64,7 +64,7 @@ export default function ButtonCollection01() {
           <span className="text-muted-foreground text-xs">Tactile Wrap Pill</span>
           <Button
             variant="ghost"
-            className="group h-auto rounded-full border border-border/80 bg-card p-2 pr-3 text-foreground shadow-foreground/5 shadow-md outline-4 outline-border/20 backdrop-blur-md transition-all duration-300 hover:border-border hover:bg-card hover:shadow-lg active:scale-[0.98]">
+            className="group h-auto rounded-full border border-border/80 bg-card p-2 pr-3 text-card-foreground shadow-foreground/5 shadow-md outline-4 outline-border/20 backdrop-blur-md transition-all duration-300 hover:border-border hover:bg-card hover:shadow-lg active:scale-[0.98]">
             <div className="inset-shadow-primary-foreground/30 inset-shadow-xs flex h-9 items-center justify-center rounded-full bg-primary px-3.5 text-primary-foreground tracking-tight shadow-xs">
               <span>Get Started</span>
             </div>

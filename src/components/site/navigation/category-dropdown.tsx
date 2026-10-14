@@ -52,7 +52,7 @@ export function CategoryDropdown({ categories }: CategoryDropdownProps) {
             <DropdownMenuItem key={cat.name} asChild className="cursor-pointer">
               <Link
                 href={`/${cat.name}`}
-                className="flex items-center justify-between rounded-md px-2 py-1.5 text-foreground text-xs hover:bg-accent">
+                className="flex items-center justify-between rounded-md px-2 py-1.5 text-foreground text-xs hover:bg-accent hover:text-accent-foreground">
                 <span className="truncate">{cat.title}</span>
                 <span className="text-[10px] text-muted-foreground">{cat.count}</span>
               </Link>

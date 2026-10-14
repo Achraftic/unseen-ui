@@ -24,7 +24,7 @@ export default function CardOrderReceipt() {
   };
 
   return (
-    <div className="w-full max-w-sm rounded-t-2xl rounded-b-none bg-card p-4 pb-8 [-webkit-mask-image:radial-gradient(circle_at_50%_100%,transparent_8px,#000_8.5px)] [-webkit-mask-repeat:repeat-x] [-webkit-mask-size:24px_100%] [mask-image:radial-gradient(circle_at_50%_100%,transparent_8px,#000_8.5px)] [mask-repeat:repeat-x] [mask-size:24px_100%] sm:p-5 sm:pb-9">
+    <div className="w-full max-w-sm rounded-t-2xl rounded-b-none bg-card text-card-foreground p-4 pb-8 [-webkit-mask-image:radial-gradient(circle_at_50%_100%,transparent_8px,#000_8.5px)] [-webkit-mask-repeat:repeat-x] [-webkit-mask-size:24px_100%] [mask-image:radial-gradient(circle_at_50%_100%,transparent_8px,#000_8.5px)] [mask-repeat:repeat-x] [mask-size:24px_100%] sm:p-5 sm:pb-9">
       <div className="flex items-center justify-between pb-2">
         <div>
           <span className="font-medium text-base text-foreground">Order #{order.id}</span>

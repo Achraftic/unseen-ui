@@ -158,7 +158,7 @@ export const mdxComponents = {
     );
   },
   table: (props: React.ComponentProps<"table">) => (
-    <div className="my-4 overflow-hidden rounded-xl border border-border bg-card">
+    <div className="my-4 overflow-hidden rounded-xl border border-border bg-card text-card-foreground">
       <Table {...props} />
     </div>
   ),
@@ -194,7 +194,7 @@ export const mdxComponents = {
   TabsTrigger: (props: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
       className={cn(
-        "rounded-md px-2.5 py-1 text-xs font-medium transition-all data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs dark:data-[state=active]:bg-card",
+        "rounded-md px-2.5 py-1 text-xs font-medium transition-all data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs dark:data-[state=active]:bg-card dark:data-[state=active]:text-card-foreground",
         props.className,
       )}
       {...props}

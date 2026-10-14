@@ -49,7 +49,7 @@ export default function CardStat01() {
           return (
             <div
               key={stat.title}
-              className="group relative flex flex-col justify-between rounded-2xl border border-border/70 bg-card p-4 shadow-xs transition-all duration-200 hover:border-[#0055FF]/40 hover:shadow-[#0055FF]/10 hover:shadow-sm sm:p-6">
+              className="group relative flex flex-col justify-between rounded-2xl border border-border/70 bg-card text-card-foreground p-4 shadow-xs transition-all duration-200 hover:border-[#0055FF]/40 hover:shadow-[#0055FF]/10 hover:shadow-sm sm:p-6">
               <div className="flex items-center justify-between">
                 <span className="font-normal text-muted-foreground text-xs">{stat.title}</span>
                 <div className="flex size-8 items-center justify-center rounded-lg border border-border/70 bg-muted/40 text-muted-foreground transition-colors group-hover:border-[#0055FF]/40 group-hover:text-[#0055FF]">

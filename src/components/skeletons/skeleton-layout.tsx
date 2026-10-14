@@ -25,7 +25,7 @@ export function SkeletonLayout({
       {withCard ? (
         <div
           className={cn(
-            "w-full overflow-hidden rounded-lg border border-border bg-card p-4 shadow-xs",
+            "w-full overflow-hidden rounded-lg border border-border bg-card text-card-foreground p-4 shadow-xs",
             maxWidth,
             cardClassName,
           )}>

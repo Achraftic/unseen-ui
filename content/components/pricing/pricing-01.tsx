@@ -78,7 +78,7 @@ export default function Pricing01() {
               key={tier.name}
               className={`relative flex flex-col justify-between rounded-3xl border p-6 transition-all duration-300 sm:p-8 ${
                 tier.highlighted
-                  ? "border-primary bg-card ring-1 ring-primary"
+                  ? "border-primary bg-card text-card-foreground ring-1 ring-primary"
                   : "border-border bg-card/60 hover:border-border/80"
               }`}>
               {tier.badge && (

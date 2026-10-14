@@ -50,7 +50,7 @@ export function MainNav({ categories, items = navItems }: MainNavProps) {
                 {item.status && (
                   <span
                     data-disabled="true"
-                    className="absolute -top-2 -right-2 inline-flex items-center rounded-md border border-border bg-accent px-1.5 py-0.5 font-medium text-[10px] text-muted-foreground leading-none dark:border-primary dark:bg-primary dark:text-primary-foreground">
+                    className="absolute -top-2 -right-2 inline-flex items-center rounded-md border border-border bg-accent px-1.5 py-0.5 font-medium text-[10px] text-accent-foreground leading-none dark:border-primary dark:bg-primary dark:text-primary-foreground">
                     {item.status}
                   </span>
                 )}

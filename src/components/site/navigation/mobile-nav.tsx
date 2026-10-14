@@ -77,7 +77,7 @@ export function MobileNav({ categories }: MobileNavProps) {
                   className={cn(
                     "flex items-center justify-between rounded-lg px-3 py-2 font-medium text-sm transition-colors",
                     isActive
-                      ? "bg-accent text-foreground"
+                      ? "bg-accent text-accent-foreground"
                       : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
                   )}>
                   <div className="flex items-center gap-2.5">
@@ -85,7 +85,7 @@ export function MobileNav({ categories }: MobileNavProps) {
                     <span>{item.name}</span>
                   </div>
                   {item.status && (
-                    <span className="inline-flex items-center rounded-md border border-border bg-accent px-1.5 py-0.5 font-medium text-[10px] text-muted-foreground leading-none dark:border-primary dark:bg-primary dark:text-primary-foreground">
+                    <span className="inline-flex items-center rounded-md border border-border bg-accent px-1.5 py-0.5 font-medium text-[10px] text-accent-foreground leading-none dark:border-primary dark:bg-primary dark:text-primary-foreground">
                       {item.status}
                     </span>
                   )}
@@ -115,7 +115,7 @@ export function MobileNav({ categories }: MobileNavProps) {
                         className={cn(
                           "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors",
                           isActive
-                            ? "bg-accent font-medium text-foreground"
+                            ? "bg-accent font-medium text-accent-foreground"
                             : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
                         )}>
                         <span className="truncate">{cat.title}</span>

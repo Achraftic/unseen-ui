@@ -173,10 +173,10 @@ export function GlobalLoadingProvider({ children }: GlobalLoadingProviderProps) 
           role="status"
           aria-live="polite"
           className={cn(
-            "pointer-events-none fixed right-5 bottom-5 z-50 flex items-center gap-2.5 rounded-full border border-border bg-card/95 px-3 py-1.5 text-foreground backdrop-blur-md transition-all duration-200",
+            "pointer-events-none fixed right-5 bottom-5 z-50 flex items-center gap-2.5 rounded-full border border-border bg-card/95 px-3 py-1.5 text-card-foreground backdrop-blur-md transition-all duration-200",
             isLoading ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
           )}>
-          <DotmSquare3 size={16} dotSize={2.5} speed={1.3} className="text-foreground" />
+          <DotmSquare3 size={16} dotSize={2.5} speed={1.3} className="text-card-foreground" />
           <span className="font-medium text-muted-foreground text-xs tracking-tight">Loading</span>
         </div>
       )}

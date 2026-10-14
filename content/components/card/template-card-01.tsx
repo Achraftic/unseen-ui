@@ -32,7 +32,7 @@ export default function TemplatePreviewCard() {
 
   return (
     <div className="flex w-full items-center justify-center p-2 sm:p-6">
-      <div className="relative flex w-full max-w-sm flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card">
+      <div className="relative flex w-full max-w-sm flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card text-card-foreground">
         {/* Image Thumbnail Preview */}
         <div className="p-3 pb-0">
           <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl border border-border/40 bg-muted/40">

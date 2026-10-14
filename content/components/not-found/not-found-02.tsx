@@ -91,7 +91,7 @@ function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
 
 export default function NotFound02() {
   return (
-    <div className="relative flex min-h-[460px] w-full flex-col items-center justify-center rounded-2xl border border-border bg-card p-4 text-center shadow-xs sm:p-6">
+    <div className="relative flex min-h-[460px] w-full flex-col items-center justify-center rounded-2xl border border-border bg-card text-card-foreground p-4 text-center shadow-xs sm:p-6">
       <Empty className="h-full">
         <EmptyHeader>
           <EmptyMedia variant="icon">

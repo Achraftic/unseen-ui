@@ -100,7 +100,7 @@ export default function HeaderNotifications01() {
             type="button"
             variant="outline"
             size="icon"
-            className="relative size-10 rounded-full border-border bg-card shadow-xs transition-colors hover:bg-muted"
+            className="relative size-10 rounded-full border-border bg-card text-card-foreground shadow-xs transition-colors hover:bg-muted"
             aria-label="Open notifications">
             <Bell className="size-4 text-foreground" />
             {unreadCount > 0 && (
@@ -112,7 +112,7 @@ export default function HeaderNotifications01() {
         </PopoverTrigger>
 
         <PopoverContent
-          className="w-[calc(100vw-2rem)] max-w-sm border border-border bg-card p-0 shadow-xl sm:w-96"
+          className="w-[calc(100vw-2rem)] max-w-sm border border-border bg-card text-card-foreground p-0 shadow-xl sm:w-96"
           align="end"
           sideOffset={8}>
           {/* Header */}
@@ -196,7 +196,7 @@ export default function HeaderNotifications01() {
                     "group relative flex cursor-pointer items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-muted/60",
                     notif.unread && "bg-muted/30",
                   )}>
-                  <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-card shadow-2xs">
+                  <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-card text-card-foreground shadow-2xs">
                     {getIcon(notif.type)}
                   </div>
 

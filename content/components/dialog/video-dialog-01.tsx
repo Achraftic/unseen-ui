@@ -37,7 +37,7 @@ export default function VideoDialog01({
     <div className="flex w-full items-center justify-center p-2 sm:p-8">
       <Dialog>
         <DialogTrigger asChild>
-          <div className="group relative w-full max-w-4xl cursor-pointer overflow-hidden rounded-3xl bg-card shadow-none transition-transform duration-300 ease-out hover:scale-[1.01] lg:max-w-5xl">
+          <div className="group relative w-full max-w-4xl cursor-pointer overflow-hidden rounded-3xl bg-card text-card-foreground shadow-none transition-transform duration-300 ease-out hover:scale-[1.01] lg:max-w-5xl">
             <div className="relative aspect-video w-full overflow-hidden bg-muted">
               <Image
                 src={thumbnailSrc}

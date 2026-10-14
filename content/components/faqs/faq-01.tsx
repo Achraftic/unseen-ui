@@ -48,9 +48,9 @@ export default function FAQ01() {
     <section className="w-full py-8">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12">
         {/* Intro Card */}
-        <div className="flex flex-col justify-between rounded-3xl bg-card p-4 sm:p-8 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-3xl bg-card text-card-foreground p-4 sm:p-8 lg:col-span-5">
           <div className="space-y-4">
-            <h2 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+            <h2 className="font-medium text-3xl text-card-foreground tracking-tight sm:text-4xl">
               Frequently Asked <span className="text-primary">Questions</span>
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed">
@@ -75,14 +75,14 @@ export default function FAQ01() {
               <div
                 key={faq.question}
                 className={cn(
-                  "overflow-hidden rounded-2xl bg-card transition-colors",
-                  isOpen ? "bg-accent" : "hover:bg-accent",
+                  "overflow-hidden rounded-2xl bg-card text-card-foreground transition-colors",
+                  isOpen ? "bg-accent text-accent-foreground" : "hover:bg-accent hover:text-accent-foreground",
                 )}>
                 <Button
                   type="button"
                   variant="ghost"
                   onClick={() => handleToggle(index)}
-                  className="flex h-auto w-full items-center justify-between gap-3 whitespace-normal p-4 text-left font-medium text-foreground text-sm hover:bg-transparent sm:p-5 sm:text-base">
+                  className="flex h-auto w-full items-center justify-between gap-3 whitespace-normal p-4 text-left font-medium text-current text-sm hover:bg-transparent sm:p-5 sm:text-base">
                   <span>{faq.question}</span>
                   <Plus
                     className={cn(

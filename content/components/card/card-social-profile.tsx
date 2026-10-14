@@ -140,7 +140,7 @@ export default function CardSocialProfile() {
 
   return (
     <div className="flex w-full items-center justify-center p-2 sm:p-8">
-      <div className="w-full max-w-md overflow-hidden rounded-4xl bg-card shadow-none">
+      <div className="w-full max-w-md overflow-hidden rounded-4xl bg-card text-card-foreground shadow-none">
         {/* Cover Banner */}
         <div className="relative h-32 w-full overflow-hidden sm:h-36">
           <Image

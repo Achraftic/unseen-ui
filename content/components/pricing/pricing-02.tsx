@@ -93,7 +93,7 @@ export default function Pricing02() {
             className={cn(
               "h-7 shrink-0 rounded-lg px-3 font-medium transition-all",
               billingCycle === "monthly"
-                ? "bg-card text-foreground shadow-xs"
+                ? "bg-card text-card-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground",
             )}>
             Monthly billing
@@ -106,7 +106,7 @@ export default function Pricing02() {
             className={cn(
               "h-7 shrink-0 gap-1.5 rounded-lg px-3 font-medium transition-all",
               billingCycle === "annual"
-                ? "bg-card text-foreground shadow-xs"
+                ? "bg-card text-card-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground",
             )}>
             <span>Annual billing</span>
@@ -126,7 +126,7 @@ export default function Pricing02() {
             <div
               key={plan.id}
               className={cn(
-                "relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card p-5 shadow-xs transition-all duration-300 sm:p-6",
+                "relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card text-card-foreground p-5 shadow-xs transition-all duration-300 sm:p-6",
                 plan.popular
                   ? "border-[#0055FF]/50 shadow-[#0055FF]/5 shadow-md ring-1 ring-[#0055FF]/30"
                   : "border-border hover:border-foreground/20",

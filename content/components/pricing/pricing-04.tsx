@@ -72,7 +72,7 @@ export default function Pricing04() {
         </p>
 
         {/* Billing switcher */}
-        <div className="mt-6 inline-flex items-center rounded-full border border-border bg-card p-1">
+        <div className="mt-6 inline-flex items-center rounded-full border border-border bg-card text-card-foreground p-1">
           <Button
             type="button"
             size="sm"
@@ -107,7 +107,7 @@ export default function Pricing04() {
             <div
               key={plan.name}
               className={cn(
-                "relative flex flex-col justify-between rounded-3xl border bg-card p-4 shadow-xs transition-all duration-300",
+                "relative flex flex-col justify-between rounded-3xl border bg-card text-card-foreground p-4 shadow-xs transition-all duration-300",
               )}>
               <div>
                 <div
@@ -155,7 +155,7 @@ export default function Pricing04() {
                     className={cn(
                       "group mt-8 w-full rounded-full",
                       plan.popular &&
-                        "bg-black text-white hover:bg-black/90 dark:bg-black dark:text-white dark:hover:bg-black/90",
+                        "bg-primary text-primary-foreground hover:bg-primary/90",
                     )}>
                     <span>{plan.cta}</span>
                     <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />

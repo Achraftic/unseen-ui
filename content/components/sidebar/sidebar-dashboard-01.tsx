@@ -404,7 +404,7 @@ export default function SidebarDashboard01() {
                     return (
                       <Card
                         key={stat.label}
-                        className="relative overflow-hidden rounded-xl bg-card">
+                        className="relative overflow-hidden rounded-xl bg-card text-card-foreground">
                         <CardContent className="p-4 sm:p-6">
                           <div className="flex flex-col gap-3">
                             <div className="flex items-center justify-between">
