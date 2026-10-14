@@ -58,7 +58,7 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function Footer01() {
   return (
     <footer className="relative w-full overflow-hidden rounded-2xl text-muted-foreground">
-      <div className="relative  grid grid-cols-1 items-start gap-8 px-4 pt-8 pb-6 sm:px-10 md:grid-cols-3">
+      <div className="relative grid grid-cols-1 items-start gap-8 px-4 pt-8 pb-6 sm:px-10 md:grid-cols-3">
         {/* Left section: Brand & Bio */}
         <div className="space-y-3">
           <h2 className="font-medium text-2xl text-foreground tracking-tight">DesignStudio</h2>
@@ -113,14 +113,14 @@ export default function Footer01() {
               <Mail className="size-4" />
             </a>
           </div>
-          <Button variant="secondary" size="default" className="w-fit">
+          <Button variant="secondary"  className="w-fit">
             Get in Touch
           </Button>
         </div>
       </div>
 
       {/* Giant architectural watermark typography */}
-      <div className="pointer-events-none relative select-none overflow-hidden pb-0">
+      <div className=" mask-b-from-50% pointer-events-none relative select-none overflow-hidden pb-0">
         <h2 className="-mb-3 text-center font-bold text-6xl text-foreground/[0.04] leading-none tracking-tighter sm:-mb-16 sm:text-8xl md:text-9xl lg:text-[12rem]">
           DesignStudio
         </h2>

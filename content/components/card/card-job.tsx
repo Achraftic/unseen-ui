@@ -14,7 +14,7 @@ import { useState } from "react";
 export default function CardJob() {
   const [save, setSave] = useState(false);
   return (
-    <div className="relative z-0 w-76 max-w-md overflow-hidden rounded-2xl bg-card text-card-foreground shadow-xs">
+    <div className="w-76 max-w-md overflow-hidden rounded-2xl bg-card text-card-foreground shadow-xs">
       <div className="flex flex-col gap-y-7 p-6 text-left">
         <div className="flex items-center justify-between">
           <div className="w-max rounded-full border border-border bg-muted p-2">

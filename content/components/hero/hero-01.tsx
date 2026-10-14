@@ -24,7 +24,7 @@ export default function Hero01() {
         className="absolute top-20 right-0 z-0 hidden h-40 w-32 -rotate-8 rounded-2xl object-cover sm:block md:-right-20 md:h-52 md:w-44 lg:-right-40 lg:h-70 lg:w-60"
       />
 
-      <div className="relative z-50 mx-auto max-w-3xl px-3 text-center sm:px-6">
+      <div className="relative z-10 mx-auto max-w-3xl px-3 text-center sm:px-6">
         {/* Hero Title */}
         <h1 className="flex flex-wrap items-center justify-center gap-2 font-medium text-2xl text-foreground tracking-tight sm:text-4xl">
           Build polished

@@ -20,14 +20,14 @@ export default function CardMaster() {
             <div className="flex items-center gap-2">
               <div className="flex">
                 <div className="size-3.5 translate-x-1 rounded-full bg-red-600/80" />
-                <div className="z-40 size-3.5 rounded-full bg-amber-400/70" />
+                <div className="z-10 size-3.5 rounded-full bg-amber-400/70" />
               </div>
               <h2 className="font-medium text-base text-shadow-sm sm:text-lg">Master Card</h2>
             </div>
             <p className="font-medium text-[11px] sm:text-sm">8213742-2847-03</p>
           </div>
         </div>
-        <div className="inner-curve absolute inset-shadow-neutral-600 inset-shadow-sm bottom-0 left-0 z-50 h-2/3 w-full rounded-4xl bg-neutral-700 px-2 py-3.5">
+        <div className="inner-curve absolute inset-shadow-neutral-600 inset-shadow-sm bottom-0 left-0 z-20 h-2/3 w-full rounded-4xl bg-neutral-700 px-2 py-3.5">
           <div className="inner-curve inset-shadow-neutral-700 inset-shadow-xs size-full rounded-4xl border-2 border-neutral-500/50 border-dashed bg-neutral-600 px-4 pt-6 pb-10 sm:px-5">
             <div className="flex items-center justify-between">
               <div className="inset-shadow-neutral-800 inset-shadow-xs size-4 rounded-full bg-neutral-700" />

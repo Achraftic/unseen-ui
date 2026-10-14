@@ -12,7 +12,7 @@ export default function CardInverted() {
   const tags = ["Accessible", "Customizable", "Open Source"];
 
   return (
-    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded-3xl">
+    <div className="relative w-full max-w-sm overflow-hidden rounded-3xl">
       <div className="inverted-radius min-h-60 w-full bg-card text-card-foreground" />
       {/* Ambient hardcoded glowing gradients */}
       <div className="absolute right-0 bottom-0 size-32 rounded-full bg-gradient-to-tl from-[#0055FF]/70 via-[#3171C6]/40 to-transparent blur-2xl" />

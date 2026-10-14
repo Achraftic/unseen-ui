@@ -154,7 +154,7 @@ export default function CardSocialProfile() {
 
           {/* Top Bar Actions */}
           <div className="absolute inset-x-0 top-0 flex w-full items-center justify-end p-5 text-white">
-            <div className="     ">
+            <div>
               <Button
                 type="button"
                 variant="ghost"

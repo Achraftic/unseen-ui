@@ -79,7 +79,7 @@ export default function LoginWithEmail() {
         </div>
 
         {/* Right column: Promotional hero cover photo with seamless rounded corners */}
-        <div className="relative hidden min-h-[360px] flex-1 overflow-hidden overflow-hidden rounded-3xl bg-muted md:block">
+        <div className="relative hidden min-h-[360px] flex-1 overflow-hidden rounded-3xl bg-muted md:block">
           <Image
             src={IMAGE_URL}
             alt="Login Showcase"

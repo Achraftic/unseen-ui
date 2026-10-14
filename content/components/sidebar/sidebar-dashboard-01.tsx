@@ -388,7 +388,7 @@ export default function SidebarDashboard01() {
                         </Button>
                         <Button
                           size="sm"
-                          className="-foreground/50 inset-shadow-sm inset-shadow-white h-8 bg-[#FB4623] font-medium text-white shadow-[#FB4623]/30 hover:bg-[#FB4623]/90">
+                          className="inset-shadow-sm inset-shadow-white h-8 bg-[#FB4623] font-medium text-white shadow-[#FB4623]/30 hover:bg-[#FB4623]/90">
                           <Plus className="mr-2 size-4" />
                           <span>New Project</span>
                         </Button>

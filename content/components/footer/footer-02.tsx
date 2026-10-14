@@ -48,16 +48,15 @@ export default function Footer02() {
   };
 
   return (
-    <footer className="relative w-full overflow-hidden rounded-2xl p-4 text-foreground sm:p-10">
+    <footer className="relative w-full overflow-hidden rounded-2xl  text-foreground lg:p-10 md:p-8 sm:p-6 p-4 ">
       <div className="relative z-10">
         {/* Large interactive CTA */}
-        <div className="group mb-10 inline-flex flex-wrap items-center gap-2 font-medium text-2xl tracking-tight transition-colors hover:text-muted-foreground sm:gap-3 sm:text-5xl md:text-6xl">
+        <div className="group mb-10 inline-flex flex-wrap items-center gap-3  text-5xl tracking-tight transition-colors hover:text-muted-foreground  sm:text-6xl font-serif ">
           <a href="#contact" className="cursor-pointer uppercase">
             Get In Touch
           </a>
           <ArrowUpRight
-            className="size-6 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5 sm:size-10"
-            strokeWidth={1.5}
+            className="size-16 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5 sm:size-18"
           />
         </div>
 
@@ -65,7 +64,7 @@ export default function Footer02() {
         <div className="grid grid-cols-1 gap-8 text-sm sm:grid-cols-3 sm:gap-12">
           {/* Navigate */}
           <div className="space-y-2">
-            <p className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
+            <p className="font-semibold text-muted-foreground text-xs uppercase tracking-wider">
               Navigate
             </p>
             <ul className="space-y-1.5">
@@ -83,7 +82,7 @@ export default function Footer02() {
 
           {/* Social */}
           <div className="space-y-2">
-            <p className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
+            <p className="font-semibold text-muted-foreground text-xs uppercase tracking-wider">
               Connect
             </p>
             <ul className="space-y-1.5">
@@ -103,7 +102,7 @@ export default function Footer02() {
 
           {/* Location & Time */}
           <div className="space-y-2 sm:col-span-1">
-            <p className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
+            <p className="font-semibold text-muted-foreground text-xs uppercase tracking-wider">
               Location
             </p>
             <div className="space-y-1 text-foreground/80 text-sm">

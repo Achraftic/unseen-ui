@@ -53,7 +53,7 @@ function AppSidebar() {
   return (
     <Sidebar
       collapsible="icon"
-      className="relative z-0 h-full border-border border-r bg-card text-card-foreground [&_[data-slot=sidebar-container]]:relative [&_[data-slot=sidebar-container]]:inset-auto [&_[data-slot=sidebar-container]]:h-full [&_[data-slot=sidebar-container]]:w-full [&_[data-slot=sidebar-gap]]:hidden">
+      className="relative h-full border-border border-r bg-card text-card-foreground [&_[data-slot=sidebar-container]]:relative [&_[data-slot=sidebar-container]]:inset-auto [&_[data-slot=sidebar-container]]:h-full [&_[data-slot=sidebar-container]]:w-full [&_[data-slot=sidebar-gap]]:hidden">
       {/* Brand Header */}
       <SidebarHeader className="p-4 pb-2">
         <div

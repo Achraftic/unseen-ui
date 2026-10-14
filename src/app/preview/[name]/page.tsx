@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllBlocks, getBlock } from "@/lib/registry";
 import { PreviewClientWrapper } from "./preview-client-wrapper";
+import { ThemeToggle } from "@/components/site";
 
 interface PreviewPageProps {
   params: Promise<{
@@ -41,6 +42,9 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-background p-4 sm:p-8">
       <PreviewClientWrapper name={block.name} />
+      <div className="fixed right-4 top-4 z-50">
+        <ThemeToggle />
+      </div>
     </div>
   );
 }
