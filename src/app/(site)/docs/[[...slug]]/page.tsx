@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import { getCategories } from "@/lib/registry";
 import {
   getDocBySlug,
@@ -56,7 +57,26 @@ export default async function DocsPage({ params }: DocsPageProps) {
 
           {/* Prose Content */}
           <article className="max-w-3xl lg:col-span-9">
-            <MDXRemote source={doc.content} components={mdxComponents} />
+            <header className="mb-6 space-y-1.5 border-none py-0">
+              <h1 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
+                {doc.title}
+              </h1>
+              {doc.description && (
+                <p className="text-muted-foreground text-sm leading-relaxed sm:text-base">
+                  {doc.description}
+                </p>
+              )}
+            </header>
+
+            <MDXRemote
+              source={doc.content}
+              components={mdxComponents}
+              options={{
+                mdxOptions: {
+                  remarkPlugins: [remarkGfm],
+                },
+              }}
+            />
           </article>
         </div>
       </div>

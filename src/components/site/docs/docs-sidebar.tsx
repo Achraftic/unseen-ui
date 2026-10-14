@@ -14,6 +14,7 @@ const GETTING_STARTED_LINKS = [
   { label: "Introduction", href: "/docs" },
   { label: "Quick Start", href: "/docs/quick-start" },
   { label: "Architecture", href: "/docs/components" },
+  { label: "MCP Server", href: "/docs/mcp" },
 ];
 
 export function DocsSidebar({ currentPath, categories, className = "" }: DocsSidebarProps) {

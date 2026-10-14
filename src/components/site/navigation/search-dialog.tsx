@@ -49,7 +49,7 @@ export function SearchDialog({ categories, blocks }: SearchDialogProps) {
         variant="outline"
         size="sm"
         onClick={() => setOpen(true)}
-        className="h-8 gap-2 border-border/80  px-2.5 text-muted-foreground text-xs hover:text-foreground hidden sm:flex  ">
+        className="hidden h-8 gap-2 border-border/80 px-2.5 text-muted-foreground text-xs hover:text-foreground sm:flex">
         <Search className="size-3.5" />
         <span className="hidden sm:inline">Search blocks...</span>
         <span className="sm:hidden">Search</span>

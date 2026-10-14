@@ -42,6 +42,14 @@ export const DOCS_CONFIG: DocConfig[] = [
       "Detailed overview of component primitives, block layouts, and full-page templates.",
     path: "/docs/components",
   },
+  {
+    slug: "mcp",
+    fileName: "mcp.mdx",
+    title: "Model Context Protocol (MCP)",
+    description:
+      "Connect your AI coding assistants directly to the UnseenUI registry via Model Context Protocol.",
+    path: "/docs/mcp",
+  },
 ];
 
 // Backward-compatibility redirects for old component URLs
@@ -58,7 +66,7 @@ export const REDIRECT_MAP: Record<string, string> = {
 };
 
 export function getAllDocStaticParams() {
-  return [{ slug: [] }, { slug: ["quick-start"] }, { slug: ["components"] }];
+  return [{ slug: [] }, { slug: ["quick-start"] }, { slug: ["components"] }, { slug: ["mcp"] }];
 }
 
 export function getDocConfigBySlug(slug?: string[]): DocConfig | null {

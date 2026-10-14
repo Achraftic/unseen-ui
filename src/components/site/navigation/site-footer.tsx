@@ -26,6 +26,7 @@ const FOOTER_SECTIONS = [
       { label: "Introduction", href: "/docs" },
       { label: "Quick Start", href: "/docs/quick-start" },
       { label: "Components Guide", href: "/docs/components" },
+      { label: "MCP Server", href: "/docs/mcp" },
       { label: "Changelog", href: "/changelog" },
       { label: "shadcn/ui", href: siteConfig.links.shadcn, external: true },
     ],

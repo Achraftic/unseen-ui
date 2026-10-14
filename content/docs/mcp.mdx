@@ -1,0 +1,205 @@
+---
+title: Model Context Protocol (MCP)
+description: Connect Cursor, Windsurf, Claude Desktop, and AI coding assistants directly to the UnseenUI component registry.
+---
+
+The Model Context Protocol (MCP) is an open standard that enables AI assistants and LLMs to interact securely with external tools, registries, and data sources.
+
+UnseenUI provides a first-class remote MCP server endpoint. By connecting your AI assistant to UnseenUI, your agent can discover blocks, inspect TypeScript source code and dependencies, and generate or run installation commands without leaving your editor.
+
+## Server Endpoints
+
+UnseenUI exposes a standard JSON-RPC 2.0 streaming HTTP endpoint:
+
+- **Production URL**: `https://unseenui.com/api/mcp`
+- **Local Development URL**: `http://localhost:3000/api/mcp`
+- **Transport**: HTTP POST / Server-Sent Events (SSE)
+
+## IDE Setup
+
+Choose your preferred AI code editor below to connect to the UnseenUI MCP server:
+
+<Tabs defaultValue="cursor">
+  <TabsList>
+    <TabsTrigger value="cursor">Cursor</TabsTrigger>
+    <TabsTrigger value="windsurf">Windsurf</TabsTrigger>
+    <TabsTrigger value="vscode">VS Code / Cline</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cursor">
+Create or edit `.cursor/mcp.json` in your workspace root, or navigate to **Cursor Settings > Features > MCP**:
+
+```json
+{
+  "mcpServers": {
+    "unseen-ui": {
+      "url": "https://unseenui.com/api/mcp"
+    }
+  }
+}
+```
+
+Once added, click the refresh button in Cursor Settings. You will see all 4 UnseenUI tools registered.
+  </TabsContent>
+
+  <TabsContent value="windsurf">
+Add the UnseenUI server entry to `~/.codeium/windsurf/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "unseen-ui": {
+      "serverUrl": "https://unseenui.com/api/mcp"
+    }
+  }
+}
+```
+  </TabsContent>
+
+  <TabsContent value="vscode">
+In VS Code with the Cline or Roo Code extension, navigate to the MCP settings panel and configure the remote endpoint:
+
+```json
+{
+  "mcpServers": {
+    "unseen-ui": {
+      "url": "https://unseenui.com/api/mcp",
+      "type": "sse"
+    }
+  }
+}
+```
+  </TabsContent>
+</Tabs>
+
+## Assistant Setup
+
+Configure your standalone AI desktop assistant or command-line agent:
+
+<Tabs defaultValue="claude-desktop">
+  <TabsList>
+    <TabsTrigger value="claude-desktop">Claude Desktop</TabsTrigger>
+    <TabsTrigger value="claude-code">Claude Code CLI</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="claude-desktop">
+Claude Desktop connects to HTTP MCP servers via standard proxy bridge. Add the following to your `claude_desktop_config.json`:
+
+- **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+
+```json
+{
+  "mcpServers": {
+    "unseen-ui": {
+      "command": "npx",
+      "args": ["-y", "mcp-proxy", "https://unseenui.com/api/mcp"]
+    }
+  }
+}
+```
+  </TabsContent>
+
+  <TabsContent value="claude-code">
+Run the following command in your terminal:
+
+```bash
+claude mcp add unseen-ui https://unseenui.com/api/mcp
+```
+  </TabsContent>
+</Tabs>
+
+## Available Registry Tools
+
+The UnseenUI MCP server exposes five specialized tools for discovering and installing components:
+
+| Tool Name | Parameters | Returns | Description |
+|---|---|---|---|
+| `list_categories` | *none* | Categories list with block counts | Lists all available component categories in the UnseenUI registry with block counts and URLs. |
+| `get_blocks` | `category` *(optional)*, `limit` *(optional)*, `offset` *(optional)* | Block summaries list | Lists available blocks with metadata, registry URLs, and dependencies (without raw source code to preserve response limits). |
+| `search_block` | `query` *(required)* | Matching blocks list | Search blocks by component name, title, description, category, or use case (e.g. `form`, `login`, `pricing`). |
+| `get_install_command` | `name` *(required)*, `packageManager` *(optional: `pnpm`, `npm`, `bun`, `yarn`)* | CLI command object | Generates the exact shadcn CLI installation command, registry URL, and dependencies. |
+| `get_block` | `name` *(required)* | Complete block object with source code & usage | Retrieves full component metadata, external dependencies, usage snippet, and TypeScript code. |
+
+## Tool Details & Examples
+
+### 1. `get_blocks`
+
+Retrieves a curated summary list of all blocks in the registry. You can optionally filter by category.
+
+**Parameters**:
+- `category` *(string, optional)*: Filter by category slug (e.g. `card`, `buttons`, `chat`, `forms`, `hero`, `login`, `pricing`).
+
+**Example LLM Call**:
+```json
+{
+  "name": "get_blocks",
+  "arguments": {
+    "category": "ai-elements"
+  }
+}
+```
+
+### 2. `search_block`
+
+Finds relevant blocks when the user describes the component they need.
+
+**Parameters**:
+- `query` *(string, required)*: Search keywords matching component name, title, or description.
+
+**Example LLM Call**:
+```json
+{
+  "name": "search_block",
+  "arguments": {
+    "query": "prompt input"
+  }
+}
+```
+
+### 3. `get_install_command`
+
+Generates the exact CLI command to install the block via the official `shadcn` CLI.
+
+**Parameters**:
+- `name` *(string, required)*: The name of the block (e.g. `prompt-input-01`).
+- `packageManager` *(string, optional)*: One of `pnpm`, `npm`, `bun`, or `yarn`. Defaults to `pnpm`.
+
+**Example LLM Output**:
+```json
+{
+  "block": "prompt-input-01",
+  "command": "pnpm dlx shadcn@latest add @unseen-ui/prompt-input-01",
+  "packageManager": "pnpm",
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["button", "textarea"]
+}
+```
+
+### 4. `get_block`
+
+Returns the complete TypeScript source code of the component along with its dependencies, allowing your AI assistant to review or inline the block directly.
+
+**Parameters**:
+- `name` *(string, required)*: The name of the block (e.g. `card-pricing-01`).
+
+**Example LLM Call**:
+```json
+{
+  "name": "get_block",
+  "arguments": {
+    "name": "card-pricing-01"
+  }
+}
+```
+
+## Example Prompts for AI Assistants
+
+Once configured in your IDE, you can prompt your AI assistant naturally:
+
+- *"Find an AI model selector block from UnseenUI and give me the pnpm install command."*
+- *"Search UnseenUI for card blocks, then display the source code of card-interactive-01."*
+- *"Check if UnseenUI has a login component with social providers and install it into my project."*
+- *"What primitives does the chat-01 block require before installation?"*
+
+Your AI agent will automatically call the appropriate MCP tool, retrieve the latest registry data, and assist you immediately.
