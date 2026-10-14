@@ -16,38 +16,11 @@ export function BlockUsagePanel({ block, usageHtml, className = "" }: BlockUsage
   const usageCode = React.useMemo(() => generateBasicUsageCode(block), [block]);
   const props = React.useMemo(() => extractBlockProps(block.code), [block.code]);
 
-  const hasDependencies =
-    (block.registryDependencies && block.registryDependencies.length > 0) ||
-    (block.dependencies && block.dependencies.length > 0);
-
   return (
     <div className={cn("space-y-4 pt-1", className)}>
       <h3 className="font-medium text-foreground text-base tracking-tight">Usage</h3>
       {/* Code card: Example of calling the component */}
       <CodeSnippet code={usageCode} codeHtml={usageHtml} />
-
-      {/* Dependencies Section */}
-      {hasDependencies && (
-        <div className="space-y-3 pt-1">
-          <h4 className="font-medium text-base text-foreground tracking-tight">Dependencies</h4>
-          <div className="flex flex-wrap gap-2">
-            {block.registryDependencies.map((dep) => (
-              <span
-                key={dep}
-                className="rounded-md border border-border/80 bg-muted/60 px-2.5 py-1 font-mono text-foreground/80 text-sm">
-                ui/{dep}
-              </span>
-            ))}
-            {block.dependencies.map((pkg) => (
-              <span
-                key={pkg}
-                className="rounded-md border border-border/80 bg-muted/40 px-2.5 py-1 font-mono text-muted-foreground text-sm">
-                {pkg}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* Props Section */}
       {props.length > 0 && (

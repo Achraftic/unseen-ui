@@ -17,23 +17,33 @@ import {
 import {
   PACKAGE_MANAGERS,
   getBlockInstallCommand,
+  getPackageDepsCommand,
   usePackageManager,
   type PackageManager,
 } from "@/hooks/use-package-manager";
 import { PackageManagerIcon } from "./package-manager-icons";
 
 export interface CliCommandProps {
-  readonly name: string;
+  readonly name?: string;
   readonly command?: string;
-  readonly variant?: "button" | "box";
+  readonly packages?: readonly string[];
   readonly className?: string;
 }
 
-export function CliCommand({ name, command, variant = "button", className = "" }: CliCommandProps) {
+export function CliCommand({ name, command, packages, className = "" }: CliCommandProps) {
   const [copied, setCopied] = React.useState(false);
   const [packageManager, setPackageManager] = usePackageManager();
 
-  const activeCommand = command || getBlockInstallCommand(packageManager, name);
+  const activeCommand = React.useMemo(() => {
+    if (command) return command;
+    if (packages && packages.length > 0) {
+      return getPackageDepsCommand(packageManager, [...packages]);
+    }
+    if (name) {
+      return getBlockInstallCommand(packageManager, name);
+    }
+    return "";
+  }, [command, packages, name, packageManager]);
 
   const copyCommandText = async (text: string, pmName?: string) => {
     try {
@@ -57,11 +67,18 @@ export function CliCommand({ name, command, variant = "button", className = "" }
 
   const handleSelectPm = async (pm: PackageManager) => {
     setPackageManager(pm);
-    const newCommand = command || getBlockInstallCommand(pm, name);
-    await copyCommandText(newCommand, pm);
+    let newCommand = command;
+    if (!newCommand && packages && packages.length > 0) {
+      newCommand = getPackageDepsCommand(pm, [...packages]);
+    } else if (!newCommand && name) {
+      newCommand = getBlockInstallCommand(pm, name);
+    }
+    if (newCommand) {
+      await copyCommandText(newCommand, pm);
+    }
   };
 
-  if (variant === "button") {
+ 
     return (
       <div
         className={cn(
@@ -123,59 +140,7 @@ export function CliCommand({ name, command, variant = "button", className = "" }
         </Button>
       </div>
     );
-  }
+  
 
-  return (
-    <div
-      className={cn(
-        "w-full max-w-xl rounded-xl bg-muted p-2 shadow-2xs transition-colors",
-        className,
-      )}>
-      {/* Top bar with terminal label and minimalist package manager switcher */}
-      <div className="flex items-center justify-between gap-2 px-1 pb-1">
-        <div className="flex items-center gap-1.5 text-muted-foreground">
-          <SquareTerminal className="size-3.5 text-foreground/70" />
-          <span className="font-medium text-[11px] text-foreground/80 tracking-tight">
-            shadcn CLI
-          </span>
-        </div>
 
-        {/* Minimalist Segmented Tabs */}
-        <Tabs
-          value={packageManager}
-          onValueChange={(val) => setPackageManager(val as PackageManager)}
-          className="w-auto">
-          <TabsList>
-            {PACKAGE_MANAGERS.map((pm) => (
-              <TabsTrigger
-                key={pm}
-                value={pm}
-                className=" text-xs">
-                <PackageManagerIcon pm={pm} className="size-3" />
-                <span>{pm}</span>
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-      </div>
-
-      {/* Terminal Command Output */}
-      <div className="mt-1.5 flex items-center justify-between gap-3 px-1 py-1 text-xs">
-        <div className="flex min-w-0 items-center gap-2 overflow-hidden">
-          <span className="select-none text-muted-foreground/50">$</span>
-          <span className="select-all truncate text-foreground">{activeCommand}</span>
-        </div>
-
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={onCopy}
-          className="size-7 shrink-0 text-muted-foreground hover:text-foreground"
-          title={`Copy ${packageManager} command`}>
-          {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
-          <span className="sr-only">Copy command</span>
-        </Button>
-      </div>
-    </div>
-  );
 }
