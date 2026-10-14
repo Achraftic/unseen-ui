@@ -6,11 +6,11 @@ export interface NavItem {
 }
 
 export const navItems: readonly NavItem[] = [
-   {
+  {
     name: "Docs",
     href: "/docs",
   },
-  
+
   {
     name: "DotMates",
     href: "/dotmates",
@@ -25,7 +25,6 @@ export const navItems: readonly NavItem[] = [
   //   name: "Changelog",
   //   href: "/changelog",
   // },
- 
 ];
 
 /**

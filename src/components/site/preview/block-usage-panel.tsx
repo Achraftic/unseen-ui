@@ -44,7 +44,7 @@ export function BlockUsagePanel({ block, usageHtml, className = "" }: BlockUsage
       {/* Dependencies Section */}
       {hasDependencies && (
         <div className="space-y-3 pt-1">
-          <h4 className="font-medium text-foreground text-base tracking-tight">Dependencies</h4>
+          <h4 className="font-medium text-base text-foreground tracking-tight">Dependencies</h4>
           <div className="flex flex-wrap gap-2">
             {block.registryDependencies.map((dep) => (
               <span
@@ -67,10 +67,10 @@ export function BlockUsagePanel({ block, usageHtml, className = "" }: BlockUsage
       {/* Props Section */}
       {props.length > 0 && (
         <div className="space-y-3 pt-1">
-          <h4 className="font-medium text-foreground text-base tracking-tight">Props</h4>
+          <h4 className="font-medium text-base text-foreground tracking-tight">Props</h4>
           <div className="overflow-x-auto rounded-md border border-border bg-muted/10">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-border bg-muted/30 text-muted-foreground">
+              <thead className="border-border border-b bg-muted/30 text-muted-foreground">
                 <tr>
                   <th className="px-3.5 py-2.5 font-medium">Prop</th>
                   <th className="px-3.5 py-2.5 font-medium">Type</th>
@@ -80,7 +80,9 @@ export function BlockUsagePanel({ block, usageHtml, className = "" }: BlockUsage
               <tbody className="divide-y divide-border text-sm">
                 {props.map((p) => (
                   <tr key={p.name} className="hover:bg-muted/20">
-                    <td className="px-3.5 py-2.5 font-mono font-medium text-foreground/90">{p.name}</td>
+                    <td className="px-3.5 py-2.5 font-medium font-mono text-foreground/90">
+                      {p.name}
+                    </td>
                     <td className="px-3.5 py-2.5 font-mono text-muted-foreground">{p.type}</td>
                     <td className="px-3.5 py-2.5">
                       {p.optional ? (

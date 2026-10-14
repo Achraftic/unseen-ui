@@ -81,30 +81,33 @@ export function HeroSection({ className }: HeroSectionProps) {
           Things I designed when standard UI felt flat
         </motion.h1>
 
-        {/* Hero Description with Centered Tech Capsule - Exactly Two Lines */}
+        {/* Hero Description with Responsive Centered Tech Stack */}
         <motion.p
           variants={itemVariants}
           className="mt-3.5 max-w-2xl text-center text-muted-foreground text-sm leading-relaxed sm:mt-4 sm:text-base">
           <span className="block">A curated shelf of tactile, responsive component blocks</span>
-          <span className="mt-1 flex flex-wrap items-center justify-center gap-1.5">
-            <span>built for developers with</span>
-            <span
-              role="img"
-              aria-label="React 19, Next.js 16, Tailwind CSS, and shadcn/ui"
-              className="group/capsule inline-flex items-center gap-1 rounded-full outline-2 bg-card px-1.5 py-0.5 shadow-sm shadow-foreground/14 inset-shadow-sm inset-shadow-muted-foreground/16 outline-card  ">
-              {TECH_STACK.map(({ name, Icon, invertDark }) => (
-                <span
-                  key={name}
-                  className="group/chip relative inline-flex size-5.5 cursor-default items-center justify-center rounded-md  p-0.5 shadow-sm dark:shadow-foreground/8  sm:size-6">
-                  <Icon className={cn("size-3.5 sm:size-4", invertDark && "dark:invert")} />
-                  {/* Floating Micro-Badge Tooltip */}
-                  <span className="pointer-events-none absolute -top-7 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-md border border-border/80 bg-popover px-1.5 py-0.5 font-medium font-sans text-[10px] text-popover-foreground opacity-0 shadow-xs transition-opacity duration-150 group-hover/chip:opacity-100">
-                    {name}
+          <span className="mt-1.5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:mt-2 sm:gap-x-2.5 sm:gap-y-2.5">
+            <span className="whitespace-nowrap">built for developers</span>
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <span>with</span>
+              <span
+                role="img"
+                aria-label="React 19, Next.js 16, Tailwind CSS, and shadcn/ui"
+                className="group/capsule inset-shadow-muted-foreground/16 inset-shadow-sm inline-flex items-center gap-1 rounded-full bg-card px-1.5 py-0.5 shadow-foreground/10 shadow-sm">
+                {TECH_STACK.map(({ name, Icon, invertDark }) => (
+                  <span
+                    key={name}
+                    className="group/chip relative inline-flex size-5.5 cursor-default items-center justify-center rounded-md p-0.5 shadow-sm sm:size-6 dark:shadow-foreground/8">
+                    <Icon className={cn("size-3.5 sm:size-4", invertDark && "dark:invert")} />
+                    {/* Floating Micro-Badge Tooltip */}
+                    <span className="pointer-events-none absolute -top-7 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-md border border-border/80 bg-popover px-1.5 py-0.5 font-medium font-sans text-[10px] text-popover-foreground opacity-0 shadow-xs transition-opacity duration-150 group-hover/chip:opacity-100">
+                      {name}
+                    </span>
                   </span>
-                </span>
-              ))}
+                ))}
+              </span>
             </span>
-            <span>ready to copy or install.</span>
+            <span className="whitespace-nowrap">ready to copy or install.</span>
           </span>
         </motion.p>
 

@@ -53,10 +53,7 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
     if (!isOpen) return;
 
     function handlePointerDown(event: PointerEvent) {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     }
@@ -193,12 +190,11 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                 <div className="flex flex-1 flex-col overflow-y-auto py-2">
                   {messages.length === 0 ? (
                     <div className="flex flex-1 flex-col justify-center p-3">
-                     
-                    <h5 className="font-medium font-serif text-base text-foreground">
-  How can I make
-  <br />
-  your experience easier?
-</h5>
+                      <h5 className="font-medium font-serif text-base text-foreground">
+                        How can I make
+                        <br />
+                        your experience easier?
+                      </h5>
                       <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
                         Ask about UnseenUI blocks, copy component code, or pick a starter template.
                       </p>

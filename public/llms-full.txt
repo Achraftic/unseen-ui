@@ -47,7 +47,7 @@ Total Blocks Available: 66
 - Install Command: `npx shadcn@latest add @unseen-ui/prompt-input-01`
 - URL: https://unseen-ui.vercel.app/ai-elements/prompt-input-01
 - Registry Dependencies: button
-- Dependencies: lucide-react, react-markdown, remark-gfm
+- Dependencies: lucide-react, react-markdown, remark-gfm, motion
 
 ### Glassmorphic Auth Shell (`auth-card-01`)
 - Category: auth
