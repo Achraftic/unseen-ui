@@ -8,10 +8,12 @@ import { BlockPreviewHeader } from "./block-preview-header";
 import { BlockPreviewToolbar } from "./block-preview-toolbar";
 import { BlockPreviewCanvas } from "./block-preview-canvas";
 import { BlockCodePanel } from "./block-code-panel";
+import { BlockUsagePanel } from "./block-usage-panel";
 
 export interface BlockPreviewWrapperProps {
   readonly block: BlockData;
   readonly codeHtml?: string;
+  readonly usageHtml?: string;
   readonly showDetailsLink?: boolean;
   readonly cmd?: string;
 }
@@ -19,6 +21,7 @@ export interface BlockPreviewWrapperProps {
 export function BlockPreviewWrapper({
   block,
   codeHtml,
+  usageHtml,
   showDetailsLink = true,
   cmd,
 }: BlockPreviewWrapperProps) {
@@ -48,6 +51,11 @@ export function BlockPreviewWrapper({
       {/* Live Preview Canvas */}
       <TabsContent value="preview" className="mt-3">
         <BlockPreviewCanvas blockName={block.name} panelRef={panelRef} onResize={setActiveSize} />
+      </TabsContent>
+
+      {/* Usage Guide & Component Call Snippets */}
+      <TabsContent value="usage" className="mt-3">
+        <BlockUsagePanel block={block} usageHtml={usageHtml} />
       </TabsContent>
 
       {/* Source Code Panel */}

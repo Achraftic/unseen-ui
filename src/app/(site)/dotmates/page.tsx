@@ -56,7 +56,7 @@ export default async function DotmatesPage() {
         lang: "tsx",
         themes: {
           light: "github-light",
-          dark: "github-dark-default",
+          dark: "github-dark",
         },
         defaultColor: false,
       });

@@ -21,6 +21,8 @@ export interface BlockData {
   registryDependencies: string[];
   tags?: string[];
   isNew?: boolean;
+  exportName?: string;
+  isDefaultExport?: boolean;
 }
 
 export interface CategorySummary {
@@ -138,6 +140,29 @@ function extractMetadata(
   return { title, description, tags, isNew };
 }
 
+function extractExportInfo(
+  content: string,
+  fallbackName: string,
+): { exportName: string; isDefaultExport: boolean } {
+  const defaultFnMatch = content.match(/export\s+default\s+function\s+([A-Za-z0-9_]+)/);
+  if (defaultFnMatch) {
+    return { exportName: defaultFnMatch[1], isDefaultExport: true };
+  }
+  const defaultIdMatch = content.match(/export\s+default\s+([A-Za-z0-9_]+)\s*;/);
+  if (defaultIdMatch) {
+    return { exportName: defaultIdMatch[1], isDefaultExport: true };
+  }
+  const namedFnMatch = content.match(/export\s+function\s+([A-Za-z0-9_]+)/);
+  if (namedFnMatch) {
+    return { exportName: namedFnMatch[1], isDefaultExport: false };
+  }
+  const pascal = fallbackName
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join("");
+  return { exportName: pascal, isDefaultExport: true };
+}
+
 function extractDependencies(content: string) {
   const dependencies = new Set<string>();
   const registryDependencies = new Set<string>();
@@ -205,6 +230,7 @@ export function generateBlocksData() {
 
       const { title, description, tags, isNew } = extractMetadata(content, file, category);
       const { dependencies, registryDependencies } = extractDependencies(content);
+      const { exportName, isDefaultExport } = extractExportInfo(content, name);
 
       function cleanSourceCode(content: string): string {
         return content.replace(/^\/\*\*[\s\S]*?@title[\s\S]*?\*\/\r?\n?/m, "").trimStart();
@@ -221,6 +247,8 @@ export function generateBlocksData() {
         registryDependencies: registryDependencies.filter((d) => d !== name),
         tags,
         isNew,
+        exportName,
+        isDefaultExport,
       };
 
       catBlockNames.push(name);

@@ -23,6 +23,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-serif);
   --font-handwriting: var(--font-handwriting);
   --radius-sm: calc(var(--radius) - 6px);
@@ -89,6 +90,7 @@
   /* Canvas & Text (Soft Off-White & Deep Charcoal - No Stark Pure Black/White) */
   --background: oklch(0.975 0 0);
   --foreground: oklch(0.18 0 0);
+  --font-mono: var(--font-geist-mono);
 
   /* Surfaces (Soft off-white paper, not blinding 1.0 white) */
   --card: oklch(0.992 0 0);

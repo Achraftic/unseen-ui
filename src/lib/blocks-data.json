@@ -217,7 +217,9 @@
         "model",
         "selector"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "AiModelSelector01",
+      "isDefaultExport": true
     },
     "chat-02": {
       "name": "chat-02",
@@ -239,7 +241,9 @@
         "ai-elements",
         "chat"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "Chat02",
+      "isDefaultExport": true
     },
     "chat-assistant-01": {
       "name": "chat-assistant-01",
@@ -265,7 +269,9 @@
         "chat",
         "assistant"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "ChatAssistant01",
+      "isDefaultExport": true
     },
     "floating-chat-button": {
       "name": "floating-chat-button",
@@ -288,7 +294,9 @@
         "chat",
         "button"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "FloatingChatButton",
+      "isDefaultExport": true
     },
     "prompt-input-01": {
       "name": "prompt-input-01",
@@ -310,7 +318,9 @@
         "prompt",
         "input"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "PromptInput01",
+      "isDefaultExport": true
     },
     "auth-card-01": {
       "name": "auth-card-01",
@@ -330,7 +340,9 @@
         "auth",
         "card"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "AuthCard01",
+      "isDefaultExport": true
     },
     "forgot-password-01": {
       "name": "forgot-password-01",
@@ -352,7 +364,9 @@
         "forgot",
         "password"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "ForgotPassword01",
+      "isDefaultExport": true
     },
     "login-gradient": {
       "name": "login-gradient",
@@ -373,7 +387,9 @@
         "login",
         "gradient"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "LoginGradient",
+      "isDefaultExport": true
     },
     "login-with-email": {
       "name": "login-with-email",
@@ -393,7 +409,9 @@
         "with",
         "email"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "LoginWithEmail",
+      "isDefaultExport": true
     },
     "button-collection-01": {
       "name": "button-collection-01",
@@ -413,7 +431,9 @@
         "button",
         "collection"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "ButtonCollection01",
+      "isDefaultExport": true
     },
     "card-inverted": {
       "name": "card-inverted",
@@ -432,7 +452,9 @@
         "card",
         "inverted"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "CardInverted",
+      "isDefaultExport": true
     },
     "card-job": {
       "name": "card-job",
@@ -452,7 +474,9 @@
         "card",
         "job"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "CardJob",
+      "isDefaultExport": true
     },
     "card-master": {
       "name": "card-master",
@@ -471,7 +495,9 @@
         "card",
         "master"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "CardMaster",
+      "isDefaultExport": true
     },
     "card-order-receipt": {
       "name": "card-order-receipt",
@@ -489,7 +515,9 @@
         "order",
         "receipt"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "CardOrderReceipt",
+      "isDefaultExport": true
     },
     "card-services-01": {
       "name": "card-services-01",
@@ -509,7 +537,9 @@
         "card",
         "services"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "CardServices01",
+      "isDefaultExport": true
     },
     "card-social-profile": {
       "name": "card-social-profile",
@@ -530,7 +560,9 @@
         "social",
         "profile"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "CardSocialProfile",
+      "isDefaultExport": true
     },
     "card-spotlight": {
       "name": "card-spotlight",
@@ -549,7 +581,9 @@
         "card",
         "spotlight"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "CardSpotlight",
+      "isDefaultExport": true
     },
     "card-stat-01": {
       "name": "card-stat-01",
@@ -566,7 +600,9 @@
         "card",
         "stat"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "CardStat01",
+      "isDefaultExport": true
     },
     "card-with-hover": {
       "name": "card-with-hover",
@@ -584,7 +620,9 @@
         "with",
         "hover"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "CardWithHover",
+      "isDefaultExport": true
     },
     "template-card-01": {
       "name": "template-card-01",
@@ -603,7 +641,9 @@
         "card",
         "template"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "TemplatePreviewCard",
+      "isDefaultExport": true
     },
     "video-dialog-01": {
       "name": "video-dialog-01",
@@ -623,7 +663,9 @@
         "dialog",
         "video"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "VideoDialog01",
+      "isDefaultExport": true
     },
     "dotmate-bea": {
       "name": "dotmate-bea",
@@ -643,7 +685,9 @@
         "dotmate",
         "bea"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "DotmateBeaDemo",
+      "isDefaultExport": true
     },
     "dotmate-juno": {
       "name": "dotmate-juno",
@@ -663,7 +707,9 @@
         "dotmate",
         "juno"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "DotmateJunoDemo",
+      "isDefaultExport": true
     },
     "dotmate-kai": {
       "name": "dotmate-kai",
@@ -683,7 +729,9 @@
         "dotmate",
         "kai"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "DotmateKaiDemo",
+      "isDefaultExport": true
     },
     "dotmate-lio": {
       "name": "dotmate-lio",
@@ -703,7 +751,9 @@
         "dotmate",
         "lio"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "DotmateLioDemo",
+      "isDefaultExport": true
     },
     "dotmate-moss": {
       "name": "dotmate-moss",
@@ -723,7 +773,9 @@
         "dotmate",
         "moss"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "DotmateMossDemo",
+      "isDefaultExport": true
     },
     "dotmate-nova": {
       "name": "dotmate-nova",
@@ -743,7 +795,9 @@
         "dotmate",
         "nova"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "DotmateNovaDemo",
+      "isDefaultExport": true
     },
     "dotmate-otto": {
       "name": "dotmate-otto",
@@ -763,7 +817,9 @@
         "dotmate",
         "otto"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "DotmateOttoDemo",
+      "isDefaultExport": true
     },
     "dotmate-pip": {
       "name": "dotmate-pip",
@@ -783,7 +839,9 @@
         "dotmate",
         "pip"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "DotmatePipDemo",
+      "isDefaultExport": true
     },
     "dotmate-rex": {
       "name": "dotmate-rex",
@@ -803,7 +861,9 @@
         "dotmate",
         "rex"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "DotmateRexDemo",
+      "isDefaultExport": true
     },
     "dotmate-zuri": {
       "name": "dotmate-zuri",
@@ -823,7 +883,9 @@
         "dotmate",
         "zuri"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "DotmateZuriDemo",
+      "isDefaultExport": true
     },
     "dotmates-collection": {
       "name": "dotmates-collection",
@@ -842,7 +904,9 @@
         "dotmates",
         "collection"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "DotmatesCollection",
+      "isDefaultExport": true
     },
     "faq-01": {
       "name": "faq-01",
@@ -861,7 +925,9 @@
         "faqs",
         "faq"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "FAQ01",
+      "isDefaultExport": true
     },
     "faq-02": {
       "name": "faq-02",
@@ -880,7 +946,9 @@
         "faqs",
         "faq"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "FAQ02",
+      "isDefaultExport": true
     },
     "faq-03": {
       "name": "faq-03",
@@ -899,7 +967,9 @@
         "faqs",
         "faq"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "Faq03",
+      "isDefaultExport": true
     },
     "feature-grid-01": {
       "name": "feature-grid-01",
@@ -917,7 +987,9 @@
         "feature",
         "grid"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "FeatureGrid01",
+      "isDefaultExport": true
     },
     "features-01": {
       "name": "features-01",
@@ -933,7 +1005,9 @@
       "tags": [
         "features"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "Features01",
+      "isDefaultExport": true
     },
     "tech-marquee-01": {
       "name": "tech-marquee-01",
@@ -951,7 +1025,9 @@
         "tech",
         "marquee"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "TechMarquee01",
+      "isDefaultExport": true
     },
     "timeline-01": {
       "name": "timeline-01",
@@ -970,7 +1046,9 @@
         "features",
         "timeline"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "Timeline01",
+      "isDefaultExport": true
     },
     "footer-01": {
       "name": "footer-01",
@@ -988,7 +1066,9 @@
       "tags": [
         "footer"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "Footer01",
+      "isDefaultExport": true
     },
     "footer-02": {
       "name": "footer-02",
@@ -1006,7 +1086,9 @@
       "tags": [
         "footer"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "Footer02",
+      "isDefaultExport": true
     },
     "contact-form-01": {
       "name": "contact-form-01",
@@ -1032,7 +1114,9 @@
         "contact",
         "form"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "ContactForm01",
+      "isDefaultExport": true
     },
     "dropzone-form-01": {
       "name": "dropzone-form-01",
@@ -1057,7 +1141,9 @@
         "dropzone",
         "form"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "DropzoneForm01",
+      "isDefaultExport": true
     },
     "job-onboarding-form": {
       "name": "job-onboarding-form",
@@ -1083,7 +1169,9 @@
         "onboarding",
         "form"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "JobOnboardingForm",
+      "isDefaultExport": true
     },
     "multi-select-01": {
       "name": "multi-select-01",
@@ -1110,7 +1198,9 @@
         "multi",
         "select"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "MultiSelect01",
+      "isDefaultExport": true
     },
     "otp-form": {
       "name": "otp-form",
@@ -1132,7 +1222,9 @@
         "otp",
         "form"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "OtpForm",
+      "isDefaultExport": true
     },
     "header-01": {
       "name": "header-01",
@@ -1150,7 +1242,9 @@
       "tags": [
         "header"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "Header01",
+      "isDefaultExport": true
     },
     "header-02": {
       "name": "header-02",
@@ -1168,7 +1262,9 @@
       "tags": [
         "header"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "Header02",
+      "isDefaultExport": true
     },
     "header-03": {
       "name": "header-03",
@@ -1187,7 +1283,9 @@
       "tags": [
         "header"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "Header03",
+      "isDefaultExport": true
     },
     "header-notifications-01": {
       "name": "header-notifications-01",
@@ -1208,7 +1306,9 @@
         "header",
         "notifications"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "HeaderNotifications01",
+      "isDefaultExport": true
     },
     "hero-01": {
       "name": "hero-01",
@@ -1226,7 +1326,9 @@
       "tags": [
         "hero"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "Hero01",
+      "isDefaultExport": true
     },
     "not-found-01": {
       "name": "not-found-01",
@@ -1246,7 +1348,9 @@
         "not",
         "found"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "NotFound01",
+      "isDefaultExport": true
     },
     "not-found-02": {
       "name": "not-found-02",
@@ -1266,7 +1370,9 @@
         "not",
         "found"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "NotFound02",
+      "isDefaultExport": true
     },
     "not-found-03": {
       "name": "not-found-03",
@@ -1286,7 +1392,9 @@
         "not",
         "found"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "NotFound03",
+      "isDefaultExport": true
     },
     "not-found-04": {
       "name": "not-found-04",
@@ -1306,7 +1414,9 @@
         "not",
         "found"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "NotFound04",
+      "isDefaultExport": true
     },
     "pricing-01": {
       "name": "pricing-01",
@@ -1325,7 +1435,9 @@
       "tags": [
         "pricing"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "Pricing01",
+      "isDefaultExport": true
     },
     "pricing-02": {
       "name": "pricing-02",
@@ -1343,7 +1455,9 @@
       "tags": [
         "pricing"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "Pricing02",
+      "isDefaultExport": true
     },
     "pricing-03": {
       "name": "pricing-03",
@@ -1361,7 +1475,9 @@
       "tags": [
         "pricing"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "Pricing03",
+      "isDefaultExport": true
     },
     "pricing-04": {
       "name": "pricing-04",
@@ -1380,7 +1496,9 @@
       "tags": [
         "pricing"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "Pricing04",
+      "isDefaultExport": true
     },
     "sidebar-01": {
       "name": "sidebar-01",
@@ -1400,7 +1518,9 @@
       "tags": [
         "sidebar"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "Sidebar01",
+      "isDefaultExport": true
     },
     "sidebar-dashboard-01": {
       "name": "sidebar-dashboard-01",
@@ -1423,7 +1543,9 @@
         "sidebar",
         "dashboard"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "SidebarDashboard01",
+      "isDefaultExport": true
     },
     "table-01": {
       "name": "table-01",
@@ -1442,7 +1564,9 @@
       "tags": [
         "table"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "Table01",
+      "isDefaultExport": true
     },
     "team-01": {
       "name": "team-01",
@@ -1456,7 +1580,9 @@
       "tags": [
         "team"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "Team01",
+      "isDefaultExport": true
     },
     "testimonials-01": {
       "name": "testimonials-01",
@@ -1470,7 +1596,9 @@
       "tags": [
         "testimonials"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "Testimonials01",
+      "isDefaultExport": true
     },
     "testimonials-02": {
       "name": "testimonials-02",
@@ -1484,7 +1612,9 @@
       "tags": [
         "testimonials"
       ],
-      "isNew": true
+      "isNew": true,
+      "exportName": "Testimonials02",
+      "isDefaultExport": true
     },
     "testimonials-03": {
       "name": "testimonials-03",
@@ -1503,7 +1633,9 @@
       "tags": [
         "testimonials"
       ],
-      "isNew": false
+      "isNew": false,
+      "exportName": "Testimonials03",
+      "isDefaultExport": true
     }
   }
 }

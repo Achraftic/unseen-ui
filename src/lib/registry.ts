@@ -11,6 +11,8 @@ export interface BlockData {
   registryDependencies: string[];
   tags?: string[];
   isNew?: boolean;
+  exportName?: string;
+  isDefaultExport?: boolean;
 }
 
 export interface CategorySummary {

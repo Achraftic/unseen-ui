@@ -11,6 +11,7 @@ import {
   getBreadcrumbSchema,
   getCategoryCollectionSchema,
 } from "@/components/site";
+import { generateBasicUsageCode } from "@/lib/block-usage";
 import { siteConfig } from "@/lib/site";
 
 interface CategoryPageProps {
@@ -83,15 +84,25 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   // Pre-generate Shiki code highlights on the server
   const highlightedBlocks = await Promise.all(
     blocks.map(async (block) => {
-      const html = await codeToHtml(block.code.trim(), {
-        lang: "tsx",
-        themes: {
-          light: "github-light",
-          dark: "github-dark-default",
-        },
-        defaultColor: false,
-      });
-      return { block, html };
+      const [html, usageHtml] = await Promise.all([
+        codeToHtml(block.code.trim(), {
+          lang: "tsx",
+          themes: {
+            light: "github-light",
+            dark: "github-dark",
+          },
+          defaultColor: false,
+        }),
+        codeToHtml(generateBasicUsageCode(block).trim(), {
+          lang: "tsx",
+          themes: {
+            light: "github-light",
+            dark: "github-dark",
+          },
+          defaultColor: false,
+        }),
+      ]);
+      return { block, html, usageHtml };
     }),
   );
 
@@ -137,9 +148,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
         {/* Category Blocks Stream */}
         <div className="section-stream">
-          {highlightedBlocks.map(({ block, html }) => (
+          {highlightedBlocks.map(({ block, html, usageHtml }) => (
             <div key={block.name} className="scroll-mt-20 space-y-4" id={block.name}>
-              <BlockPreviewWrapper block={block} codeHtml={html} showDetailsLink={true} />
+              <BlockPreviewWrapper
+                block={block}
+                codeHtml={html}
+                usageHtml={usageHtml}
+                showDetailsLink={true}
+              />
             </div>
           ))}
         </div>

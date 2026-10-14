@@ -14,6 +14,7 @@ import {
   getComponentBlockSchema,
 } from "@/components/site";
 import { CategorySkeleton } from "@/components/skeletons/category-skeleton";
+import { generateBasicUsageCode } from "@/lib/block-usage";
 import { siteConfig } from "@/lib/site";
 
 interface BlockPageProps {
@@ -97,14 +98,24 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
   const exploreMore = getExploreMoreBlocks(block.category, block.name, 3);
 
   // Syntax highlight code on server
-  const highlightedCode = await codeToHtml(block.code.trim(), {
-    lang: "tsx",
-    themes: {
-      light: "github-light",
-      dark: "github-dark-default",
-    },
-    defaultColor: false,
-  });
+  const [highlightedCode, highlightedUsageCode] = await Promise.all([
+    codeToHtml(block.code.trim(), {
+      lang: "tsx",
+      themes: {
+        light: "github-light",
+        dark: "github-dark",
+      },
+      defaultColor: false,
+    }),
+    codeToHtml(generateBasicUsageCode(block).trim(), {
+      lang: "tsx",
+      themes: {
+        light: "github-light",
+        dark: "github-dark",
+      },
+      defaultColor: false,
+    }),
+  ]);
 
   const blockStructuredData = {
     "@context": "https://schema.org",
@@ -159,7 +170,12 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
 
         {/* Main Interactive Block View */}
         <div className="mt-8">
-          <BlockPreviewWrapper block={block} codeHtml={highlightedCode} showDetailsLink={false} />
+          <BlockPreviewWrapper
+            block={block}
+            codeHtml={highlightedCode}
+            usageHtml={highlightedUsageCode}
+            showDetailsLink={false}
+          />
         </div>
 
         {/* Dependencies and Registry Info */}

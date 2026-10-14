@@ -3,6 +3,7 @@ export * from "./block-preview-header";
 export * from "./block-preview-toolbar";
 export * from "./block-preview-canvas";
 export * from "./block-code-panel";
+export * from "./block-usage-panel";
 export * from "./block-viewport-controls";
 export * from "./cli-command";
 export * from "./copy-button";
