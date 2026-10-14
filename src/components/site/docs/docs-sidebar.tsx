@@ -145,9 +145,11 @@ export function DocsSidebar({
       <SidebarContent className="space-y-0 no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {/* Section 1: Documentation */}
         <SidebarGroup className="p-0">
-          <SidebarGroupLabel className="px-2 text-[11px] flex gap-1.5 items-center   font-medium tracking-wider text-foreground uppercase">
+          <SidebarGroupLabel className="p-0 text-[11px] flex gap-1.5 items-center   font-medium tracking-wider text-foreground uppercase">
+            
           <BookOpen className="size-3.5 shrink-0 " />
             Documentation
+
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className="gap-0.5">
@@ -183,7 +185,7 @@ export function DocsSidebar({
         {/* Section 2: Component Blocks */}
         <SidebarGroup className="p-0">
           <div className="flex items-center justify-between px-2">
-            <SidebarGroupLabel className="p-0 text-[11px] font-medium tracking-wider text-foreground uppercase flex gap-1.5 items-center  ">
+            <SidebarGroupLabel className="p-0 text-[11px] font-medium tracking-wider text-foreground uppercase  flex gap-1.5 items-center  ">
                 <Blocks className="size-3.5 shrink-0 " />
               Components
             </SidebarGroupLabel>
@@ -270,6 +272,7 @@ export function DocsSidebar({
                                         ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
                                         : "text-muted-foreground/80 hover:text-sidebar-foreground",
                                     )}>
+
                                     <Link
                                       href={blockHref}
                                       onClick={onNavigate}
@@ -281,6 +284,7 @@ export function DocsSidebar({
                                 </SidebarMenuSubItem>
                               );
                             })}
+                        
                           </SidebarMenuSub>
                         </CollapsibleContent>
                       </SidebarMenuItem>

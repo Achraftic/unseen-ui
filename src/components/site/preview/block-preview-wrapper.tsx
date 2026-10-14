@@ -55,15 +55,15 @@ export function BlockPreviewWrapper({
         <BlockPreviewCanvas blockName={block.name} panelRef={panelRef} onResize={setActiveSize} />
       </TabsContent>
 
-      {/* Usage Guide & Component Call Snippets */}
-      <TabsContent value="usage" className="mt-3">
-        <BlockUsagePanel block={block} usageHtml={usageHtml} />
-      </TabsContent>
-
       {/* Source Code Panel */}
       <TabsContent value="code" className="mt-3">
         <BlockCodePanel code={block.code} codeHtml={codeHtml} />
       </TabsContent>
+
+      {/* Usage Guide & Component Call Snippets displayed directly at the bottom */}
+      <div className="pt-2">
+        <BlockUsagePanel block={block} usageHtml={usageHtml} />
+      </div>
     </Tabs>
   );
 }

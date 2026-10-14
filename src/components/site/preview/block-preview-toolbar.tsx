@@ -28,7 +28,6 @@ export function BlockPreviewToolbar({
       <div className="flex flex-1 items-center gap-2">
         <TabsList variant="default">
           <TabsTrigger value="preview">Preview</TabsTrigger>
-          <TabsTrigger value="usage">Usage</TabsTrigger>
           <TabsTrigger value="code">Code</TabsTrigger>
         </TabsList>
 

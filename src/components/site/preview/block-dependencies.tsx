@@ -82,12 +82,12 @@ export function BlockDependencies({
 
       <div className="grid gap-6 sm:grid-cols-2">
         {/* Registry Dependencies */}
-        <div className="space-y-3 rounded-xl border border-border bg-card/60 p-4 shadow-2xs">
+        <div className="space-y-3 rounded-xl  bg-card p-4 shadow-2xs">
           <div className="flex items-center justify-between">
-            <h4 className="font-medium font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
+            <h4 className="font-medium  text-[11px] text-muted-foreground  tracking-wider">
               Registry Primitives
             </h4>
-            <span className="font-mono text-[10px] text-muted-foreground/70">shadcn</span>
+            <span className=" text-[10px] text-muted-foreground/70">shadcn</span>
           </div>
 
           {registryDependencies.length > 0 ? (
@@ -125,12 +125,12 @@ export function BlockDependencies({
         </div>
 
         {/* Package Dependencies */}
-        <div className="space-y-3 rounded-xl border border-border bg-card/60 p-4 shadow-2xs">
+        <div className="space-y-3 rounded-xl  bg-card p-4 shadow-2xs">
           <div className="flex items-center justify-between">
-            <h4 className="font-medium font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
+            <h4 className="font-medium  text-[11px] text-muted-foreground  tracking-wider">
               Package Dependencies
             </h4>
-            <span className="font-mono text-[10px] text-muted-foreground/70">{packageManager}</span>
+            <span className=" text-[10px] text-muted-foreground/70">{packageManager}</span>
           </div>
 
           {dependencies.length > 0 ? (
