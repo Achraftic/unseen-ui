@@ -49,7 +49,7 @@ export function MobileDocsNav({ categories }: MobileDocsNavProps) {
               Explore guides, registry categories, and components
             </SheetDescription>
           </SheetHeader>
-          <div className="no-scrollbar h-[calc(100vh-5rem)] overflow-y-auto px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="h-[calc(100vh-5rem)] overflow-y-auto px-2">
             <SidebarProvider className="min-h-0 w-full">
               <DocsSidebar categories={categories} onNavigate={() => setOpen(false)} />
             </SidebarProvider>

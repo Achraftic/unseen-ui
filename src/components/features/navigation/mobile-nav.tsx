@@ -93,7 +93,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
             <DrawerDescription className="sr-only">Documentation navigation menu</DrawerDescription>
           </DrawerHeader>
 
-          <div className="no-scrollbar h-[calc(85vh-7rem)] overflow-y-auto px-2 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="h-[calc(85vh-7rem)] overflow-y-auto px-2 pb-6">
             <SidebarProvider className="min-h-0 w-full">
               <DocsSidebar categories={docsCategories} onNavigate={() => setOpen(false)} />
             </SidebarProvider>

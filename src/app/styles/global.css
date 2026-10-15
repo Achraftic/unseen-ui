@@ -155,6 +155,11 @@
   --shadow: 0px 1px 3px 0px hsl(0 0% 0% / 0.06), 0px 1px 2px -1px hsl(0 0% 0% / 0.06);
   --shadow-md: 0px 2px 4px -1px hsl(0 0% 0% / 0.05), 0px 4px 6px -1px hsl(0 0% 0% / 0.06);
 
+  /* Scrollbar Theme Tokens (Light Mode - Soft Neutral) */
+  --scrollbar-thumb: oklch(0.82 0 0);
+  --scrollbar-thumb-hover: oklch(0.68 0 0);
+  --scrollbar-track: transparent;
+
   /* Centralized Section Spacing & Visual Rhythm Tokens */
   --section-py: clamp(4rem, 5.5vw, 4.5rem);
   --section-py-hero: clamp(4.5rem, 6.5vw, 5.5rem);
@@ -227,6 +232,11 @@
   --sidebar-ring: oklch(0.7 0 0);
 
   --radius: 1rem;
+
+  /* Scrollbar Theme Tokens (Dark Mode - Elevated Obsidian Plate) */
+  --scrollbar-thumb: oklch(0.32 0 0);
+  --scrollbar-thumb-hover: oklch(0.46 0 0);
+  --scrollbar-track: transparent;
 }
 
 @layer base {
@@ -335,49 +345,59 @@ html:not(.dark) .shiki span {
   text-decoration: var(--shiki-light-text-decoration, inherit);
 }
 
-/* Scrollbar */
+/* ==========================================================================
+   Cross-Browser Themed Scrollbars
+   Supports: Chrome, Edge, Safari, Firefox, Opera, Brave, Vivaldi, Arc (Desktop & Mobile)
+   ========================================================================== */
+
+/* W3C Standard CSS Scrollbars (Firefox 64+, Chrome 121+, Edge 121+, Safari 17.4+) */
+html,
+body,
 * {
   scrollbar-width: thin;
-  scrollbar-color: oklch(0.52 0 0) transparent;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
+/* WebKit / Chromium / Blink (Chrome, Edge, Safari, Opera, WebViews) */
+::-webkit-scrollbar,
 *::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
+::-webkit-scrollbar-track,
 *::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner {
   background: transparent;
 }
 
-*::-webkit-scrollbar-thumb {
-  background: oklch(0.52 0 0);
-  border-radius: 9999px;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.4 0 0);
-}
-
-.dark * {
-  scrollbar-color: oklch(0.3 0 0) transparent;
-}
-
-.dark *::-webkit-scrollbar-thumb {
-  background: oklch(0.3 0 0);
-}
-
-.dark *::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.4 0 0);
-}
-
-/* Hide scrollbar utility */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
+/* Hide scrollbar utility (when explicitly needed) */
 .no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  -ms-overflow-style: none; /* IE / Edge Legacy */
+  scrollbar-width: none; /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0;
+  height: 0;
 }
 
 /* Reusable UI Block Patterns */

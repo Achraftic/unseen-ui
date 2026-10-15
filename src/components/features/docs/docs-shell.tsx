@@ -12,8 +12,8 @@ export function DocsShell({ categories, children }: DocsShellProps) {
   return (
     <SidebarProvider defaultOpen={true} className="min-h-[calc(100vh-3.5rem)] w-full">
       <div className="flex min-h-[calc(100vh-3.5rem)] w-full">
-        {/* Desktop Sticky Sidebar (Full Screen Remaining Height with Inner Scroll Auto & Hidden Scrollbar) */}
-        <aside className="no-scrollbar sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto border-sidebar-border/60 border-r bg-sidebar/30 backdrop-blur-xs [scrollbar-width:none] lg:block xl:w-72 [&::-webkit-scrollbar]:hidden">
+        {/* Desktop Sticky Sidebar (Full Screen Remaining Height with Inner Scroll Auto) */}
+        <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-hidden border-sidebar-border/60 border-r bg-sidebar/30 backdrop-blur-xs lg:block xl:w-72">
           <DocsSidebar categories={categories} />
         </aside>
 

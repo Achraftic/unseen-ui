@@ -134,7 +134,7 @@ export function DocsSidebar({
         />
       </div>
 
-      <SidebarContent className="no-scrollbar space-y-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <SidebarContent className="space-y-0 px-1">
         {/* Section 1: Documentation */}
         <SidebarGroup className="p-0">
           <SidebarGroupLabel className="flex items-center gap-1.5 p-0 font-medium text-[11px] text-foreground uppercase tracking-wider">
