@@ -4,8 +4,12 @@
   "type": "registry:block",
   "title": "Bea DotMate Avatar",
   "description": "Bea: a rounded diamond vector avatar (Radiant Dreamer) with expressive styling.",
-  "registryDependencies": ["button"],
-  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
   "files": [
     {
       "path": "content/components/dotmates/dotmate-bea.tsx",
@@ -50,5 +54,7 @@
       "content": "import { forwardRef } from \"react\";\nimport { AvatarBase } from \"./AvatarBase\";\nimport type { AvatarConfig } from \"./AvatarBase\";\nimport { regularPolygon } from \"./shapes\";\nimport type { AvatarProps } from \"./types\";\n\nconst config: AvatarConfig = {\n  shape: regularPolygon(4, 78, 0.3),\n  defaultColor: \"#B488F5\",\n  face: { eyes: \"happy\", mouth: \"grin\", dy: 0 },\n  gloss: { cx: -26, cy: -30, rx: 18, ry: 9, rotate: -45 },\n  bounce: { cy: 72, rx: 48 },\n  anchors: { top: [0, -78], left: [-66, 0], right: [66, 0], chest: [0, 36], eyeLine: -6 },\n};\n\n/** Bea: rounded diamond avatar. Accepts any <svg> prop plus size, title and color. */\nexport const Bea = forwardRef<SVGSVGElement, AvatarProps>(function Bea(props, ref) {\n  return <AvatarBase ref={ref} config={config} {...props} />;\n});\n"
     }
   ],
-  "categories": ["dotmates"]
+  "categories": [
+    "dotmates"
+  ]
 }

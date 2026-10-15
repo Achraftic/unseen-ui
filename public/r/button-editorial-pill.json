@@ -5,7 +5,13 @@
   "title": "Editorial Pill Button",
   "description": "Sophisticated editorial button with serif italic typography, separate arrow medallion badge, and 4 engineered sizes.",
   "registryDependencies": [],
-  "dependencies": ["class-variance-authority", "cn", "lucide-react", "clsx", "tailwind-merge"],
+  "dependencies": [
+    "class-variance-authority",
+    "cn",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
   "files": [
     {
       "path": "content/components/buttons/button-editorial-pill.tsx",
@@ -14,5 +20,7 @@
       "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport { ArrowUpRight } from \"lucide-react\";\n\nconst editorialPillVariants = cva(\n  \"group relative inline-flex shrink-0 cursor-pointer items-center rounded-full border border-primary transition-all duration-200 hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none\",\n  {\n    variants: {\n      size: {\n        xs: \"gap-0.5 p-0.5\",\n        sm: \"gap-0.5 p-0.5\",\n        default: \"gap-0.5 p-1\",\n        lg: \"gap-1 p-1.5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nconst editorialLabelVariants = cva(\n  \"rounded-full bg-primary font-serif text-primary-foreground italic leading-none transition-colors\",\n  {\n    variants: {\n      size: {\n        xs: \"px-2.5 py-1 text-xs\",\n        sm: \"px-3 py-1.5 text-xs\",\n        default: \"px-4 py-2.5 text-sm\",\n        lg: \"px-6 py-3 text-base\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nconst editorialIconVariants = cva(\n  \"flex aspect-square shrink-0 items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground transition-all duration-200 group-hover:translate-x-px group-hover:-translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  {\n    variants: {\n      size: {\n        xs: \"p-1 [&_svg:not([class*='size-'])]:size-3\",\n        sm: \"p-1.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        default: \"p-2 [&_svg:not([class*='size-'])]:size-4.5\",\n        lg: \"p-2.5 [&_svg:not([class*='size-'])]:size-5.5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface EditorialPillButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof editorialPillVariants> {\n  icon?: React.ReactNode;\n}\n\nexport function EditorialPillButton({\n  className,\n  size = \"default\",\n  children,\n  icon,\n  disabled,\n  ...props\n}: EditorialPillButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(editorialPillVariants({ size, className }))}\n      {...props}>\n      <span className={cn(editorialLabelVariants({ size }))}>{children}</span>\n      <div className={cn(editorialIconVariants({ size }))}>\n        {icon ?? (\n          <ArrowUpRight className=\"transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5\" />\n        )}\n      </div>\n    </button>\n  );\n}\n\nexport function ButtonEditorialPillSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10\">\n      <EditorialPillButton size=\"xs\">Extra Small</EditorialPillButton>\n      <EditorialPillButton size=\"sm\">Small</EditorialPillButton>\n      <EditorialPillButton size=\"default\">Default</EditorialPillButton>\n      <EditorialPillButton size=\"lg\">Large</EditorialPillButton>\n    </div>\n  );\n}\n\nexport function ButtonEditorialPillWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10\">\n      <EditorialPillButton size=\"xs\">Book a call</EditorialPillButton>\n      <EditorialPillButton size=\"sm\">Schedule meeting</EditorialPillButton>\n      <EditorialPillButton size=\"default\">Consultation</EditorialPillButton>\n      <EditorialPillButton size=\"lg\">Reserve session</EditorialPillButton>\n    </div>\n  );\n}\n\nexport default function ButtonEditorialPillPreview() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8 sm:p-12\">\n      <EditorialPillButton>Book a call</EditorialPillButton>\n    </div>\n  );\n}\n"
     }
   ],
-  "categories": ["buttons"]
+  "categories": [
+    "buttons"
+  ]
 }

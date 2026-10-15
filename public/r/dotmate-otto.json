@@ -4,8 +4,12 @@
   "type": "registry:block",
   "title": "Otto DotMate Avatar",
   "description": "Otto: a capsule vector avatar (Warm Optimist) with expressive styling.",
-  "registryDependencies": ["button"],
-  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
   "files": [
     {
       "path": "content/components/dotmates/dotmate-otto.tsx",
@@ -50,5 +54,7 @@
       "content": "import { forwardRef } from \"react\";\nimport { AvatarBase } from \"./AvatarBase\";\nimport type { AvatarConfig } from \"./AvatarBase\";\nimport { regularPolygon } from \"./shapes\";\nimport type { AvatarProps } from \"./types\";\n\nconst config: AvatarConfig = {\n  shape: regularPolygon(3, 80, 0.3),\n  defaultColor: \"#FFC93C\",\n  face: { eyes: \"wink\", mouth: \"smirk\", dy: 8 },\n  gloss: { cx: -8, cy: -30, rx: 9, ry: 15, rotate: 22 },\n  bounce: { cy: 56, rx: 56 },\n  anchors: { top: [0, -78], left: [-52, 24], right: [52, 24], chest: [0, 36], eyeLine: 2 },\n};\n\n/** Otto: rounded triangle avatar. Accepts any <svg> prop plus size, title and color. */\nexport const Otto = forwardRef<SVGSVGElement, AvatarProps>(function Otto(props, ref) {\n  return <AvatarBase ref={ref} config={config} {...props} />;\n});\n"
     }
   ],
-  "categories": ["dotmates"]
+  "categories": [
+    "dotmates"
+  ]
 }

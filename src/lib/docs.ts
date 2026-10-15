@@ -35,14 +35,6 @@ export const DOCS_CONFIG: DocConfig[] = [
     path: "/docs/quick-start",
   },
   {
-    slug: "components",
-    fileName: "components.mdx",
-    title: "Architecture & Blocks Overview",
-    description:
-      "Detailed overview of component primitives, block layouts, and full-page templates.",
-    path: "/docs/components",
-  },
-  {
     slug: "mcp",
     fileName: "mcp.mdx",
     title: "Model Context Protocol (MCP)",
@@ -54,6 +46,7 @@ export const DOCS_CONFIG: DocConfig[] = [
 
 // Backward-compatibility redirects for old component URLs
 export const REDIRECT_MAP: Record<string, string> = {
+  components: "/docs",
   login: "/login",
   card: "/card",
   faqs: "/faqs",

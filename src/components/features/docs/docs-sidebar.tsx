@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Zap, Layers, Terminal, ChevronRight, Search, Blocks } from "lucide-react";
+import { BookOpen, Zap, Terminal, ChevronRight, Search, Blocks } from "lucide-react";
 import type { CategorySummary } from "@/lib/registry";
 import { cn } from "@/lib/utils";
 import {
@@ -31,7 +31,6 @@ export interface DocsSidebarProps {
 const GETTING_STARTED_LINKS = [
   { label: "Introduction", href: "/docs", icon: BookOpen },
   { label: "Quick Start", href: "/docs/quick-start", icon: Zap },
-  { label: "Architecture", href: "/docs/components", icon: Layers },
   { label: "MCP Server", href: "/docs/mcp", icon: Terminal },
 ];
 

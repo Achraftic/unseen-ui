@@ -30,7 +30,6 @@ npx shadcn@latest add @unseen-ui/rainbow-button-01
 
 - [Introduction](https://unseenui.vercel.app/docs): Overview of UnseenUI and architecture principles.
 - [Quick Start](https://unseenui.vercel.app/docs/quick-start): Step-by-step setup guide for Next.js 16 App Router.
-- [Architecture & Components](https://unseenui.vercel.app/docs/components): Component taxonomy and registry dependencies.
 - [Application Templates](https://unseenui.vercel.app/templates): Curated full-page application templates and flows.
 
 ## Component Categories

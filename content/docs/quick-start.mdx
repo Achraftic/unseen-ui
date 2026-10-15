@@ -3,8 +3,6 @@ title: Quick Start
 description: Get up and running with UnseenUI components and blocks in minutes.
 ---
 
-Welcome to UnseenUI. This guide helps you install and compose production-ready component blocks into your Next.js and React applications.
-
 ## Installation via CLI (Recommended)
 
 UnseenUI is fully integrated with the official `shadcn` CLI. You can add any component block directly into your project with a single command:
@@ -60,8 +58,107 @@ export default function Page() {
 }
 ```
 
+## Theme Variables & Setup
+
+UnseenUI uses a curated achromatic monochrome OKLCH color palette (pure neutrals, Chroma = 0). It avoids harsh stark blacks (`#000000`) and blinding pure whites (`#ffffff`), offering soft paper surfaces in light mode and elevated obsidian plates in dark mode.
+
+Copy these CSS variables directly into your global stylesheet (e.g. `app/globals.css` or `styles/global.css`):
+
+```css
+:root {
+  /* Canvas & Text (Soft Off-White & Deep Graphite) */
+  --background: oklch(0.975 0 0);
+  --foreground: oklch(0.18 0 0);
+
+  /* Surfaces (Soft Paper Finish) */
+  --card: oklch(0.992 0 0);
+  --card-foreground: oklch(0.18 0 0);
+  --popover: oklch(0.992 0 0);
+  --popover-foreground: oklch(0.18 0 0);
+
+  /* Actions & Brand */
+  --primary: oklch(0.18 0 0);
+  --primary-foreground: oklch(0.975 0 0);
+  --secondary: oklch(0.945 0 0);
+  --secondary-foreground: oklch(0.18 0 0);
+
+  /* Muted & Interactive Accents */
+  --muted: oklch(0.945 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.935 0 0);
+  --accent-foreground: oklch(0.18 0 0);
+
+  /* Borders & Focus Rings */
+  --border: oklch(0.92 0 0);
+  --input: oklch(0.9 0 0);
+  --ring: oklch(0.18 0 0);
+
+  /* System Radius */
+  --radius: 1rem;
+}
+
+.dark {
+  /* Canvas & Text (Obsidian Void & Soft Chalk) */
+  --background: oklch(0.15 0 0);
+  --foreground: oklch(0.935 0 0);
+
+  /* Surfaces (Elevated Graphite Plate with +7% Lift) */
+  --card: oklch(0.22 0 0);
+  --card-foreground: oklch(0.935 0 0);
+  --popover: oklch(0.22 0 0);
+  --popover-foreground: oklch(0.935 0 0);
+
+  /* Actions & Brand */
+  --primary: oklch(0.935 0 0);
+  --primary-foreground: oklch(0.15 0 0);
+  --secondary: oklch(0.26 0 0);
+  --secondary-foreground: oklch(0.935 0 0);
+
+  /* Muted & Interactive Accents */
+  --muted: oklch(0.26 0 0);
+  --muted-foreground: oklch(0.66 0 0);
+  --accent: oklch(0.29 0 0);
+  --accent-foreground: oklch(0.935 0 0);
+
+  /* Borders & Focus Rings */
+  --border: oklch(0.25 0 0);
+  --input: oklch(0.28 0 0);
+  --ring: oklch(0.7 0 0);
+}
+```
+
+### Tailwind CSS v4 Setup
+
+If you are using Tailwind CSS v4, map these theme variables inside your `@theme inline` block:
+
+```css
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+```
+
 ## Next Steps
 
 - Browse all categories on the [Homepage](/) to discover headers, pricing grids, forms, and cards.
 - View real-world [Application Templates](/templates) for full page layouts.
-- Read the [Architecture Overview](/docs/components) to learn how blocks are structured.
+- Connect your AI assistant with the [MCP Server Guide](/docs/mcp).

@@ -3,33 +3,70 @@ title: Introduction
 description: Production-ready component blocks for Next.js, React 19, and Tailwind CSS v4.
 ---
 
-UnseenUI is an open-source shadcn/ui block registry. It provides a curated collection of production-ready, beautifully designed React 19 components and Next.js 16 App Router blocks that you can preview, copy, or install directly using the official `shadcn` CLI.
+UnseenUI is a collection of production-ready UI blocks and interactive components built on top of shadcn/ui.
 
-## Core Philosophy
+Instead of building complex layouts from scratch or wrestling with rigid third-party component packages, you copy the blocks you need straight into your project or install them with the shadcn CLI.
 
-- **Production-Ready**: Every block is fully styled, responsive, and tested across modern screen sizes.
-- **Copy and Paste or CLI**: Install via `npx shadcn@latest add @unseen-ui/<name>` or copy the self-contained TypeScript source code directly.
-- **Tactile Aesthetics**: Built with warm OKLCH color palettes, subtle inset shadows, and smooth micro-interactions that avoid generic corporate UI defaults.
-- **Accessible Primitives**: Built on top of Radix UI primitives with full keyboard navigation and ARIA attributes.
-- **Tailwind CSS v4**: Optimized for the latest Tailwind CSS engine with modern theme CSS variables.
+You own the code. No runtime dependencies, no CSS overrides, no lock-in.
+
+## Why UnseenUI?
+
+- **You own the code**: Every block lives directly in your codebase. Modify markup, logic, and styles freely.
+- **Easy for AI**: Self-contained files and explicit TypeScript types make it effortless for Cursor, Claude, and Copilot to read, edit, and generate code without hallucinations.
+- **shadcn CLI native**: Install any block and its required primitives with a single command.
+- **Accessible**: Built with Radix UI primitives. Tested for keyboard navigation, focus management, and screen readers.
+- **Tailwind v4**: Clean neutral colors calibrated in OKLCH for comfortable light and dark modes.
+- **Clean surfaces**: Borderless cards, relaxed spacing, and zero artificial drop shadows.
+
+## Quick Example
+
+Install any block using the official `shadcn` CLI:
+
+```bash
+npx shadcn@latest add @unseen-ui/card-master
+```
+
+Or copy the source directly from the [Component Showcase](/) and use it in your app:
+
+```tsx
+import { CardMaster } from "@/components/card-master";
+
+export default function Page() {
+  return <CardMaster />;
+}
+```
+
+## How It Works
+
+1. **Find a block**: Browse the showcase to find the component or section you need.
+2. **Add to your app**: Run the CLI command or copy-paste the TypeScript file.
+3. **Make it yours**: Adjust the copy, layout, and Tailwind classes to fit your design.
+
+## Built for AI
+
+UnseenUI is designed from day one to work smoothly with AI coding assistants:
+
+- **Self-contained components**: Each block lives in a single file with clean types, so AI models can read and edit without losing context.
+- **Native MCP support**: Connect Cursor, Windsurf, or Claude Desktop to our [MCP server](/docs/mcp) to let your AI assistant search and install blocks on command.
+- **LLM-ready catalog**: Full block catalog and source files are indexed for LLMs at [`/llms-full.txt`](/llms-full.txt).
 
 ## FAQ
 
-**How does UnseenUI work with shadcn/ui?**
+### Is this an npm package?
+No. You do not install an npm dependency. UnseenUI distributes raw source code directly into your repository, just like shadcn/ui.
 
-UnseenUI is built as a registry on top of shadcn/ui. Blocks compose core shadcn primitives (Button, Dialog, Tabs, Popover) into higher-level sections like Hero headers, AI prompts, pricing grids, and sidebar navigation.
+### Can AI assistants like Cursor or Claude use UnseenUI?
+Yes. Because components are self-contained and strictly typed, AI tools can easily read, modify, and generate them. You can also connect our [MCP server](/docs/mcp) so your AI can discover and install blocks directly.
 
-**Can I customize the styling?**
+### Does it work with my existing shadcn components?
+Yes. UnseenUI blocks compose standard shadcn primitives (`Button`, `Dialog`, `Input`, etc.). If they already exist in your project, the block uses them. If not, the CLI adds them automatically.
 
-Yes. Every block drops raw source code directly into your repository. You have 100% control over the markup, Tailwind classes, and state logic.
-
-**Do I need a proprietary package?**
-
-No. You own the code. There are zero closed-source runtime libraries or vendor dependencies.
+### Can I use these blocks in commercial projects?
+Yes. UnseenUI is free and open source under the MIT license. You can use it in personal projects, client websites, or commercial SaaS applications.
 
 ## Credits
 
-UnseenUI is built on the shoulders of giants:
-- [shadcn/ui](https://ui.shadcn.com) for the revolutionary copy-paste component architecture.
-- [Radix UI](https://www.radix-ui.com) for rock-solid accessible component primitives.
+UnseenUI is built on the shoulders of:
+- [shadcn/ui](https://ui.shadcn.com) for the copy-paste component architecture.
+- [Radix UI](https://www.radix-ui.com) for accessible primitives.
 - [Tailwind CSS](https://tailwindcss.com) for utility-first styling.
