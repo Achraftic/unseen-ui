@@ -27,9 +27,10 @@ export interface CliCommandProps {
   readonly command?: string;
   readonly packages?: readonly string[];
   readonly className?: string;
+  readonly classNameCmdText?:string
 }
 
-export function CliCommand({ name, command, packages, className = "" }: CliCommandProps) {
+export function CliCommand({ name, command, packages, className = "",classNameCmdText }: CliCommandProps) {
   const [copied, setCopied] = React.useState(false);
   const [packageManager, setPackageManager] = usePackageManager();
 
@@ -88,7 +89,7 @@ export function CliCommand({ name, command, packages, className = "" }: CliComma
         <DropdownMenuTrigger className="focus:ring-1!" asChild>
           <Button
             variant="ghost"
-            className="h-7 gap-1.5 rounded-sm border-none bg-background px-2 font-semibold text-[11px] text-foreground shadow-sm transition-colors hover:bg-background">
+            className="h-7 gap-1.5 rounded-sm border-none bg-card px-2 font-semibold text-xs text-foreground shadow-sm transition-colors hover:bg-background">
             <PackageManagerIcon pm={packageManager} className="size-3" />
             <span>{packageManager}</span>
           </Button>
@@ -119,7 +120,7 @@ export function CliCommand({ name, command, packages, className = "" }: CliComma
         className="flex w-full cursor-pointer items-center gap-1.5 overflow-hidden px-1.5 font-mono text-xs hover:text-foreground"
         title={`Copy ${packageManager} command: ${activeCommand}`}>
         <span className="select-none text-muted-foreground/50">$</span>
-        <span className="max-w-[60px] select-all text-nowrap text-foreground sm:max-w-[260px] md:max-w-[320px]">
+        <span className={cn("max-w-[60px] select-all text-nowrap text-foreground sm:max-w-[260px] md:max-w-[320px]",classNameCmdText)}>
           {activeCommand}
         </span>
       </div>

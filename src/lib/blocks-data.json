@@ -1,5 +1,5 @@
 {
-  "totalCount": 66,
+  "totalCount": 74,
   "categories": [
     {
       "name": "ai-elements",
@@ -27,9 +27,17 @@
     {
       "name": "buttons",
       "title": "Buttons",
-      "count": 1,
+      "count": 9,
       "blocks": [
-        "button-collection-01"
+        "button-ambient-radiant",
+        "button-aurora",
+        "button-collection-01",
+        "button-editorial-pill",
+        "button-frosted-glass",
+        "button-soft-destructive",
+        "button-solar-beam",
+        "button-tactile-gradient",
+        "button-tactile-wrap-pill"
       ]
     },
     {
@@ -414,19 +422,62 @@
       "exportName": "LoginWithEmail",
       "isDefaultExport": true
     },
+    "button-ambient-radiant": {
+      "name": "button-ambient-radiant",
+      "title": "Ambient Radiant Button",
+      "description": "Radiant trichrome gradient button with violet glow ring, subtle luster, and 4 engineered sizes.",
+      "category": "buttons",
+      "path": "content/components/buttons/button-ambient-radiant.tsx",
+      "code": "\"use client\";\n\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport { Crown, ArrowRight, Zap } from \"lucide-react\";\n\nconst ambientRadiantVariants = cva(\n  \"relative inline-flex shrink-0 cursor-pointer items-center justify-center font-medium overflow-hidden rounded-lg bg-gradient-to-tr from-white via-[#8347E9] to-white text-white ring-1 ring-[#8347E9] shadow-sm transition-all duration-150 hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8347E9] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform\",\n  {\n    variants: {\n      size: {\n        xs: \"h-7 px-2.5 text-xs rounded-md gap-1.5 has-[>svg]:px-2 [&_svg:not([class*='size-'])]:size-3.5\",\n        sm: \"h-8 px-3 text-xs rounded-md gap-1.5 has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        default: \"h-10 px-4 text-sm rounded-lg gap-2 has-[>svg]:px-3.5 [&_svg:not([class*='size-'])]:size-4\",\n        lg: \"h-12 px-6 text-base rounded-lg gap-2.5 has-[>svg]:px-5 [&_svg:not([class*='size-'])]:size-5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface AmbientRadiantButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof ambientRadiantVariants> {}\n\nexport function AmbientRadiantButton({\n  className,\n  size,\n  children,\n  disabled,\n  ...props\n}: AmbientRadiantButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(ambientRadiantVariants({ size, className }))}\n      {...props}\n    >\n      {children}\n    </button>\n  );\n}\n\nexport function ButtonAmbientRadiantSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <AmbientRadiantButton size=\"xs\">Extra Small</AmbientRadiantButton>\n      <AmbientRadiantButton size=\"sm\">Small</AmbientRadiantButton>\n      <AmbientRadiantButton size=\"default\">Default</AmbientRadiantButton>\n      <AmbientRadiantButton size=\"lg\">Large</AmbientRadiantButton>\n    </div>\n  );\n}\n\nexport function ButtonAmbientRadiantWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <AmbientRadiantButton size=\"xs\">\n        <Zap />\n        <span>Upgrade</span>\n      </AmbientRadiantButton>\n      <AmbientRadiantButton size=\"sm\">\n        <Zap />\n        <span>Upgrade</span>\n      </AmbientRadiantButton>\n      <AmbientRadiantButton size=\"default\">\n        <Crown />\n        <span>Upgrade Plan</span>\n      </AmbientRadiantButton>\n      <AmbientRadiantButton size=\"lg\">\n        <span>Upgrade Plan</span>\n        <ArrowRight />\n      </AmbientRadiantButton>\n    </div>\n  );\n}\n\nexport default function ButtonAmbientRadiantPreview() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8 sm:p-12\">\n      <AmbientRadiantButton>\n        <span>Upgrade Plan</span>\n      </AmbientRadiantButton>\n    </div>\n  );\n}\n",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "tags": [
+        "buttons",
+        "button",
+        "ambient",
+        "radiant"
+      ],
+      "isNew": true,
+      "exportName": "ButtonAmbientRadiantPreview",
+      "isDefaultExport": true
+    },
+    "button-aurora": {
+      "name": "button-aurora",
+      "title": "Aurora Beam Button",
+      "description": "Vibrant violet button featuring a luminous refracting light beam, smooth ring glow, and 4 engineered sizes.",
+      "category": "buttons",
+      "path": "content/components/buttons/button-aurora.tsx",
+      "code": "\"use client\";\n\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport { ArrowRight, Zap } from \"lucide-react\";\n\nconst auroraButtonVariants = cva(\n  \"relative inline-flex shrink-0 cursor-pointer items-center justify-center font-medium overflow-hidden rounded-full border-0 bg-[#8347E9] text-white shadow-[#8347E9]/50 shadow-lg ring-2 ring-[#8347E9] inset-shadow-sm inset-shadow-white/40 transition-all duration-150 hover:bg-[#7335DB] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8347E9] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform\",\n  {\n    variants: {\n      size: {\n        xs: \"h-7 px-3 text-xs gap-1.5 has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        sm: \"h-8 px-4 text-xs gap-1.5 has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-3.5\",\n        default: \"h-10 px-6 text-sm gap-2 has-[>svg]:px-4.5 [&_svg:not([class*='size-'])]:size-4\",\n        lg: \"h-12 px-8 text-base gap-2.5 has-[>svg]:px-6 [&_svg:not([class*='size-'])]:size-5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface AuroraButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof auroraButtonVariants> {}\n\nexport function AuroraButton({\n  className,\n  size,\n  children,\n  disabled,\n  ...props\n}: AuroraButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(auroraButtonVariants({ size, className }))}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute bottom-0 h-2 w-full rotate-8 bg-white/80 blur-xs\"\n      />\n      {children}\n    </button>\n  );\n}\n\nexport function ButtonAuroraSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <AuroraButton size=\"xs\">Extra Small</AuroraButton>\n      <AuroraButton size=\"sm\">Small</AuroraButton>\n      <AuroraButton size=\"default\">Default</AuroraButton>\n      <AuroraButton size=\"lg\">Large</AuroraButton>\n    </div>\n  );\n}\n\nexport function ButtonAuroraWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <AuroraButton size=\"xs\">\n        <Zap />\n        <span>Get Started</span>\n      </AuroraButton>\n      <AuroraButton size=\"sm\">\n        <Zap />\n        <span>Get Started</span>\n      </AuroraButton>\n      <AuroraButton size=\"default\">\n        <span>Get Started Free</span>\n        <ArrowRight />\n      </AuroraButton>\n      <AuroraButton size=\"lg\">\n        <span>Get Started Free</span>\n        <ArrowRight />\n      </AuroraButton>\n    </div>\n  );\n}\n\nexport default function ButtonAuroraPreview() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8 sm:p-12\">\n      <AuroraButton>\n        <span>Get Started Free</span>\n      </AuroraButton>\n    </div>\n  );\n}\n",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "tags": [
+        "buttons",
+        "button",
+        "aurora"
+      ],
+      "isNew": true,
+      "exportName": "ButtonAuroraPreview",
+      "isDefaultExport": true
+    },
     "button-collection-01": {
       "name": "button-collection-01",
       "title": "Button Styles Collection",
       "description": "Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, aurora refraction beams, electric gradients, glass depth, and glowing rings.",
       "category": "buttons",
       "path": "content/components/buttons/button-collection-01.tsx",
-      "code": "\"use client\";\n\nimport { Button } from \"@/components/ui/button\";\nimport { ArrowRight, AlertCircle, ArrowUpRight } from \"lucide-react\";\n\nexport default function ButtonCollection01() {\n  return (\n    <div className=\"w-full max-w-4xl p-4 sm:p-8\">\n      <div className=\"grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3\">\n        {/* Aurora Beam */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Aurora Beam</span>\n          <Button className=\"relative inset-shadow-sm inset-shadow-white/40 h-10 overflow-hidden rounded-full border-0 bg-[#8347E9] px-6 text-white shadow-[#8347E9]/50 shadow-lg ring-2 ring-[#8347E9] transition-all hover:bg-[#7335DB] active:translate-y-px\">\n            <span className=\"pointer-events-none absolute bottom-0 h-2 w-full rotate-8 bg-white/80 blur-xs\" />\n            <span>Get Started Free</span>\n          </Button>\n        </div>\n\n        {/* Tactile Gradient */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Tactile Gradient</span>\n          <Button className=\"inset-shadow-[#e9e8e5] inset-shadow-xs rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] px-4 text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px\">\n            <span>Primary Action</span>\n          </Button>\n        </div>\n\n        {/* Frosted Glass */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Frosted Glass</span>\n          <Button\n            variant=\"ghost\"\n            className=\"inset-shadow-muted-foreground/35 inset-shadow-sm rounded-3xl bg-gradient-to-l from-muted/50 to-background px-5 text-foreground shadow-md backdrop-blur\">\n            <span>View Details</span>\n          </Button>\n        </div>\n\n        {/* Ambient Radiant */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Ambient Radiant</span>\n          <Button className=\"relative overflow-hidden rounded-lg bg-gradient-to-tr from-white via-[#8347E9] to-white px-4 text-white ring-1 ring-[#8347E9]\">\n            <span>Upgrade Plan</span>\n          </Button>\n        </div>\n\n        {/* Tactile Pill */}\n\n        {/* Soft Destructive */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Soft Destructive</span>\n          <Button\n            variant=\"destructive\"\n            className=\"inset-shadow-destructive/20 inset-shadow-sm gap-1.5 rounded-lg border border-destructive/10 bg-destructive/10 px-4 text-destructive shadow-destructive/5 shadow-md hover:bg-destructive/13 dark:inset-shadow-destructive/60 dark:bg-destructive/20 dark:hover:bg-destructive/30\">\n            <AlertCircle className=\"size-4\" />\n            <span>Delete Account</span>\n          </Button>\n        </div>\n\n        {/* Tactile Wrap Pill */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Tactile Wrap Pill</span>\n          <Button\n            variant=\"ghost\"\n            className=\"group h-auto rounded-full border border-border/80 bg-card p-2 pr-3 text-card-foreground shadow-foreground/5 shadow-md outline-4 outline-border/20 backdrop-blur-md transition-all duration-300 hover:border-border hover:bg-card hover:shadow-lg active:scale-[0.98]\">\n            <div className=\"inset-shadow-primary-foreground/30 inset-shadow-xs flex h-9 items-center justify-center rounded-full bg-primary px-3.5 text-primary-foreground tracking-tight shadow-xs\">\n              <span>Get Started</span>\n            </div>\n            <div className=\"flex size-6 items-center justify-center rounded-full border-2 border-foreground/70 text-card-foreground transition-all duration-300 ease-in-out group-hover:ml-1 group-hover:border-foreground\">\n              <ArrowRight className=\"size-3.5 transition-transform duration-300 ease-in-out group-hover:rotate-45\" />\n            </div>\n          </Button>\n        </div>\n\n        {/* Solar Beam */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Solar Beam</span>\n          <Button className=\"relative inset-shadow-sm inset-shadow-white/80 h-10 overflow-hidden rounded-full border-0 bg-[#FF5C00] px-6 text-white shadow-[#FF5C00]/45 shadow-lg ring-2 ring-[#FF5C00] transition-all hover:bg-[#E65000] active:translate-y-px\">\n            <span className=\"pointer-events-none absolute bottom-0 h-2 w-16 rotate-0 rounded-t-full bg-white blur-sm\" />\n            <span>Get Started Free</span>\n          </Button>\n        </div>\n        {/* Editorial Pill */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Editorial Pill</span>\n          <Button\n            variant=\"ghost\"\n            className=\"group relative h-auto cursor-pointer items-center gap-0.5 rounded-full border border-primary p-1! hover:bg-transparent dark:border-primary\">\n            <span className=\"rounded-full bg-primary p-3 px-4 font-serif text-primary-foreground text-sm italic\">\n              Book a call\n            </span>\n\n            <div className=\"flex aspect-square w-max items-center justify-center rounded-full border border-primary bg-primary p-2 text-primary-foreground\">\n              <ArrowUpRight\n                size={20}\n                className=\"transition-transform duration-200 group-hover:translate-x-px group-hover:-translate-y-px\"\n              />\n            </div>\n          </Button>\n        </div>\n      </div>\n    </div>\n  );\n}\n",
+      "code": "\"use client\";\n\nimport * as React from \"react\";\nimport { AlertCircle } from \"lucide-react\";\nimport { AuroraButton } from \"./button-aurora\";\nimport { TactileGradientButton } from \"./button-tactile-gradient\";\nimport { FrostedGlassButton } from \"./button-frosted-glass\";\nimport { AmbientRadiantButton } from \"./button-ambient-radiant\";\nimport { SoftDestructiveButton } from \"./button-soft-destructive\";\nimport { TactileWrapPillButton } from \"./button-tactile-wrap-pill\";\nimport { SolarBeamButton } from \"./button-solar-beam\";\nimport { EditorialPillButton } from \"./button-editorial-pill\";\n\nexport default function ButtonCollection01() {\n  return (\n    <div className=\"w-full max-w-4xl p-4 sm:p-8\">\n      <div className=\"grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3\">\n        {/* Aurora Beam */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Aurora Beam</span>\n          <AuroraButton>\n            <span>Get Started Free</span>\n          </AuroraButton>\n        </div>\n\n        {/* Tactile Gradient */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Tactile Gradient</span>\n          <TactileGradientButton>\n            <span>Primary Action</span>\n          </TactileGradientButton>\n        </div>\n\n        {/* Frosted Glass */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Frosted Glass</span>\n          <FrostedGlassButton>\n            <span>View Details</span>\n          </FrostedGlassButton>\n        </div>\n\n        {/* Ambient Radiant */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Ambient Radiant</span>\n          <AmbientRadiantButton>\n            <span>Upgrade Plan</span>\n          </AmbientRadiantButton>\n        </div>\n\n        {/* Soft Destructive */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Soft Destructive</span>\n          <SoftDestructiveButton>\n            <AlertCircle />\n            <span>Delete Account</span>\n          </SoftDestructiveButton>\n        </div>\n\n        {/* Tactile Wrap Pill */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Tactile Wrap Pill</span>\n          <TactileWrapPillButton>\n            Get Started\n          </TactileWrapPillButton>\n        </div>\n\n        {/* Solar Beam */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Solar Beam</span>\n          <SolarBeamButton>\n            <span>Get Started Free</span>\n          </SolarBeamButton>\n        </div>\n\n        {/* Editorial Pill */}\n        <div className=\"flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6\">\n          <span className=\"text-muted-foreground text-xs\">Editorial Pill</span>\n          <EditorialPillButton>\n            Book a call\n          </EditorialPillButton>\n        </div>\n      </div>\n    </div>\n  );\n}\n",
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [
-        "button"
-      ],
+      "registryDependencies": [],
       "tags": [
         "buttons",
         "button",
@@ -434,6 +485,145 @@
       ],
       "isNew": true,
       "exportName": "ButtonCollection01",
+      "isDefaultExport": true
+    },
+    "button-editorial-pill": {
+      "name": "button-editorial-pill",
+      "title": "Editorial Pill Button",
+      "description": "Sophisticated editorial button with serif italic typography, separate arrow medallion badge, and 4 engineered sizes.",
+      "category": "buttons",
+      "path": "content/components/buttons/button-editorial-pill.tsx",
+      "code": "\"use client\";\n\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport { ArrowUpRight } from \"lucide-react\";\n\nconst editorialPillVariants = cva(\n  \"group relative inline-flex shrink-0 cursor-pointer items-center rounded-full border border-primary hover:bg-transparent transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none\",\n  {\n    variants: {\n      size: {\n        xs: \"p-0.5 gap-0.5\",\n        sm: \"p-0.5 gap-0.5\",\n        default: \"p-1 gap-0.5\",\n        lg: \"p-1.5 gap-1\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nconst editorialLabelVariants = cva(\n  \"rounded-full bg-primary font-serif text-primary-foreground italic transition-colors leading-none\",\n  {\n    variants: {\n      size: {\n        xs: \"py-1 px-2.5 text-xs\",\n        sm: \"py-1.5 px-3 text-xs\",\n        default: \"py-2.5 px-4 text-sm\",\n        lg: \"py-3 px-6 text-base\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nconst editorialIconVariants = cva(\n  \"flex shrink-0 aspect-square items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground transition-all duration-200 group-hover:translate-x-px group-hover:-translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  {\n    variants: {\n      size: {\n        xs: \"p-1 [&_svg:not([class*='size-'])]:size-3\",\n        sm: \"p-1.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        default: \"p-2 [&_svg:not([class*='size-'])]:size-4.5\",\n        lg: \"p-2.5 [&_svg:not([class*='size-'])]:size-5.5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface EditorialPillButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof editorialPillVariants> {\n  icon?: React.ReactNode;\n}\n\nexport function EditorialPillButton({\n  className,\n  size = \"default\",\n  children,\n  icon,\n  disabled,\n  ...props\n}: EditorialPillButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(editorialPillVariants({ size, className }))}\n      {...props}\n    >\n      <span className={cn(editorialLabelVariants({ size }))}>\n        {children}\n      </span>\n      <div className={cn(editorialIconVariants({ size }))}>\n        {icon ?? (\n          <ArrowUpRight className=\"transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5\" />\n        )}\n      </div>\n    </button>\n  );\n}\n\nexport function ButtonEditorialPillSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <EditorialPillButton size=\"xs\">Extra Small</EditorialPillButton>\n      <EditorialPillButton size=\"sm\">Small</EditorialPillButton>\n      <EditorialPillButton size=\"default\">Default</EditorialPillButton>\n      <EditorialPillButton size=\"lg\">Large</EditorialPillButton>\n    </div>\n  );\n}\n\nexport function ButtonEditorialPillWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <EditorialPillButton size=\"xs\">Book a call</EditorialPillButton>\n      <EditorialPillButton size=\"sm\">Schedule meeting</EditorialPillButton>\n      <EditorialPillButton size=\"default\">Consultation</EditorialPillButton>\n      <EditorialPillButton size=\"lg\">Reserve session</EditorialPillButton>\n    </div>\n  );\n}\n\nexport default function ButtonEditorialPillPreview() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8 sm:p-12\">\n      <EditorialPillButton>\n        Book a call\n      </EditorialPillButton>\n    </div>\n  );\n}\n",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "tags": [
+        "buttons",
+        "button",
+        "editorial",
+        "pill"
+      ],
+      "isNew": true,
+      "exportName": "ButtonEditorialPillPreview",
+      "isDefaultExport": true
+    },
+    "button-frosted-glass": {
+      "name": "button-frosted-glass",
+      "title": "Frosted Glass Button",
+      "description": "Modern glassmorphic button with subtle inner sheen, gradient backdrop blur, and 4 engineered sizes.",
+      "category": "buttons",
+      "path": "content/components/buttons/button-frosted-glass.tsx",
+      "code": "\"use client\";\n\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport { Eye, ArrowUpRight, Compass } from \"lucide-react\";\n\nconst frostedGlassVariants = cva(\n  \"inline-flex shrink-0 cursor-pointer items-center justify-center font-medium inset-shadow-muted-foreground/35 inset-shadow-sm border border-border/40 bg-gradient-to-l from-muted/50 to-background text-foreground shadow-md backdrop-blur transition-all duration-150 hover:from-muted/70 hover:to-background active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform\",\n  {\n    variants: {\n      size: {\n        xs: \"h-7 px-3 text-xs rounded-full gap-1.5 has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        sm: \"h-8 px-3.5 text-xs rounded-full gap-1.5 has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-3.5\",\n        default: \"h-10 px-5 text-sm rounded-full gap-2 has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-4\",\n        lg: \"h-12 px-7 text-base rounded-full gap-2.5 has-[>svg]:px-5.5 [&_svg:not([class*='size-'])]:size-5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface FrostedGlassButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof frostedGlassVariants> {}\n\nexport function FrostedGlassButton({\n  className,\n  size,\n  children,\n  disabled,\n  ...props\n}: FrostedGlassButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(frostedGlassVariants({ size, className }))}\n      {...props}\n    >\n      {children}\n    </button>\n  );\n}\n\nexport function ButtonFrostedGlassSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <FrostedGlassButton size=\"xs\">Extra Small</FrostedGlassButton>\n      <FrostedGlassButton size=\"sm\">Small</FrostedGlassButton>\n      <FrostedGlassButton size=\"default\">Default</FrostedGlassButton>\n      <FrostedGlassButton size=\"lg\">Large</FrostedGlassButton>\n    </div>\n  );\n}\n\nexport function ButtonFrostedGlassWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <FrostedGlassButton size=\"xs\">\n        <Compass />\n        <span>Explore</span>\n      </FrostedGlassButton>\n      <FrostedGlassButton size=\"sm\">\n        <Compass />\n        <span>Explore</span>\n      </FrostedGlassButton>\n      <FrostedGlassButton size=\"default\">\n        <Eye />\n        <span>View Details</span>\n      </FrostedGlassButton>\n      <FrostedGlassButton size=\"lg\">\n        <span>Documentation</span>\n        <ArrowUpRight />\n      </FrostedGlassButton>\n    </div>\n  );\n}\n\nexport default function ButtonFrostedGlassPreview() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8 sm:p-12\">\n      <FrostedGlassButton>\n        <span>View Details</span>\n      </FrostedGlassButton>\n    </div>\n  );\n}\n",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "tags": [
+        "buttons",
+        "button",
+        "frosted",
+        "glass"
+      ],
+      "isNew": true,
+      "exportName": "ButtonFrostedGlassPreview",
+      "isDefaultExport": true
+    },
+    "button-soft-destructive": {
+      "name": "button-soft-destructive",
+      "title": "Soft Destructive Button",
+      "description": "Refined danger action button with soft tinted red background, tactile inset shadow, and 4 engineered sizes.",
+      "category": "buttons",
+      "path": "content/components/buttons/button-soft-destructive.tsx",
+      "code": "\"use client\";\n\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport { AlertCircle, Trash2, XCircle } from \"lucide-react\";\n\nconst softDestructiveVariants = cva(\n  \"inline-flex shrink-0 cursor-pointer items-center justify-center font-medium inset-shadow-destructive/20 inset-shadow-sm border border-destructive/10 bg-destructive/10 text-destructive shadow-destructive/5 shadow-md transition-all duration-150 hover:bg-destructive/15 active:translate-y-px dark:inset-shadow-destructive/60 dark:bg-destructive/20 dark:hover:bg-destructive/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform\",\n  {\n    variants: {\n      size: {\n        xs: \"h-7 px-2.5 text-xs rounded-md gap-1.5 has-[>svg]:px-2 [&_svg:not([class*='size-'])]:size-3.5\",\n        sm: \"h-8 px-3 text-xs rounded-md gap-1.5 has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        default: \"h-9 px-4 text-sm rounded-lg gap-2 has-[>svg]:px-3.5 [&_svg:not([class*='size-'])]:size-4\",\n        lg: \"h-11 px-6 text-base rounded-lg gap-2.5 has-[>svg]:px-5 [&_svg:not([class*='size-'])]:size-5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface SoftDestructiveButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof softDestructiveVariants> {}\n\nexport function SoftDestructiveButton({\n  className,\n  size,\n  children,\n  disabled,\n  ...props\n}: SoftDestructiveButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(softDestructiveVariants({ size, className }))}\n      {...props}\n    >\n      {children}\n    </button>\n  );\n}\n\nexport function ButtonSoftDestructiveSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <SoftDestructiveButton size=\"xs\">Extra Small</SoftDestructiveButton>\n      <SoftDestructiveButton size=\"sm\">Small</SoftDestructiveButton>\n      <SoftDestructiveButton size=\"default\">Default</SoftDestructiveButton>\n      <SoftDestructiveButton size=\"lg\">Large</SoftDestructiveButton>\n    </div>\n  );\n}\n\nexport function ButtonSoftDestructiveWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <SoftDestructiveButton size=\"xs\">\n        <XCircle />\n        <span>Remove</span>\n      </SoftDestructiveButton>\n      <SoftDestructiveButton size=\"sm\">\n        <XCircle />\n        <span>Remove</span>\n      </SoftDestructiveButton>\n      <SoftDestructiveButton size=\"default\">\n        <AlertCircle />\n        <span>Delete Account</span>\n      </SoftDestructiveButton>\n      <SoftDestructiveButton size=\"lg\">\n        <Trash2 />\n        <span>Delete Permanently</span>\n      </SoftDestructiveButton>\n    </div>\n  );\n}\n\nexport default function ButtonSoftDestructivePreview() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8 sm:p-12\">\n      <SoftDestructiveButton>\n        <AlertCircle />\n        <span>Delete Account</span>\n      </SoftDestructiveButton>\n    </div>\n  );\n}\n",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "tags": [
+        "buttons",
+        "button",
+        "soft",
+        "destructive"
+      ],
+      "isNew": true,
+      "exportName": "ButtonSoftDestructivePreview",
+      "isDefaultExport": true
+    },
+    "button-solar-beam": {
+      "name": "button-solar-beam",
+      "title": "Solar Beam Button",
+      "description": "Vibrant solar orange button with luminous lower ambient light reflection, ring glow, and 4 engineered sizes.",
+      "category": "buttons",
+      "path": "content/components/buttons/button-solar-beam.tsx",
+      "code": "\"use client\";\n\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport { Flame, ArrowRight, Sun } from \"lucide-react\";\n\nconst solarButtonVariants = cva(\n  \"relative inline-flex shrink-0 cursor-pointer items-center justify-center font-medium overflow-hidden rounded-full border-0 bg-[#FF5C00] text-white shadow-[#FF5C00]/45 shadow-lg ring-2 ring-[#FF5C00] inset-shadow-sm inset-shadow-white/80 transition-all duration-150 hover:bg-[#E65000] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5C00] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform\",\n  {\n    variants: {\n      size: {\n        xs: \"h-7 px-3 text-xs gap-1.5 has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        sm: \"h-8 px-4 text-xs gap-1.5 has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-3.5\",\n        default: \"h-10 px-6 text-sm gap-2 has-[>svg]:px-4.5 [&_svg:not([class*='size-'])]:size-4\",\n        lg: \"h-12 px-8 text-base gap-2.5 has-[>svg]:px-6 [&_svg:not([class*='size-'])]:size-5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface SolarBeamButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof solarButtonVariants> {}\n\nexport function SolarBeamButton({\n  className,\n  size,\n  children,\n  disabled,\n  ...props\n}: SolarBeamButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(solarButtonVariants({ size, className }))}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute bottom-0 h-2 w-16 rotate-0 rounded-t-full bg-white blur-sm\"\n      />\n      {children}\n    </button>\n  );\n}\n\nexport function ButtonSolarBeamSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <SolarBeamButton size=\"xs\">Extra Small</SolarBeamButton>\n      <SolarBeamButton size=\"sm\">Small</SolarBeamButton>\n      <SolarBeamButton size=\"default\">Default</SolarBeamButton>\n      <SolarBeamButton size=\"lg\">Large</SolarBeamButton>\n    </div>\n  );\n}\n\nexport function ButtonSolarBeamWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <SolarBeamButton size=\"xs\">\n        <Sun />\n        <span>Get Started</span>\n      </SolarBeamButton>\n      <SolarBeamButton size=\"sm\">\n        <Flame />\n        <span>Get Started</span>\n      </SolarBeamButton>\n      <SolarBeamButton size=\"default\">\n        <span>Get Started Free</span>\n        <ArrowRight />\n      </SolarBeamButton>\n      <SolarBeamButton size=\"lg\">\n        <span>Get Started Free</span>\n        <ArrowRight />\n      </SolarBeamButton>\n    </div>\n  );\n}\n\nexport default function ButtonSolarBeamPreview() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8 sm:p-12\">\n      <SolarBeamButton>\n        <span>Get Started Free</span>\n      </SolarBeamButton>\n    </div>\n  );\n}\n",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "tags": [
+        "buttons",
+        "button",
+        "solar",
+        "beam"
+      ],
+      "isNew": true,
+      "exportName": "ButtonSolarBeamPreview",
+      "isDefaultExport": true
+    },
+    "button-tactile-gradient": {
+      "name": "button-tactile-gradient",
+      "title": "Tactile Gradient Button",
+      "description": "Deep electric blue button with tactile top inset highlight, downward gradient, and 4 engineered sizes.",
+      "category": "buttons",
+      "path": "content/components/buttons/button-tactile-gradient.tsx",
+      "code": "\"use client\";\n\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport { ArrowRight, ChevronRight, Check } from \"lucide-react\";\n\nconst tactileGradientVariants = cva(\n  \"inline-flex shrink-0 cursor-pointer items-center justify-center font-medium inset-shadow-[#e9e8e5] inset-shadow-xs border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs transition-all duration-150 hover:bg-[#004BD9] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055FF] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform\",\n  {\n    variants: {\n      size: {\n        xs: \"h-7 px-2.5 text-xs rounded-md gap-1.5 has-[>svg]:px-2 [&_svg:not([class*='size-'])]:size-3.5\",\n        sm: \"h-8 px-3 text-xs rounded-md gap-1.5 has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        default: \"h-9 px-4 text-sm rounded-lg gap-2 has-[>svg]:px-3.5 [&_svg:not([class*='size-'])]:size-4\",\n        lg: \"h-11 px-6 text-base rounded-lg gap-2.5 has-[>svg]:px-5 [&_svg:not([class*='size-'])]:size-5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface TactileGradientButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof tactileGradientVariants> {}\n\nexport function TactileGradientButton({\n  className,\n  size,\n  children,\n  disabled,\n  ...props\n}: TactileGradientButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(tactileGradientVariants({ size, className }))}\n      {...props}\n    >\n      {children}\n    </button>\n  );\n}\n\nexport function ButtonTactileGradientSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <TactileGradientButton size=\"xs\">Extra Small</TactileGradientButton>\n      <TactileGradientButton size=\"sm\">Small</TactileGradientButton>\n      <TactileGradientButton size=\"default\">Default</TactileGradientButton>\n      <TactileGradientButton size=\"lg\">Large</TactileGradientButton>\n    </div>\n  );\n}\n\nexport function ButtonTactileGradientWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <TactileGradientButton size=\"xs\">\n        <Check />\n        <span>Confirm</span>\n      </TactileGradientButton>\n      <TactileGradientButton size=\"sm\">\n        <Check />\n        <span>Confirm</span>\n      </TactileGradientButton>\n      <TactileGradientButton size=\"default\">\n        <span>Primary Action</span>\n        <ArrowRight />\n      </TactileGradientButton>\n      <TactileGradientButton size=\"lg\">\n        <span>Primary Action</span>\n        <ChevronRight />\n      </TactileGradientButton>\n    </div>\n  );\n}\n\nexport default function ButtonTactileGradientPreview() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8 sm:p-12\">\n      <TactileGradientButton>\n        <span>Primary Action</span>\n      </TactileGradientButton>\n    </div>\n  );\n}\n",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "tags": [
+        "buttons",
+        "button",
+        "tactile",
+        "gradient"
+      ],
+      "isNew": true,
+      "exportName": "ButtonTactileGradientPreview",
+      "isDefaultExport": true
+    },
+    "button-tactile-wrap-pill": {
+      "name": "button-tactile-wrap-pill",
+      "title": "Tactile Wrap Pill Button",
+      "description": "Layered pill button featuring an inner contrast badge, frosted outer container, rotating arrow icon, and 4 engineered sizes.",
+      "category": "buttons",
+      "path": "content/components/buttons/button-tactile-wrap-pill.tsx",
+      "code": "\"use client\";\n\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport { ArrowRight } from \"lucide-react\";\n\nconst wrapPillVariants = cva(\n  \"group inline-flex shrink-0 cursor-pointer items-center rounded-full border border-border/80 bg-card text-card-foreground shadow-foreground/5 shadow-md outline-4 outline-border/20 backdrop-blur-md transition-all duration-300 hover:border-border hover:bg-card hover:shadow-lg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none\",\n  {\n    variants: {\n      size: {\n        xs: \"p-1 pr-2 gap-1.5\",\n        sm: \"p-1.5 pr-2.5 gap-2\",\n        default: \"p-2 pr-3 gap-2.5\",\n        lg: \"p-2.5 pr-4 gap-3\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nconst innerBadgeVariants = cva(\n  \"inset-shadow-primary-foreground/30 inset-shadow-xs flex items-center justify-center rounded-full bg-primary text-primary-foreground tracking-tight font-medium shadow-xs transition-colors\",\n  {\n    variants: {\n      size: {\n        xs: \"h-6 px-2.5 text-xs\",\n        sm: \"h-7 px-3 text-xs\",\n        default: \"h-9 px-3.5 text-sm\",\n        lg: \"h-11 px-5 text-base\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nconst iconCircleVariants = cva(\n  \"flex shrink-0 items-center justify-center rounded-full border-2 border-foreground/70 text-card-foreground transition-all duration-300 ease-in-out group-hover:border-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  {\n    variants: {\n      size: {\n        xs: \"size-5 [&_svg:not([class*='size-'])]:size-2.5\",\n        sm: \"size-6 [&_svg:not([class*='size-'])]:size-3\",\n        default: \"size-6 [&_svg:not([class*='size-'])]:size-3.5\",\n        lg: \"size-8 [&_svg:not([class*='size-'])]:size-4.5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface TactileWrapPillButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof wrapPillVariants> {\n  icon?: React.ReactNode;\n}\n\nexport function TactileWrapPillButton({\n  className,\n  size = \"default\",\n  children,\n  icon,\n  disabled,\n  ...props\n}: TactileWrapPillButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(wrapPillVariants({ size, className }))}\n      {...props}\n    >\n      <div className={cn(innerBadgeVariants({ size }))}>\n        <span>{children}</span>\n      </div>\n      <div className={cn(iconCircleVariants({ size }))}>\n        {icon ?? (\n          <ArrowRight className=\"transition-transform duration-300 ease-in-out group-hover:rotate-45\" />\n        )}\n      </div>\n    </button>\n  );\n}\n\nexport function ButtonTactileWrapPillSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <TactileWrapPillButton size=\"xs\">Extra Small</TactileWrapPillButton>\n      <TactileWrapPillButton size=\"sm\">Small</TactileWrapPillButton>\n      <TactileWrapPillButton size=\"default\">Default</TactileWrapPillButton>\n      <TactileWrapPillButton size=\"lg\">Large</TactileWrapPillButton>\n    </div>\n  );\n}\n\nexport function ButtonTactileWrapPillWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <TactileWrapPillButton size=\"xs\">Get Started</TactileWrapPillButton>\n      <TactileWrapPillButton size=\"sm\">Explore Catalog</TactileWrapPillButton>\n      <TactileWrapPillButton size=\"default\">Start Free Trial</TactileWrapPillButton>\n      <TactileWrapPillButton size=\"lg\">Browse Components</TactileWrapPillButton>\n    </div>\n  );\n}\n\nexport default function ButtonTactileWrapPillPreview() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8 sm:p-12\">\n      <TactileWrapPillButton>\n        Get Started\n      </TactileWrapPillButton>\n    </div>\n  );\n}\n",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "tags": [
+        "buttons",
+        "button",
+        "tactile",
+        "wrap",
+        "pill"
+      ],
+      "isNew": true,
+      "exportName": "ButtonTactileWrapPillPreview",
       "isDefaultExport": true
     },
     "card-inverted": {

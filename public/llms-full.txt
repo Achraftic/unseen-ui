@@ -5,7 +5,7 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
-Total Blocks Available: 66
+Total Blocks Available: 74
 
 ## All Component Blocks
 
@@ -78,13 +78,68 @@ Total Blocks Available: 66
 - URL: https://unseen-ui.vercel.app/auth/login-with-email
 - Registry Dependencies: button, input
 
+### Ambient Radiant Button (`button-ambient-radiant`)
+- Category: buttons
+- Description: Radiant trichrome gradient button with violet glow ring, subtle luster, and 4 engineered sizes.
+- Install Command: `npx shadcn@latest add @unseen-ui/button-ambient-radiant`
+- URL: https://unseen-ui.vercel.app/buttons/button-ambient-radiant
+- Dependencies: class-variance-authority, cn, lucide-react
+
+### Aurora Beam Button (`button-aurora`)
+- Category: buttons
+- Description: Vibrant violet button featuring a luminous refracting light beam, smooth ring glow, and 4 engineered sizes.
+- Install Command: `npx shadcn@latest add @unseen-ui/button-aurora`
+- URL: https://unseen-ui.vercel.app/buttons/button-aurora
+- Dependencies: class-variance-authority, cn, lucide-react
+
 ### Button Styles Collection (`button-collection-01`)
 - Category: buttons
 - Description: Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, aurora refraction beams, electric gradients, glass depth, and glowing rings.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-collection-01`
 - URL: https://unseen-ui.vercel.app/buttons/button-collection-01
-- Registry Dependencies: button
 - Dependencies: lucide-react
+
+### Editorial Pill Button (`button-editorial-pill`)
+- Category: buttons
+- Description: Sophisticated editorial button with serif italic typography, separate arrow medallion badge, and 4 engineered sizes.
+- Install Command: `npx shadcn@latest add @unseen-ui/button-editorial-pill`
+- URL: https://unseen-ui.vercel.app/buttons/button-editorial-pill
+- Dependencies: class-variance-authority, cn, lucide-react
+
+### Frosted Glass Button (`button-frosted-glass`)
+- Category: buttons
+- Description: Modern glassmorphic button with subtle inner sheen, gradient backdrop blur, and 4 engineered sizes.
+- Install Command: `npx shadcn@latest add @unseen-ui/button-frosted-glass`
+- URL: https://unseen-ui.vercel.app/buttons/button-frosted-glass
+- Dependencies: class-variance-authority, cn, lucide-react
+
+### Soft Destructive Button (`button-soft-destructive`)
+- Category: buttons
+- Description: Refined danger action button with soft tinted red background, tactile inset shadow, and 4 engineered sizes.
+- Install Command: `npx shadcn@latest add @unseen-ui/button-soft-destructive`
+- URL: https://unseen-ui.vercel.app/buttons/button-soft-destructive
+- Dependencies: class-variance-authority, cn, lucide-react
+
+### Solar Beam Button (`button-solar-beam`)
+- Category: buttons
+- Description: Vibrant solar orange button with luminous lower ambient light reflection, ring glow, and 4 engineered sizes.
+- Install Command: `npx shadcn@latest add @unseen-ui/button-solar-beam`
+- URL: https://unseen-ui.vercel.app/buttons/button-solar-beam
+- Dependencies: class-variance-authority, cn, lucide-react
+
+### Tactile Gradient Button (`button-tactile-gradient`)
+- Category: buttons
+- Description: Deep electric blue button with tactile top inset highlight, downward gradient, and 4 engineered sizes.
+- Install Command: `npx shadcn@latest add @unseen-ui/button-tactile-gradient`
+- URL: https://unseen-ui.vercel.app/buttons/button-tactile-gradient
+- Dependencies: class-variance-authority, cn, lucide-react
+
+### Tactile Wrap Pill Button (`button-tactile-wrap-pill`)
+- Category: buttons
+- Description: Layered pill button featuring an inner contrast badge, frosted outer container, rotating arrow icon, and 4 engineered sizes.
+- Install Command: `npx shadcn@latest add @unseen-ui/button-tactile-wrap-pill`
+- URL: https://unseen-ui.vercel.app/buttons/button-tactile-wrap-pill
+- Dependencies: class-variance-authority, cn, lucide-react
 
 ### Inverted Corner Card (`card-inverted`)
 - Category: card

@@ -1,0 +1,313 @@
+export interface ButtonExampleCode {
+  sizesCode: string;
+  iconCode: string;
+}
+
+export function getButtonExampleCode(name: string): ButtonExampleCode | null {
+  switch (name) {
+    case "button-aurora":
+      return {
+        sizesCode: `import { AuroraButton } from "@/components/button-aurora";
+
+export function AuroraButtonSizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <AuroraButton size="xs">Extra Small</AuroraButton>
+      <AuroraButton size="sm">Small</AuroraButton>
+      <AuroraButton size="default">Default</AuroraButton>
+      <AuroraButton size="lg">Large</AuroraButton>
+    </div>
+  );
+}`,
+        iconCode: `import { AuroraButton } from "@/components/button-aurora";
+import { Zap, ArrowRight } from "lucide-react";
+
+export function AuroraButtonWithIcon() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <AuroraButton size="xs">
+        <Zap />
+        <span>Get Started</span>
+      </AuroraButton>
+      <AuroraButton size="sm">
+        <Zap />
+        <span>Get Started</span>
+      </AuroraButton>
+      <AuroraButton size="default">
+        <span>Get Started Free</span>
+        <ArrowRight />
+      </AuroraButton>
+      <AuroraButton size="lg">
+        <span>Get Started Free</span>
+        <ArrowRight />
+      </AuroraButton>
+    </div>
+  );
+}`,
+      };
+
+    case "button-tactile-gradient":
+      return {
+        sizesCode: `import { TactileGradientButton } from "@/components/button-tactile-gradient";
+
+export function TactileGradientButtonSizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <TactileGradientButton size="xs">Extra Small</TactileGradientButton>
+      <TactileGradientButton size="sm">Small</TactileGradientButton>
+      <TactileGradientButton size="default">Default</TactileGradientButton>
+      <TactileGradientButton size="lg">Large</TactileGradientButton>
+    </div>
+  );
+}`,
+        iconCode: `import { TactileGradientButton } from "@/components/button-tactile-gradient";
+import { Check, ArrowRight, ChevronRight } from "lucide-react";
+
+export function TactileGradientButtonWithIcon() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <TactileGradientButton size="xs">
+        <Check />
+        <span>Confirm</span>
+      </TactileGradientButton>
+      <TactileGradientButton size="sm">
+        <Check />
+        <span>Confirm</span>
+      </TactileGradientButton>
+      <TactileGradientButton size="default">
+        <span>Primary Action</span>
+        <ArrowRight />
+      </TactileGradientButton>
+      <TactileGradientButton size="lg">
+        <span>Primary Action</span>
+        <ChevronRight />
+      </TactileGradientButton>
+    </div>
+  );
+}`,
+      };
+
+    case "button-frosted-glass":
+      return {
+        sizesCode: `import { FrostedGlassButton } from "@/components/button-frosted-glass";
+
+export function FrostedGlassButtonSizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <FrostedGlassButton size="xs">Extra Small</FrostedGlassButton>
+      <FrostedGlassButton size="sm">Small</FrostedGlassButton>
+      <FrostedGlassButton size="default">Default</FrostedGlassButton>
+      <FrostedGlassButton size="lg">Large</FrostedGlassButton>
+    </div>
+  );
+}`,
+        iconCode: `import { FrostedGlassButton } from "@/components/button-frosted-glass";
+import { Compass, Eye, ArrowUpRight } from "lucide-react";
+
+export function FrostedGlassButtonWithIcon() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <FrostedGlassButton size="xs">
+        <Compass />
+        <span>Explore</span>
+      </FrostedGlassButton>
+      <FrostedGlassButton size="sm">
+        <Compass />
+        <span>Explore</span>
+      </FrostedGlassButton>
+      <FrostedGlassButton size="default">
+        <Eye />
+        <span>View Details</span>
+      </FrostedGlassButton>
+      <FrostedGlassButton size="lg">
+        <span>Documentation</span>
+        <ArrowUpRight />
+      </FrostedGlassButton>
+    </div>
+  );
+}`,
+      };
+
+    case "button-ambient-radiant":
+      return {
+        sizesCode: `import { AmbientRadiantButton } from "@/components/button-ambient-radiant";
+
+export function AmbientRadiantButtonSizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <AmbientRadiantButton size="xs">Extra Small</AmbientRadiantButton>
+      <AmbientRadiantButton size="sm">Small</AmbientRadiantButton>
+      <AmbientRadiantButton size="default">Default</AmbientRadiantButton>
+      <AmbientRadiantButton size="lg">Large</AmbientRadiantButton>
+    </div>
+  );
+}`,
+        iconCode: `import { AmbientRadiantButton } from "@/components/button-ambient-radiant";
+import { Zap, Crown, ArrowRight } from "lucide-react";
+
+export function AmbientRadiantButtonWithIcon() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <AmbientRadiantButton size="xs">
+        <Zap />
+        <span>Upgrade</span>
+      </AmbientRadiantButton>
+      <AmbientRadiantButton size="sm">
+        <Zap />
+        <span>Upgrade</span>
+      </AmbientRadiantButton>
+      <AmbientRadiantButton size="default">
+        <Crown />
+        <span>Upgrade Plan</span>
+      </AmbientRadiantButton>
+      <AmbientRadiantButton size="lg">
+        <span>Upgrade Plan</span>
+        <ArrowRight />
+      </AmbientRadiantButton>
+    </div>
+  );
+}`,
+      };
+
+    case "button-soft-destructive":
+      return {
+        sizesCode: `import { SoftDestructiveButton } from "@/components/button-soft-destructive";
+
+export function SoftDestructiveButtonSizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <SoftDestructiveButton size="xs">Extra Small</SoftDestructiveButton>
+      <SoftDestructiveButton size="sm">Small</SoftDestructiveButton>
+      <SoftDestructiveButton size="default">Default</SoftDestructiveButton>
+      <SoftDestructiveButton size="lg">Large</SoftDestructiveButton>
+    </div>
+  );
+}`,
+        iconCode: `import { SoftDestructiveButton } from "@/components/button-soft-destructive";
+import { XCircle, AlertCircle, Trash2 } from "lucide-react";
+
+export function SoftDestructiveButtonWithIcon() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <SoftDestructiveButton size="xs">
+        <XCircle />
+        <span>Remove</span>
+      </SoftDestructiveButton>
+      <SoftDestructiveButton size="sm">
+        <XCircle />
+        <span>Remove</span>
+      </SoftDestructiveButton>
+      <SoftDestructiveButton size="default">
+        <AlertCircle />
+        <span>Delete Account</span>
+      </SoftDestructiveButton>
+      <SoftDestructiveButton size="lg">
+        <Trash2 />
+        <span>Delete Permanently</span>
+      </SoftDestructiveButton>
+    </div>
+  );
+}`,
+      };
+
+    case "button-tactile-wrap-pill":
+      return {
+        sizesCode: `import { TactileWrapPillButton } from "@/components/button-tactile-wrap-pill";
+
+export function TactileWrapPillButtonSizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <TactileWrapPillButton size="xs">Extra Small</TactileWrapPillButton>
+      <TactileWrapPillButton size="sm">Small</TactileWrapPillButton>
+      <TactileWrapPillButton size="default">Default</TactileWrapPillButton>
+      <TactileWrapPillButton size="lg">Large</TactileWrapPillButton>
+    </div>
+  );
+}`,
+        iconCode: `import { TactileWrapPillButton } from "@/components/button-tactile-wrap-pill";
+
+export function TactileWrapPillButtonWithIcon() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <TactileWrapPillButton size="xs">Get Started</TactileWrapPillButton>
+      <TactileWrapPillButton size="sm">Explore Catalog</TactileWrapPillButton>
+      <TactileWrapPillButton size="default">Start Free Trial</TactileWrapPillButton>
+      <TactileWrapPillButton size="lg">Browse Components</TactileWrapPillButton>
+    </div>
+  );
+}`,
+      };
+
+    case "button-solar-beam":
+      return {
+        sizesCode: `import { SolarBeamButton } from "@/components/button-solar-beam";
+
+export function SolarBeamButtonSizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <SolarBeamButton size="xs">Extra Small</SolarBeamButton>
+      <SolarBeamButton size="sm">Small</SolarBeamButton>
+      <SolarBeamButton size="default">Default</SolarBeamButton>
+      <SolarBeamButton size="lg">Large</SolarBeamButton>
+    </div>
+  );
+}`,
+        iconCode: `import { SolarBeamButton } from "@/components/button-solar-beam";
+import { Sun, Flame, ArrowRight } from "lucide-react";
+
+export function SolarBeamButtonWithIcon() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <SolarBeamButton size="xs">
+        <Sun />
+        <span>Get Started</span>
+      </SolarBeamButton>
+      <SolarBeamButton size="sm">
+        <Flame />
+        <span>Get Started</span>
+      </SolarBeamButton>
+      <SolarBeamButton size="default">
+        <span>Get Started Free</span>
+        <ArrowRight />
+      </SolarBeamButton>
+      <SolarBeamButton size="lg">
+        <span>Get Started Free</span>
+        <ArrowRight />
+      </SolarBeamButton>
+    </div>
+  );
+}`,
+      };
+
+    case "button-editorial-pill":
+      return {
+        sizesCode: `import { EditorialPillButton } from "@/components/button-editorial-pill";
+
+export function EditorialPillButtonSizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <EditorialPillButton size="xs">Extra Small</EditorialPillButton>
+      <EditorialPillButton size="sm">Small</EditorialPillButton>
+      <EditorialPillButton size="default">Default</EditorialPillButton>
+      <EditorialPillButton size="lg">Large</EditorialPillButton>
+    </div>
+  );
+}`,
+        iconCode: `import { EditorialPillButton } from "@/components/button-editorial-pill";
+
+export function EditorialPillButtonWithIcon() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <EditorialPillButton size="xs">Book a call</EditorialPillButton>
+      <EditorialPillButton size="sm">Schedule meeting</EditorialPillButton>
+      <EditorialPillButton size="default">Consultation</EditorialPillButton>
+      <EditorialPillButton size="lg">Reserve session</EditorialPillButton>
+    </div>
+  );
+}`,
+      };
+
+    default:
+      return null;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-frosted-glass",
+  "type": "registry:block",
+  "title": "Frosted Glass Button",
+  "description": "Modern glassmorphic button with subtle inner sheen, gradient backdrop blur, and 4 engineered sizes.",
+  "registryDependencies": [],
+  "dependencies": [
+    "class-variance-authority",
+    "cn",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "content/components/buttons/button-frosted-glass.tsx",
+      "type": "registry:component",
+      "target": "components/button-frosted-glass.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport { Eye, ArrowUpRight, Compass } from \"lucide-react\";\n\nconst frostedGlassVariants = cva(\n  \"inline-flex shrink-0 cursor-pointer items-center justify-center font-medium inset-shadow-muted-foreground/35 inset-shadow-sm border border-border/40 bg-gradient-to-l from-muted/50 to-background text-foreground shadow-md backdrop-blur transition-all duration-150 hover:from-muted/70 hover:to-background active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform\",\n  {\n    variants: {\n      size: {\n        xs: \"h-7 px-3 text-xs rounded-full gap-1.5 has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        sm: \"h-8 px-3.5 text-xs rounded-full gap-1.5 has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-3.5\",\n        default: \"h-10 px-5 text-sm rounded-full gap-2 has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-4\",\n        lg: \"h-12 px-7 text-base rounded-full gap-2.5 has-[>svg]:px-5.5 [&_svg:not([class*='size-'])]:size-5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface FrostedGlassButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof frostedGlassVariants> {}\n\nexport function FrostedGlassButton({\n  className,\n  size,\n  children,\n  disabled,\n  ...props\n}: FrostedGlassButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(frostedGlassVariants({ size, className }))}\n      {...props}\n    >\n      {children}\n    </button>\n  );\n}\n\nexport function ButtonFrostedGlassSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <FrostedGlassButton size=\"xs\">Extra Small</FrostedGlassButton>\n      <FrostedGlassButton size=\"sm\">Small</FrostedGlassButton>\n      <FrostedGlassButton size=\"default\">Default</FrostedGlassButton>\n      <FrostedGlassButton size=\"lg\">Large</FrostedGlassButton>\n    </div>\n  );\n}\n\nexport function ButtonFrostedGlassWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10\">\n      <FrostedGlassButton size=\"xs\">\n        <Compass />\n        <span>Explore</span>\n      </FrostedGlassButton>\n      <FrostedGlassButton size=\"sm\">\n        <Compass />\n        <span>Explore</span>\n      </FrostedGlassButton>\n      <FrostedGlassButton size=\"default\">\n        <Eye />\n        <span>View Details</span>\n      </FrostedGlassButton>\n      <FrostedGlassButton size=\"lg\">\n        <span>Documentation</span>\n        <ArrowUpRight />\n      </FrostedGlassButton>\n    </div>\n  );\n}\n\nexport default function ButtonFrostedGlassPreview() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8 sm:p-12\">\n      <FrostedGlassButton>\n        <span>View Details</span>\n      </FrostedGlassButton>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "buttons"
+  ]
+}

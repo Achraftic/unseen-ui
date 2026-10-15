@@ -3,17 +3,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { codeToHtml } from "shiki";
-import { getAllBlocks, getBlock, getRelatedBlocks, getExploreMoreBlocks } from "@/lib/registry";
+import { getAllBlocks, getBlock, getExploreMoreBlocks } from "@/lib/registry";
 
 import {
   BlockDependencies,
   BlockPreviewWrapper,
+  ButtonExamplesClient,
   JsonLd,
   getBreadcrumbSchema,
   getComponentBlockSchema,
 } from "@/components/site";
 import { CategorySkeleton } from "@/components/skeletons/category-skeleton";
 import { generateBasicUsageCode } from "@/lib/block-usage";
+import { getButtonExampleCode } from "@/lib/button-examples-code";
 import { siteConfig } from "@/lib/site";
 
 interface BlockPageProps {
@@ -91,13 +93,16 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
 
   const categoryTitle = block.category.charAt(0).toUpperCase() + block.category.slice(1);
 
-  // Related blocks in the same category
-  const related = getRelatedBlocks(block.category, block.name, 3);
   // Cross-category recommendations
   const exploreMore = getExploreMoreBlocks(block.category, block.name, 3);
 
+  const buttonExamples =
+    block.category.toLowerCase() === "buttons" && block.name !== "button-collection-01"
+      ? getButtonExampleCode(block.name)
+      : null;
+
   // Syntax highlight code on server
-  const [highlightedCode, highlightedUsageCode] = await Promise.all([
+  const [highlightedCode, highlightedUsageCode, sizesCodeHtml, iconCodeHtml] = await Promise.all([
     codeToHtml(block.code.trim(), {
       lang: "tsx",
       themes: {
@@ -114,6 +119,26 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
       },
       defaultColor: false,
     }),
+    buttonExamples
+      ? codeToHtml(buttonExamples.sizesCode.trim(), {
+          lang: "tsx",
+          themes: {
+            light: "github-light",
+            dark: "github-dark",
+          },
+          defaultColor: false,
+        })
+      : Promise.resolve(""),
+    buttonExamples
+      ? codeToHtml(buttonExamples.iconCode.trim(), {
+          lang: "tsx",
+          themes: {
+            light: "github-light",
+            dark: "github-dark",
+          },
+          defaultColor: false,
+        })
+      : Promise.resolve(""),
   ]);
 
   const blockStructuredData = {
@@ -162,7 +187,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
           </p>
         </div>
 
-        {/* Main Interactive Block View */}
+        {/* Main Interactive Block View (Default Button) */}
         <div className="mt-8">
           <BlockPreviewWrapper
             block={block}
@@ -172,6 +197,17 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
           />
         </div>
 
+        {/* Examples Section for Buttons (Sizes & With Icon) */}
+        {buttonExamples && (
+          <ButtonExamplesClient
+            blockName={block.name}
+            sizesCode={buttonExamples.sizesCode}
+            sizesCodeHtml={sizesCodeHtml}
+            iconCode={buttonExamples.iconCode}
+            iconCodeHtml={iconCodeHtml}
+          />
+        )}
+
         {/* Dependencies and Registry Info */}
         <BlockDependencies
           dependencies={block.dependencies}
@@ -179,31 +215,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
           className="mt-14"
         />
 
-        {/* Related Blocks in the same category */}
-        {related.length > 0 && (
-          <div className="mt-16">
-            <h3 className="mb-6 font-medium text-foreground text-lg">More in {block.category}</h3>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((rel) => (
-                <Link
-                  key={rel.name}
-                  href={`/${rel.category}/${rel.name}`}
-                  className="group preview-card flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200">
-                  <div className="flex aspect-4/3 w-full items-center justify-center bg-muted/40 transition-colors group-hover:bg-muted/60">
-                    <CategorySkeleton name={rel.name} category={rel.category} />
-                  </div>
-                  <div className="flex items-center justify-between p-4">
-                    <span className="font-medium text-foreground text-xs group-hover:underline">
-                      {rel.title}
-                    </span>
-                    <span className="text-[10px] text-muted-foreground">View →</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
 
         {/* Cross-Category Exploration */}
         {exploreMore.length > 0 && (

@@ -19,3 +19,4 @@ export * from "./home-hero";
 export { HeroSection as HomeHero } from "./home-hero";
 export * from "./package-manager-icons";
 export * from "./ai-chat-icons";
+export * from "./button-examples-client";

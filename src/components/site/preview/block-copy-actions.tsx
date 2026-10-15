@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, Check, Copy, FileText, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Copy, FileText, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -146,14 +146,11 @@ export function BlockCopyActions({
             variant={variant}
             size={size}
             onClick={handleCopyCode}
-            className="h-8 gap-1.5 border-none bg-card px-2.5 font-medium text-muted-foreground text-xs shadow-sm hover:bg-card/90 hover:text-foreground"
+            className="gap-1.5  bg-card px-2.5 font-medium text-muted-foreground text-xs shadow-sm hover:bg-card/90 hover:text-foreground "
             title="Copy raw code">
-            {copiedType === "code" ? (
-              <Check className="size-3.5 text-success" />
-            ) : (
-              <Copy className="size-3.5" />
-            )}
-            <span>{copiedType === "code" ? "Copied" : "Code"}</span>
+            <Copy className="size-3.5" />
+            <span>Code</span>
+            <ChevronDown className="size-3.5" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-[185px]">

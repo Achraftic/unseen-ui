@@ -31,7 +31,7 @@ export function BlockViewportControls({
         className={cn(
           "size-7 rounded-sm transition-colors max-sm:hidden",
           activeSize >= 90
-            ? "bg-background font-medium text-foreground shadow-xs"
+            ? "bg-card font-medium text-foreground shadow-xs"
             : "text-muted-foreground hover:text-foreground",
         )}
         title="Desktop (100%)">
@@ -48,7 +48,7 @@ export function BlockViewportControls({
         className={cn(
           "size-7 rounded-sm transition-colors max-sm:hidden",
           activeSize >= 50 && activeSize < 90
-            ? "bg-background font-medium text-foreground shadow-xs"
+            ? "bg-card font-medium text-foreground shadow-xs"
             : "text-muted-foreground hover:text-foreground",
         )}
         title="Tablet (65%)">

@@ -35,7 +35,17 @@ import {
   Header03Skeleton,
   HeaderNotifications01Skeleton,
 } from "./nav-skeletons";
-import { ButtonCollection01Skeleton } from "./button-skeletons";
+import {
+  ButtonCollection01Skeleton,
+  ButtonAuroraSkeleton,
+  ButtonTactileGradientSkeleton,
+  ButtonFrostedGlassSkeleton,
+  ButtonAmbientRadiantSkeleton,
+  ButtonSoftDestructiveSkeleton,
+  ButtonTactileWrapPillSkeleton,
+  ButtonSolarBeamSkeleton,
+  ButtonEditorialPillSkeleton,
+} from "./button-skeletons";
 import {
   ContactForm01Skeleton,
   MultiSelect01Skeleton,
@@ -159,9 +169,27 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
     case "dropzone-form-01":
       return <DropzoneForm01Skeleton className={className} />;
 
-    // ---------------- MARKETING & DISPLAY ----------------
+    // ---------------- BUTTONS CATEGORY ----------------
     case "button-collection-01":
       return <ButtonCollection01Skeleton className={className} />;
+    case "button-aurora":
+      return <ButtonAuroraSkeleton className={className} />;
+    case "button-tactile-gradient":
+      return <ButtonTactileGradientSkeleton className={className} />;
+    case "button-frosted-glass":
+      return <ButtonFrostedGlassSkeleton className={className} />;
+    case "button-ambient-radiant":
+      return <ButtonAmbientRadiantSkeleton className={className} />;
+    case "button-soft-destructive":
+      return <ButtonSoftDestructiveSkeleton className={className} />;
+    case "button-tactile-wrap-pill":
+      return <ButtonTactileWrapPillSkeleton className={className} />;
+    case "button-solar-beam":
+      return <ButtonSolarBeamSkeleton className={className} />;
+    case "button-editorial-pill":
+      return <ButtonEditorialPillSkeleton className={className} />;
+
+    // ---------------- MARKETING & DISPLAY ----------------
     case "video-dialog-01":
       return <VideoDialog01Skeleton className={className} />;
     case "features-01":
@@ -239,6 +267,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <FooterDefaultSkeleton className={className} />;
     case "not-found":
       return <NotFoundDefaultSkeleton className={className} />;
+    case "buttons":
+      return <ButtonCollection01Skeleton className={className} />;
     default:
       return <CardDefaultSkeleton className={className} />;
   }

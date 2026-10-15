@@ -221,6 +221,23 @@ export function generateRegistry() {
         }
       }
 
+      // For button-collection-01, bundle the individual button component files
+      if (category === "buttons" && name === "button-collection-01") {
+        const buttonFiles = fs
+          .readdirSync(catDir)
+          .filter((f) => f.endsWith(".tsx") && f !== "button-collection-01.tsx");
+
+        for (const bf of buttonFiles) {
+          const bfPath = path.join(catDir, bf);
+          registryItem.files.push({
+            path: `content/components/buttons/${bf}`,
+            type: "registry:component",
+            target: `components/${bf}`,
+            content: cleanSourceCode(fs.readFileSync(bfPath, "utf-8")),
+          });
+        }
+      }
+
       const outPath = path.join(PUBLIC_R_DIR, `${name}.json`);
       fs.writeFileSync(outPath, JSON.stringify(registryItem, null, 2), "utf-8");
       allItems.push(registryItem);

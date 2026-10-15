@@ -28,7 +28,7 @@ export function BlockDependencies({
     <div className={cn("space-y-3", className)}>
       <h3 className="font-medium text-base text-foreground tracking-tight">Dependencies</h3>
       {uniqueDeps.length > 0 ? (
-        <CliCommand packages={uniqueDeps} />
+        <CliCommand packages={uniqueDeps} classNameCmdText="max-w-full sm:max-w-full md:max-w-full" />
       ) : (
         <p className="text-muted-foreground text-xs">No external package dependencies required.</p>
       )}
