@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Logo from "@/components/core/logo";
+import Logo from "@/components/features/brand/logo";
 import { CategoryDropdown } from "./category-dropdown";
 import { siteConfig } from "@/lib/site";
 import type { SearchCategoryItem } from "@/lib/registry";

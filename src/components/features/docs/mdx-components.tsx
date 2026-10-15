@@ -1,7 +1,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { codeToHtml } from "shiki";
-import { CodeSnippet } from "@/components/site/preview/code-snippet";
+import { CodeSnippet } from "@/components/features/block-preview/code-snippet";
 import {
   Table,
   TableBody,

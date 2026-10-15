@@ -2,8 +2,8 @@
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CodeSnippet } from "./code-snippet";
-import { CopyButton } from "./copy-button";
+import { CodeSnippet } from "@/components/features/block-preview/code-snippet";
+import { CopyButton } from "@/components/features/block-preview/copy-button";
 
 const BUTTON_SIZES_COMPONENTS: Record<string, ComponentType> = {
   "button-aurora": dynamic(

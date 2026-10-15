@@ -4,11 +4,7 @@ import type { CSSProperties } from "react";
 
 import "@/app/styles/dotmatrix-loader.css";
 import { useMemo } from "react";
-import {
-  useDotMatrixPhases,
-  usePrefersReducedMotion,
-  useCyclePhase,
-} from "@/components/ui/dotmatrix-hooks";
+import { useDotMatrixPhases, usePrefersReducedMotion, useCyclePhase } from "./dotmatrix-hooks";
 
 export type MatrixPattern = "diamond" | "full" | "outline" | "rose" | "cross" | "rings";
 export type DotShape = "circle" | "square" | "diamond" | "hearts";

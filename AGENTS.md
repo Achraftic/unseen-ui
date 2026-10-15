@@ -118,15 +118,21 @@ UnseenUI/
     │       └── preview/
     │           └── [name]/page.tsx      # Chromeless preview for iframes
     ├── components/
-    │   ├── site/              # Modular site chrome & shared components
-    │   │   ├── navigation/    # Header, footer, main-nav, mobile-nav, theme-toggle, search
-    │   │   ├── preview/       # Block previews, galleries, cli-command, copy-button
-    │   │   ├── backgrounds/   # Dot grid and squares background canvas
+    │   ├── features/          # Domain-driven feature components (each with index.ts barrel)
+    │   │   ├── brand/         # Logos, brand button variants, AI chat icons
+    │   │   ├── navigation/    # Site header, footer, main-nav, mobile-nav, search, theme-toggle, skeleton
+    │   │   ├── block-preview/ # Block preview canvas, code panel, toolbar, viewport controls, cli-command
+    │   │   ├── category/      # Category cards, gallery header, category list
+    │   │   ├── home/          # Homepage hero section
     │   │   ├── templates/     # Template cards and showcase list
-    │   │   ├── feedback/      # Global loading provider, coming-soon placeholders
+    │   │   ├── docs/          # Docs shell, sidebar, mobile nav, MDX components
     │   │   ├── seo/           # JsonLd structured data schemas
-    │   │   └── index.ts       # Unified barrel export
-    │   ├── skeletons/         # Modular wireframe skeletons
+    │   │   ├── feedback/      # Global loading provider, error states, coming-soon
+    │   │   ├── backgrounds/   # Dot grid and squares interactive canvas backgrounds
+    │   │   ├── buttons/       # Button showcase client and button skeletons
+    │   │   └── index.ts       # Master barrel exporting all features
+    │   ├── dotmates/          # Mascot / character avatar component system
+    │   ├── skeletons/         # Modular wireframe skeletons & dispatcher router
     │   │   ├── types.ts       # Shared skeleton interfaces
     │   │   ├── card-skeletons.tsx
     │   │   ├── chat-skeletons.tsx
@@ -137,6 +143,7 @@ UnseenUI/
     │   │   ├── category-skeleton.tsx # Lightweight router / dispatcher
     │   │   └── index.ts       # Barrel export
     │   └── ui/                # Core shadcn UI primitives (button, badge, dialog, etc.)
+    │       └── custom/        # Heavy engine renderers (dotmatrix-core, metallic-paint, etc.)
     └── lib/
         ├── registry.ts        # Type definitions and registry reader utilities
         ├── blocks-data.json   # Auto-generated static block cache

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
-import { JsonLd, getBreadcrumbSchema } from "@/components/site";
+import { JsonLd, getBreadcrumbSchema } from "@/components/features/seo";
 
 export const metadata: Metadata = {
   title: `Changelog | What's New in ${siteConfig.name}`,

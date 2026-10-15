@@ -1,17 +1,20 @@
-// Core brand primitives
-export { default as Logo, type LogoProps } from "@/components/core/logo";
+// Core brand primitives re-exported from features/brand for backward compatibility
+export { default as Logo, type LogoProps } from "../features/brand/logo";
 export {
-  default as MetallicLogo,
+  MetallicLogo,
   MetallicLogo as LogoMetallic,
   type MetallicLogoProps,
-} from "@/components/core/metallic-logo";
+} from "../features/brand/metallic-logo";
 export {
   PrimaryButton,
   PrimaryBtn,
   type PrimaryButtonProps,
-} from "@/components/core/primary-btn";
+  type PrimaryBtnProps,
+} from "../features/brand/primary-btn";
 export {
   SecondaryButton,
   SecondaryBtn,
   type SecondaryButtonProps,
-} from "@/components/core/secondary-btn";
+  type SecondaryBtnProps,
+} from "../features/brand/secondary-btn";
+export * from "../features/brand/ai-chat-icons";

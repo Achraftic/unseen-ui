@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { TemplateList, ComingSoon, JsonLd, getBreadcrumbSchema } from "@/components/site";
+import { TemplateList } from "@/components/features/templates";
+import { ComingSoon } from "@/components/features/feedback";
+import { JsonLd, getBreadcrumbSchema } from "@/components/features/seo";
 import { isRouteSoon } from "@/lib/nav";
 import { siteConfig } from "@/lib/site";
 

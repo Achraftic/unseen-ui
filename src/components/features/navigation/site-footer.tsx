@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Logo from "@/components/core/logo";
+import Logo from "@/components/features/brand/logo";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 

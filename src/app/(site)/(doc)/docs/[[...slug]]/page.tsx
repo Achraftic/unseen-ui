@@ -9,8 +9,8 @@ import {
   getDocStructuredData,
   REDIRECT_MAP,
 } from "@/lib/docs";
-import { JsonLd } from "@/components/site/seo";
-import { mdxComponents } from "@/components/site/docs";
+import { JsonLd } from "@/components/features/seo";
+import { mdxComponents } from "@/components/features/docs";
 
 interface DocsPageProps {
   params: Promise<{

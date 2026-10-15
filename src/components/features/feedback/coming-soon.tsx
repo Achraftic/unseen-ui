@@ -1,10 +1,10 @@
 import type * as React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PrimaryBtn, SecondaryBtn } from "@/components/core";
+import { PrimaryBtn, SecondaryBtn } from "@/components/features/brand";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { DotGrid } from "@/components/site/backgrounds/dot-grid-background";
+import { DotGrid } from "@/components/features/backgrounds";
 
 export interface ComingSoonProps {
   /** Title of the upcoming section or page */

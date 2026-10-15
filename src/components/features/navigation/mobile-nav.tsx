@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Box, FileText, LayoutTemplate, Smile, ExternalLink } from "lucide-react";
-import Logo from "@/components/core/logo";
+import Logo from "@/components/features/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import {
@@ -16,7 +16,7 @@ import {
   DrawerHandle,
 } from "@/components/ui/drawer";
 import { SidebarProvider } from "@/components/ui/sidebar";
-import { DocsSidebar } from "@/components/site/docs/docs-sidebar";
+import { DocsSidebar } from "@/components/features/docs/docs-sidebar";
 import { siteConfig } from "@/lib/site";
 import { getCategories, type SearchCategoryItem, type CategorySummary } from "@/lib/registry";
 import { cn } from "@/lib/utils";

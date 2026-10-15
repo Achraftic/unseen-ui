@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { ErrorState } from "@/components/site/feedback";
+import { ErrorState } from "@/components/features/feedback";
 
 export default function RootError({
   error,

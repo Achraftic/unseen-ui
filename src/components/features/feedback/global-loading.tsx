@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { DotmSquare3 } from "@/components/ui/dotm-square-3";
+import { DotmSquare3 } from "@/components/ui/custom/dotm-square-3";
 import { cn } from "@/lib/utils";
 
 interface GlobalLoadingContextValue {

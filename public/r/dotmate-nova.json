@@ -4,8 +4,12 @@
   "type": "registry:block",
   "title": "Nova DotMate Avatar",
   "description": "Nova: a starburst vector avatar (Cosmic Spark) with expressive styling.",
-  "registryDependencies": ["button"],
-  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
   "files": [
     {
       "path": "content/components/dotmates/dotmate-nova.tsx",
@@ -50,5 +54,7 @@
       "content": "import { forwardRef } from \"react\";\nimport { AvatarBase } from \"./AvatarBase\";\nimport type { AvatarConfig } from \"./AvatarBase\";\nimport { flower } from \"./shapes\";\nimport type { AvatarProps } from \"./types\";\n\nconst config: AvatarConfig = {\n  shape: flower(6, 58, 9),\n  defaultColor: \"#FF8FC2\",\n  face: { eyes: \"happy\", mouth: \"smile\", dy: 0 },\n  gloss: { cx: -18, cy: -26, rx: 15, ry: 8, rotate: -35 },\n  bounce: { cy: 56, rx: 46 },\n  anchors: { top: [0, -67], left: [-62, 0], right: [62, 0], chest: [0, 36], eyeLine: -6 },\n};\n\n/** Nova: six-lobed flower avatar. Accepts any <svg> prop plus size, title and color. */\nexport const Nova = forwardRef<SVGSVGElement, AvatarProps>(function Nova(props, ref) {\n  return <AvatarBase ref={ref} config={config} {...props} />;\n});\n"
     }
   ],
-  "categories": ["dotmates"]
+  "categories": [
+    "dotmates"
+  ]
 }

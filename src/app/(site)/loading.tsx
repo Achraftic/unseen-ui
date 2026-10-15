@@ -1,4 +1,4 @@
-import { DotmSquare3 } from "@/components/ui/dotm-square-3";
+import { DotmSquare3 } from "@/components/ui/custom/dotm-square-3";
 
 export default function SiteLoading() {
   return (

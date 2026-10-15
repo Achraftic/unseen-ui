@@ -1,8 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
-import { PrimaryButton } from "@/components/core/primary-btn";
-import { SecondaryButton } from "@/components/core/secondary-btn";
+import { PrimaryButton, SecondaryButton } from "@/components/features/brand";
 import {
   NextJs,
   React as ReactIcon,

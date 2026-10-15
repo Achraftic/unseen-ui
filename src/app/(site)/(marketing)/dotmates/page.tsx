@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { codeToHtml } from "shiki";
-import { DotGrid, JsonLd, getBreadcrumbSchema } from "@/components/site";
+import { DotGrid } from "@/components/features/backgrounds";
+import { JsonLd, getBreadcrumbSchema } from "@/components/features/seo";
 import { siteConfig } from "@/lib/site";
 import { DotmatesCollection } from "@content/components/dotmates/dotmates-collection";
 import { DotmatesHeroSection } from "./hero-section";

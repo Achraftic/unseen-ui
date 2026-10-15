@@ -1,13 +1,13 @@
 import { getAllBlocks, getCategories } from "@/lib/registry";
+import { CategoryGallery } from "@/components/features/category";
+import { DotGrid } from "@/components/features/backgrounds";
+import { HeroSection } from "@/components/features/home";
 import {
-  CategoryGallery,
-  DotGrid,
-  HeroSection,
   JsonLd,
   getWebSiteSchema,
   getOrganizationSchema,
   getRegistryApplicationSchema,
-} from "@/components/site";
+} from "@/components/features/seo";
 
 export default function HomePage() {
   const blocks = getAllBlocks().filter((block) => block.category !== "dotmates");

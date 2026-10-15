@@ -1,6 +1,5 @@
 "use client";
-
-import { CodeSnippet } from "@/components/site/preview/code-snippet";
+import { CodeSnippet } from "@/components/features/block-preview/code-snippet";
 import type { ExampleData } from "./examples-data";
 
 export interface DotmatesUsageCodeViewerProps {

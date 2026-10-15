@@ -5,14 +5,9 @@ import { ChevronRight } from "lucide-react";
 import { codeToHtml } from "shiki";
 import { getAllBlocks, getBlock, getExploreMoreBlocks } from "@/lib/registry";
 
-import {
-  BlockDependencies,
-  BlockPreviewWrapper,
-  ButtonExamplesClient,
-  JsonLd,
-  getBreadcrumbSchema,
-  getComponentBlockSchema,
-} from "@/components/site";
+import { BlockDependencies, BlockPreviewWrapper } from "@/components/features/block-preview";
+import { ButtonExamplesClient } from "@/components/features/buttons";
+import { JsonLd, getBreadcrumbSchema, getComponentBlockSchema } from "@/components/features/seo";
 import { CategorySkeleton } from "@/components/skeletons/category-skeleton";
 import { generateBasicUsageCode } from "@/lib/block-usage";
 import { getButtonExampleCode } from "@/lib/button-examples-code";

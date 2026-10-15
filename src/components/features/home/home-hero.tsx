@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "motion/react";
-import { PrimaryButton } from "@/components/core/primary-btn";
-import { MetallicLogo, SecondaryButton } from "@/components/core";
+import { MetallicLogo, PrimaryButton, SecondaryButton } from "@/components/features/brand";
 import { cn } from "@/lib/utils";
 
 export interface HeroSectionProps {

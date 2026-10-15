@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllBlocks, getBlock } from "@/lib/registry";
 import { PreviewClientWrapper } from "./preview-client-wrapper";
-import { ThemeToggle } from "@/components/site";
+import { ThemeToggle } from "@/components/features/navigation";
 
 interface PreviewPageProps {
   params: Promise<{

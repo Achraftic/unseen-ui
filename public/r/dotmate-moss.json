@@ -4,8 +4,12 @@
   "type": "registry:block",
   "title": "Moss DotMate Avatar",
   "description": "Moss: a soft blob vector avatar (Friendly Sprout) with expressive styling.",
-  "registryDependencies": ["button"],
-  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
   "files": [
     {
       "path": "content/components/dotmates/dotmate-moss.tsx",
@@ -50,5 +54,7 @@
       "content": "import { forwardRef } from \"react\";\nimport { AvatarBase } from \"./AvatarBase\";\nimport type { AvatarConfig } from \"./AvatarBase\";\nimport { roundedRect } from \"./shapes\";\nimport type { AvatarProps } from \"./types\";\n\nconst config: AvatarConfig = {\n  shape: roundedRect(124, 124, 40),\n  defaultColor: \"#6FCB8A\",\n  face: { eyes: \"sleepy\", mouth: \"flat\", dy: 2 },\n  gloss: { cx: -30, cy: -42, rx: 22, ry: 10, rotate: -30 },\n  bounce: { cy: 58, rx: 52 },\n  anchors: { top: [0, -62], left: [-62, 0], right: [62, 0], chest: [0, 36], eyeLine: -4 },\n};\n\n/** Moss: soft squircle avatar. Accepts any <svg> prop plus size, title and color. */\nexport const Moss = forwardRef<SVGSVGElement, AvatarProps>(function Moss(props, ref) {\n  return <AvatarBase ref={ref} config={config} {...props} />;\n});\n"
     }
   ],
-  "categories": ["dotmates"]
+  "categories": [
+    "dotmates"
+  ]
 }

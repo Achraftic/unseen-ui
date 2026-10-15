@@ -1,4 +1,4 @@
-import { SiteHeader, SiteFooter } from "@/components/site";
+import { SiteHeader, SiteFooter } from "@/components/features/navigation";
 import { getSearchData } from "@/lib/registry";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {

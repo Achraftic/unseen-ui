@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
-import { getBreadcrumbSchema } from "@/components/site/seo";
+import { getBreadcrumbSchema } from "@/components/features/seo";
 
 export interface DocConfig {
   slug: string;

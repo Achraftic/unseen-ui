@@ -1,5 +1,5 @@
-import { SiteHeader } from "@/components/site";
-import { DocsShell } from "@/components/site/docs";
+import { SiteHeader } from "@/components/features/navigation";
+import { DocsShell } from "@/components/features/docs";
 import { getSearchData, getCategories } from "@/lib/registry";
 
 export default function DocGroupLayout({ children }: { children: React.ReactNode }) {

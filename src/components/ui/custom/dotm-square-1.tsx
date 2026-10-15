@@ -2,12 +2,13 @@
 
 import type { CSSProperties } from "react";
 
-import { DotMatrixBase } from "@/components/ui/dotmatrix-core";
-import { useDotMatrixPhases } from "@/components/ui/dotmatrix-hooks";
-import { trBlPathNormFromIndex } from "@/components/ui/dotmatrix-core";
-import { usePrefersReducedMotion } from "@/components/ui/dotmatrix-hooks";
-import type { DotAnimationResolver } from "@/components/ui/dotmatrix-core";
-import type { DotMatrixCommonProps } from "@/components/ui/dotmatrix-core";
+import {
+  DotMatrixBase,
+  trBlPathNormFromIndex,
+  type DotAnimationResolver,
+  type DotMatrixCommonProps,
+} from "./dotmatrix-core";
+import { useDotMatrixPhases, usePrefersReducedMotion } from "./dotmatrix-hooks";
 
 export type DotmSquare1Props = DotMatrixCommonProps;
 

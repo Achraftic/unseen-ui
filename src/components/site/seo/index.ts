@@ -1,1 +1,1 @@
-export * from "./json-ld";
+export * from "../../features/seo";
