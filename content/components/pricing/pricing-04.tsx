@@ -90,7 +90,10 @@ export default function Pricing04() {
             <span>Annual</span>
             <span
               className={cn(
-                "rounded-full bg-secondary-foreground px-1.5 py-0.5 font-semibold text-[10px] text-secondary",
+                "rounded-full px-1.5 py-0.5 font-semibold text-[10px]",
+                billingCycle === "annually"
+                  ? "bg-primary-foreground/20 text-primary-foreground"
+                  : "bg-primary/10 text-primary",
               )}>
               Save 20%
             </span>
@@ -153,8 +156,10 @@ export default function Pricing04() {
                     size="lg"
                     variant={plan.popular ? "default" : "outline"}
                     className={cn(
-                      "group mt-8 w-full rounded-full",
-                      plan.popular && "bg-primary text-primary-foreground hover:bg-primary/90",
+                      "group mt-8 w-full rounded-full transition-colors",
+                      plan.popular
+                        ? "bg-neutral-950 text-white shadow-sm hover:bg-neutral-900 dark:bg-neutral-950 dark:text-white dark:hover:bg-neutral-900"
+                        : "border border-neutral-300/80 bg-white text-neutral-900 shadow-xs hover:bg-neutral-50 dark:border-neutral-600/80 dark:bg-neutral-950 dark:text-white dark:hover:bg-neutral-900",
                     )}>
                     <span>{plan.cta}</span>
                     <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
