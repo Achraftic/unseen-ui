@@ -170,12 +170,12 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
 
         {/* Block Header */}
         <div className="mb-10 space-y-3.5">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="relative inline-flex items-center">
             <h1 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
               {block.title}
             </h1>
             {block.isNew && (
-              <span className="rounded-full border border-border bg-muted/60 px-2.5 py-0.5 font-medium text-[10px] text-foreground uppercase tracking-wider">
+              <span className="absolute -top-1.5 left-full ml-2.5 whitespace-nowrap rounded-full border border-border bg-muted/60 px-2.5 py-0.5 font-medium text-[10px] text-foreground uppercase tracking-wider">
                 New
               </span>
             )}

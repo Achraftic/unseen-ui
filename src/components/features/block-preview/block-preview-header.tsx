@@ -10,7 +10,7 @@ export interface BlockPreviewHeaderProps {
 
 export function BlockPreviewHeader({ block, showDetailsLink = true }: BlockPreviewHeaderProps) {
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="relative inline-flex items-center">
       {showDetailsLink ? (
         <Link
           href={`/${block.category}/${block.name}`}
@@ -21,7 +21,7 @@ export function BlockPreviewHeader({ block, showDetailsLink = true }: BlockPrevi
         <h3 className="font-medium text-foreground text-lg">{block.title}</h3>
       )}
       {block.isNew && (
-        <span className="rounded-full border border-border bg-muted/60 px-2 py-0.5 font-medium text-[10px] text-foreground uppercase tracking-wide">
+        <span className="absolute -top-1.5 left-full ml-2 whitespace-nowrap rounded-full border border-border bg-muted/60 px-2 py-0.5 font-medium text-[10px] text-foreground uppercase tracking-wide">
           New
         </span>
       )}
