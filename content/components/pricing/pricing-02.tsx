@@ -126,7 +126,7 @@ export default function Pricing02() {
             <div
               key={plan.id}
               className={cn(
-                "relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card text-card-foreground p-5 shadow-xs transition-all duration-300 sm:p-6",
+                "relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card p-5 text-card-foreground shadow-xs transition-all duration-300 sm:p-6",
                 plan.popular
                   ? "border-[#0055FF]/50 shadow-[#0055FF]/5 shadow-md ring-1 ring-[#0055FF]/30"
                   : "border-border hover:border-foreground/20",

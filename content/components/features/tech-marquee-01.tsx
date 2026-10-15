@@ -65,7 +65,7 @@ function MarqueeRow({ items, reverse = false }: { items: TechItem[]; reverse?: b
             <div
               key={`${tech.name}-${idx}`}
               className="group/item relative flex flex-col items-center justify-center gap-2">
-              <div className="flex size-14 items-center justify-center rounded-2xl border border-border/80 bg-card text-card-foreground p-3 shadow-xs transition-all duration-300 hover:scale-110 hover:border-foreground/30 hover:shadow-sm">
+              <div className="flex size-14 items-center justify-center rounded-2xl border border-border/80 bg-card p-3 text-card-foreground shadow-xs transition-all duration-300 hover:scale-110 hover:border-foreground/30 hover:shadow-sm">
                 <Icon className="size-8 transition-transform duration-300" />
               </div>
               <span className="pointer-events-none absolute -bottom-6 z-20 whitespace-nowrap rounded-md bg-foreground px-2.5 py-0.5 font-medium text-background text-xs opacity-0 shadow-md transition-all duration-200 group-hover/item:opacity-100">

@@ -251,7 +251,7 @@ export default function DropzoneForm01() {
 
   if (isSuccess) {
     return (
-      <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card text-card-foreground p-5 text-center shadow-none sm:rounded-3xl sm:p-8 md:p-12">
+      <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-5 text-center text-card-foreground shadow-none sm:rounded-3xl sm:p-8 md:p-12">
         <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-foreground text-background sm:size-14">
           <CheckCircle2 className="size-6 sm:size-7" />
         </div>
@@ -304,7 +304,7 @@ export default function DropzoneForm01() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card text-card-foreground p-4 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
+    <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-4 text-card-foreground shadow-none sm:rounded-3xl sm:p-8 md:p-12">
       {/* Header */}
       <div className="space-y-1.5 sm:space-y-2">
         <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">

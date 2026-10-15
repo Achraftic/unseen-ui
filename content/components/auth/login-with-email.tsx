@@ -28,7 +28,7 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function LoginWithEmail() {
   return (
     <div className="flex w-full items-center justify-center p-1 sm:p-4">
-      <div className="flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-card text-card-foreground p-3 shadow-none sm:rounded-3xl sm:p-4 md:min-h-[680px] md:flex-row">
+      <div className="flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-card p-3 text-card-foreground shadow-none sm:rounded-3xl sm:p-4 md:min-h-[680px] md:flex-row">
         {/* Left column: Login form with relaxed airy spacing */}
         <div className="flex flex-col justify-between p-4 sm:p-8 md:p-14">
           <div>

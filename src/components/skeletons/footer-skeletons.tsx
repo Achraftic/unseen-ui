@@ -3,7 +3,7 @@ import type { BaseSkeletonProps } from "./types";
 export function Footer01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="relative w-full max-w-[280px] overflow-hidden rounded-lg border border-border bg-card text-card-foreground p-4 shadow-xs">
+      <div className="relative w-full max-w-[280px] overflow-hidden rounded-lg border border-border bg-card p-4 text-card-foreground shadow-xs">
         {/* 3 Column Top Grid */}
         <div className="grid grid-cols-3 gap-3 pb-3">
           {/* Brand */}
@@ -45,7 +45,7 @@ export function Footer01Skeleton({ className = "" }: BaseSkeletonProps) {
 export function Footer02Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="relative w-full max-w-[280px] overflow-hidden rounded-lg border border-border bg-card text-card-foreground p-4 shadow-xs">
+      <div className="relative w-full max-w-[280px] overflow-hidden rounded-lg border border-border bg-card p-4 text-card-foreground shadow-xs">
         {/* Large Interactive CTA */}
         <div className="flex items-center gap-2 pb-4">
           <div className="h-4 w-28 rounded-xs bg-foreground" />

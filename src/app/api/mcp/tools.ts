@@ -32,11 +32,7 @@ const text = (value: unknown) => ({
   ],
 });
 
-function getInstallCommand(
-  pm: "pnpm" | "npm" | "bun" | "yarn",
-  name: string,
-  baseUrl: string,
-) {
+function getInstallCommand(pm: "pnpm" | "npm" | "bun" | "yarn", name: string, baseUrl: string) {
   const url = `${baseUrl}/r/${name}.json`;
   if (pm === "pnpm") return `pnpm dlx shadcn@latest add ${url}`;
   if (pm === "bun") return `bunx --bun shadcn@latest add ${url}`;
@@ -146,14 +142,7 @@ export function registerTools(server: McpServer) {
         limit,
         category: category || "all",
         blocks: paginated.map(
-          ({
-            name,
-            title,
-            description,
-            category: cat,
-            dependencies,
-            registryDependencies,
-          }) => ({
+          ({ name, title, description, category: cat, dependencies, registryDependencies }) => ({
             name,
             title,
             description,
@@ -179,10 +168,7 @@ export function registerTools(server: McpServer) {
           .string()
           .optional()
           .describe("Search keyword, component name, or use case description"),
-        name: z
-          .string()
-          .optional()
-          .describe("Alias for query parameter"),
+        name: z.string().optional().describe("Alias for query parameter"),
       }),
     },
     async ({ query, name }) => {
@@ -218,14 +204,7 @@ export function registerTools(server: McpServer) {
         query: rawQuery,
         matchCount: matches.length,
         blocks: matches.map(
-          ({
-            name: n,
-            title,
-            description,
-            category,
-            dependencies,
-            registryDependencies,
-          }) => ({
+          ({ name: n, title, description, category, dependencies, registryDependencies }) => ({
             name: n,
             title,
             description,

@@ -249,7 +249,7 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                       placeholder="Type your message..."
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
-                      className="h-10 rounded-full bg-card text-card-foreground pr-11 text-xs shadow-none"
+                      className="h-10 rounded-full bg-card pr-11 text-card-foreground text-xs shadow-none"
                       type="text"
                     />
                     <Button

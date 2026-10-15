@@ -60,7 +60,7 @@ export default function Pricing03() {
         {PACKAGES.map((pkg, idx) => (
           <div
             key={idx}
-            className={`group relative flex flex-col justify-between rounded-3xl border bg-card text-card-foreground p-7 shadow-xs transition-all duration-300 sm:p-9 ${
+            className={`group relative flex flex-col justify-between rounded-3xl border bg-card p-7 text-card-foreground shadow-xs transition-all duration-300 sm:p-9 ${
               pkg.isPopular
                 ? "border-[#8347E9]/60 ring-4 ring-[#8347E9]/10 hover:border-[#8347E9]"
                 : "border-border/80"

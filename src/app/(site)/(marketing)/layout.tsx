@@ -5,9 +5,9 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
   const searchData = getSearchData();
 
   return (
-    <div className="relative flex min-h-screen w-full max-w-7xl mx-auto flex-col">
+    <div className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col">
       <SiteHeader searchData={searchData} />
-      <main className="flex-1 w-full">{children}</main>
+      <main className="w-full flex-1">{children}</main>
       <SiteFooter />
     </div>
   );

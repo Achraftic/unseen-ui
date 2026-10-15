@@ -72,7 +72,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
         <DrawerContent className="max-h-[85vh] p-0">
           <DrawerHandle />
 
-          <DrawerHeader className="border-b border-border/70 p-4 text-left">
+          <DrawerHeader className="border-border/70 border-b p-4 text-left">
             <DrawerTitle asChild>
               <Link
                 href="/"
@@ -84,12 +84,9 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
             </DrawerTitle>
           </DrawerHeader>
 
-          <div className="h-[calc(85vh-7rem)] overflow-y-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-2 pb-6">
+          <div className="no-scrollbar h-[calc(85vh-7rem)] overflow-y-auto px-2 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <SidebarProvider className="min-h-0 w-full">
-              <DocsSidebar
-                categories={docsCategories}
-                onNavigate={() => setOpen(false)}
-              />
+              <DocsSidebar categories={docsCategories} onNavigate={() => setOpen(false)} />
             </SidebarProvider>
           </div>
         </DrawerContent>
@@ -228,4 +225,3 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
 }
 
 export default MobileNav;
-

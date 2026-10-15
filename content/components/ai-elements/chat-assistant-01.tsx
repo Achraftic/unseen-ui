@@ -293,7 +293,7 @@ export default function ChatAssistant01() {
         className={cn(
           "rounded-xl transition-all duration-300 motion-reduce:transition-none",
           isMobile
-            ? "absolute inset-y-0 left-0 z-30 flex w-72 max-w-[85%] flex-col bg-card text-card-foreground p-3 shadow-2xl"
+            ? "absolute inset-y-0 left-0 z-30 flex w-72 max-w-[85%] flex-col bg-card p-3 text-card-foreground shadow-2xl"
             : "static flex w-64 shrink-0 flex-col bg-muted/40 p-3",
           isMobile && (isSidebarOpen ? "translate-x-0" : "pointer-events-none -translate-x-full"),
           !isMobile &&
@@ -505,7 +505,7 @@ export default function ChatAssistant01() {
                       )}
 
                       {/* Main Message Content */}
-                      <div className="w-full rounded-xl bg-card text-card-foreground p-4">
+                      <div className="w-full rounded-xl bg-card p-4 text-card-foreground">
                         <div className="typeset typeset-chat w-full max-w-none text-sm">
                           <MarkdownContent content={message.content} />
                         </div>

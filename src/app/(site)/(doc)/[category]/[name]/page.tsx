@@ -1,12 +1,11 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { codeToHtml } from "shiki";
 import { getAllBlocks, getBlock, getRelatedBlocks, getExploreMoreBlocks } from "@/lib/registry";
 
 import {
-  CliCommand,
   BlockDependencies,
   BlockPreviewWrapper,
   JsonLd,
@@ -141,7 +140,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
             <span className="capitalize">{block.category}</span>
           </Link>
           <span>
-            <ChevronRight className="size-3.5"/>
+            <ChevronRight className="size-3.5" />
           </span>
           <span className="font-medium text-foreground">{block.name}</span>
         </div>
@@ -161,8 +160,6 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
           <p className="max-w-2xl text-muted-foreground text-sm leading-relaxed">
             {block.description}
           </p>
-
-
         </div>
 
         {/* Main Interactive Block View */}

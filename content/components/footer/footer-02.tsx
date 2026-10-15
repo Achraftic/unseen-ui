@@ -48,16 +48,14 @@ export default function Footer02() {
   };
 
   return (
-    <footer className="relative w-full overflow-hidden rounded-2xl  text-foreground lg:p-10 md:p-8 sm:p-6 p-4 ">
+    <footer className="relative w-full overflow-hidden rounded-2xl p-4 text-foreground sm:p-6 md:p-8 lg:p-10">
       <div className="relative z-10">
         {/* Large interactive CTA */}
-        <div className="group mb-10 inline-flex flex-wrap items-center gap-3  text-5xl tracking-tight transition-colors hover:text-muted-foreground  sm:text-6xl font-serif ">
+        <div className="group mb-10 inline-flex flex-wrap items-center gap-3 font-serif text-5xl tracking-tight transition-colors hover:text-muted-foreground sm:text-6xl">
           <a href="#contact" className="cursor-pointer uppercase">
             Get In Touch
           </a>
-          <ArrowUpRight
-            className="size-16 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5 sm:size-18"
-          />
+          <ArrowUpRight className="size-16 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5 sm:size-18" />
         </div>
 
         {/* Directory columns */}

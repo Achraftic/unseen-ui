@@ -11,7 +11,7 @@ export default function CardSpotlight() {
     "https://images.unsplash.com/photo-1605554041784-1091d8d1f234?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YmFuZmYlMjBjYW5hZGF8ZW58MHx8MHx8fDA%3D";
 
   return (
-    <Card className="flex w-full max-w-sm flex-col gap-4 rounded-3xl border-border bg-card text-card-foreground p-4 sm:p-6">
+    <Card className="flex w-full max-w-sm flex-col gap-4 rounded-3xl border-border bg-card p-4 text-card-foreground sm:p-6">
       <div>
         <h6 className="w-max rounded-md bg-foreground px-3 py-1.5 font-medium text-background text-xs">
           Green and peaceful

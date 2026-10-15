@@ -18,7 +18,7 @@ export function BlockUsagePanel({ block, usageHtml, className = "" }: BlockUsage
 
   return (
     <div className={cn("space-y-4 pt-1", className)}>
-      <h3 className="font-medium text-foreground text-base tracking-tight">Usage</h3>
+      <h3 className="font-medium text-base text-foreground tracking-tight">Usage</h3>
       {/* Code card: Example of calling the component */}
       <CodeSnippet code={usageCode} codeHtml={usageHtml} />
 

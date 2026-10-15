@@ -69,7 +69,7 @@ export default function FAQ02() {
               return (
                 <div
                   key={faq.id}
-                  className="rounded-2xl border border-border bg-card text-card-foreground p-4 transition-all sm:p-5">
+                  className="rounded-2xl border border-border bg-card p-4 text-card-foreground transition-all sm:p-5">
                   <Button
                     type="button"
                     variant="ghost"

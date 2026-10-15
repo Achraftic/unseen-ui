@@ -3,15 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  BookOpen,
-  Zap,
-  Layers,
-  Terminal,
-  ChevronRight,
-  Search,
-  Blocks,
-} from "lucide-react";
+import { BookOpen, Zap, Layers, Terminal, ChevronRight, Search, Blocks } from "lucide-react";
 import type { CategorySummary } from "@/lib/registry";
 import { cn } from "@/lib/utils";
 import {
@@ -25,15 +17,9 @@ import {
   SidebarMenuSub,
   SidebarMenuSubItem,
   SidebarMenuSubButton,
-  SidebarMenuBadge,
   SidebarInput,
-  SidebarSeparator,
 } from "@/components/ui/sidebar";
-import {
-  Collapsible,
-  CollapsibleTrigger,
-  CollapsibleContent,
-} from "@/components/ui/collapsible";
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 
 export interface DocsSidebarProps {
   readonly categories: CategorySummary[];
@@ -52,7 +38,9 @@ const GETTING_STARTED_LINKS = [
 function formatBlockName(name: string): string {
   return name
     .split("-")
-    .map((word) => (word.length <= 2 ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1)))
+    .map((word) =>
+      word.length <= 2 ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1),
+    )
     .join(" ");
 }
 
@@ -75,10 +63,7 @@ export function DocsSidebar({
     // Default open the category that contains the active path
     const initial: Record<string, boolean> = {};
     for (const cat of availableCategories) {
-      if (
-        activePath === `/${cat.name}` ||
-        activePath.startsWith(`/${cat.name}/`)
-      ) {
+      if (activePath === `/${cat.name}` || activePath.startsWith(`/${cat.name}/`)) {
         initial[cat.name] = true;
       }
     }
@@ -97,9 +82,7 @@ export function DocsSidebar({
   // Filtered Getting Started links
   const filteredDocLinks = useMemo(() => {
     if (!query) return GETTING_STARTED_LINKS;
-    return GETTING_STARTED_LINKS.filter((item) =>
-      item.label.toLowerCase().includes(query),
-    );
+    return GETTING_STARTED_LINKS.filter((item) => item.label.toLowerCase().includes(query));
   }, [query]);
 
   // Filtered Categories & Blocks
@@ -107,10 +90,12 @@ export function DocsSidebar({
     if (!query) return availableCategories;
     return availableCategories
       .map((cat) => {
-        const matchesCategory = cat.title.toLowerCase().includes(query) || cat.name.toLowerCase().includes(query);
-        const matchingBlocks = cat.blocks.filter((block) =>
-          block.toLowerCase().includes(query) ||
-          formatBlockName(block).toLowerCase().includes(query),
+        const matchesCategory =
+          cat.title.toLowerCase().includes(query) || cat.name.toLowerCase().includes(query);
+        const matchingBlocks = cat.blocks.filter(
+          (block) =>
+            block.toLowerCase().includes(query) ||
+            formatBlockName(block).toLowerCase().includes(query),
         );
         if (matchesCategory || matchingBlocks.length > 0) {
           return {
@@ -129,33 +114,35 @@ export function DocsSidebar({
   }, [availableCategories]);
 
   return (
-    <div className={cn("flex w-full flex-col gap-4 py-4  px-4 sm:px-6 text-sidebar-foreground", className)}>
+    <div
+      className={cn(
+        "flex w-full flex-col gap-4 px-4 py-4 text-sidebar-foreground sm:px-6",
+        className,
+      )}>
       {/* Quick Search & Filter */}
-      <div className="relative ">
+      <div className="relative">
         <Search className="pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-1/2 text-muted-foreground" />
         <SidebarInput
           type="search"
           placeholder="Filter docs & blocks..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="h-8 pl-8 text-xs bg-sidebar-accent/40 border-sidebar-border rounded-sm"
+          className="h-8 rounded-sm border-sidebar-border bg-sidebar-accent/40 pl-8 text-xs"
         />
       </div>
 
-      <SidebarContent className="space-y-0 no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <SidebarContent className="no-scrollbar space-y-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {/* Section 1: Documentation */}
         <SidebarGroup className="p-0">
-          <SidebarGroupLabel className="p-0 text-[11px] flex gap-1.5 items-center   font-medium tracking-wider text-foreground uppercase">
-            
-          <BookOpen className="size-3.5 shrink-0 " />
+          <SidebarGroupLabel className="flex items-center gap-1.5 p-0 font-medium text-[11px] text-foreground uppercase tracking-wider">
+            <BookOpen className="size-3.5 shrink-0" />
             Documentation
-
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className="gap-0.5">
               {filteredDocLinks.map((item) => {
                 const isActive = activePath === item.href;
-                const Icon = item.icon;
+                const _Icon = item.icon;
                 return (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton
@@ -163,12 +150,15 @@ export function DocsSidebar({
                       isActive={isActive}
                       size="sm"
                       className={cn(
-                        "rounded-sm! px-2.5 py-1.5 transition-colors  font-normal",
+                        "rounded-sm! px-2.5 py-1.5 font-normal transition-colors",
                         isActive
                           ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
                           : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
                       )}>
-                      <Link href={item.href} onClick={onNavigate} className="flex items-center  px-2">
+                      <Link
+                        href={item.href}
+                        onClick={onNavigate}
+                        className="flex items-center px-2">
                         {/* <Icon className="size-3.5 shrink-0 opacity-70" /> */}
                         <span>{item.label}</span>
                       </Link>
@@ -180,16 +170,14 @@ export function DocsSidebar({
           </SidebarGroupContent>
         </SidebarGroup>
 
-  
-
         {/* Section 2: Component Blocks */}
         <SidebarGroup className="p-0">
           <div className="flex items-center justify-between px-2">
-            <SidebarGroupLabel className="p-0 text-[11px] font-medium tracking-wider text-foreground uppercase  flex gap-1.5 items-center  ">
-                <Blocks className="size-3.5 shrink-0 " />
+            <SidebarGroupLabel className="flex items-center gap-1.5 p-0 font-medium text-[11px] text-foreground uppercase tracking-wider">
+              <Blocks className="size-3.5 shrink-0" />
               Components
             </SidebarGroupLabel>
-            <span className="rounded-sm bg-sidebar-accent/80 px-1.5 py-0.5 text-[10px] text-muted-foreground font-mono">
+            <span className="rounded-sm bg-sidebar-accent/80 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
               {totalBlocks}
             </span>
           </div>
@@ -197,7 +185,7 @@ export function DocsSidebar({
           <SidebarGroupContent className="mt-1">
             <SidebarMenu className="gap-0.5">
               {filteredCategories.length === 0 ? (
-                <div className="px-2 py-4 text-center text-xs text-muted-foreground">
+                <div className="px-2 py-4 text-center text-muted-foreground text-xs">
                   No matching blocks found
                 </div>
               ) : (
@@ -217,17 +205,17 @@ export function DocsSidebar({
                           <SidebarMenuButton
                             size="sm"
                             className={cn(
-                              "flex w-full items-center justify-between rounded-sm px-2.5 py-1.5 text-xs transition-colors font-normal",
+                              "flex w-full items-center justify-between rounded-sm px-2.5 py-1.5 font-normal text-xs transition-colors",
                               isCurrentCategory
-                                ? "text-sidebar-foreground font-medium"
+                                ? "font-medium text-sidebar-foreground"
                                 : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
                             )}>
                             <div className="flex items-center gap-2 truncate px-1">
                               {/* <Blocks className="size-3.5 shrink-0 opacity-60" /> */}
                               <span className="truncate">{cat.title}</span>
                             </div>
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              <span className="text-[10px] text-muted-foreground/70 font-mono">
+                            <div className="flex shrink-0 items-center gap-1.5">
+                              <span className="font-mono text-[10px] text-muted-foreground/70">
                                 {cat.count}
                               </span>
                               <ChevronRight className="size-3 text-muted-foreground/60 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
@@ -267,12 +255,11 @@ export function DocsSidebar({
                                     size="sm"
                                     isActive={isBlockActive}
                                     className={cn(
-                                      "text-xs transition-colors truncate",
+                                      "truncate text-xs transition-colors",
                                       isBlockActive
                                         ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
                                         : "text-muted-foreground/80 hover:text-sidebar-foreground",
                                     )}>
-
                                     <Link
                                       href={blockHref}
                                       onClick={onNavigate}
@@ -284,7 +271,6 @@ export function DocsSidebar({
                                 </SidebarMenuSubItem>
                               );
                             })}
-                        
                           </SidebarMenuSub>
                         </CollapsibleContent>
                       </SidebarMenuItem>

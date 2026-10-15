@@ -52,7 +52,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
             {doc.title}
           </h1>
           {doc.description && (
-            <p className="text-muted-foreground text-sm leading-relaxed sm:text-base max-w-3xl">
+            <p className="max-w-3xl text-muted-foreground text-sm leading-relaxed sm:text-base">
               {doc.description}
             </p>
           )}
@@ -73,4 +73,3 @@ export default async function DocsPage({ params }: DocsPageProps) {
     </>
   );
 }
-

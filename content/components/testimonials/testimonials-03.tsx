@@ -79,7 +79,7 @@ export default function Testimonials03() {
 
   return (
     <section className="w-full px-2 py-6 sm:px-6 sm:py-12">
-      <div className="relative overflow-hidden rounded-2xl bg-card text-card-foreground p-2 shadow-xs sm:p-6 md:p-8 lg:p-12">
+      <div className="relative overflow-hidden rounded-2xl bg-card p-2 text-card-foreground shadow-xs sm:p-6 md:p-8 lg:p-12">
         <Image
           src="https://images.unsplash.com/photo-1691929434931-bb3c47682e62?w=1200&auto=format&fit=crop&q=80"
           alt=""

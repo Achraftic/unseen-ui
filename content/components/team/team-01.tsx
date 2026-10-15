@@ -57,7 +57,7 @@ export default function Team01() {
           {TEAM.map((member) => (
             <div
               key={member.name}
-              className="group overflow-hidden rounded-2xl bg-card text-card-foreground p-3.5 transition-all duration-300 sm:p-4">
+              className="group overflow-hidden rounded-2xl bg-card p-3.5 text-card-foreground transition-all duration-300 sm:p-4">
               <div className="relative h-60 w-full overflow-hidden rounded-lg">
                 <Image
                   src={member.imageUrl}

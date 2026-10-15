@@ -134,7 +134,7 @@ export default function Timeline01() {
                   "w-full md:w-[calc(50%-2.5rem)]",
                   isEven ? "md:mr-auto" : "md:ml-auto",
                 )}>
-                <div className="rounded-3xl border border-border bg-card text-card-foreground p-4 shadow-none transition-colors duration-200 hover:border-foreground/20 sm:p-8">
+                <div className="rounded-3xl border border-border bg-card p-4 text-card-foreground shadow-none transition-colors duration-200 hover:border-foreground/20 sm:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
                       <span className="font-medium text-foreground text-lg tracking-tight sm:text-xl">

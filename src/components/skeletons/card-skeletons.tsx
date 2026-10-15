@@ -200,7 +200,7 @@ export function CardStat01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
       <div className="grid w-full max-w-[240px] grid-cols-2 gap-2">
-        <div className="space-y-2 rounded-md border border-border bg-card text-card-foreground p-3">
+        <div className="space-y-2 rounded-md border border-border bg-card p-3 text-card-foreground">
           <div className="flex items-center justify-between">
             <div className="h-2 w-10 rounded-xs bg-muted-foreground/50" />
             <div className="size-3.5 rounded-xs bg-muted" />
@@ -208,7 +208,7 @@ export function CardStat01Skeleton({ className = "" }: BaseSkeletonProps) {
           <div className="h-4 w-14 rounded-xs bg-foreground" />
           <div className="h-2 w-8 rounded-full bg-success/20" />
         </div>
-        <div className="space-y-2 rounded-md border border-border bg-card text-card-foreground p-3">
+        <div className="space-y-2 rounded-md border border-border bg-card p-3 text-card-foreground">
           <div className="flex items-center justify-between">
             <div className="h-2 w-10 rounded-xs bg-muted-foreground/50" />
             <div className="size-3.5 rounded-xs bg-muted" />
@@ -232,7 +232,7 @@ export function CardServices01Skeleton({ className }: BaseSkeletonProps) {
         <div className="h-3 w-28 rounded-xs bg-foreground" />
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <div className="space-y-2 rounded-md border border-border bg-card text-card-foreground p-2">
+        <div className="space-y-2 rounded-md border border-border bg-card p-2 text-card-foreground">
           <div className="flex items-center justify-between rounded-lg bg-muted/60 p-1.5">
             <div className="h-2 w-10 rounded-xs bg-foreground/80" />
             <div className="size-4 rounded-full bg-foreground/70" />
@@ -242,7 +242,7 @@ export function CardServices01Skeleton({ className }: BaseSkeletonProps) {
             <div className="h-1.5 w-3/4 rounded-xs bg-muted-foreground/30" />
           </div>
         </div>
-        <div className="space-y-2 rounded-md border border-border bg-card text-card-foreground p-2">
+        <div className="space-y-2 rounded-md border border-border bg-card p-2 text-card-foreground">
           <div className="flex items-center justify-between rounded-lg bg-muted/60 p-1.5">
             <div className="h-2 w-12 rounded-xs bg-foreground/80" />
             <div className="size-4 rounded-full bg-foreground/70" />

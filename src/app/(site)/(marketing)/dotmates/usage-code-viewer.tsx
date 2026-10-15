@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { CodeSnippet } from "@/components/site/preview/code-snippet";
 import type { ExampleData } from "./examples-data";
 

@@ -30,7 +30,7 @@ export default function HomePage() {
           className="absolute inset-x-0 -top-14 h-full w-full"
         />
 
-        <div className="site-container max-w-7xl mx-auto relative flex flex-col gap-[var(--section-gap-relaxed)]">
+        <div className="site-container relative mx-auto flex max-w-7xl flex-col gap-[var(--section-gap-relaxed)]">
           <HeroSection />
           <CategoryGallery categories={categories} blocks={blocks} />
         </div>

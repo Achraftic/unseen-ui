@@ -113,14 +113,14 @@ export default function Footer01() {
               <Mail className="size-4" />
             </a>
           </div>
-          <Button variant="secondary"  className="w-fit">
+          <Button variant="secondary" className="w-fit">
             Get in Touch
           </Button>
         </div>
       </div>
 
       {/* Giant architectural watermark typography */}
-      <div className=" mask-b-from-50% pointer-events-none relative select-none overflow-hidden pb-0">
+      <div className="mask-b-from-50% pointer-events-none relative select-none overflow-hidden pb-0">
         <h2 className="-mb-3 text-center font-bold text-6xl text-foreground/[0.04] leading-none tracking-tighter sm:-mb-16 sm:text-8xl md:text-9xl lg:text-[12rem]">
           DesignStudio
         </h2>

@@ -78,12 +78,7 @@ async function MdxPre({ children, className, ...props }: React.ComponentProps<"p
   }
 
   return (
-    <CodeSnippet
-      code={textContent}
-      codeHtml={codeHtml}
-      className="my-5"
-      maxHeight="max-h-[550px]"
-    >
+    <CodeSnippet code={textContent} codeHtml={codeHtml} className="my-5" maxHeight="max-h-[550px]">
       {!codeHtml && (
         <pre className="overflow-x-auto font-mono text-foreground text-xs" {...props}>
           {children}
@@ -102,7 +97,7 @@ export const mdxComponents = {
   ),
   h2: (props: React.ComponentProps<"h2">) => (
     <h2
-      className="mt-8 mb-3 scroll-mt-20 font-medium text-lg text-foreground tracking-tight sm:text-xl"
+      className="mt-8 mb-3 scroll-mt-20 font-medium text-foreground text-lg tracking-tight sm:text-xl"
       {...props}
     />
   ),
@@ -163,7 +158,7 @@ export const mdxComponents = {
   ),
   td: (props: React.ComponentProps<"td">) => (
     <TableCell
-      className="whitespace-normal px-3.5 py-2.5 align-top text-muted-foreground text-xs sm:text-sm leading-relaxed"
+      className="whitespace-normal px-3.5 py-2.5 align-top text-muted-foreground text-xs leading-relaxed sm:text-sm"
       {...props}
     />
   ),
@@ -182,7 +177,7 @@ export const mdxComponents = {
   TabsTrigger: (props: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
       className={cn(
-        "rounded-md px-2.5 py-1 text-xs font-medium transition-all data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs dark:data-[state=active]:bg-card dark:data-[state=active]:text-card-foreground",
+        "rounded-md px-2.5 py-1 font-medium text-xs transition-all data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs dark:data-[state=active]:bg-card dark:data-[state=active]:text-card-foreground",
         props.className,
       )}
       {...props}
