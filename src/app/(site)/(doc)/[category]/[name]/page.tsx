@@ -3,12 +3,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { codeToHtml } from "shiki";
-import { getAllBlocks, getBlock, getExploreMoreBlocks } from "@/lib/registry";
+import { getAllBlocks, getBlock, getAdjacentBlocks } from "@/lib/registry";
 
-import { BlockDependencies, BlockPreviewWrapper } from "@/components/features/block-preview";
+import {
+  BlockDependencies,
+  BlockPagination,
+  BlockPreviewWrapper,
+} from "@/components/features/block-preview";
 import { ButtonExamplesClient } from "@/components/features/buttons";
 import { JsonLd, getBreadcrumbSchema, getComponentBlockSchema } from "@/components/features/seo";
-import { CategorySkeleton } from "@/components/skeletons/category-skeleton";
 import { generateBasicUsageCode } from "@/lib/block-usage";
 import { getButtonExampleCode } from "@/lib/button-examples-code";
 import { siteConfig } from "@/lib/site";
@@ -88,8 +91,8 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
 
   const categoryTitle = block.category.charAt(0).toUpperCase() + block.category.slice(1);
 
-  // Cross-category recommendations
-  const exploreMore = getExploreMoreBlocks(block.category, block.name, 3);
+  // Adjacent blocks for pagination
+  const adjacentBlocks = getAdjacentBlocks(block.category, block.name);
 
   const buttonExamples =
     block.category.toLowerCase() === "buttons" && block.name !== "button-collection-01"
@@ -210,36 +213,8 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
           className="mt-14"
         />
 
-        {/* Cross-Category Exploration */}
-        {exploreMore.length > 0 && (
-          <div className="mt-16">
-            <h3 className="mb-6 font-medium text-foreground text-lg">Explore other components</h3>
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {exploreMore.map((item) => (
-                <Link
-                  key={item.name}
-                  href={`/${item.category}/${item.name}`}
-                  className="group preview-card flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200">
-                  <div className="flex aspect-4/3 w-full items-center justify-center bg-muted/40 transition-colors group-hover:bg-muted/60">
-                    <CategorySkeleton name={item.name} category={item.category} />
-                  </div>
-                  <div className="flex items-center justify-between p-4">
-                    <div className="flex flex-col gap-0.5">
-                      <span className="font-medium text-foreground text-xs group-hover:underline">
-                        {item.title}
-                      </span>
-                      <span className="text-[10px] text-muted-foreground capitalize">
-                        {item.category}
-                      </span>
-                    </div>
-                    <span className="text-[10px] text-muted-foreground">View →</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+        {/* Previous and Next Block Navigation */}
+        <BlockPagination prevBlock={adjacentBlocks.prev} nextBlock={adjacentBlocks.next} />
       </div>
     </>
   );

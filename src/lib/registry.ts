@@ -52,42 +52,40 @@ export function getRelatedBlocks(
     .slice(0, limit);
 }
 
+export interface AdjacentBlockItem {
+  name: string;
+  title: string;
+  category: string;
+}
+
 /**
- * Returns blocks from other categories for cross-category exploration.
+ * Returns the previous and next blocks in the registry sequence.
  */
-export function getExploreMoreBlocks(
+export function getAdjacentBlocks(
   currentCategory: string,
   currentBlockName: string,
-  limit = 3,
-): BlockData[] {
-  const otherBlocks = getAllBlocks().filter(
+): { prev: AdjacentBlockItem | null; next: AdjacentBlockItem | null } {
+  const allBlocks = getAllBlocks().filter((b) => b.category.toLowerCase() !== "dotmates");
+  const currentIndex = allBlocks.findIndex(
     (b) =>
-      b.name !== currentBlockName && b.category.toLowerCase() !== currentCategory.toLowerCase(),
+      b.name === currentBlockName && b.category.toLowerCase() === currentCategory.toLowerCase(),
   );
 
-  // Pick unique categories for diversity
-  const selected: BlockData[] = [];
-  const seenCategories = new Set<string>();
-
-  for (const block of otherBlocks) {
-    if (!seenCategories.has(block.category)) {
-      seenCategories.add(block.category);
-      selected.push(block);
-      if (selected.length >= limit) break;
-    }
+  if (currentIndex === -1) {
+    return { prev: null, next: null };
   }
 
-  // If we still need more, fill with remaining other blocks
-  if (selected.length < limit) {
-    for (const block of otherBlocks) {
-      if (!selected.some((s) => s.name === block.name)) {
-        selected.push(block);
-        if (selected.length >= limit) break;
-      }
-    }
-  }
+  const prevBlock = currentIndex > 0 ? allBlocks[currentIndex - 1] : null;
+  const nextBlock = currentIndex < allBlocks.length - 1 ? allBlocks[currentIndex + 1] : null;
 
-  return selected;
+  return {
+    prev: prevBlock
+      ? { name: prevBlock.name, title: prevBlock.title, category: prevBlock.category }
+      : null,
+    next: nextBlock
+      ? { name: nextBlock.name, title: nextBlock.title, category: nextBlock.category }
+      : null,
+  };
 }
 
 export interface SearchCategoryItem {

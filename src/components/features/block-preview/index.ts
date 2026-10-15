@@ -12,3 +12,4 @@ export * from "./block-copy-actions";
 export * from "./block-dependencies";
 export * from "./skeleton-gallery";
 export * from "./package-manager-icons";
+export * from "./block-pagination";
