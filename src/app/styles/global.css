@@ -53,10 +53,18 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-subtle-foreground: var(--success-subtle-foreground);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-subtle-foreground: var(--warning-subtle-foreground);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-subtle-foreground: var(--info-subtle-foreground);
+  --color-purple-subtle: var(--purple-subtle);
+  --color-purple-subtle-foreground: var(--purple-subtle-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -127,6 +135,19 @@
 
   --info: oklch(0.52 0.17 250);
   --info-foreground: oklch(0.975 0 0);
+
+  /* Subtle Status Badges (OKLCH - Light Mode) */
+  --success-subtle: oklch(0.96 0.04 145);
+  --success-subtle-foreground: oklch(0.4 0.15 145);
+
+  --info-subtle: oklch(0.96 0.035 250);
+  --info-subtle-foreground: oklch(0.42 0.16 250);
+
+  --warning-subtle: oklch(0.96 0.04 75);
+  --warning-subtle-foreground: oklch(0.44 0.14 75);
+
+  --purple-subtle: oklch(0.96 0.035 300);
+  --purple-subtle-foreground: oklch(0.42 0.16 300);
 
   /* Borders & Focus */
   --border: oklch(0.92 0 0);
@@ -208,6 +229,19 @@
 
   --info: oklch(0.65 0.18 250);
   --info-foreground: oklch(0.15 0 0);
+
+  /* Subtle Status Badges (OKLCH - Dark Mode) */
+  --success-subtle: oklch(0.24 0.05 145);
+  --success-subtle-foreground: oklch(0.86 0.11 145);
+
+  --info-subtle: oklch(0.24 0.05 250);
+  --info-subtle-foreground: oklch(0.86 0.1 250);
+
+  --warning-subtle: oklch(0.25 0.05 75);
+  --warning-subtle-foreground: oklch(0.88 0.11 75);
+
+  --purple-subtle: oklch(0.24 0.05 300);
+  --purple-subtle-foreground: oklch(0.86 0.1 300);
 
   /* Borders & Focus */
   --border: oklch(0.25 0 0);

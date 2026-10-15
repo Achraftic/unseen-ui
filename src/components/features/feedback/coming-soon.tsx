@@ -5,6 +5,7 @@ import { PrimaryBtn, SecondaryBtn } from "@/components/features/brand";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { DotGrid } from "@/components/features/backgrounds";
+import { Badge } from "@/components/ui/badge";
 
 export interface ComingSoonProps {
   /** Title of the upcoming section or page */
@@ -52,10 +53,7 @@ export function ComingSoon({
       )}
 
       {/* Status indicator badge */}
-      <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 font-medium text-muted-foreground text-xs">
-        <span className="size-1.5 rounded-full bg-primary" />
-        <span>{badge}</span>
-      </div>
+      <Badge variant="info">{badge}</Badge>
 
       {/* Title */}
       <h1 className="mt-5 font-medium text-3xl text-foreground tracking-tight sm:text-4xl">

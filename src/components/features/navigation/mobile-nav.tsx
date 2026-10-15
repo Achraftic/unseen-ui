@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, Box, FileText, LayoutTemplate, Smile, ExternalLink } from "lucide-react";
 import Logo from "@/components/features/brand/logo";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   Sheet,
   SheetContent,
@@ -165,11 +166,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
                     <Icon className="size-4" aria-hidden="true" />
                     <span>{item.name}</span>
                   </div>
-                  {item.status && (
-                    <span className="inline-flex items-center rounded-md border border-border bg-accent px-1.5 py-0.5 font-medium text-[10px] text-accent-foreground leading-none dark:border-primary dark:bg-primary dark:text-primary-foreground">
-                      {item.status}
-                    </span>
-                  )}
+                  {item.status && <Badge variant="info">{item.status}</Badge>}
                 </Link>
               );
             })}

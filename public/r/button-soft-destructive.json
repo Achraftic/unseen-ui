@@ -5,13 +5,7 @@
   "title": "Soft Destructive Button",
   "description": "Refined danger action button with soft tinted red background, tactile inset shadow, and 4 engineered sizes.",
   "registryDependencies": [],
-  "dependencies": [
-    "class-variance-authority",
-    "cn",
-    "lucide-react",
-    "clsx",
-    "tailwind-merge"
-  ],
+  "dependencies": ["class-variance-authority", "cn", "lucide-react", "clsx", "tailwind-merge"],
   "files": [
     {
       "path": "content/components/buttons/button-soft-destructive.tsx",
@@ -20,7 +14,5 @@
       "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport { AlertCircle, Trash2, XCircle } from \"lucide-react\";\n\nconst softDestructiveVariants = cva(\n  \"inset-shadow-destructive/20 inset-shadow-sm inline-flex shrink-0 cursor-pointer items-center justify-center border border-destructive/10 bg-destructive/10 font-medium text-destructive shadow-destructive/5 shadow-md transition-all duration-150 hover:bg-destructive/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2 active:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none dark:inset-shadow-destructive/60 dark:bg-destructive/20 dark:hover:bg-destructive/30 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform\",\n  {\n    variants: {\n      size: {\n        xs: \"h-7 gap-1.5 rounded-md px-2.5 text-xs has-[>svg]:px-2 [&_svg:not([class*='size-'])]:size-3.5\",\n        sm: \"h-8 gap-1.5 rounded-md px-3 text-xs has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        default:\n          \"h-9 gap-2 rounded-lg px-4 text-sm has-[>svg]:px-3.5 [&_svg:not([class*='size-'])]:size-4\",\n        lg: \"h-11 gap-2.5 rounded-lg px-6 text-base has-[>svg]:px-5 [&_svg:not([class*='size-'])]:size-5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface SoftDestructiveButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof softDestructiveVariants> {}\n\nexport function SoftDestructiveButton({\n  className,\n  size,\n  children,\n  disabled,\n  ...props\n}: SoftDestructiveButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(softDestructiveVariants({ size, className }))}\n      {...props}>\n      {children}\n    </button>\n  );\n}\n\nexport function ButtonSoftDestructiveSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10\">\n      <SoftDestructiveButton size=\"xs\">Extra Small</SoftDestructiveButton>\n      <SoftDestructiveButton size=\"sm\">Small</SoftDestructiveButton>\n      <SoftDestructiveButton size=\"default\">Default</SoftDestructiveButton>\n      <SoftDestructiveButton size=\"lg\">Large</SoftDestructiveButton>\n    </div>\n  );\n}\n\nexport function ButtonSoftDestructiveWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10\">\n      <SoftDestructiveButton size=\"xs\">\n        <XCircle />\n        <span>Remove</span>\n      </SoftDestructiveButton>\n      <SoftDestructiveButton size=\"sm\">\n        <XCircle />\n        <span>Remove</span>\n      </SoftDestructiveButton>\n      <SoftDestructiveButton size=\"default\">\n        <AlertCircle />\n        <span>Delete Account</span>\n      </SoftDestructiveButton>\n      <SoftDestructiveButton size=\"lg\">\n        <Trash2 />\n        <span>Delete Permanently</span>\n      </SoftDestructiveButton>\n    </div>\n  );\n}\n\nexport default function ButtonSoftDestructivePreview() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8 sm:p-12\">\n      <SoftDestructiveButton>\n        <AlertCircle />\n        <span>Delete Account</span>\n      </SoftDestructiveButton>\n    </div>\n  );\n}\n"
     }
   ],
-  "categories": [
-    "buttons"
-  ]
+  "categories": ["buttons"]
 }

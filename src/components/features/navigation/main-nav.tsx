@@ -8,6 +8,7 @@ import { CategoryDropdown } from "./category-dropdown";
 import { siteConfig } from "@/lib/site";
 import type { SearchCategoryItem } from "@/lib/registry";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
 import { type NavItem, navItems } from "@/lib/nav";
 
@@ -52,11 +53,9 @@ export function MainNav({ categories, items = navItems }: MainNavProps) {
                 <span>{item.name}</span>
                 {item.external && <span className="sr-only"> (opens in a new tab)</span>}
                 {item.status && (
-                  <span
-                    data-disabled="true"
-                    className="absolute -top-2 -right-2 inline-flex items-center rounded-md border border-border bg-accent px-1.5 py-0.5 font-medium text-[10px] text-accent-foreground leading-none dark:border-primary dark:bg-primary dark:text-primary-foreground">
+                  <Badge variant="info" className="absolute -top-3 -right-2">
                     {item.status}
-                  </span>
+                  </Badge>
                 )}
               </Link>
 

@@ -4,14 +4,8 @@
   "type": "registry:block",
   "title": "DotMates Avatar Collection",
   "description": "An expressive collection of 10 vector avatar characters with interactive expressions and color customizer.",
-  "registryDependencies": [
-    "button"
-  ],
-  "dependencies": [
-    "lucide-react",
-    "clsx",
-    "tailwind-merge"
-  ],
+  "registryDependencies": ["button"],
+  "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
   "files": [
     {
       "path": "content/components/dotmates/dotmates-collection.tsx",
@@ -50,7 +44,5 @@
       "content": "import type { ReactElement } from \"react\";\nimport type { AccessoryKind, AvatarAnchors } from \"./types\";\nimport { DEFAULT_INK } from \"./faces\";\n\ninterface AccessoryProps {\n  kind: AccessoryKind;\n  anchors?: AvatarAnchors;\n  faceDy?: number;\n  ink?: string;\n}\n\nexport function Accessory({\n  kind,\n  anchors,\n  faceDy = 0,\n  ink = DEFAULT_INK,\n}: AccessoryProps): ReactElement | null {\n  if (kind === \"none\") return null;\n\n  const top: readonly [number, number] = anchors?.top ?? [0, -60];\n  const eyeLine = (anchors?.eyeLine ?? 0) + faceDy - 6;\n  const left: readonly [number, number] = anchors?.left ?? [-56, 4];\n  const right: readonly [number, number] = anchors?.right ?? [56, 4];\n  const chest: readonly [number, number] = anchors?.chest ?? [0, 36];\n\n  switch (kind) {\n    case \"glasses\":\n      return (\n        <g stroke={ink} strokeWidth={4} fill=\"none\" strokeLinecap=\"round\">\n          {/* Left Frame */}\n          <rect x={-32} y={eyeLine - 11} width={22} height={20} rx={6} />\n          {/* Right Frame */}\n          <rect x={10} y={eyeLine - 11} width={22} height={20} rx={6} />\n          {/* Bridge */}\n          <path d={`M-10 ${eyeLine - 2}Q0 ${eyeLine - 5} 10 ${eyeLine - 2}`} />\n          {/* Subtle frame glints */}\n          <line\n            x1={-26}\n            y1={eyeLine - 7}\n            x2={-20}\n            y2={eyeLine - 7}\n            stroke=\"#ffffff\"\n            strokeWidth={2}\n          />\n          <line\n            x1={16}\n            y1={eyeLine - 7}\n            x2={22}\n            y2={eyeLine - 7}\n            stroke=\"#ffffff\"\n            strokeWidth={2}\n          />\n        </g>\n      );\n\n    case \"headphones\": {\n      const padY = (left[1] + right[1]) / 2;\n      return (\n        <g>\n          {/* Headband */}\n          <path\n            d={`M${left[0] + 4} ${left[1]}C${left[0] + 6} ${top[1] - 12} ${right[0] - 6} ${top[1] - 12} ${right[0] - 4} ${right[1]}`}\n            fill=\"none\"\n            stroke={ink}\n            strokeWidth={5}\n            strokeLinecap=\"round\"\n          />\n          {/* Ear pads */}\n          <rect x={left[0] - 6} y={padY - 14} width={12} height={28} rx={6} fill={ink} />\n          <rect x={right[0] - 6} y={padY - 14} width={12} height={28} rx={6} fill={ink} />\n        </g>\n      );\n    }\n\n    case \"hat\":\n      return (\n        <g transform={`translate(${top[0]} ${top[1]})`}>\n          {/* Beanie crown */}\n          <path d=\"M-24 2C-24 -24 24 -24 24 2Z\" fill={ink} />\n          {/* Folded brim */}\n          <rect\n            x={-28}\n            y={-2}\n            width={56}\n            height={9}\n            rx={4.5}\n            fill={ink}\n            stroke=\"#ffffff\"\n            strokeWidth={1.5}\n          />\n          {/* Pom-pom */}\n          <circle cx={0} cy={-24} r={6} fill={ink} />\n          <circle cx={-1.5} cy={-25.5} r={1.5} fill=\"#ffffff\" />\n        </g>\n      );\n\n    case \"bow\":\n      return (\n        <g transform={`translate(${chest[0]} ${chest[1]})`}>\n          {/* Left wing */}\n          <path d=\"M0 0L-17 -9Q-21 0 -17 9Z\" fill={ink} />\n          {/* Right wing */}\n          <path d=\"M0 0L17 -9Q21 0 17 9Z\" fill={ink} />\n          {/* Center knot */}\n          <circle cx={0} cy={0} r={4.5} fill={ink} stroke=\"#ffffff\" strokeWidth={1.5} />\n        </g>\n      );\n\n    case \"antenna\":\n      return (\n        <g transform={`translate(${top[0]} ${top[1]})`}>\n          <path\n            d=\"M0 2Q5 -12 0 -22\"\n            fill=\"none\"\n            stroke={ink}\n            strokeWidth={4.5}\n            strokeLinecap=\"round\"\n          />\n          <circle cx={0} cy={-25} r={6.5} fill={ink} />\n          <circle cx={-1.8} cy={-26.8} r={2} fill=\"#ffffff\" />\n        </g>\n      );\n\n    case \"badge\":\n      return (\n        <g transform={`translate(${chest[0] + 24} ${chest[1] - 4})`}>\n          {/* Star badge plate */}\n          <circle cx={0} cy={0} r={10} fill={ink} />\n          {/* Inner gold/white star */}\n          <path\n            d=\"M0 -6.5L1.8 -2.2L6.5 -1.8L3 -0.2L4.2 4.5L0 2.2L-4.2 4.5L-3 -0.2L-6.5 -1.8L-1.8 -2.2Z\"\n            fill=\"#ffffff\"\n          />\n        </g>\n      );\n\n    default:\n      return null;\n  }\n}\n"
     }
   ],
-  "categories": [
-    "dotmates"
-  ]
+  "categories": ["dotmates"]
 }
