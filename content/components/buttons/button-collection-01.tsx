@@ -3,8 +3,6 @@
  * @description "Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, aurora refraction beams, electric gradients, glass depth, and glowing rings."
  */
 "use client";
-
-import * as React from "react";
 import { AlertCircle } from "lucide-react";
 import { AuroraButton } from "./button-aurora";
 import { TactileGradientButton } from "./button-tactile-gradient";
@@ -63,9 +61,7 @@ export default function ButtonCollection01() {
         {/* Tactile Wrap Pill */}
         <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
           <span className="text-muted-foreground text-xs">Tactile Wrap Pill</span>
-          <TactileWrapPillButton>
-            Get Started
-          </TactileWrapPillButton>
+          <TactileWrapPillButton>Get Started</TactileWrapPillButton>
         </div>
 
         {/* Solar Beam */}
@@ -79,9 +75,7 @@ export default function ButtonCollection01() {
         {/* Editorial Pill */}
         <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
           <span className="text-muted-foreground text-xs">Editorial Pill</span>
-          <EditorialPillButton>
-            Book a call
-          </EditorialPillButton>
+          <EditorialPillButton>Book a call</EditorialPillButton>
         </div>
       </div>
     </div>

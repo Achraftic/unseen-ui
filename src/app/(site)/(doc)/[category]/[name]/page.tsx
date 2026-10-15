@@ -215,8 +215,6 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
           className="mt-14"
         />
 
-
-
         {/* Cross-Category Exploration */}
         {exploreMore.length > 0 && (
           <div className="mt-16">

@@ -4,20 +4,20 @@
  */
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { ArrowRight } from "lucide-react";
 
 const wrapPillVariants = cva(
-  "group inline-flex shrink-0 cursor-pointer items-center rounded-full border border-border/80 bg-card text-card-foreground shadow-foreground/5 shadow-md outline-4 outline-border/20 backdrop-blur-md transition-all duration-300 hover:border-border hover:bg-card hover:shadow-lg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none",
+  "group inline-flex shrink-0 cursor-pointer items-center rounded-full border border-border/80 bg-card text-card-foreground shadow-foreground/5 shadow-md outline-4 outline-border/20 backdrop-blur-md transition-all duration-300 hover:border-border hover:bg-card hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none",
   {
     variants: {
       size: {
-        xs: "p-1 pr-2 gap-1.5",
-        sm: "p-1.5 pr-2.5 gap-2",
-        default: "p-2 pr-3 gap-2.5",
-        lg: "p-2.5 pr-4 gap-3",
+        xs: "gap-1.5 p-1 pr-2",
+        sm: "gap-2 p-1.5 pr-2.5",
+        default: "gap-2.5 p-2 pr-3",
+        lg: "gap-3 p-2.5 pr-4",
       },
     },
     defaultVariants: {
@@ -27,7 +27,7 @@ const wrapPillVariants = cva(
 );
 
 const innerBadgeVariants = cva(
-  "inset-shadow-primary-foreground/30 inset-shadow-xs flex items-center justify-center rounded-full bg-primary text-primary-foreground tracking-tight font-medium shadow-xs transition-colors",
+  "inset-shadow-primary-foreground/30 inset-shadow-xs flex items-center justify-center rounded-full bg-primary font-medium text-primary-foreground tracking-tight shadow-xs transition-colors",
   {
     variants: {
       size: {
@@ -79,8 +79,7 @@ export function TactileWrapPillButton({
       type="button"
       disabled={disabled}
       className={cn(wrapPillVariants({ size, className }))}
-      {...props}
-    >
+      {...props}>
       <div className={cn(innerBadgeVariants({ size }))}>
         <span>{children}</span>
       </div>
@@ -95,7 +94,7 @@ export function TactileWrapPillButton({
 
 export function ButtonTactileWrapPillSizes() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10">
+    <div className="flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10">
       <TactileWrapPillButton size="xs">Extra Small</TactileWrapPillButton>
       <TactileWrapPillButton size="sm">Small</TactileWrapPillButton>
       <TactileWrapPillButton size="default">Default</TactileWrapPillButton>
@@ -106,7 +105,7 @@ export function ButtonTactileWrapPillSizes() {
 
 export function ButtonTactileWrapPillWithIcon() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10">
+    <div className="flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10">
       <TactileWrapPillButton size="xs">Get Started</TactileWrapPillButton>
       <TactileWrapPillButton size="sm">Explore Catalog</TactileWrapPillButton>
       <TactileWrapPillButton size="default">Start Free Trial</TactileWrapPillButton>
@@ -118,9 +117,7 @@ export function ButtonTactileWrapPillWithIcon() {
 export default function ButtonTactileWrapPillPreview() {
   return (
     <div className="flex w-full items-center justify-center p-8 sm:p-12">
-      <TactileWrapPillButton>
-        Get Started
-      </TactileWrapPillButton>
+      <TactileWrapPillButton>Get Started</TactileWrapPillButton>
     </div>
   );
 }

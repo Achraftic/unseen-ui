@@ -1,6 +1,4 @@
 "use client";
-
-import * as React from "react";
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -13,31 +11,50 @@ const BUTTON_SIZES_COMPONENTS: Record<string, ComponentType> = {
     { ssr: false },
   ),
   "button-tactile-gradient": dynamic(
-    () => import("@content/components/buttons/button-tactile-gradient").then((m) => m.ButtonTactileGradientSizes),
+    () =>
+      import("@content/components/buttons/button-tactile-gradient").then(
+        (m) => m.ButtonTactileGradientSizes,
+      ),
     { ssr: false },
   ),
   "button-frosted-glass": dynamic(
-    () => import("@content/components/buttons/button-frosted-glass").then((m) => m.ButtonFrostedGlassSizes),
+    () =>
+      import("@content/components/buttons/button-frosted-glass").then(
+        (m) => m.ButtonFrostedGlassSizes,
+      ),
     { ssr: false },
   ),
   "button-ambient-radiant": dynamic(
-    () => import("@content/components/buttons/button-ambient-radiant").then((m) => m.ButtonAmbientRadiantSizes),
+    () =>
+      import("@content/components/buttons/button-ambient-radiant").then(
+        (m) => m.ButtonAmbientRadiantSizes,
+      ),
     { ssr: false },
   ),
   "button-soft-destructive": dynamic(
-    () => import("@content/components/buttons/button-soft-destructive").then((m) => m.ButtonSoftDestructiveSizes),
+    () =>
+      import("@content/components/buttons/button-soft-destructive").then(
+        (m) => m.ButtonSoftDestructiveSizes,
+      ),
     { ssr: false },
   ),
   "button-tactile-wrap-pill": dynamic(
-    () => import("@content/components/buttons/button-tactile-wrap-pill").then((m) => m.ButtonTactileWrapPillSizes),
+    () =>
+      import("@content/components/buttons/button-tactile-wrap-pill").then(
+        (m) => m.ButtonTactileWrapPillSizes,
+      ),
     { ssr: false },
   ),
   "button-solar-beam": dynamic(
-    () => import("@content/components/buttons/button-solar-beam").then((m) => m.ButtonSolarBeamSizes),
+    () =>
+      import("@content/components/buttons/button-solar-beam").then((m) => m.ButtonSolarBeamSizes),
     { ssr: false },
   ),
   "button-editorial-pill": dynamic(
-    () => import("@content/components/buttons/button-editorial-pill").then((m) => m.ButtonEditorialPillSizes),
+    () =>
+      import("@content/components/buttons/button-editorial-pill").then(
+        (m) => m.ButtonEditorialPillSizes,
+      ),
     { ssr: false },
   ),
 };
@@ -48,31 +65,52 @@ const BUTTON_ICON_COMPONENTS: Record<string, ComponentType> = {
     { ssr: false },
   ),
   "button-tactile-gradient": dynamic(
-    () => import("@content/components/buttons/button-tactile-gradient").then((m) => m.ButtonTactileGradientWithIcon),
+    () =>
+      import("@content/components/buttons/button-tactile-gradient").then(
+        (m) => m.ButtonTactileGradientWithIcon,
+      ),
     { ssr: false },
   ),
   "button-frosted-glass": dynamic(
-    () => import("@content/components/buttons/button-frosted-glass").then((m) => m.ButtonFrostedGlassWithIcon),
+    () =>
+      import("@content/components/buttons/button-frosted-glass").then(
+        (m) => m.ButtonFrostedGlassWithIcon,
+      ),
     { ssr: false },
   ),
   "button-ambient-radiant": dynamic(
-    () => import("@content/components/buttons/button-ambient-radiant").then((m) => m.ButtonAmbientRadiantWithIcon),
+    () =>
+      import("@content/components/buttons/button-ambient-radiant").then(
+        (m) => m.ButtonAmbientRadiantWithIcon,
+      ),
     { ssr: false },
   ),
   "button-soft-destructive": dynamic(
-    () => import("@content/components/buttons/button-soft-destructive").then((m) => m.ButtonSoftDestructiveWithIcon),
+    () =>
+      import("@content/components/buttons/button-soft-destructive").then(
+        (m) => m.ButtonSoftDestructiveWithIcon,
+      ),
     { ssr: false },
   ),
   "button-tactile-wrap-pill": dynamic(
-    () => import("@content/components/buttons/button-tactile-wrap-pill").then((m) => m.ButtonTactileWrapPillWithIcon),
+    () =>
+      import("@content/components/buttons/button-tactile-wrap-pill").then(
+        (m) => m.ButtonTactileWrapPillWithIcon,
+      ),
     { ssr: false },
   ),
   "button-solar-beam": dynamic(
-    () => import("@content/components/buttons/button-solar-beam").then((m) => m.ButtonSolarBeamWithIcon),
+    () =>
+      import("@content/components/buttons/button-solar-beam").then(
+        (m) => m.ButtonSolarBeamWithIcon,
+      ),
     { ssr: false },
   ),
   "button-editorial-pill": dynamic(
-    () => import("@content/components/buttons/button-editorial-pill").then((m) => m.ButtonEditorialPillWithIcon),
+    () =>
+      import("@content/components/buttons/button-editorial-pill").then(
+        (m) => m.ButtonEditorialPillWithIcon,
+      ),
     { ssr: false },
   ),
 };
@@ -100,8 +138,8 @@ export function ButtonExamplesClient({
   return (
     <div className="mt-16 space-y-12">
       {/* Examples Header */}
-      <div className="space-y-1 border-b border-border/60 pb-3">
-        <h2 className="text-foreground text-xl font-medium tracking-tight">Examples</h2>
+      <div className="space-y-1 border-border/60 border-b pb-3">
+        <h2 className="font-medium text-foreground text-xl tracking-tight">Examples</h2>
         <p className="text-muted-foreground text-sm">
           Explore sizes and icon variations with copy-ready code snippets.
         </p>
@@ -111,14 +149,30 @@ export function ButtonExamplesClient({
       {SizesComp && (
         <div className="space-y-4">
           <div className="space-y-1">
-            <h3 className="text-foreground text-base font-medium tracking-tight">Sizes</h3>
+            <h3 className="font-medium text-base text-foreground tracking-tight">Sizes</h3>
             <p className="text-muted-foreground text-xs leading-relaxed">
-              Available in 4 engineered scale options: <code className="text-foreground bg-muted px-1.5 py-0.5 rounded text-[11px] font-mono">xs</code>, <code className="text-foreground bg-muted px-1.5 py-0.5 rounded text-[11px] font-mono">sm</code>, <code className="text-foreground bg-muted px-1.5 py-0.5 rounded text-[11px] font-mono">default</code>, and <code className="text-foreground bg-muted px-1.5 py-0.5 rounded text-[11px] font-mono">lg</code>.
+              Available in 4 engineered scale options:{" "}
+              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                xs
+              </code>
+              ,{" "}
+              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                sm
+              </code>
+              ,{" "}
+              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                default
+              </code>
+              , and{" "}
+              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                lg
+              </code>
+              .
             </p>
           </div>
 
           <Tabs defaultValue="preview" className="w-full">
-            <div className="flex items-center justify-between border-b border-border/80 pb-2">
+            <div className="flex items-center justify-between border-border/80 border-b pb-2">
               <TabsList variant="default">
                 <TabsTrigger value="preview">Preview</TabsTrigger>
                 <TabsTrigger value="code">Code</TabsTrigger>
@@ -127,7 +181,7 @@ export function ButtonExamplesClient({
             </div>
 
             <TabsContent value="preview" className="mt-3">
-              <div className="flex min-h-[160px] w-full items-center justify-center rounded-2xl border border-border/80 bg-card/60 p-6 sm:p-10 transition-colors">
+              <div className="flex min-h-[160px] w-full items-center justify-center rounded-2xl border border-border/80 bg-card/60 p-6 transition-colors sm:p-10">
                 <SizesComp />
               </div>
             </TabsContent>
@@ -143,14 +197,15 @@ export function ButtonExamplesClient({
       {IconComp && (
         <div className="space-y-4">
           <div className="space-y-1">
-            <h3 className="text-foreground text-base font-medium tracking-tight">With Icon</h3>
+            <h3 className="font-medium text-base text-foreground tracking-tight">With Icon</h3>
             <p className="text-muted-foreground text-xs leading-relaxed">
-              Leading and trailing icons feature proportional dimensions and responsive optical padding.
+              Leading and trailing icons feature proportional dimensions and responsive optical
+              padding.
             </p>
           </div>
 
           <Tabs defaultValue="preview" className="w-full">
-            <div className="flex items-center justify-between border-b border-border/80 pb-2">
+            <div className="flex items-center justify-between border-border/80 border-b pb-2">
               <TabsList variant="default">
                 <TabsTrigger value="preview">Preview</TabsTrigger>
                 <TabsTrigger value="code">Code</TabsTrigger>
@@ -159,7 +214,7 @@ export function ButtonExamplesClient({
             </div>
 
             <TabsContent value="preview" className="mt-3">
-              <div className="flex min-h-[160px] w-full items-center justify-center rounded-2xl border border-border/80 bg-card/60 p-6 sm:p-10 transition-colors">
+              <div className="flex min-h-[160px] w-full items-center justify-center rounded-2xl border border-border/80 bg-card/60 p-6 transition-colors sm:p-10">
                 <IconComp />
               </div>
             </TabsContent>

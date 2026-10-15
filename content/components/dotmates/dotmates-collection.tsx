@@ -169,9 +169,9 @@ export function DotmatesCollection() {
 
         {/* Color Palettes */}
         <div className="flex flex-col gap-2.5">
-          <label className="font-medium text-muted-foreground text-xs tracking-wider">
+          <span className="font-medium text-muted-foreground text-xs tracking-wider">
             Body Color
-          </label>
+          </span>
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
             {COLOR_PRESETS.map((color) => {
               const isSelected = activeColor.toLowerCase() === color.toLowerCase();
@@ -200,9 +200,9 @@ export function DotmatesCollection() {
           <div className="flex-wrap gap-5 gap-y-7 max-sm:flex max-sm:basis-full sm:space-y-7">
             {/* Eyes Expressions */}
             <div className="flex flex-col gap-2.5">
-              <label className="font-medium text-muted-foreground text-xs tracking-wider">
+              <span className="font-medium text-muted-foreground text-xs tracking-wider">
                 Eye Expression
-              </label>
+              </span>
               <div className="flex flex-wrap gap-1.5 sm:gap-2">
                 {EYE_OPTIONS.map((eye) => (
                   <Button
@@ -218,9 +218,9 @@ export function DotmatesCollection() {
 
             {/* Mouth Expressions */}
             <div className="flex flex-col gap-2.5">
-              <label className="font-medium text-muted-foreground text-xs tracking-wider">
+              <span className="font-medium text-muted-foreground text-xs tracking-wider">
                 Mouth Expression
-              </label>
+              </span>
               <div className="flex flex-wrap gap-1.5 sm:gap-2">
                 {MOUTH_OPTIONS.map((mouth) => (
                   <Button
@@ -236,9 +236,9 @@ export function DotmatesCollection() {
 
             {/* Size Scaling */}
             <div className="flex flex-col gap-2.5">
-              <label className="font-medium text-muted-foreground text-xs tracking-wider">
+              <span className="font-medium text-muted-foreground text-xs tracking-wider">
                 Scale Preview ({activeSize}px)
-              </label>
+              </span>
               <div className="flex items-center gap-2">
                 {[48, 64, 96, 112, 128].map((s) => (
                   <Button
@@ -255,9 +255,9 @@ export function DotmatesCollection() {
 
           {/* Characters on the right */}
           <div className="flex flex-1 flex-col gap-2.5">
-            <label className="font-medium text-muted-foreground text-xs tracking-wider">
+            <span className="font-medium text-muted-foreground text-xs tracking-wider">
               Characters
-            </label>
+            </span>
 
             <div className="flex flex-wrap gap-2 max-sm:justify-between sm:gap-2.5">
               {DOTMATES_METADATA.map((meta, _idx) => {

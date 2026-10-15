@@ -12,7 +12,7 @@ export interface DotmateRosterCardProps {
   isAnimated?: boolean;
 }
 
-export function DotmateRosterCard({ meta, index = 0, isAnimated = true }: DotmateRosterCardProps) {
+export function DotmateRosterCard({ meta, isAnimated = true }: DotmateRosterCardProps) {
   const [copiedAction, setCopiedAction] = React.useState<"cli" | "jsx" | null>(null);
 
   const handleCopyCli = () => {

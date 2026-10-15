@@ -4,20 +4,21 @@
  */
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { ArrowRight, ChevronRight, Check } from "lucide-react";
 
 const tactileGradientVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center font-medium inset-shadow-[#e9e8e5] inset-shadow-xs border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs transition-all duration-150 hover:bg-[#004BD9] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055FF] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform",
+  "inset-shadow-[#e9e8e5] inset-shadow-xs inline-flex shrink-0 cursor-pointer items-center justify-center border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs transition-all duration-150 hover:bg-[#004BD9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055FF] focus-visible:ring-offset-2 active:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform",
   {
     variants: {
       size: {
-        xs: "h-7 px-2.5 text-xs rounded-md gap-1.5 has-[>svg]:px-2 [&_svg:not([class*='size-'])]:size-3.5",
-        sm: "h-8 px-3 text-xs rounded-md gap-1.5 has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5",
-        default: "h-9 px-4 text-sm rounded-lg gap-2 has-[>svg]:px-3.5 [&_svg:not([class*='size-'])]:size-4",
-        lg: "h-11 px-6 text-base rounded-lg gap-2.5 has-[>svg]:px-5 [&_svg:not([class*='size-'])]:size-5",
+        xs: "h-7 gap-1.5 rounded-md px-2.5 text-xs has-[>svg]:px-2 [&_svg:not([class*='size-'])]:size-3.5",
+        sm: "h-8 gap-1.5 rounded-md px-3 text-xs has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5",
+        default:
+          "h-9 gap-2 rounded-lg px-4 text-sm has-[>svg]:px-3.5 [&_svg:not([class*='size-'])]:size-4",
+        lg: "h-11 gap-2.5 rounded-lg px-6 text-base has-[>svg]:px-5 [&_svg:not([class*='size-'])]:size-5",
       },
     },
     defaultVariants: {
@@ -42,8 +43,7 @@ export function TactileGradientButton({
       type="button"
       disabled={disabled}
       className={cn(tactileGradientVariants({ size, className }))}
-      {...props}
-    >
+      {...props}>
       {children}
     </button>
   );
@@ -51,7 +51,7 @@ export function TactileGradientButton({
 
 export function ButtonTactileGradientSizes() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10">
+    <div className="flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10">
       <TactileGradientButton size="xs">Extra Small</TactileGradientButton>
       <TactileGradientButton size="sm">Small</TactileGradientButton>
       <TactileGradientButton size="default">Default</TactileGradientButton>
@@ -62,7 +62,7 @@ export function ButtonTactileGradientSizes() {
 
 export function ButtonTactileGradientWithIcon() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-6 sm:p-10">
+    <div className="flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10">
       <TactileGradientButton size="xs">
         <Check />
         <span>Confirm</span>
