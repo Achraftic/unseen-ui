@@ -84,7 +84,7 @@ export default function MultiSelect01() {
   const [bio, setBio] = React.useState("");
   const [popoverOpen, setPopoverOpen] = React.useState(false);
   const [search, setSearch] = React.useState("");
-  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [isSubmitting, _setIsSubmitting] = React.useState(false);
   const [errors, setErrors] = React.useState<Record<string, string>>({});
 
   const toggleSelect = (id: string) => {

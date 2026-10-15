@@ -48,14 +48,12 @@ export function GithubStarButton() {
 
   return (
     <Button asChild variant="outline" size="sm">
-      <Link
-        href={siteConfig.links.github}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={`Star ${siteConfig.name} on GitHub`}>
-        <GitHubDark className="size-3.5 dark:invert" />
-        <Star className="size-3.5 text-[#FABF21]" fill="#FABF21" />
+      <Link href={siteConfig.links.github} target="_blank" rel="noreferrer">
+        <GitHubDark className="size-3.5 dark:invert" aria-hidden="true" />
+        <Star className="size-3.5 text-[#FABF21]" fill="#FABF21" aria-hidden="true" />
+        <span className="sr-only">Star {siteConfig.name} on GitHub: </span>
         {stars && <span className="rounded py-0.5 text-xs">{stars}</span>}
+        <span className="sr-only"> stars (opens in a new tab)</span>
       </Link>
     </Button>
   );

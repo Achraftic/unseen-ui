@@ -89,9 +89,12 @@ export function HeroSection({ className }: HeroSectionProps) {
             <Link href="/docs/quick-start">Explore All Blocks</Link>
           </PrimaryButton>
           <div className="relative">
-            <div className="pointer-events-none absolute -bottom-7 left-1/2 z-20 flex w-max -translate-x-3 select-none items-start gap-1 text-muted-foreground">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-7 left-1/2 z-20 flex w-max -translate-x-3 select-none items-start gap-1 text-muted-foreground">
               {/* Organic hand-drawn curved arrow pointing up-left towards button */}
               <svg
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 64 64"
                 fill="none"

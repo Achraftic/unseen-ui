@@ -156,17 +156,21 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
       <JsonLd data={blockStructuredData} />
       <div className="w-full">
         {/* Breadcrumbs / Back navigation */}
-        <div className="mb-6 flex items-center gap-2 text-muted-foreground text-xs">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-6 flex items-center gap-2 text-muted-foreground text-xs">
           <Link
             href={`/${block.category}`}
             className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">
             <span className="capitalize">{block.category}</span>
           </Link>
-          <span>
+          <span aria-hidden="true">
             <ChevronRight className="size-3.5" />
           </span>
-          <span className="font-medium text-foreground">{block.name}</span>
-        </div>
+          <span className="font-medium text-foreground" aria-current="page">
+            {block.name}
+          </span>
+        </nav>
 
         {/* Block Header */}
         <div className="mb-10 space-y-3.5">

@@ -40,11 +40,14 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
   }
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-background p-4 sm:p-8">
+    <main
+      id="main-content"
+      className="flex min-h-screen w-full items-center justify-center bg-background p-4 sm:p-8">
+      <h1 className="sr-only">{block.title || block.name} Component Preview</h1>
       <PreviewClientWrapper name={block.name} />
       <div className="fixed top-4 right-4 z-50">
         <ThemeToggle />
       </div>
-    </div>
+    </main>
   );
 }

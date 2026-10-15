@@ -120,6 +120,7 @@ export function DotmatesHeroSection() {
         {FLOATING_DOTMATES.map(({ Component, className }, index) => (
           <motion.div
             key={index}
+            aria-hidden="true"
             variants={avatarItemVariants}
             whileHover={
               shouldReduceMotion
@@ -129,8 +130,7 @@ export function DotmatesHeroSection() {
                     transition: { type: "spring", stiffness: 400, damping: 16 },
                   }
             }
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
-            className={cn("size-11 cursor-pointer select-none sm:size-14 md:size-16", className)}>
+            className={cn("size-11 select-none sm:size-14 md:size-16", className)}>
             <motion.div
               animate={
                 shouldReduceMotion

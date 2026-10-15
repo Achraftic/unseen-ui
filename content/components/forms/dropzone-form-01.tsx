@@ -99,7 +99,7 @@ export default function DropzoneForm01() {
   const [description, setDescription] = React.useState("");
   const [files, setFiles] = React.useState<UploadedFileItem[]>([]);
   const [isDragging, setIsDragging] = React.useState(false);
-  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [isSubmitting, _setIsSubmitting] = React.useState(false);
   const [errors, setErrors] = React.useState<Record<string, string>>({});
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);

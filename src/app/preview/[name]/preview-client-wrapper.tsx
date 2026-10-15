@@ -34,10 +34,16 @@ export function PreviewClientWrapper({ name }: { name: string }) {
           size="icon-sm"
           onClick={handleReload}
           disabled={isReloading}
+          aria-busy={isReloading}
+          aria-label="Reload component preview"
           className="size-9 rounded-full bg-background/80 shadow-none backdrop-blur-sm"
           title="Reload component">
           <RotateCw
-            className={cn("size-4 transition-transform duration-300", isReloading && "animate-spin")}
+            aria-hidden="true"
+            className={cn(
+              "size-4 transition-transform duration-300",
+              isReloading && "animate-spin",
+            )}
           />
           <span className="sr-only">Reload component</span>
         </Button>

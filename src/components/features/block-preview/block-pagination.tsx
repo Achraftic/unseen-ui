@@ -25,9 +25,9 @@ export function BlockPagination({ prevBlock, nextBlock, className }: BlockPagina
           asChild
           variant="link"
           size="lg"
-          className="group h-auto flex-1 justify-start gap-3.5  p-4   hover:bg-muted  sm:max-w-[320px]">
+          className="group h-auto flex-1 justify-start gap-3.5 p-4 hover:bg-muted sm:max-w-[320px]">
           <Link href={`/${prevBlock.category}/${prevBlock.name}`}>
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-xl  text-muted-foreground transition-transform transition-colors duration-200 group-hover:bg-background group-hover:-translate-x-0.5 group-hover:text-foreground">
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:bg-background group-hover:text-foreground">
               <ChevronLeft className="size-4" />
             </div>
             <div className="flex flex-col items-start gap-0.5 overflow-hidden text-left">
@@ -53,13 +53,13 @@ export function BlockPagination({ prevBlock, nextBlock, className }: BlockPagina
           <Link href={`/${nextBlock.category}/${nextBlock.name}`}>
             <div className="flex flex-col items-end gap-0.5 overflow-hidden text-right">
               <span className="text-[11px] text-muted-foreground capitalize">
-                 {nextBlock.category}
+                {nextBlock.category}
               </span>
               <span className="truncate font-medium text-foreground text-sm">
                 {nextBlock.title}
               </span>
             </div>
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-xl  text-muted-foreground transition-transform transition-colors duration-200 group-hover:bg-background group-hover:translate-x-0.5 group-hover:text-foreground">
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-background group-hover:text-foreground">
               <ChevronRight className="size-4" />
             </div>
           </Link>

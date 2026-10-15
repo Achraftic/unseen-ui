@@ -95,8 +95,9 @@ export function CliCommand({
         <DropdownMenuTrigger className="focus:ring-1!" asChild>
           <Button
             variant="ghost"
+            aria-label={`Select package manager, currently ${packageManager}`}
             className="h-7 gap-1.5 rounded-sm border-none bg-card px-2 font-semibold text-foreground text-xs shadow-sm transition-colors hover:bg-background">
-            <PackageManagerIcon pm={packageManager} className="size-3" />
+            <PackageManagerIcon pm={packageManager} className="size-3" aria-hidden="true" />
             <span>{packageManager}</span>
           </Button>
         </DropdownMenuTrigger>
@@ -108,10 +109,16 @@ export function CliCommand({
                 onClick={() => handleSelectPm(pm)}
                 className="flex cursor-pointer items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2">
-                  <PackageManagerIcon pm={pm} className="size-3.5 text-muted-foreground" />
+                  <PackageManagerIcon
+                    pm={pm}
+                    className="size-3.5 text-muted-foreground"
+                    aria-hidden="true"
+                  />
                   <span>{pm}</span>
                 </div>
-                {pm === packageManager && <Check className="size-3 text-foreground" />}
+                {pm === packageManager && (
+                  <Check className="size-3 text-foreground" aria-hidden="true" />
+                )}
               </DropdownMenuItem>
             ))}
           </DropdownMenuGroup>
@@ -120,12 +127,16 @@ export function CliCommand({
 
       <div className="ml-1 h-3.5 w-px bg-border/70" aria-hidden="true" />
 
-      {/* Command Text */}
-      <div
+      {/* Command Text Button */}
+      <button
+        type="button"
         onClick={onCopy}
-        className="flex w-full cursor-pointer items-center gap-1.5 overflow-hidden px-1.5 font-mono text-xs hover:text-foreground"
+        aria-label={`Copy ${packageManager} command: ${activeCommand}`}
+        className="flex w-full cursor-pointer items-center gap-1.5 overflow-hidden rounded-xs border-0 bg-transparent px-1.5 text-left font-mono text-xs outline-none hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
         title={`Copy ${packageManager} command: ${activeCommand}`}>
-        <span className="select-none text-muted-foreground/50">$</span>
+        <span className="select-none text-muted-foreground/50" aria-hidden="true">
+          $
+        </span>
         <span
           className={cn(
             "max-w-[60px] select-all text-nowrap text-foreground sm:max-w-[260px] md:max-w-[320px]",
@@ -133,7 +144,7 @@ export function CliCommand({
           )}>
           {activeCommand}
         </span>
-      </div>
+      </button>
 
       <div className="mx-1 h-3.5 w-px bg-border/70" aria-hidden="true" />
 
@@ -142,9 +153,14 @@ export function CliCommand({
         variant="ghost"
         size="icon-xs"
         onClick={onCopy}
+        aria-label={`Copy ${packageManager} command to clipboard`}
         className="size-7 shrink-0 text-muted-foreground hover:text-foreground"
         title={`Copy ${packageManager} command: ${activeCommand}`}>
-        {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
+        {copied ? (
+          <Check className="size-3.5 text-success" aria-hidden="true" />
+        ) : (
+          <Copy className="size-3.5" aria-hidden="true" />
+        )}
         <span className="sr-only">Copy command</span>
       </Button>
     </div>

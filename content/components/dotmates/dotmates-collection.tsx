@@ -110,7 +110,7 @@ export function DotmatesCollection() {
 
         <div className="flex w-full items-center justify-between px-1">
           <div className="space-y-0.5">
-            <h3 className="font-medium text-foreground text-lg">{selectedMeta.name}</h3>
+            <h2 className="font-medium text-foreground text-lg">{selectedMeta.name}</h2>
             <p className="text-muted-foreground text-xs">
               {selectedMeta.shapeName} · {selectedMeta.personality}
             </p>
@@ -162,8 +162,10 @@ export function DotmatesCollection() {
             variant="ghost"
             size="icon-sm"
             onClick={handleReset}
+            aria-label="Reset character customization"
+            title="Reset character customization"
             className="h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground">
-            <RefreshCw className="size-3" />
+            <RefreshCw className="size-3" aria-hidden="true" />
           </Button>
         </div>
 

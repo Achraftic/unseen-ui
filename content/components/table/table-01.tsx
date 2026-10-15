@@ -6,6 +6,7 @@
 
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -134,10 +135,20 @@ export default function Table01() {
                   {item.status}
                 </Badge>
               </TableCell>
-              <TableCell className="text-right text-foreground">{item.stock}</TableCell>
-              <TableCell className="text-right font-medium text-foreground">{item.price}</TableCell>
-              <TableCell className="text-right font-medium text-foreground">
-                <Ellipsis size="14" />
+              <TableCell className="text-right font-mono text-foreground tabular-nums">
+                {item.stock}
+              </TableCell>
+              <TableCell className="text-right font-medium font-mono text-foreground tabular-nums">
+                {item.price}
+              </TableCell>
+              <TableCell className="text-right">
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  className="size-7 text-muted-foreground hover:text-foreground"
+                  aria-label={`Actions for ${item.name}`}>
+                  <Ellipsis className="size-3.5" aria-hidden="true" />
+                </Button>
               </TableCell>
             </TableRow>
           ))}

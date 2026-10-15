@@ -75,7 +75,7 @@ function SheetContent({
         <SheetPrimitive.Close
           data-slot="sheet-close"
           className="absolute top-4 right-4 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none">
-          <XIcon className="size-4" />
+          <XIcon className="size-4" aria-hidden="true" />
           <span className="sr-only">Close</span>
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>

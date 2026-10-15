@@ -13,17 +13,21 @@ const NotFound = () => {
   const message = "page not found";
 
   return (
-    <div className="flex h-screen flex-col items-center justify-center overflow-hidden text-center">
+    <main
+      id="main-content"
+      className="flex h-screen flex-col items-center justify-center overflow-hidden text-center">
+      <h1 className="sr-only">Page Not Found</h1>
       <Button asChild className="group my-20 size-34 rounded-full" aria-label="Go back to homepage">
         <Link href="/">
           <ArrowUpLeft
+            aria-hidden="true"
             className="size-25 transition-transform ease-in-out group-hover:rotate-12"
             strokeWidth={1.5}
           />
         </Link>
       </Button>
 
-      <div className="grid place-content-end gap-5 lg:flex-1">
+      <div aria-hidden="true" className="grid place-content-end gap-5 lg:flex-1">
         {Array.from({ length: repeatCount }).map((_, idx) => (
           <div
             key={idx}
@@ -36,7 +40,7 @@ const NotFound = () => {
           </div>
         ))}
       </div>
-    </div>
+    </main>
   );
 };
 

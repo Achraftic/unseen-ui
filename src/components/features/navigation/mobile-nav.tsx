@@ -6,10 +6,18 @@ import { usePathname } from "next/navigation";
 import { Menu, Box, FileText, LayoutTemplate, Smile, ExternalLink } from "lucide-react";
 import Logo from "@/components/features/brand/logo";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import {
   Drawer,
   DrawerContent,
+  DrawerDescription,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
@@ -62,10 +70,10 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
           <Button
             variant="ghost"
             size="icon"
-            className="size-8 text-muted-foreground hover:text-foreground md:hidden"
-            title="Open documentation menu">
-            <Menu className="size-4.5" />
-            <span className="sr-only">Toggle navigation menu</span>
+            aria-label="Open documentation menu"
+            aria-expanded={open}
+            className="size-8 text-muted-foreground hover:text-foreground md:hidden">
+            <Menu className="size-4.5" aria-hidden="true" />
           </Button>
         </DrawerTrigger>
 
@@ -78,10 +86,11 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
                 href="/"
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-2.5 font-medium text-foreground text-sm tracking-tight">
-                <Logo className="size-5 text-foreground" />
+                <Logo className="size-5 text-foreground" aria-hidden="true" />
                 <span>{siteConfig.name} Docs</span>
               </Link>
             </DrawerTitle>
+            <DrawerDescription className="sr-only">Documentation navigation menu</DrawerDescription>
           </DrawerHeader>
 
           <div className="no-scrollbar h-[calc(85vh-7rem)] overflow-y-auto px-2 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -101,10 +110,10 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
         <Button
           variant="ghost"
           size="icon"
-          className="size-8 text-muted-foreground hover:text-foreground md:hidden"
-          title="Open menu">
-          <Menu className="size-4.5" />
-          <span className="sr-only">Toggle navigation menu</span>
+          aria-label="Open navigation menu"
+          aria-expanded={open}
+          className="size-8 text-muted-foreground hover:text-foreground md:hidden">
+          <Menu className="size-4.5" aria-hidden="true" />
         </Button>
       </SheetTrigger>
 
@@ -116,10 +125,11 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
               href="/"
               onClick={() => setOpen(false)}
               className="flex items-center gap-2.5 font-medium text-foreground text-sm tracking-tight">
-              <Logo className="size-5 text-foreground" />
+              <Logo className="size-5 text-foreground" aria-hidden="true" />
               <span>{siteConfig.name}</span>
             </Link>
           </SheetTitle>
+          <SheetDescription className="sr-only">Site navigation menu</SheetDescription>
         </SheetHeader>
 
         {/* Scrollable Nav Items */}
@@ -143,6 +153,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={isActive ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
                     "flex items-center justify-between rounded-lg px-3 py-2 font-medium text-sm transition-colors",
@@ -151,7 +162,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
                       : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
                   )}>
                   <div className="flex items-center gap-2.5">
-                    <Icon className="size-4" />
+                    <Icon className="size-4" aria-hidden="true" />
                     <span>{item.name}</span>
                   </div>
                   {item.status && (
@@ -181,6 +192,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
                       <Link
                         key={cat.name}
                         href={`/${cat.name}`}
+                        aria-current={isActive ? "page" : undefined}
                         onClick={() => setOpen(false)}
                         className={cn(
                           "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors",

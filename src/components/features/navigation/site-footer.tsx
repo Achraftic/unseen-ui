@@ -55,13 +55,14 @@ export function SiteFooter({ className }: SiteFooterProps) {
       )}>
       <div className="site-container relative z-10 flex flex-col gap-14 pt-[var(--section-py)] pb-10">
         {/* Main Grid: Brand & Directory Links */}
+        <h2 className="sr-only">Footer Directory</h2>
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-6">
           {/* Brand & Bio */}
           <div className="space-y-4 md:col-span-3">
             <Link
               href="/"
               className="inline-flex items-center gap-2.5 font-medium text-base text-foreground tracking-tight">
-              <Logo className="size-5 text-foreground" />
+              <Logo className="size-5 text-foreground" aria-hidden="true" />
               <span>{siteConfig.name}</span>
             </Link>
 
@@ -84,7 +85,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
                       {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
                       className="inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground">
                       <span>{link.label}</span>
-                      {/* {link.external && <ArrowUpRight className="size-3 opacity-60" />} */}
+                      {link.external && <span className="sr-only"> (opens in a new tab)</span>}
                     </Link>
                   </li>
                 ))}
@@ -95,7 +96,10 @@ export function SiteFooter({ className }: SiteFooterProps) {
 
         {/* Bottom Metadata Bar */}
         <div className="mask-b-from-24 pointer-events-none relative flex select-none justify-center overflow-hidden pb-0">
-          <Logo className="-mb-[4%] size-64 text-foreground/[0.04] transition-all sm:-mb-[28%] sm:size-84 md:-mb-[32%] md:size-96 lg:-mb-[18%] lg:size-[28rem] dark:text-foreground/[0.035]" />
+          <Logo
+            aria-hidden="true"
+            className="-mb-[4%] size-64 text-foreground/[0.04] transition-all sm:-mb-[28%] sm:size-84 md:-mb-[32%] md:size-96 lg:-mb-[18%] lg:size-[28rem] dark:text-foreground/[0.035]"
+          />
         </div>
         <div className="mt-12 flex flex-col items-center justify-between gap-4 text-xs sm:flex-row">
           <p className="text-muted-foreground">
@@ -114,7 +118,8 @@ export function SiteFooter({ className }: SiteFooterProps) {
               target="_blank"
               rel="noreferrer"
               className="transition-colors hover:text-foreground">
-              GitHub
+              <span>GitHub</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </Link>
           </div>
         </div>

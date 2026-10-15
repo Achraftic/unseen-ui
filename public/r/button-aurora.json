@@ -5,13 +5,7 @@
   "title": "Aurora Beam Button",
   "description": "Vibrant violet button featuring a luminous refracting light beam, smooth ring glow, and 4 engineered sizes.",
   "registryDependencies": [],
-  "dependencies": [
-    "class-variance-authority",
-    "cn",
-    "lucide-react",
-    "clsx",
-    "tailwind-merge"
-  ],
+  "dependencies": ["class-variance-authority", "cn", "lucide-react", "clsx", "tailwind-merge"],
   "files": [
     {
       "path": "content/components/buttons/button-aurora.tsx",
@@ -20,7 +14,5 @@
       "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport { ArrowRight, Zap } from \"lucide-react\";\n\nconst auroraButtonVariants = cva(\n  \"relative inset-shadow-sm inset-shadow-white/40 inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-0 bg-[#8347E9] font-medium text-white shadow-[#8347E9]/50 shadow-lg ring-2 ring-[#8347E9] transition-all duration-150 hover:bg-[#7335DB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8347E9] focus-visible:ring-offset-2 active:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform\",\n  {\n    variants: {\n      size: {\n        xs: \"h-7 gap-1.5 px-3 text-xs has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        sm: \"h-8 gap-1.5 px-4 text-xs has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-3.5\",\n        default: \"h-10 gap-2 px-6 text-sm has-[>svg]:px-4.5 [&_svg:not([class*='size-'])]:size-4\",\n        lg: \"h-12 gap-2.5 px-8 text-base has-[>svg]:px-6 [&_svg:not([class*='size-'])]:size-5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface AuroraButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof auroraButtonVariants> {}\n\nexport function AuroraButton({ className, size, children, disabled, ...props }: AuroraButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(auroraButtonVariants({ size, className }))}\n      {...props}>\n      <span\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute bottom-0 h-2 w-full rotate-8 bg-white/80 blur-xs\"\n      />\n      {children}\n    </button>\n  );\n}\n\nexport function ButtonAuroraSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10\">\n      <AuroraButton size=\"xs\">Extra Small</AuroraButton>\n      <AuroraButton size=\"sm\">Small</AuroraButton>\n      <AuroraButton size=\"default\">Default</AuroraButton>\n      <AuroraButton size=\"lg\">Large</AuroraButton>\n    </div>\n  );\n}\n\nexport function ButtonAuroraWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10\">\n      <AuroraButton size=\"xs\">\n        <Zap />\n        <span>Get Started</span>\n      </AuroraButton>\n      <AuroraButton size=\"sm\">\n        <Zap />\n        <span>Get Started</span>\n      </AuroraButton>\n      <AuroraButton size=\"default\">\n        <span>Get Started Free</span>\n        <ArrowRight />\n      </AuroraButton>\n      <AuroraButton size=\"lg\">\n        <span>Get Started Free</span>\n        <ArrowRight />\n      </AuroraButton>\n    </div>\n  );\n}\n\nexport default function ButtonAuroraPreview() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8 sm:p-12\">\n      <AuroraButton>\n        <span>Get Started Free</span>\n      </AuroraButton>\n    </div>\n  );\n}\n"
     }
   ],
-  "categories": [
-    "buttons"
-  ]
+  "categories": ["buttons"]
 }

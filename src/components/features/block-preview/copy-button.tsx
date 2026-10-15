@@ -41,8 +41,13 @@ export function CopyButton({
       size={size}
       onClick={onCopy}
       className={cn("h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground", className)}
-      title="Copy to clipboard">
-      {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
+      title="Copy to clipboard"
+      aria-label={label ? undefined : copied ? "Copied to clipboard" : "Copy to clipboard"}>
+      {copied ? (
+        <Check className="size-3.5 text-success" aria-hidden="true" />
+      ) : (
+        <Copy className="size-3.5" aria-hidden="true" />
+      )}
       {label && <span>{copied ? "Copied" : label}</span>}
     </Button>
   );

@@ -34,7 +34,7 @@ const contactFormSchema = z.object({
 type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 export default function ContactForm01() {
-  const [loading, setLoading] = React.useState(false);
+  const [loading, _setLoading] = React.useState(false);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -65,62 +65,20 @@ export default function ContactForm01() {
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
-            <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
-              <FormField
-                control={form.control}
-                name="fullName"
-                render={({ field }) => (
-                  <FormItem className="space-y-1.5 sm:space-y-2">
-                    <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                      Full Name
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        type="text"
-                        placeholder="Alex Morgan"
-                        className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage className="text-xs" />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem className="space-y-1.5 sm:space-y-2">
-                    <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                      Email Address
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        type="email"
-                        placeholder="alex@company.com"
-                        className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage className="text-xs" />
-                  </FormItem>
-                )}
-              />
-            </div>
-
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
             <FormField
               control={form.control}
-              name="subject"
+              name="fullName"
               render={({ field }) => (
                 <FormItem className="space-y-1.5 sm:space-y-2">
                   <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                    Subject
+                    Full Name
                   </FormLabel>
                   <FormControl>
                     <Input
                       type="text"
-                      placeholder="How can we help you?"
+                      autoComplete="name"
+                      placeholder="Alex Morgan"
                       className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                       {...field}
                     />
@@ -132,17 +90,19 @@ export default function ContactForm01() {
 
             <FormField
               control={form.control}
-              name="message"
+              name="email"
               render={({ field }) => (
                 <FormItem className="space-y-1.5 sm:space-y-2">
                   <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                    Message
+                    Email Address
                   </FormLabel>
                   <FormControl>
-                    <Textarea
-                      rows={4}
-                      placeholder="Tell us about your project or questions..."
-                      className="min-h-[100px] resize-none rounded-xl bg-muted/20 p-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:min-h-[110px] sm:p-4 sm:text-sm"
+                    <Input
+                      type="email"
+                      autoComplete="email"
+                      spellCheck={false}
+                      placeholder="alex@company.com"
+                      className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                       {...field}
                     />
                   </FormControl>
@@ -150,16 +110,64 @@ export default function ContactForm01() {
                 </FormItem>
               )}
             />
+          </div>
 
-            <Button
-              type="submit"
-              className="group h-11 w-full gap-2 rounded-xl font-medium text-sm shadow-none transition-transform active:scale-[0.97]"
-              disabled={loading}>
-              <span>{loading ? "Sending..." : "Send Message"}</span>
-              <ArrowUpRight className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Button>
-          </form>
-        </Form>
+          <FormField
+            control={form.control}
+            name="subject"
+            render={({ field }) => (
+              <FormItem className="space-y-1.5 sm:space-y-2">
+                <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                  Subject
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    type="text"
+                    autoComplete="off"
+                    placeholder="How can we help you?"
+                    className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className="text-xs" />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="message"
+            render={({ field }) => (
+              <FormItem className="space-y-1.5 sm:space-y-2">
+                <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                  Message
+                </FormLabel>
+                <FormControl>
+                  <Textarea
+                    rows={4}
+                    placeholder="Tell us about your project or questions..."
+                    className="min-h-[100px] resize-none rounded-xl bg-muted/20 p-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:min-h-[110px] sm:p-4 sm:text-sm"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className="text-xs" />
+              </FormItem>
+            )}
+          />
+
+          <Button
+            type="submit"
+            className="group h-11 w-full gap-2 rounded-xl font-medium text-sm shadow-none transition-transform active:scale-[0.97]"
+            disabled={loading}
+            aria-busy={loading}>
+            <span>{loading ? "Sending..." : "Send Message"}</span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </Button>
+        </form>
+      </Form>
     </div>
   );
 }

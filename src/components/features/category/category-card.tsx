@@ -34,15 +34,15 @@ export function CategoryCard({ category, blockTitleMap, className }: CategoryCar
         <div className="flex items-end justify-between rounded-lg bg-muted p-4">
           <div className="space-y-1">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="font-medium text-foreground text-sm underline-offset-4 group-hover:underline">
+              <h2 className="font-medium text-foreground text-sm underline-offset-4 group-hover:underline">
                 {category.title}
-              </h3>
+              </h2>
             </div>
 
             <p className="max-w-[250px] truncate text-muted-foreground text-xs">{componentNames}</p>
           </div>
 
-          <ArrowRight className="size-4.5 -rotate-45 text-muted-foreground" />
+          <ArrowRight className="size-4.5 -rotate-45 text-muted-foreground" aria-hidden="true" />
         </div>
       </div>
     </Link>

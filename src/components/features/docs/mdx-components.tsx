@@ -120,7 +120,7 @@ export const mdxComponents = {
   a: ({ href = "#", ...props }: React.ComponentProps<"a">) => (
     <Link
       href={href}
-      className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
+      className="border-foreground/60 border-b font-medium text-foreground transition-colors hover:border-foreground hover:text-muted-foreground"
       {...props}
     />
   ),

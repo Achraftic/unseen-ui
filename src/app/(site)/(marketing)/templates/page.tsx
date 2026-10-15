@@ -71,7 +71,7 @@ export default function TemplatesPage() {
     return (
       <>
         <JsonLd data={templatesStructuredData} />
-        <main className="flex min-h-[calc(100vh-14rem)] items-center justify-center">
+        <div className="flex min-h-[calc(100vh-14rem)] items-center justify-center">
           <ComingSoon
             title="Application Templates"
             badge="Coming Soon"
@@ -79,7 +79,7 @@ export default function TemplatesPage() {
             backHref="/"
             backLabel="Browse Blocks"
           />
-        </main>
+        </div>
       </>
     );
   }
@@ -87,7 +87,7 @@ export default function TemplatesPage() {
   return (
     <>
       <JsonLd data={templatesStructuredData} />
-      <main className="min-h-screen">
+      <div className="min-h-screen">
         <section className="site-container site-hero-section text-center">
           <div className="mx-auto max-w-5xl">
             <h1 className="font-medium text-4xl tracking-tight sm:text-5xl">
@@ -103,7 +103,7 @@ export default function TemplatesPage() {
         <section className="site-container site-section pt-0">
           <TemplateList />
         </section>
-      </main>
+      </div>
     </>
   );
 }

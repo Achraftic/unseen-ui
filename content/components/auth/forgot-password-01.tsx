@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 
 export default function ForgotPassword01() {
   const [email, setEmail] = React.useState("");
-  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [isSubmitting, _setIsSubmitting] = React.useState(false);
   const [error, setError] = React.useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -66,11 +66,7 @@ export default function ForgotPassword01() {
           </div>
 
           <div className="space-y-3 pt-2">
-            <Button
-              type="submit"
-              size="lg"
-              disabled={isSubmitting}
-              className="h-11 w-full text-sm">
+            <Button type="submit" size="lg" disabled={isSubmitting} className="h-11 w-full text-sm">
               {isSubmitting ? (
                 <>
                   <Loader2 className="mr-2 size-4 animate-spin" />

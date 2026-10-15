@@ -11,6 +11,7 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -37,7 +38,10 @@ export default function VideoDialog01({
     <div className="flex w-full items-center justify-center p-2 sm:p-8">
       <Dialog>
         <DialogTrigger asChild>
-          <div className="group relative w-full max-w-4xl cursor-pointer overflow-hidden rounded-3xl bg-card text-card-foreground shadow-none transition-transform duration-300 ease-out hover:scale-[1.01] lg:max-w-5xl">
+          <button
+            type="button"
+            aria-label={`Play video: ${title}`}
+            className="group relative w-full max-w-4xl cursor-pointer overflow-hidden rounded-3xl border-0 bg-card p-0 text-left text-card-foreground shadow-none outline-none transition-transform duration-300 ease-out hover:scale-[1.01] focus-visible:ring-2 focus-visible:ring-ring lg:max-w-5xl">
             <div className="relative aspect-video w-full overflow-hidden bg-muted">
               <Image
                 src={thumbnailSrc}
@@ -51,7 +55,7 @@ export default function VideoDialog01({
               {/* Play Button Overlay */}
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="flex size-16 items-center justify-center rounded-full bg-foreground text-background shadow-none transition-transform duration-300 ease-out active:scale-95 group-hover:scale-110 sm:size-20">
-                  <Play className="ml-1 size-6 fill-current sm:size-7" />
+                  <Play className="ml-1 size-6 fill-current sm:size-7" aria-hidden="true" />
                 </div>
               </div>
 
@@ -65,7 +69,7 @@ export default function VideoDialog01({
                 </div>
               </div>
             </div>
-          </div>
+          </button>
         </DialogTrigger>
 
         <DialogContent
@@ -74,6 +78,7 @@ export default function VideoDialog01({
           {/* Transparent Header with Close Button on the Right */}
           <DialogHeader className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-row items-center justify-end bg-transparent p-3 sm:p-5">
             <DialogTitle className="sr-only">{title}</DialogTitle>
+            <DialogDescription className="sr-only">Video preview modal</DialogDescription>
             <DialogClose asChild>
               <Button
                 type="button"
@@ -81,7 +86,7 @@ export default function VideoDialog01({
                 size="icon"
                 className="pointer-events-auto size-9 cursor-pointer rounded-full bg-black/60 text-white shadow-none backdrop-blur-md transition-all hover:bg-black/80 hover:text-white active:scale-95 sm:size-10"
                 aria-label="Close dialog">
-                <X className="size-4 sm:size-5" />
+                <X className="size-4 sm:size-5" aria-hidden="true" />
                 <span className="sr-only">Close</span>
               </Button>
             </DialogClose>

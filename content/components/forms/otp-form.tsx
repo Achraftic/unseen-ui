@@ -92,7 +92,9 @@ export default function OtpForm() {
       setOtpIsCorrect(true);
       setErrorMessage(null);
       inputRefs.current[inputs.length - 1]?.blur();
-      alert(`Form Data (before sending to server):\n\n${JSON.stringify({ otpCode: otp }, null, 2)}`);
+      alert(
+        `Form Data (before sending to server):\n\n${JSON.stringify({ otpCode: otp }, null, 2)}`,
+      );
     } else {
       setOtpIsCorrect(false);
       setErrorMessage("Invalid code. Try again or resend.");
@@ -128,14 +130,16 @@ export default function OtpForm() {
           {inputs.map((input, index) => {
             return (
               <motion.input
-                key={index}
+                key={`otp-digit-${index}`}
                 ref={(el) => {
                   inputRefs.current[index] = el;
                 }}
                 type="text"
                 inputMode="numeric"
+                autoComplete={index === 0 ? "one-time-code" : "off"}
+                spellCheck={false}
                 maxLength={1}
-                aria-label={`Digit ${index + 1}`}
+                aria-label={`Digit ${index + 1} of 4`}
                 onPaste={handlePaste}
                 className={cn(
                   "size-10 rounded-xl bg-muted text-center font-medium text-base text-foreground shadow-none outline-none transition-all sm:size-12 sm:text-lg",
@@ -153,10 +157,17 @@ export default function OtpForm() {
           })}
         </div>
 
-        {errorMessage ? <p className="text-destructive text-xs">{errorMessage}</p> : null}
+        {errorMessage ? (
+          <p role="alert" aria-live="assertive" className="text-destructive text-xs">
+            {errorMessage}
+          </p>
+        ) : null}
 
         {otpIsCorrect === true ? (
-          <p className="text-emerald-600 text-xs dark:text-emerald-400">
+          <p
+            role="status"
+            aria-live="polite"
+            className="text-emerald-600 text-xs dark:text-emerald-400">
             Code verified successfully.
           </p>
         ) : null}

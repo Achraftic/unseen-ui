@@ -139,279 +139,279 @@ export default function JobOnboardingForm() {
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 sm:space-y-8">
-              <AnimatePresence mode="wait" initial={false}>
-                {step === 1 ? (
-                  <motion.div
-                    key="step-1"
-                    initial={{ opacity: 0, y: direction * 8, filter: "blur(2px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -direction * 8, filter: "blur(2px)" }}
-                    transition={{ duration: 0.24, ease: TRANSITION_EASE }}
-                    className="space-y-4 sm:space-y-6">
-                    <FormField
-                      control={form.control}
-                      name="roleTitle"
-                      render={({ field }) => (
-                        <FormItem className="space-y-1.5 sm:space-y-2.5">
-                          <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                            Target Role
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="e.g. Senior Frontend Engineer"
-                              className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+            <AnimatePresence mode="wait" initial={false}>
+              {step === 1 ? (
+                <motion.div
+                  key="step-1"
+                  initial={{ opacity: 0, y: direction * 8, filter: "blur(2px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -direction * 8, filter: "blur(2px)" }}
+                  transition={{ duration: 0.24, ease: TRANSITION_EASE }}
+                  className="space-y-4 sm:space-y-6">
+                  <FormField
+                    control={form.control}
+                    name="roleTitle"
+                    render={({ field }) => (
+                      <FormItem className="space-y-1.5 sm:space-y-2.5">
+                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                          Target Role
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="e.g. Senior Frontend Engineer"
+                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-                    <FormField
-                      control={form.control}
-                      name="jobTypes"
-                      render={({ field }) => (
-                        <FormItem className="space-y-1.5 sm:space-y-2.5">
-                          <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                            Job Type
-                          </FormLabel>
-                          <FormControl>
-                            <div className="flex flex-wrap gap-2 pt-0.5 sm:gap-2.5">
-                              {JOB_TYPES.map((type) => {
-                                const isSelected = field.value?.includes(type);
-                                return (
-                                  <Button
-                                    key={type}
-                                    type="button"
-                                    size="sm"
-                                    variant={isSelected ? "default" : "secondary"}
-                                    className="h-8.5 rounded-full px-3.5 font-medium text-xs shadow-none transition-all active:scale-[0.97] sm:h-9 sm:px-4"
-                                    onClick={() => {
-                                      const current = field.value || [];
-                                      const next = isSelected
-                                        ? current.filter((t: string) => t !== type)
-                                        : [...current, type];
-                                      field.onChange(next);
-                                    }}>
-                                    {type}
-                                  </Button>
-                                );
-                              })}
-                            </div>
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                  <FormField
+                    control={form.control}
+                    name="jobTypes"
+                    render={({ field }) => (
+                      <FormItem className="space-y-1.5 sm:space-y-2.5">
+                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                          Job Type
+                        </FormLabel>
+                        <FormControl>
+                          <div className="flex flex-wrap gap-2 pt-0.5 sm:gap-2.5">
+                            {JOB_TYPES.map((type) => {
+                              const isSelected = field.value?.includes(type);
+                              return (
+                                <Button
+                                  key={type}
+                                  type="button"
+                                  size="sm"
+                                  variant={isSelected ? "default" : "secondary"}
+                                  className="h-8.5 rounded-full px-3.5 font-medium text-xs shadow-none transition-all active:scale-[0.97] sm:h-9 sm:px-4"
+                                  onClick={() => {
+                                    const current = field.value || [];
+                                    const next = isSelected
+                                      ? current.filter((t: string) => t !== type)
+                                      : [...current, type];
+                                    field.onChange(next);
+                                  }}>
+                                  {type}
+                                </Button>
+                              );
+                            })}
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-                    <FormField
-                      control={form.control}
-                      name="location"
-                      render={({ field }) => (
-                        <FormItem className="space-y-1.5 sm:space-y-2.5">
-                          <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                            Preferred Location
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="e.g. San Francisco, CA or Remote"
-                              className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </motion.div>
-                ) : null}
+                  <FormField
+                    control={form.control}
+                    name="location"
+                    render={({ field }) => (
+                      <FormItem className="space-y-1.5 sm:space-y-2.5">
+                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                          Preferred Location
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="e.g. San Francisco, CA or Remote"
+                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </motion.div>
+              ) : null}
 
-                {step === 2 ? (
-                  <motion.div
-                    key="step-2"
-                    initial={{ opacity: 0, y: direction * 8, filter: "blur(2px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -direction * 8, filter: "blur(2px)" }}
-                    transition={{ duration: 0.24, ease: TRANSITION_EASE }}
-                    className="space-y-4 sm:space-y-6">
-                    <FormField
-                      control={form.control}
-                      name="experienceLevel"
-                      render={({ field }) => (
-                        <FormItem className="space-y-1.5 sm:space-y-2.5">
-                          <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                            Experience Level
-                          </FormLabel>
-                          <FormControl>
-                            <div className="flex flex-wrap gap-2 pt-0.5 sm:gap-2.5">
-                              {EXPERIENCE_LEVELS.map((level) => {
-                                const isSelected = field.value === level;
-                                return (
-                                  <Button
-                                    key={level}
-                                    type="button"
-                                    size="sm"
-                                    variant={isSelected ? "default" : "secondary"}
-                                    className="h-8.5 rounded-full px-3.5 font-medium text-xs shadow-none transition-all active:scale-[0.97] sm:h-9 sm:px-4"
-                                    onClick={() => field.onChange(level)}>
-                                    {level}
-                                  </Button>
-                                );
-                              })}
-                            </div>
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+              {step === 2 ? (
+                <motion.div
+                  key="step-2"
+                  initial={{ opacity: 0, y: direction * 8, filter: "blur(2px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -direction * 8, filter: "blur(2px)" }}
+                  transition={{ duration: 0.24, ease: TRANSITION_EASE }}
+                  className="space-y-4 sm:space-y-6">
+                  <FormField
+                    control={form.control}
+                    name="experienceLevel"
+                    render={({ field }) => (
+                      <FormItem className="space-y-1.5 sm:space-y-2.5">
+                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                          Experience Level
+                        </FormLabel>
+                        <FormControl>
+                          <div className="flex flex-wrap gap-2 pt-0.5 sm:gap-2.5">
+                            {EXPERIENCE_LEVELS.map((level) => {
+                              const isSelected = field.value === level;
+                              return (
+                                <Button
+                                  key={level}
+                                  type="button"
+                                  size="sm"
+                                  variant={isSelected ? "default" : "secondary"}
+                                  className="h-8.5 rounded-full px-3.5 font-medium text-xs shadow-none transition-all active:scale-[0.97] sm:h-9 sm:px-4"
+                                  onClick={() => field.onChange(level)}>
+                                  {level}
+                                </Button>
+                              );
+                            })}
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-                    <FormField
-                      control={form.control}
-                      name="skills"
-                      render={({ field }) => (
-                        <FormItem className="space-y-1.5 sm:space-y-2.5">
-                          <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                            Primary Skills
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="e.g. React, TypeScript, Next.js"
-                              className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                  <FormField
+                    control={form.control}
+                    name="skills"
+                    render={({ field }) => (
+                      <FormItem className="space-y-1.5 sm:space-y-2.5">
+                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                          Primary Skills
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="e.g. React, TypeScript, Next.js"
+                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-                    <FormField
-                      control={form.control}
-                      name="expectedSalary"
-                      render={({ field }) => (
-                        <FormItem className="space-y-1.5 sm:space-y-2.5">
-                          <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                            Target Compensation
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="e.g. $140k - $170k / year"
-                              className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </motion.div>
-                ) : null}
+                  <FormField
+                    control={form.control}
+                    name="expectedSalary"
+                    render={({ field }) => (
+                      <FormItem className="space-y-1.5 sm:space-y-2.5">
+                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                          Target Compensation
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="e.g. $140k - $170k / year"
+                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </motion.div>
+              ) : null}
 
-                {step === 3 ? (
-                  <motion.div
-                    key="step-3"
-                    initial={{ opacity: 0, y: direction * 8, filter: "blur(2px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -direction * 8, filter: "blur(2px)" }}
-                    transition={{ duration: 0.24, ease: TRANSITION_EASE }}
-                    className="space-y-4 sm:space-y-6">
-                    <FormField
-                      control={form.control}
-                      name="fullName"
-                      render={({ field }) => (
-                        <FormItem className="space-y-1.5 sm:space-y-2.5">
-                          <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                            Full Name
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="Alex Morgan"
-                              className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+              {step === 3 ? (
+                <motion.div
+                  key="step-3"
+                  initial={{ opacity: 0, y: direction * 8, filter: "blur(2px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -direction * 8, filter: "blur(2px)" }}
+                  transition={{ duration: 0.24, ease: TRANSITION_EASE }}
+                  className="space-y-4 sm:space-y-6">
+                  <FormField
+                    control={form.control}
+                    name="fullName"
+                    render={({ field }) => (
+                      <FormItem className="space-y-1.5 sm:space-y-2.5">
+                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                          Full Name
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="Alex Morgan"
+                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem className="space-y-1.5 sm:space-y-2.5">
-                          <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                            Work Email
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              type="email"
-                              placeholder="alex@example.com"
-                              className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem className="space-y-1.5 sm:space-y-2.5">
+                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                          Work Email
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            type="email"
+                            placeholder="alex@example.com"
+                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-                    <FormField
-                      control={form.control}
-                      name="portfolioUrl"
-                      render={({ field }) => (
-                        <FormItem className="space-y-1.5 sm:space-y-2.5">
-                          <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
-                            Portfolio or Profile Link
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="https://linkedin.com/in/alex"
-                              className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
+                  <FormField
+                    control={form.control}
+                    name="portfolioUrl"
+                    render={({ field }) => (
+                      <FormItem className="space-y-1.5 sm:space-y-2.5">
+                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                          Portfolio or Profile Link
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="https://linkedin.com/in/alex"
+                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
 
-              {/* Navigation Action Buttons */}
-              <div className="flex items-center justify-between gap-2.5 pt-2 sm:gap-3 sm:pt-4">
-                {step > 1 ? (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    onClick={handleBack}
-                    className="h-11 px-3.5 font-medium text-muted-foreground text-sm shadow-none transition-all hover:text-foreground active:scale-[0.97] sm:px-5">
-                    Back
-                  </Button>
-                ) : (
-                  <div />
-                )}
+            {/* Navigation Action Buttons */}
+            <div className="flex items-center justify-between gap-2.5 pt-2 sm:gap-3 sm:pt-4">
+              {step > 1 ? (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleBack}
+                  className="h-11 px-3.5 font-medium text-muted-foreground text-sm shadow-none transition-all hover:text-foreground active:scale-[0.97] sm:px-5">
+                  Back
+                </Button>
+              ) : (
+                <div />
+              )}
 
-                {step < 3 ? (
-                  <Button
-                    type="button"
-                    onClick={handleNext}
-                    className="h-11 flex-1 justify-center rounded-xl px-5 font-medium text-sm shadow-none transition-transform active:scale-[0.97] sm:flex-initial sm:px-7">
-                    Continue
-                  </Button>
-                ) : (
-                  <Button
-                    type="submit"
-                    className="h-11 flex-1 justify-center rounded-xl px-4 font-medium text-sm shadow-none transition-transform active:scale-[0.97] sm:flex-initial sm:px-7">
-                    Complete Onboarding
-                  </Button>
-                )}
-              </div>
-            </form>
-          </Form>
-        </div>
+              {step < 3 ? (
+                <Button
+                  type="button"
+                  onClick={handleNext}
+                  className="h-11 flex-1 justify-center rounded-xl px-5 font-medium text-sm shadow-none transition-transform active:scale-[0.97] sm:flex-initial sm:px-7">
+                  Continue
+                </Button>
+              ) : (
+                <Button
+                  type="submit"
+                  className="h-11 flex-1 justify-center rounded-xl px-4 font-medium text-sm shadow-none transition-transform active:scale-[0.97] sm:flex-initial sm:px-7">
+                  Complete Onboarding
+                </Button>
+              )}
+            </div>
+          </form>
+        </Form>
+      </div>
     </div>
   );
 }

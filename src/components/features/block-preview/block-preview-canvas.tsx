@@ -35,9 +35,10 @@ export function BlockPreviewCanvas({
       orientation="horizontal"
       className={cn("preview-card relative min-h-[400px] w-full rounded-md", className)}>
       <ResizablePanel
+        id="preview-panel"
         panelRef={panelRef}
-        defaultSize="100%"
-        minSize="30%"
+        defaultSize={100}
+        minSize={30}
         onResize={handlePanelResize}>
         <div className="flex min-h-[380px] w-full items-center justify-center overflow-x-auto p-4 sm:p-6 md:p-8">
           {Component ? (
@@ -48,7 +49,7 @@ export function BlockPreviewCanvas({
         </div>
       </ResizablePanel>
       <ResizableHandle withHandle className="hover:bg-primary/20" />
-      <ResizablePanel defaultSize="0%" minSize="0%" />
+      <ResizablePanel id="preview-spacer" defaultSize={0} minSize={0} />
     </ResizablePanelGroup>
   );
 }

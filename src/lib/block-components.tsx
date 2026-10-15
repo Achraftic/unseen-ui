@@ -6,80 +6,179 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
 export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
-  "ai-model-selector-01": dynamic(() => import("@content/components/ai-elements/ai-model-selector-01"), { ssr: false }),
+  "ai-model-selector-01": dynamic(
+    () => import("@content/components/ai-elements/ai-model-selector-01"),
+    { ssr: false },
+  ),
   "chat-02": dynamic(() => import("@content/components/ai-elements/chat-02"), { ssr: false }),
-  "chat-assistant-01": dynamic(() => import("@content/components/ai-elements/chat-assistant-01"), { ssr: false }),
-  "floating-chat-button": dynamic(() => import("@content/components/ai-elements/floating-chat-button"), { ssr: false }),
-  "prompt-input-01": dynamic(() => import("@content/components/ai-elements/prompt-input-01"), { ssr: false }),
+  "chat-assistant-01": dynamic(() => import("@content/components/ai-elements/chat-assistant-01"), {
+    ssr: false,
+  }),
+  "floating-chat-button": dynamic(
+    () => import("@content/components/ai-elements/floating-chat-button"),
+    { ssr: false },
+  ),
+  "prompt-input-01": dynamic(() => import("@content/components/ai-elements/prompt-input-01"), {
+    ssr: false,
+  }),
   "auth-card-01": dynamic(() => import("@content/components/auth/auth-card-01"), { ssr: false }),
-  "forgot-password-01": dynamic(() => import("@content/components/auth/forgot-password-01"), { ssr: false }),
-  "login-gradient": dynamic(() => import("@content/components/auth/login-gradient"), { ssr: false }),
-  "login-with-email": dynamic(() => import("@content/components/auth/login-with-email"), { ssr: false }),
-  "button-ambient-radiant": dynamic(() => import("@content/components/buttons/button-ambient-radiant"), { ssr: false }),
-  "button-aurora": dynamic(() => import("@content/components/buttons/button-aurora"), { ssr: false }),
-  "button-collection-01": dynamic(() => import("@content/components/buttons/button-collection-01"), { ssr: false }),
-  "button-editorial-pill": dynamic(() => import("@content/components/buttons/button-editorial-pill"), { ssr: false }),
-  "button-frosted-glass": dynamic(() => import("@content/components/buttons/button-frosted-glass"), { ssr: false }),
-  "button-soft-destructive": dynamic(() => import("@content/components/buttons/button-soft-destructive"), { ssr: false }),
-  "button-solar-beam": dynamic(() => import("@content/components/buttons/button-solar-beam"), { ssr: false }),
-  "button-tactile-gradient": dynamic(() => import("@content/components/buttons/button-tactile-gradient"), { ssr: false }),
-  "button-tactile-wrap-pill": dynamic(() => import("@content/components/buttons/button-tactile-wrap-pill"), { ssr: false }),
+  "forgot-password-01": dynamic(() => import("@content/components/auth/forgot-password-01"), {
+    ssr: false,
+  }),
+  "login-gradient": dynamic(() => import("@content/components/auth/login-gradient"), {
+    ssr: false,
+  }),
+  "login-with-email": dynamic(() => import("@content/components/auth/login-with-email"), {
+    ssr: false,
+  }),
+  "button-ambient-radiant": dynamic(
+    () => import("@content/components/buttons/button-ambient-radiant"),
+    { ssr: false },
+  ),
+  "button-aurora": dynamic(() => import("@content/components/buttons/button-aurora"), {
+    ssr: false,
+  }),
+  "button-collection-01": dynamic(
+    () => import("@content/components/buttons/button-collection-01"),
+    { ssr: false },
+  ),
+  "button-editorial-pill": dynamic(
+    () => import("@content/components/buttons/button-editorial-pill"),
+    { ssr: false },
+  ),
+  "button-frosted-glass": dynamic(
+    () => import("@content/components/buttons/button-frosted-glass"),
+    { ssr: false },
+  ),
+  "button-soft-destructive": dynamic(
+    () => import("@content/components/buttons/button-soft-destructive"),
+    { ssr: false },
+  ),
+  "button-solar-beam": dynamic(() => import("@content/components/buttons/button-solar-beam"), {
+    ssr: false,
+  }),
+  "button-tactile-gradient": dynamic(
+    () => import("@content/components/buttons/button-tactile-gradient"),
+    { ssr: false },
+  ),
+  "button-tactile-wrap-pill": dynamic(
+    () => import("@content/components/buttons/button-tactile-wrap-pill"),
+    { ssr: false },
+  ),
   "card-inverted": dynamic(() => import("@content/components/card/card-inverted"), { ssr: false }),
   "card-job": dynamic(() => import("@content/components/card/card-job"), { ssr: false }),
   "card-master": dynamic(() => import("@content/components/card/card-master"), { ssr: false }),
-  "card-order-receipt": dynamic(() => import("@content/components/card/card-order-receipt"), { ssr: false }),
-  "card-services-01": dynamic(() => import("@content/components/card/card-services-01"), { ssr: false }),
-  "card-social-profile": dynamic(() => import("@content/components/card/card-social-profile"), { ssr: false }),
-  "card-spotlight": dynamic(() => import("@content/components/card/card-spotlight"), { ssr: false }),
+  "card-order-receipt": dynamic(() => import("@content/components/card/card-order-receipt"), {
+    ssr: false,
+  }),
+  "card-services-01": dynamic(() => import("@content/components/card/card-services-01"), {
+    ssr: false,
+  }),
+  "card-social-profile": dynamic(() => import("@content/components/card/card-social-profile"), {
+    ssr: false,
+  }),
+  "card-spotlight": dynamic(() => import("@content/components/card/card-spotlight"), {
+    ssr: false,
+  }),
   "card-stat-01": dynamic(() => import("@content/components/card/card-stat-01"), { ssr: false }),
-  "card-with-hover": dynamic(() => import("@content/components/card/card-with-hover"), { ssr: false }),
-  "template-card-01": dynamic(() => import("@content/components/card/template-card-01"), { ssr: false }),
-  "video-dialog-01": dynamic(() => import("@content/components/dialog/video-dialog-01"), { ssr: false }),
+  "card-with-hover": dynamic(() => import("@content/components/card/card-with-hover"), {
+    ssr: false,
+  }),
+  "template-card-01": dynamic(() => import("@content/components/card/template-card-01"), {
+    ssr: false,
+  }),
+  "video-dialog-01": dynamic(() => import("@content/components/dialog/video-dialog-01"), {
+    ssr: false,
+  }),
   "dotmate-bea": dynamic(() => import("@content/components/dotmates/dotmate-bea"), { ssr: false }),
-  "dotmate-juno": dynamic(() => import("@content/components/dotmates/dotmate-juno"), { ssr: false }),
+  "dotmate-juno": dynamic(() => import("@content/components/dotmates/dotmate-juno"), {
+    ssr: false,
+  }),
   "dotmate-kai": dynamic(() => import("@content/components/dotmates/dotmate-kai"), { ssr: false }),
   "dotmate-lio": dynamic(() => import("@content/components/dotmates/dotmate-lio"), { ssr: false }),
-  "dotmate-moss": dynamic(() => import("@content/components/dotmates/dotmate-moss"), { ssr: false }),
-  "dotmate-nova": dynamic(() => import("@content/components/dotmates/dotmate-nova"), { ssr: false }),
-  "dotmate-otto": dynamic(() => import("@content/components/dotmates/dotmate-otto"), { ssr: false }),
+  "dotmate-moss": dynamic(() => import("@content/components/dotmates/dotmate-moss"), {
+    ssr: false,
+  }),
+  "dotmate-nova": dynamic(() => import("@content/components/dotmates/dotmate-nova"), {
+    ssr: false,
+  }),
+  "dotmate-otto": dynamic(() => import("@content/components/dotmates/dotmate-otto"), {
+    ssr: false,
+  }),
   "dotmate-pip": dynamic(() => import("@content/components/dotmates/dotmate-pip"), { ssr: false }),
   "dotmate-rex": dynamic(() => import("@content/components/dotmates/dotmate-rex"), { ssr: false }),
-  "dotmate-zuri": dynamic(() => import("@content/components/dotmates/dotmate-zuri"), { ssr: false }),
-  "dotmates-collection": dynamic(() => import("@content/components/dotmates/dotmates-collection"), { ssr: false }),
+  "dotmate-zuri": dynamic(() => import("@content/components/dotmates/dotmate-zuri"), {
+    ssr: false,
+  }),
+  "dotmates-collection": dynamic(() => import("@content/components/dotmates/dotmates-collection"), {
+    ssr: false,
+  }),
   "faq-01": dynamic(() => import("@content/components/faqs/faq-01"), { ssr: false }),
   "faq-02": dynamic(() => import("@content/components/faqs/faq-02"), { ssr: false }),
   "faq-03": dynamic(() => import("@content/components/faqs/faq-03"), { ssr: false }),
-  "feature-grid-01": dynamic(() => import("@content/components/features/feature-grid-01"), { ssr: false }),
+  "feature-grid-01": dynamic(() => import("@content/components/features/feature-grid-01"), {
+    ssr: false,
+  }),
   "features-01": dynamic(() => import("@content/components/features/features-01"), { ssr: false }),
-  "tech-marquee-01": dynamic(() => import("@content/components/features/tech-marquee-01"), { ssr: false }),
+  "tech-marquee-01": dynamic(() => import("@content/components/features/tech-marquee-01"), {
+    ssr: false,
+  }),
   "timeline-01": dynamic(() => import("@content/components/features/timeline-01"), { ssr: false }),
   "footer-01": dynamic(() => import("@content/components/footer/footer-01"), { ssr: false }),
   "footer-02": dynamic(() => import("@content/components/footer/footer-02"), { ssr: false }),
-  "contact-form-01": dynamic(() => import("@content/components/forms/contact-form-01"), { ssr: false }),
-  "dropzone-form-01": dynamic(() => import("@content/components/forms/dropzone-form-01"), { ssr: false }),
-  "job-onboarding-form": dynamic(() => import("@content/components/forms/job-onboarding-form"), { ssr: false }),
-  "multi-select-01": dynamic(() => import("@content/components/forms/multi-select-01"), { ssr: false }),
+  "contact-form-01": dynamic(() => import("@content/components/forms/contact-form-01"), {
+    ssr: false,
+  }),
+  "dropzone-form-01": dynamic(() => import("@content/components/forms/dropzone-form-01"), {
+    ssr: false,
+  }),
+  "job-onboarding-form": dynamic(() => import("@content/components/forms/job-onboarding-form"), {
+    ssr: false,
+  }),
+  "multi-select-01": dynamic(() => import("@content/components/forms/multi-select-01"), {
+    ssr: false,
+  }),
   "otp-form": dynamic(() => import("@content/components/forms/otp-form"), { ssr: false }),
   "header-01": dynamic(() => import("@content/components/header/header-01"), { ssr: false }),
   "header-02": dynamic(() => import("@content/components/header/header-02"), { ssr: false }),
   "header-03": dynamic(() => import("@content/components/header/header-03"), { ssr: false }),
-  "header-notifications-01": dynamic(() => import("@content/components/header/header-notifications-01"), { ssr: false }),
+  "header-notifications-01": dynamic(
+    () => import("@content/components/header/header-notifications-01"),
+    { ssr: false },
+  ),
   "hero-01": dynamic(() => import("@content/components/hero/hero-01"), { ssr: false }),
-  "not-found-01": dynamic(() => import("@content/components/not-found/not-found-01"), { ssr: false }),
-  "not-found-02": dynamic(() => import("@content/components/not-found/not-found-02"), { ssr: false }),
-  "not-found-03": dynamic(() => import("@content/components/not-found/not-found-03"), { ssr: false }),
-  "not-found-04": dynamic(() => import("@content/components/not-found/not-found-04"), { ssr: false }),
+  "not-found-01": dynamic(() => import("@content/components/not-found/not-found-01"), {
+    ssr: false,
+  }),
+  "not-found-02": dynamic(() => import("@content/components/not-found/not-found-02"), {
+    ssr: false,
+  }),
+  "not-found-03": dynamic(() => import("@content/components/not-found/not-found-03"), {
+    ssr: false,
+  }),
+  "not-found-04": dynamic(() => import("@content/components/not-found/not-found-04"), {
+    ssr: false,
+  }),
   "pricing-01": dynamic(() => import("@content/components/pricing/pricing-01"), { ssr: false }),
   "pricing-02": dynamic(() => import("@content/components/pricing/pricing-02"), { ssr: false }),
   "pricing-03": dynamic(() => import("@content/components/pricing/pricing-03"), { ssr: false }),
   "pricing-04": dynamic(() => import("@content/components/pricing/pricing-04"), { ssr: false }),
   "sidebar-01": dynamic(() => import("@content/components/sidebar/sidebar-01"), { ssr: false }),
-  "sidebar-dashboard-01": dynamic(() => import("@content/components/sidebar/sidebar-dashboard-01"), { ssr: false }),
+  "sidebar-dashboard-01": dynamic(
+    () => import("@content/components/sidebar/sidebar-dashboard-01"),
+    { ssr: false },
+  ),
   "table-01": dynamic(() => import("@content/components/table/table-01"), { ssr: false }),
   "team-01": dynamic(() => import("@content/components/team/team-01"), { ssr: false }),
-  "testimonials-01": dynamic(() => import("@content/components/testimonials/testimonials-01"), { ssr: false }),
-  "testimonials-02": dynamic(() => import("@content/components/testimonials/testimonials-02"), { ssr: false }),
-  "testimonials-03": dynamic(() => import("@content/components/testimonials/testimonials-03"), { ssr: false }),
+  "testimonials-01": dynamic(() => import("@content/components/testimonials/testimonials-01"), {
+    ssr: false,
+  }),
+  "testimonials-02": dynamic(() => import("@content/components/testimonials/testimonials-02"), {
+    ssr: false,
+  }),
+  "testimonials-03": dynamic(() => import("@content/components/testimonials/testimonials-03"), {
+    ssr: false,
+  }),
 };
 
 export function getBlockComponent(name: string): ComponentType | undefined {

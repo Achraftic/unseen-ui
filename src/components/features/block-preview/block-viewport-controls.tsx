@@ -32,6 +32,8 @@ export function BlockViewportControls({
 
   return (
     <div
+      role="group"
+      aria-label="Viewport size presets"
       className={cn("flex items-center rounded-md border border-border bg-muted p-0.5", className)}>
       {/* Desktop (100%) */}
       <Button
@@ -39,6 +41,8 @@ export function BlockViewportControls({
         variant="ghost"
         size="icon"
         onClick={() => onResizePreset(100)}
+        aria-pressed={activeSize >= 90}
+        aria-label="Desktop viewport (100%)"
         className={cn(
           "size-7 rounded-sm transition-colors max-sm:hidden",
           activeSize >= 90
@@ -46,7 +50,7 @@ export function BlockViewportControls({
             : "text-muted-foreground hover:text-foreground",
         )}
         title="Desktop (100%)">
-        <Monitor className="size-3.5" />
+        <Monitor className="size-3.5" aria-hidden="true" />
         <span className="sr-only">Desktop (100%)</span>
       </Button>
 
@@ -56,6 +60,8 @@ export function BlockViewportControls({
         variant="ghost"
         size="icon"
         onClick={() => onResizePreset(65)}
+        aria-pressed={activeSize >= 50 && activeSize < 90}
+        aria-label="Tablet viewport (65%)"
         className={cn(
           "size-7 rounded-sm transition-colors max-sm:hidden",
           activeSize >= 50 && activeSize < 90
@@ -63,7 +69,7 @@ export function BlockViewportControls({
             : "text-muted-foreground hover:text-foreground",
         )}
         title="Tablet (65%)">
-        <Tablet className="size-3.5" />
+        <Tablet className="size-3.5" aria-hidden="true" />
         <span className="sr-only">Tablet (65%)</span>
       </Button>
 
@@ -73,6 +79,8 @@ export function BlockViewportControls({
         variant="ghost"
         size="icon"
         onClick={() => onResizePreset(35)}
+        aria-pressed={activeSize < 50}
+        aria-label="Mobile viewport (35%)"
         className={cn(
           "size-7 rounded-sm transition-colors max-sm:hidden",
           activeSize < 50
@@ -80,7 +88,7 @@ export function BlockViewportControls({
             : "text-muted-foreground hover:text-foreground",
         )}
         title="Mobile (35%)">
-        <Smartphone className="size-3.5" />
+        <Smartphone className="size-3.5" aria-hidden="true" />
         <span className="sr-only">Mobile (35%)</span>
       </Button>
 
@@ -89,8 +97,6 @@ export function BlockViewportControls({
         className="mx-1 data-[orientation=vertical]:h-4 max-sm:hidden"
       />
 
-      {/* Reload Component */}
-    
       {/* Fullscreen Preview */}
       <Button
         asChild
@@ -98,26 +104,35 @@ export function BlockViewportControls({
         size="icon"
         className="size-7 rounded-sm text-muted-foreground hover:text-foreground"
         title="Open fullscreen preview">
-        <Link href={`/preview/${blockName}`} target="_blank" rel="noreferrer">
-          <Fullscreen className="size-3.5" />
+        <Link
+          href={`/preview/${blockName}`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Open fullscreen preview">
+          <Fullscreen className="size-3.5" aria-hidden="true" />
           <span className="sr-only">Open fullscreen preview</span>
         </Link>
       </Button>
 
-        <Button
+      <Button
         type="button"
         variant="ghost"
         size="icon"
         onClick={handleReload}
         disabled={isReloading}
+        aria-busy={isReloading}
+        aria-label="Reload component preview"
         className="size-7 rounded-sm text-muted-foreground hover:text-foreground active:scale-95"
         title="Reload component">
         <RotateCw
-          className={cn("size-3.5 transition-transform duration-300", isReloading && "animate-spin")}
+          aria-hidden="true"
+          className={cn(
+            "size-3.5 transition-transform duration-300",
+            isReloading && "animate-spin",
+          )}
         />
         <span className="sr-only">Reload component</span>
       </Button>
-
     </div>
   );
 }

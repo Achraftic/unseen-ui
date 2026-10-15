@@ -121,10 +121,14 @@ export function DocsSidebar({
       )}>
       {/* Quick Search & Filter */}
       <div className="relative">
-        <Search className="pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <Search
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-1/2 text-muted-foreground"
+        />
         <SidebarInput
           type="search"
           placeholder="Filter docs & blocks..."
+          aria-label="Filter documentation and component blocks"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="h-8 rounded-sm border-sidebar-border bg-sidebar-accent/40 pl-8 text-xs"
@@ -195,12 +199,11 @@ export function DocsSidebar({
                   const isOpen = query.length > 0 || openCategories[cat.name] || isCurrentCategory;
 
                   return (
-                    <Collapsible
-                      key={cat.name}
-                      open={isOpen}
-                      onOpenChange={() => toggleCategory(cat.name)}
-                      className="group/collapsible">
-                      <SidebarMenuItem>
+                    <SidebarMenuItem key={cat.name}>
+                      <Collapsible
+                        open={isOpen}
+                        onOpenChange={() => toggleCategory(cat.name)}
+                        className="group/collapsible w-full">
                         <CollapsibleTrigger asChild>
                           <SidebarMenuButton
                             size="sm"
@@ -211,14 +214,16 @@ export function DocsSidebar({
                                 : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
                             )}>
                             <div className="flex items-center gap-2 truncate px-1">
-                              {/* <Blocks className="size-3.5 shrink-0 opacity-60" /> */}
                               <span className="truncate">{cat.title}</span>
                             </div>
                             <div className="flex shrink-0 items-center gap-1.5">
-                              <span className=" text-[10px] text-muted-foreground/70">
+                              <span className="text-[10px] text-muted-foreground/70">
                                 {cat.count}
                               </span>
-                              <ChevronRight className="size-3 text-muted-foreground/60 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                              <ChevronRight
+                                aria-hidden="true"
+                                className="size-3 text-muted-foreground/60 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
+                              />
                             </div>
                           </SidebarMenuButton>
                         </CollapsibleTrigger>
@@ -273,8 +278,8 @@ export function DocsSidebar({
                             })}
                           </SidebarMenuSub>
                         </CollapsibleContent>
-                      </SidebarMenuItem>
-                    </Collapsible>
+                      </Collapsible>
+                    </SidebarMenuItem>
                   );
                 })
               )}

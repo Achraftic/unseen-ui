@@ -18,21 +18,27 @@ export function BlockUsagePanel({ block, usageHtml, className = "" }: BlockUsage
 
   return (
     <div className={cn("space-y-4 pt-1", className)}>
-      <h3 className="font-medium text-base text-foreground tracking-tight">Usage</h3>
+      <h2 className="font-medium text-base text-foreground tracking-tight">Usage</h2>
       {/* Code card: Example of calling the component */}
       <CodeSnippet code={usageCode} codeHtml={usageHtml} />
 
       {/* Props Section */}
       {props.length > 0 && (
         <div className="space-y-3 pt-1">
-          <h4 className="font-medium text-base text-foreground tracking-tight">Props</h4>
+          <h3 className="font-medium text-base text-foreground tracking-tight">Props</h3>
           <div className="overflow-x-auto rounded-md border border-border bg-muted/10">
             <table className="w-full text-left text-sm">
               <thead className="border-border border-b bg-muted/30 text-muted-foreground">
                 <tr>
-                  <th className="px-3.5 py-2.5 font-medium">Prop</th>
-                  <th className="px-3.5 py-2.5 font-medium">Type</th>
-                  <th className="px-3.5 py-2.5 font-medium">Required</th>
+                  <th scope="col" className="px-3.5 py-2.5 font-medium">
+                    Prop
+                  </th>
+                  <th scope="col" className="px-3.5 py-2.5 font-medium">
+                    Type
+                  </th>
+                  <th scope="col" className="px-3.5 py-2.5 font-medium">
+                    Required
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border text-sm">

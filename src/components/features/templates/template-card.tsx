@@ -43,7 +43,7 @@ export function TemplateCard({ template, className }: TemplateCardProps) {
       <div className="grid gap-6 p-6 md:grid-cols-2 md:gap-8 md:p-8">
         {/* Details & Actions */}
         <div className="flex flex-col justify-center space-y-4">
-          <h3 className="font-medium text-2xl tracking-tight md:text-3xl">{title}</h3>
+          <h2 className="font-medium text-2xl tracking-tight md:text-3xl">{title}</h2>
           <p className="text-muted-foreground leading-relaxed">{description}</p>
 
           {/* Tech Stack */}
@@ -57,6 +57,7 @@ export function TemplateCard({ template, className }: TemplateCardProps) {
                   className="flex items-center gap-1.5 rounded-md border border-border bg-muted/50 px-2.5 py-1 font-medium text-foreground text-xs">
                   {IconComponent && (
                     <IconComponent
+                      aria-hidden="true"
                       className={`size-3.5 ${shouldInvert.includes(tech) ? "dark:invert" : ""}`}
                     />
                   )}
@@ -75,8 +76,9 @@ export function TemplateCard({ template, className }: TemplateCardProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="gap-1.5">
-                  <GitHubDark className="size-3.5 dark:invert" />
-                  GitHub
+                  <GitHubDark className="size-3.5 dark:invert" aria-hidden="true" />
+                  <span>GitHub</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </Link>
               </SecondaryButton>
             )}
@@ -87,8 +89,9 @@ export function TemplateCard({ template, className }: TemplateCardProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="gap-1.5">
-                  Live Preview
-                  <ExternalLink className="size-3.5" />
+                  <span>Live Preview</span>
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </Link>
               </PrimaryButton>
             )}

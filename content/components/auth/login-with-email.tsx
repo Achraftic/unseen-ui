@@ -40,7 +40,7 @@ export default function LoginWithEmail() {
         {/* Left column: Login form with relaxed airy spacing */}
         <div className="flex flex-col justify-between p-4 sm:p-8 md:p-14">
           <div>
-            <Logo className="size-8 text-foreground sm:size-9" />
+            <Logo className="size-8 text-foreground sm:size-9" aria-hidden="true" />
             <div className="mt-6 mb-6 space-y-1.5 sm:mt-8 sm:mb-8 sm:space-y-2">
               <h2 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl md:text-3xl">
                 Welcome back
@@ -57,8 +57,15 @@ export default function LoginWithEmail() {
 
             <form onSubmit={handleSubmit} className="w-full space-y-4 sm:space-y-5">
               <div className="space-y-2">
+                <label htmlFor="login-email" className="sr-only">
+                  Email address
+                </label>
                 <Input
+                  id="login-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
+                  spellCheck={false}
                   placeholder="Your email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -77,7 +84,7 @@ export default function LoginWithEmail() {
                 </div>
 
                 <Button variant="secondary" size="lg" className="h-11 w-full text-sm" type="button">
-                  <GoogleIcon className="size-4" />
+                  <GoogleIcon className="size-4" aria-hidden="true" />
                   <span>Sign in with Google</span>
                 </Button>
               </div>
@@ -93,7 +100,7 @@ export default function LoginWithEmail() {
         <div className="relative hidden min-h-[360px] flex-1 overflow-hidden rounded-3xl bg-muted md:block">
           <Image
             src={IMAGE_URL}
-            alt="Login Showcase"
+            alt="Abstract architectural background"
             fill
             sizes="(max-width: 768px) 0px, 50vw"
             className="object-cover"

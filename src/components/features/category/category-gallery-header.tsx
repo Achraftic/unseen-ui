@@ -50,12 +50,12 @@ export function CategoryGalleryHeader({
   if (shouldReduceMotion) {
     return (
       <div className={cn("flex items-center justify-between", className)}>
-        <div className="flex items-center gap-2 font-medium text-muted-foreground text-xs">
-          <Layers className="size-4" />
+        <h2 className="flex items-center gap-2 font-medium text-muted-foreground text-xs">
+          <Layers className="size-4" aria-hidden="true" />
           <span>{categoriesCount} Component Groups</span>
-          <span>•</span>
+          <span aria-hidden="true">•</span>
           <span>{blocksCount} Total Blocks</span>
-        </div>
+        </h2>
       </div>
     );
   }
@@ -67,16 +67,19 @@ export function CategoryGalleryHeader({
       whileInView="visible"
       viewport={{ once: true, margin: "-20px" }}
       className={cn("flex items-center justify-between", className)}>
-      <div className="flex items-center gap-2 font-medium text-muted-foreground text-xs">
+      <h2 className="flex items-center gap-2 font-medium text-muted-foreground text-xs">
         <motion.div variants={itemVariants} className="flex items-center">
-          <Layers className="size-4" />
+          <Layers className="size-4" aria-hidden="true" />
         </motion.div>
         <motion.span variants={itemVariants}>{categoriesCount} Component Groups</motion.span>
-        <motion.span variants={itemVariants} className="text-muted-foreground/60">
+        <motion.span
+          variants={itemVariants}
+          className="text-muted-foreground/60"
+          aria-hidden="true">
           •
         </motion.span>
         <motion.span variants={itemVariants}>{blocksCount} Total Blocks</motion.span>
-      </div>
+      </h2>
     </motion.div>
   );
 }

@@ -548,7 +548,7 @@ Total Blocks Available: 74
 - Description: Clean data table showing product thumbnail, name, SKU, stock status badge, and price.
 - Install Command: `npx shadcn@latest add @unseen-ui/table-01`
 - URL: https://unseen-ui.vercel.app/table/table-01
-- Registry Dependencies: badge, table
+- Registry Dependencies: badge, button, table
 - Dependencies: lucide-react
 
 ### Team Showcase Grid (`team-01`)

@@ -27,11 +27,13 @@ export function MainNav({ categories, items = navItems }: MainNavProps) {
       <Link
         href="/"
         className="flex items-center gap-2.5 font-medium text-foreground text-sm tracking-tight">
-        <Logo className="size-5 text-foreground" />
+        <Logo className="size-5 text-foreground" aria-hidden="true" />
         <span>{siteConfig.name}</span>
       </Link>
 
-      <nav className="hidden items-center gap-1 text-sm sm:gap-1 md:flex">
+      <nav
+        aria-label="Main Navigation"
+        className="hidden items-center gap-1 text-sm sm:gap-1 md:flex">
         {items.map((item) => {
           const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
 
@@ -39,6 +41,7 @@ export function MainNav({ categories, items = navItems }: MainNavProps) {
             <React.Fragment key={item.href}>
               <Link
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
                 className={cn(
                   "relative inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm transition-colors",
@@ -47,6 +50,7 @@ export function MainNav({ categories, items = navItems }: MainNavProps) {
                     : "text-muted-foreground hover:text-foreground",
                 )}>
                 <span>{item.name}</span>
+                {item.external && <span className="sr-only"> (opens in a new tab)</span>}
                 {item.status && (
                   <span
                     data-disabled="true"
