@@ -29,12 +29,17 @@ export function BlockPreviewWrapper({
 }: BlockPreviewWrapperProps) {
   const panelRef = React.useRef<PanelImperativeHandle>(null);
   const [activeSize, setActiveSize] = React.useState<number>(100);
+  const [reloadKey, setReloadKey] = React.useState<number>(0);
 
   const handleResizePreset = (sizePercent: number) => {
     setActiveSize(sizePercent);
     // Crucial for react-resizable-panels: passing a percentage string (e.g. "65%")
     // resizes the panel relative to the container. Numbers are interpreted as pixels.
     panelRef.current?.resize(`${sizePercent}%`);
+  };
+
+  const handleReload = () => {
+    setReloadKey((prev) => prev + 1);
   };
 
   return (
@@ -48,11 +53,17 @@ export function BlockPreviewWrapper({
         cmd={cmd}
         activeSize={activeSize}
         onResizePreset={handleResizePreset}
+        onReload={handleReload}
       />
 
       {/* Live Preview Canvas */}
       <TabsContent value="preview" className="mt-3">
-        <BlockPreviewCanvas blockName={block.name} panelRef={panelRef} onResize={setActiveSize} />
+        <BlockPreviewCanvas
+          blockName={block.name}
+          panelRef={panelRef}
+          onResize={setActiveSize}
+          reloadKey={reloadKey}
+        />
       </TabsContent>
 
       {/* Source Code Panel */}

@@ -12,6 +12,7 @@ export interface BlockPreviewToolbarProps {
   readonly cmd?: string;
   readonly activeSize: number;
   readonly onResizePreset: (sizePercent: number) => void;
+  readonly onReload?: () => void;
   readonly className?: string;
 }
 
@@ -20,6 +21,7 @@ export function BlockPreviewToolbar({
   cmd,
   activeSize,
   onResizePreset,
+  onReload,
   className = "",
 }: BlockPreviewToolbarProps) {
   return (
@@ -35,6 +37,7 @@ export function BlockPreviewToolbar({
           activeSize={activeSize}
           onResizePreset={onResizePreset}
           blockName={block.name}
+          onReload={onReload}
         />
       </div>
 

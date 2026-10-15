@@ -10,6 +10,7 @@ export interface BlockPreviewCanvasProps {
   readonly blockName: string;
   readonly panelRef: React.RefObject<PanelImperativeHandle | null>;
   readonly onResize: (sizePercent: number) => void;
+  readonly reloadKey?: number;
   readonly className?: string;
 }
 
@@ -17,6 +18,7 @@ export function BlockPreviewCanvas({
   blockName,
   panelRef,
   onResize,
+  reloadKey,
   className = "",
 }: BlockPreviewCanvasProps) {
   const Component = getBlockComponent(blockName);
@@ -39,7 +41,7 @@ export function BlockPreviewCanvas({
         onResize={handlePanelResize}>
         <div className="flex min-h-[380px] w-full items-center justify-center overflow-x-auto p-4 sm:p-6 md:p-8">
           {Component ? (
-            <Component />
+            <Component key={reloadKey} />
           ) : (
             <div className="text-muted-foreground text-xs">Component loading...</div>
           )}

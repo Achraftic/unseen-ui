@@ -215,7 +215,7 @@ export function DocsSidebar({
                               <span className="truncate">{cat.title}</span>
                             </div>
                             <div className="flex shrink-0 items-center gap-1.5">
-                              <span className="font-mono text-[10px] text-muted-foreground/70">
+                              <span className=" text-[10px] text-muted-foreground/70">
                                 {cat.count}
                               </span>
                               <ChevronRight className="size-3 text-muted-foreground/60 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />

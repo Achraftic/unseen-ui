@@ -1,7 +1,8 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { Monitor, Tablet, Smartphone, Fullscreen } from "lucide-react";
+import { Monitor, Tablet, Smartphone, Fullscreen, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
@@ -10,6 +11,7 @@ export interface BlockViewportControlsProps {
   readonly activeSize: number;
   readonly onResizePreset: (sizePercent: number) => void;
   readonly blockName: string;
+  readonly onReload?: () => void;
   readonly className?: string;
 }
 
@@ -17,8 +19,17 @@ export function BlockViewportControls({
   activeSize,
   onResizePreset,
   blockName,
+  onReload,
   className = "",
 }: BlockViewportControlsProps) {
+  const [isReloading, setIsReloading] = React.useState(false);
+
+  const handleReload = () => {
+    setIsReloading(true);
+    onReload?.();
+    setTimeout(() => setIsReloading(false), 450);
+  };
+
   return (
     <div
       className={cn("flex items-center rounded-md border border-border bg-muted p-0.5", className)}>
@@ -78,6 +89,8 @@ export function BlockViewportControls({
         className="mx-1 data-[orientation=vertical]:h-4 max-sm:hidden"
       />
 
+      {/* Reload Component */}
+    
       {/* Fullscreen Preview */}
       <Button
         asChild
@@ -90,6 +103,21 @@ export function BlockViewportControls({
           <span className="sr-only">Open fullscreen preview</span>
         </Link>
       </Button>
+
+        <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        onClick={handleReload}
+        disabled={isReloading}
+        className="size-7 rounded-sm text-muted-foreground hover:text-foreground active:scale-95"
+        title="Reload component">
+        <RotateCw
+          className={cn("size-3.5 transition-transform duration-300", isReloading && "animate-spin")}
+        />
+        <span className="sr-only">Reload component</span>
+      </Button>
+
     </div>
   );
 }
