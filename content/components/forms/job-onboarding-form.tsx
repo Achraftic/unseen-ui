@@ -72,8 +72,6 @@ const TRANSITION_EASE = [0.23, 1, 0.32, 1] as const;
 export default function JobOnboardingForm() {
   const [step, setStep] = React.useState(1);
   const [direction, setDirection] = React.useState(1);
-  const [submittedData, setSubmittedData] = React.useState<FormValues | null>(null);
-
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     mode: "onTouched",
@@ -105,122 +103,42 @@ export default function JobOnboardingForm() {
   };
 
   const onSubmit = (data: FormValues) => {
-    setSubmittedData(data);
-  };
-
-  const handleReset = () => {
-    form.reset();
-    setSubmittedData(null);
-    setDirection(-1);
-    setStep(1);
+    alert(`Form Data (before sending to server):\n\n${JSON.stringify(data, null, 2)}`);
   };
 
   return (
     <div className="mx-auto w-full max-w-xl rounded-2xl bg-card p-4 text-card-foreground shadow-none sm:rounded-3xl sm:p-8 md:p-12">
-      {submittedData ? (
-        <motion.div
-          initial={{ opacity: 0, y: 10, filter: "blur(2px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.3, ease: TRANSITION_EASE }}
-          className="space-y-6 sm:space-y-8">
-          <div className="space-y-1.5">
-            <h3 className="font-medium text-foreground text-xl sm:text-2xl">Onboarding Complete</h3>
-            <p className="text-muted-foreground text-xs sm:text-sm">
-              Your job search preferences are saved.
+      <div className="space-y-6 sm:space-y-8">
+        {/* Header & Progress Tracker */}
+        <div className="space-y-3 sm:space-y-4">
+          <div className="flex items-center justify-between text-muted-foreground text-xs">
+            <span className="font-medium text-muted-foreground/80 uppercase tracking-wider">
+              Step {step} of 3
+            </span>
+            <span className="font-medium">{Math.round((step / 3) * 100)}%</span>
+          </div>
+
+          <div className="h-1 w-full overflow-hidden rounded-full bg-muted/60">
+            <motion.div
+              className="h-full bg-primary"
+              initial={false}
+              animate={{ width: `${(step / 3) * 100}%` }}
+              transition={{ duration: 0.35, ease: TRANSITION_EASE }}
+            />
+          </div>
+
+          <div className="pt-1 sm:pt-2">
+            <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
+              {STEP_LABELS[step - 1]}
+            </h3>
+            <p className="mt-1 text-muted-foreground text-xs sm:text-sm">
+              {STEP_SUBTITLES[step - 1]}
             </p>
           </div>
+        </div>
 
-          <div className="space-y-3 rounded-2xl bg-muted/30 p-4 text-xs sm:space-y-3.5 sm:p-6 sm:text-sm">
-            <div className="flex flex-col gap-0.5 py-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-              <span className="shrink-0 text-muted-foreground">Target Role</span>
-              <span className="break-all text-left font-medium text-foreground sm:text-right">
-                {submittedData.roleTitle}
-              </span>
-            </div>
-            <div className="flex flex-col gap-0.5 py-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-              <span className="shrink-0 text-muted-foreground">Job Types</span>
-              <span className="text-left font-medium text-foreground sm:text-right">
-                {submittedData.jobTypes.join(", ")}
-              </span>
-            </div>
-            <div className="flex flex-col gap-0.5 py-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-              <span className="shrink-0 text-muted-foreground">Location</span>
-              <span className="text-left font-medium text-foreground sm:text-right">
-                {submittedData.location}
-              </span>
-            </div>
-            <div className="flex flex-col gap-0.5 py-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-              <span className="shrink-0 text-muted-foreground">Experience</span>
-              <span className="text-left font-medium text-foreground sm:text-right">
-                {submittedData.experienceLevel}
-              </span>
-            </div>
-            <div className="flex flex-col gap-0.5 py-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-              <span className="shrink-0 text-muted-foreground">Key Skills</span>
-              <span className="text-left font-medium text-foreground sm:text-right">
-                {submittedData.skills}
-              </span>
-            </div>
-            <div className="flex flex-col gap-0.5 py-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-              <span className="shrink-0 text-muted-foreground">Expected Salary</span>
-              <span className="text-left font-medium text-foreground sm:text-right">
-                {submittedData.expectedSalary}
-              </span>
-            </div>
-            <div className="flex flex-col gap-0.5 py-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-              <span className="shrink-0 text-muted-foreground">Candidate</span>
-              <span className="break-all text-left font-medium text-foreground sm:text-right">
-                {submittedData.fullName}
-              </span>
-            </div>
-            <div className="flex flex-col gap-0.5 py-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-              <span className="shrink-0 text-muted-foreground">Email</span>
-              <span className="break-all text-left font-medium text-foreground sm:text-right">
-                {submittedData.email}
-              </span>
-            </div>
-          </div>
-
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={handleReset}
-            className="h-11 w-full rounded-xl font-medium text-sm shadow-none transition-transform active:scale-[0.97]">
-            Reset Form
-          </Button>
-        </motion.div>
-      ) : (
-        <div className="space-y-6 sm:space-y-8">
-          {/* Header & Progress Tracker */}
-          <div className="space-y-3 sm:space-y-4">
-            <div className="flex items-center justify-between text-muted-foreground text-xs">
-              <span className="font-medium text-muted-foreground/80 uppercase tracking-wider">
-                Step {step} of 3
-              </span>
-              <span className="font-medium">{Math.round((step / 3) * 100)}%</span>
-            </div>
-
-            <div className="h-1 w-full overflow-hidden rounded-full bg-muted/60">
-              <motion.div
-                className="h-full bg-primary"
-                initial={false}
-                animate={{ width: `${(step / 3) * 100}%` }}
-                transition={{ duration: 0.35, ease: TRANSITION_EASE }}
-              />
-            </div>
-
-            <div className="pt-1 sm:pt-2">
-              <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
-                {STEP_LABELS[step - 1]}
-              </h3>
-              <p className="mt-1 text-muted-foreground text-xs sm:text-sm">
-                {STEP_SUBTITLES[step - 1]}
-              </p>
-            </div>
-          </div>
-
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 sm:space-y-8">
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 sm:space-y-8">
               <AnimatePresence mode="wait" initial={false}>
                 {step === 1 ? (
                   <motion.div
@@ -494,7 +412,6 @@ export default function JobOnboardingForm() {
             </form>
           </Form>
         </div>
-      )}
     </div>
   );
 }

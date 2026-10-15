@@ -92,6 +92,7 @@ export default function OtpForm() {
       setOtpIsCorrect(true);
       setErrorMessage(null);
       inputRefs.current[inputs.length - 1]?.blur();
+      alert(`Form Data (before sending to server):\n\n${JSON.stringify({ otpCode: otp }, null, 2)}`);
     } else {
       setOtpIsCorrect(false);
       setErrorMessage("Invalid code. Try again or resend.");

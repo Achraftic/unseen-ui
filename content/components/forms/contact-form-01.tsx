@@ -19,7 +19,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { CheckCircle2, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const contactFormSchema = z.object({
   fullName: z.string().trim().min(2, { error: "Full name must be at least 2 characters" }),
@@ -34,7 +34,6 @@ const contactFormSchema = z.object({
 type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 export default function ContactForm01() {
-  const [isSent, setIsSent] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
 
   const form = useForm<ContactFormValues>({
@@ -48,19 +47,8 @@ export default function ContactForm01() {
     mode: "onTouched",
   });
 
-  const onSubmit = (_data: ContactFormValues) => {
-    setLoading(true);
-
-    // Simulated submission delay for presentation
-    setTimeout(() => {
-      setLoading(false);
-      setIsSent(true);
-    }, 600);
-  };
-
-  const handleReset = () => {
-    form.reset();
-    setIsSent(false);
+  const onSubmit = (data: ContactFormValues) => {
+    alert(`Form Data (before sending to server):\n\n${JSON.stringify(data, null, 2)}`);
   };
 
   return (
@@ -75,26 +63,8 @@ export default function ContactForm01() {
         </p>
       </div>
 
-      {isSent ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl bg-muted/30 p-6 text-center sm:p-10">
-          <CheckCircle2 className="size-9 text-foreground sm:size-10" />
-          <h4 className="mt-3 font-medium text-base text-foreground sm:mt-4 sm:text-lg">
-            Message Received
-          </h4>
-          <p className="mt-1 text-muted-foreground text-xs sm:text-sm">
-            Thank you for reaching out. We will get back to you shortly.
-          </p>
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={handleReset}
-            className="mt-5 h-11 w-full rounded-xl px-6 font-medium text-sm shadow-none transition-transform active:scale-[0.97] sm:mt-6 sm:w-auto">
-            Send Another Message
-          </Button>
-        </div>
-      ) : (
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
             <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
               <FormField
                 control={form.control}
@@ -190,7 +160,6 @@ export default function ContactForm01() {
             </Button>
           </form>
         </Form>
-      )}
     </div>
   );
 }

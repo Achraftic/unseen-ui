@@ -12,7 +12,6 @@ import {
   FileArchive,
   File,
   X,
-  CheckCircle2,
   ChevronDown,
   Check,
   Loader2,
@@ -101,7 +100,6 @@ export default function DropzoneForm01() {
   const [files, setFiles] = React.useState<UploadedFileItem[]>([]);
   const [isDragging, setIsDragging] = React.useState(false);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [isSuccess, setIsSuccess] = React.useState(false);
   const [errors, setErrors] = React.useState<Record<string, string>>({});
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);
@@ -231,77 +229,17 @@ export default function DropzoneForm01() {
     e.preventDefault();
     if (!validate()) return;
 
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-    }, 900);
+    const submissionData = {
+      fullName,
+      email,
+      service: selectedService,
+      budget: selectedBudget,
+      description,
+      files: files.map((f) => ({ name: f.name, size: f.size, type: f.type })),
+    };
+
+    alert(`Form Data (before sending to server):\n\n${JSON.stringify(submissionData, null, 2)}`);
   };
-
-  const handleReset = () => {
-    setFullName("");
-    setEmail("");
-    setSelectedService("");
-    setSelectedBudget("");
-    setDescription("");
-    setFiles([]);
-    setErrors({});
-    setIsSuccess(false);
-  };
-
-  if (isSuccess) {
-    return (
-      <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-5 text-center text-card-foreground shadow-none sm:rounded-3xl sm:p-8 md:p-12">
-        <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-foreground text-background sm:size-14">
-          <CheckCircle2 className="size-6 sm:size-7" />
-        </div>
-        <h3 className="mt-4 font-medium text-foreground text-xl tracking-tight sm:mt-6 sm:text-2xl md:text-3xl">
-          Brief & Assets Received
-        </h3>
-        <p className="mx-auto mt-2 max-w-md text-muted-foreground text-xs sm:text-sm md:text-base">
-          Thank you for providing your project scope. Our engineering and design team will review
-          your brief and attached files and respond within 24 hours.
-        </p>
-
-        <div className="mt-6 space-y-3 rounded-2xl bg-muted/30 p-4 text-left sm:mt-8 sm:p-6">
-          <div className="flex flex-col gap-0.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:text-sm">
-            <span className="shrink-0 text-muted-foreground">Client:</span>
-            <span className="break-all text-left font-medium text-foreground sm:text-right">
-              {fullName} ({email})
-            </span>
-          </div>
-          <div className="flex flex-col gap-0.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:text-sm">
-            <span className="shrink-0 text-muted-foreground">Selected Service:</span>
-            <span className="text-left font-medium text-foreground sm:text-right">
-              {selectedService}
-            </span>
-          </div>
-          <div className="flex flex-col gap-0.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:text-sm">
-            <span className="shrink-0 text-muted-foreground">Timeline & Scope:</span>
-            <span className="text-left font-medium text-foreground sm:text-right">
-              {selectedBudget}
-            </span>
-          </div>
-          <div className="flex flex-col gap-0.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:text-sm">
-            <span className="shrink-0 text-muted-foreground">Attached Assets:</span>
-            <span className="text-left font-medium text-foreground sm:text-right">
-              {files.length} document(s)
-            </span>
-          </div>
-        </div>
-
-        <div className="mt-6 flex justify-center sm:mt-8">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleReset}
-            className="w-full rounded-full px-6 active:scale-[0.98] sm:w-auto">
-            Submit Another Project Brief
-          </Button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-4 text-card-foreground shadow-none sm:rounded-3xl sm:p-8 md:p-12">

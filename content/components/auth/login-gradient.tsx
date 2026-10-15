@@ -4,7 +4,7 @@
  */
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +19,17 @@ const Logo = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export default function LoginGradient() {
+  const [email, setEmail] = React.useState("");
+  const [password, setPassword] = React.useState("");
+  const [rememberMe, setRememberMe] = React.useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    alert(
+      `Form Data (before sending to server):\n\n${JSON.stringify({ email, password, rememberMe }, null, 2)}`,
+    );
+  };
+
   return (
     <div className="relative z-0 w-full max-w-sm overflow-hidden rounded-2xl bg-card px-6 py-12 text-card-foreground shadow-xs">
       <Logo className="mx-auto size-10 sm:size-12" />
@@ -34,7 +45,7 @@ export default function LoginGradient() {
         </p>
       </div>
 
-      <div className="w-full space-y-3.5 sm:space-y-4">
+      <form onSubmit={handleSubmit} className="w-full space-y-3.5 sm:space-y-4">
         <div className="space-y-1.5">
           <Label htmlFor="login-grad-email" className="text-xs sm:text-sm">
             Email
@@ -43,7 +54,10 @@ export default function LoginGradient() {
             id="login-grad-email"
             type="email"
             placeholder="name@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             className="h-10 text-base sm:text-sm"
+            required
           />
         </div>
         <div className="space-y-1.5">
@@ -54,11 +68,19 @@ export default function LoginGradient() {
             id="login-grad-password"
             type="password"
             placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             className="h-10 text-base sm:text-sm"
+            required
           />
         </div>
         <div className="flex h-6 items-center gap-2">
-          <Checkbox id="remember-me" className="size-4" />
+          <Checkbox
+            id="remember-me"
+            checked={rememberMe}
+            onCheckedChange={(checked) => setRememberMe(Boolean(checked))}
+            className="size-4"
+          />
           <Label
             htmlFor="remember-me"
             className="cursor-pointer text-muted-foreground text-xs sm:text-sm">
@@ -66,11 +88,13 @@ export default function LoginGradient() {
           </Label>
         </div>
         <div className="pt-2">
-          <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-10 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
+          <Button
+            type="submit"
+            className="inset-shadow-[#e9e8e5] inset-shadow-xs h-10 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
             Sign in
           </Button>
         </div>
-      </div>
+      </form>
 
       {/* Ambient gradient glow with hardcoded HEX colors */}
       <div className="pointer-events-none absolute -bottom-16 left-1/2 -z-10 h-36 w-11/12 -translate-x-1/2 rounded-full bg-gradient-to-r from-[#0055FF]/45 via-[#3171C6]/30 to-[#0055FF]/20 blur-3xl" />

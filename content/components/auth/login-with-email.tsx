@@ -4,6 +4,7 @@
  */
 "use client";
 
+import * as React from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,6 +27,13 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export default function LoginWithEmail() {
+  const [email, setEmail] = React.useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    alert(`Form Data (before sending to server):\n\n${JSON.stringify({ email }, null, 2)}`);
+  };
+
   return (
     <div className="flex w-full items-center justify-center p-1 sm:p-4">
       <div className="flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-card p-3 text-card-foreground shadow-none sm:rounded-3xl sm:p-4 md:min-h-[680px] md:flex-row">
@@ -47,17 +55,20 @@ export default function LoginWithEmail() {
               </p>
             </div>
 
-            <div className="w-full space-y-4 sm:space-y-5">
+            <form onSubmit={handleSubmit} className="w-full space-y-4 sm:space-y-5">
               <div className="space-y-2">
                 <Input
                   type="email"
                   placeholder="Your email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   className="h-11 text-base sm:text-sm"
+                  required
                 />
               </div>
 
               <div className="space-y-3 pt-1">
-                <Button className="h-11 w-full text-sm" size="lg">
+                <Button type="submit" className="h-11 w-full text-sm" size="lg">
                   Sign in
                 </Button>
 
@@ -70,7 +81,7 @@ export default function LoginWithEmail() {
                   <span>Sign in with Google</span>
                 </Button>
               </div>
-            </div>
+            </form>
           </div>
 
           <p className="pt-6 text-muted-foreground text-xs">

@@ -5,7 +5,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronsUpDown, Search, X, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
+import { Check, ChevronsUpDown, Search, X, ChevronDown, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -85,7 +85,6 @@ export default function MultiSelect01() {
   const [popoverOpen, setPopoverOpen] = React.useState(false);
   const [search, setSearch] = React.useState("");
   const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [isSuccess, setIsSuccess] = React.useState(false);
   const [errors, setErrors] = React.useState<Record<string, string>>({});
 
   const toggleSelect = (id: string) => {
@@ -143,81 +142,17 @@ export default function MultiSelect01() {
     e.preventDefault();
     if (!validate()) return;
 
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-    }, 700);
+    const submissionData = {
+      fullName,
+      email,
+      role,
+      experience,
+      selectedStack: selectedOptions.map((opt) => opt.name),
+      bio,
+    };
+
+    alert(`Form Data (before sending to server):\n\n${JSON.stringify(submissionData, null, 2)}`);
   };
-
-  const handleReset = () => {
-    setFullName("");
-    setEmail("");
-    setRole("");
-    setExperience("");
-    setSelectedIds(["nextjs", "typescript", "tailwind"]);
-    setBio("");
-    setErrors({});
-    setIsSuccess(false);
-  };
-
-  if (isSuccess) {
-    return (
-      <div className="mx-auto w-full max-w-xl rounded-2xl bg-card p-8 text-center text-card-foreground shadow-none sm:rounded-3xl md:p-12">
-        <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-foreground text-background sm:size-14">
-          <CheckCircle2 className="size-6 sm:size-7" />
-        </div>
-        <h3 className="mt-4 font-medium text-foreground text-xl tracking-tight sm:mt-6 sm:text-2xl md:text-3xl">
-          Profile & Stack Saved
-        </h3>
-        <p className="mx-auto mt-2 max-w-md text-muted-foreground text-xs sm:text-sm">
-          Your engineering profile and core technology preferences have been successfully
-          configured.
-        </p>
-
-        <div className="mt-6 space-y-3 rounded-2xl bg-muted/30 p-4 text-left sm:mt-8 sm:space-y-3.5 sm:p-6">
-          <div className="flex flex-col gap-0.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:text-sm">
-            <span className="shrink-0 text-muted-foreground">Developer:</span>
-            <span className="break-all text-left font-medium text-foreground sm:text-right">
-              {fullName} ({email})
-            </span>
-          </div>
-          <div className="flex flex-col gap-0.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:text-sm">
-            <span className="shrink-0 text-muted-foreground">Primary Role:</span>
-            <span className="text-left font-medium text-foreground sm:text-right">{role}</span>
-          </div>
-          <div className="flex flex-col gap-0.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:text-sm">
-            <span className="shrink-0 text-muted-foreground">Experience Level:</span>
-            <span className="text-left font-medium text-foreground sm:text-right">
-              {experience}
-            </span>
-          </div>
-          <div className="space-y-1.5 pt-1">
-            <span className="text-muted-foreground text-xs">
-              Selected Stack ({selectedOptions.length}):
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {selectedOptions.map((opt) => (
-                <Badge key={opt.id} variant="secondary" className="rounded-md px-2 py-0.5 text-xs">
-                  {opt.name}
-                </Badge>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-6 flex justify-center sm:mt-8">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleReset}
-            className="w-full rounded-full px-6 active:scale-[0.98] sm:w-auto">
-            Edit Profile & Stack
-          </Button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="mx-auto w-full max-w-2xl rounded-2xl bg-card p-4 text-card-foreground shadow-none sm:rounded-3xl sm:p-8 md:p-12">

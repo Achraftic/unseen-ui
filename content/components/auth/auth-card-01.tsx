@@ -4,7 +4,7 @@
  */
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,6 +25,13 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export default function AuthCard01() {
+  const [email, setEmail] = React.useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    alert(`Form Data (before sending to server):\n\n${JSON.stringify({ email }, null, 2)}`);
+  };
+
   return (
     <Card className="relative z-10 w-full max-w-sm px-6 py-12 backdrop-blur-md sm:px-8">
       <div className="flex flex-col items-center gap-2 pb-5 text-center sm:pb-6">
@@ -40,7 +47,7 @@ export default function AuthCard01() {
         </p>
       </div>
 
-      <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
           <Label htmlFor="auth-shell-email" className="text-xs sm:text-sm">
             Email Address
@@ -49,12 +56,16 @@ export default function AuthCard01() {
             id="auth-shell-email"
             type="email"
             placeholder="name@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             className="h-10 text-base sm:text-sm"
             required
           />
         </div>
 
-        <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-10 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
+        <Button
+          type="submit"
+          className="inset-shadow-[#e9e8e5] inset-shadow-xs h-10 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
           Continue with Email
         </Button>
 
