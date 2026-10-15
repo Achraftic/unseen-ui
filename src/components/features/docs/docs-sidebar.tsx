@@ -230,24 +230,6 @@ export function DocsSidebar({
 
                         <CollapsibleContent>
                           <SidebarMenuSub className="my-0.5 border-sidebar-border/70 py-0.5">
-                            {/* View All category link */}
-                            <SidebarMenuSubItem>
-                              <SidebarMenuSubButton
-                                asChild
-                                size="sm"
-                                isActive={activePath === `/${cat.name}`}
-                                className={cn(
-                                  "text-xs transition-colors",
-                                  activePath === `/${cat.name}`
-                                    ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
-                                    : "text-muted-foreground/80 hover:text-sidebar-foreground",
-                                )}>
-                                <Link href={`/${cat.name}`} onClick={onNavigate}>
-                                  Overview
-                                </Link>
-                              </SidebarMenuSubButton>
-                            </SidebarMenuSubItem>
-
                             {/* Individual Blocks */}
                             {cat.blocks.map((blockName) => {
                               const blockHref = `/${cat.name}/${blockName}`;

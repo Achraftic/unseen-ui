@@ -1,10 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { RotateCw } from "lucide-react";
+import { Home, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getBlockComponent } from "@/lib/block-components";
+import { ThemeToggle } from "@/components/site";
+import Link from "next/link";
 
 export function PreviewClientWrapper({ name }: { name: string }) {
   const [reloadKey, setReloadKey] = React.useState(0);
@@ -19,24 +21,23 @@ export function PreviewClientWrapper({ name }: { name: string }) {
 
   if (!Component) {
     return (
-      <div className="text-center text-muted-foreground text-xs">
+      <div className="text-center text-muted-foreground text-sm">
         Component &quot;{name}&quot; could not be loaded.
       </div>
     );
   }
 
   return (
-    <>
-      <div className="fixed top-4 right-16 z-50">
+    <div className="flex min-h-screen w-full flex-col gap-1">
+      <div className="flex shrink-0 justify-end">
         <Button
           type="button"
-          variant="outline"
+          variant="ghost"
           size="icon-sm"
           onClick={handleReload}
           disabled={isReloading}
           aria-busy={isReloading}
           aria-label="Reload component preview"
-          className="size-9 rounded-full bg-background/80 shadow-none backdrop-blur-sm"
           title="Reload component">
           <RotateCw
             aria-hidden="true"
@@ -47,8 +48,22 @@ export function PreviewClientWrapper({ name }: { name: string }) {
           />
           <span className="sr-only">Reload component</span>
         </Button>
+        <ThemeToggle />
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          aria-label="go to home page"
+          title="Home">
+          <Link href="/">
+            <Home />
+          </Link>
+        </Button>
       </div>
-      <Component key={reloadKey} />
-    </>
+
+      <div className="flex w-full flex-1 flex-col items-center justify-center">
+        <Component key={reloadKey} />
+      </div>
+    </div>
   );
 }
