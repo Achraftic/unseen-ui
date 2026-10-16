@@ -13,3 +13,4 @@ export * from "./block-dependencies";
 export * from "./skeleton-gallery";
 export * from "./package-manager-icons";
 export * from "./block-pagination";
+export * from "./copy-page-ai-button";

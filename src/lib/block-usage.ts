@@ -175,3 +175,49 @@ ${usageSnippet}
 Please fetch the registry JSON above for the exact source, install any listed dependencies, add the component to my project, and wire it into the right place.
 If this is not the right component, the full library index is at ${origin}/llms.txt.`;
 }
+
+/**
+ * Generates an LLM-optimized documentation markdown page for a single block.
+ * Tailored for AI coding agents (Cursor, Claude, Copilot, ChatGPT).
+ */
+export function generateBlockPageAiPrompt(
+  block: BlockData,
+  origin: string = SITE_URL,
+): string {
+  const { exportName } = getBlockExportInfo(block);
+  const cleanDesc = (block.description || "").replace(/—/g, " - ").trim();
+  const installCmd = `npx shadcn@latest add ${CLI_PACKAGE_PREFIX}/${block.name}`;
+  const docsUrl = `${origin}/${block.category}/${block.name}`;
+  const registryJsonUrl = `${origin}/r/${block.name}.json`;
+  const usageSnippet = generateBasicUsageCode(block);
+
+  let text = `# ${block.title} (<${exportName} />)\n\n`;
+  if (cleanDesc) {
+    text += `> ${cleanDesc}\n\n`;
+  }
+  text += `- Category: ${block.category}\n`;
+  text += `- Documentation: ${docsUrl}\n`;
+  text += `- Registry JSON: ${registryJsonUrl}\n\n`;
+
+  text += `## Installation\n\n`;
+  text += `\`\`\`bash\n${installCmd}\n\`\`\`\n\n`;
+
+  if (block.registryDependencies && block.registryDependencies.length > 0) {
+    text += `## Registry Dependencies\n\n`;
+    text += block.registryDependencies.map((dep) => `- ${dep}`).join("\n") + "\n\n";
+  }
+
+  if (block.dependencies && block.dependencies.length > 0) {
+    text += `## Dependencies\n\n`;
+    text += block.dependencies.map((dep) => `- ${dep}`).join("\n") + "\n\n";
+  }
+
+  text += `## Usage Example\n\n`;
+  text += `\`\`\`tsx\n${usageSnippet.trim()}\n\`\`\`\n\n`;
+
+  text += `## Component Source Code\n\n`;
+  text += `\`\`\`tsx\n${block.code.trim()}\n\`\`\`\n`;
+
+  return text;
+}
+

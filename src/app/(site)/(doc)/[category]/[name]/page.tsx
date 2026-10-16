@@ -9,6 +9,7 @@ import {
   BlockDependencies,
   BlockPagination,
   BlockPreviewWrapper,
+  CopyPageAiButton,
 } from "@/components/features/block-preview";
 import { ButtonExamplesClient } from "@/components/features/buttons";
 import { JsonLd, getBreadcrumbSchema, getComponentBlockSchema } from "@/components/features/seo";
@@ -175,15 +176,19 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
 
         {/* Block Header */}
         <div className="mb-10 space-y-3.5">
-          <div className="relative inline-flex items-center">
-            <h1 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
-              {block.title}
-            </h1>
-            {block.isNew && (
-              <Badge className="absolute -top-4 sm:-right-10 -right-5" variant="info">
-                New
-              </Badge>
-            )}
+          <div className="flex flex-wrap-reverse items-center justify-between gap-4">
+            <div className="relative inline-flex items-center">
+              <h1 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+                {block.title}
+              </h1>
+              {block.isNew && (
+                <Badge className="absolute -top-4 -right-5 sm:-right-10" variant="info">
+                  New
+                </Badge>
+              )}
+            </div>
+
+            <CopyPageAiButton block={block} />
           </div>
           <p className="max-w-2xl text-muted-foreground text-sm leading-relaxed">
             {block.description}
