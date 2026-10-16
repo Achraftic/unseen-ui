@@ -16,4 +16,8 @@ export {
   type SecondaryButtonProps,
   type SecondaryBtnProps,
 } from "./secondary-btn";
+export {
+  MetallicButtonOutline,
+  type MetallicButtonOutlineProps,
+} from "./metallic-button-outline";
 export * from "./ai-chat-icons";

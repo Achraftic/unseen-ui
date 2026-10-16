@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "motion/react";
-import { MetallicLogo, PrimaryButton, SecondaryButton } from "@/components/features/brand";
+import {
+  MetallicButtonOutline,
+  MetallicLogo,
+  PrimaryButton,
+  SecondaryButton,
+} from "@/components/features/brand";
 import { cn } from "@/lib/utils";
 
 export interface HeroSectionProps {
@@ -110,9 +115,11 @@ export function HeroSection({ className }: HeroSectionProps) {
                 how it works
               </span>
             </div>
-            <SecondaryButton size="sm" asChild>
-              <Link href="/docs">Documentation</Link>
-            </SecondaryButton>
+            <MetallicButtonOutline>
+              <SecondaryButton size="sm" asChild>
+                <Link href="/docs">Documentation</Link>
+              </SecondaryButton>
+            </MetallicButtonOutline>
           </div>
         </motion.div>
       </motion.div>
