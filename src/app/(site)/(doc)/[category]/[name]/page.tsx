@@ -180,7 +180,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
               {block.title}
             </h1>
             {block.isNew && (
-              <Badge className="absolute -top-3 -right-10" variant="info">
+              <Badge className="absolute -top-4 sm:-right-10 -right-5" variant="info">
                 New
               </Badge>
             )}

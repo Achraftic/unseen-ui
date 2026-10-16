@@ -115,7 +115,7 @@ export function DocsSidebar({
   return (
     <div
       className={cn(
-        "flex w-full flex-col gap-4 px-4 py-4 text-sidebar-foreground sm:px-6",
+        "flex w-full flex-col gap-4 px-4 py-4  text-sidebar-foreground sm:px-6",
         className,
       )}>
       {/* Quick Search & Filter */}
@@ -134,7 +134,7 @@ export function DocsSidebar({
         />
       </div>
 
-      <SidebarContent className="space-y-0 px-1">
+      <SidebarContent className="space-y-0 px-1 overflow-scroll">
         {/* Section 1: Documentation */}
         <SidebarGroup className="p-0">
           <SidebarGroupLabel className="flex items-center gap-1.5 p-0 font-medium text-[11px] text-foreground uppercase tracking-wider">

@@ -164,5 +164,7 @@
       "content": "import { forwardRef } from \"react\";\nimport { AvatarBase } from \"./AvatarBase\";\nimport type { AvatarConfig } from \"./AvatarBase\";\nimport { arch } from \"./shapes\";\nimport type { AvatarProps } from \"./types\";\n\nconst config: AvatarConfig = {\n  shape: arch(128, 136, 12),\n  defaultColor: \"#B7D94C\",\n  face: { eyes: \"dot\", mouth: \"smirk\", dy: 8 },\n  gloss: { cx: -34, cy: -34, rx: 22, ry: 10, rotate: -30 },\n  bounce: { cy: 62, rx: 52 },\n  anchors: { top: [0, -68], left: [-62, 8], right: [62, 8], chest: [0, 38], eyeLine: 2 },\n};\n\n/** Zuri: arch avatar. Accepts any <svg> prop plus size, title and color. */\nexport const Zuri = forwardRef<SVGSVGElement, AvatarProps>(function Zuri(props, ref) {\n  return <AvatarBase ref={ref} config={config} {...props} />;\n});\n"
     }
   ],
-  "categories": ["dotmates"]
+  "categories": [
+    "dotmates"
+  ]
 }

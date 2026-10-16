@@ -18,7 +18,7 @@ export function SiteHeader({ className, searchData }: SiteHeaderProps) {
   return (
     <header className={cn("sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md", className)}>
       <div className="mx-auto flex h-12 items-center justify-between px-2 sm:px-6">
-        <div className="flex items-center gap-1.5 md:gap-0">
+        <div className="flex items-center gap-1.5">
           <MobileNav categories={searchData?.categories} />
           <MainNav categories={searchData?.categories} />
         </div>

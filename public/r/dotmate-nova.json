@@ -4,14 +4,18 @@
   "type": "registry:block",
   "title": "Nova DotMate Avatar",
   "description": "Nova: a starburst vector avatar (Cosmic Spark) with expressive styling.",
-  "registryDependencies": ["button"],
-  "dependencies": ["lucide-react"],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
   "files": [
     {
       "path": "content/components/dotmates/dotmate-nova.tsx",
       "type": "registry:component",
       "target": "components/dotmate-nova.tsx",
-      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Nova } from \"@/components/dotmates/Nova\";\nimport { Button } from \"@/components/ui/button\";\nimport { Check, Copy } from \"lucide-react\";\n\nexport function DotmateNovaDemo() {\n  const [size, setSize] = React.useState<number>(96);\n  const [copied, setCopied] = React.useState(false);\n\n  const handleCopy = () => {\n    navigator.clipboard.writeText(`<Nova size={${size}} />`);\n    setCopied(true);\n    setTimeout(() => setCopied(false), 2000);\n  };\n\n  return (\n    <div className=\"flex flex-col items-center justify-center gap-6 p-8 sm:p-12\">\n      <div className=\"group relative flex size-40 items-center justify-center rounded-3xl bg-card text-card-foreground shadow-none transition-transform duration-300 hover:scale-105\">\n        <Nova size={size} className=\"transition-transform duration-300\" />\n      </div>\n\n      <div className=\"flex flex-col items-center gap-3 text-center\">\n        <div className=\"space-y-0.5\">\n          <h3 className=\"font-medium text-foreground text-sm\">Nova</h3>\n          <p className=\"text-muted-foreground text-xs\">Starburst · Cosmic Spark</p>\n        </div>\n\n        <div className=\"flex items-center gap-2\">\n          {[48, 64, 96, 120].map((s) => (\n            <Button\n              key={s}\n              variant={size === s ? \"default\" : \"secondary\"}\n              size=\"sm\"\n              onClick={() => setSize(s)}\n              className=\"h-7 px-2.5 text-xs shadow-none\">\n              {s}px\n            </Button>\n          ))}\n          <Button\n            variant=\"outline\"\n            size=\"sm\"\n            onClick={handleCopy}\n            className=\"h-7 gap-1 px-2.5 text-xs shadow-none\">\n            {copied ? <Check className=\"size-3 text-success\" /> : <Copy className=\"size-3\" />}\n            <span>{copied ? \"Copied\" : \"JSX\"}</span>\n          </Button>\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport default DotmateNovaDemo;\n"
+      "content": "\"use client\";\r\n\r\nimport * as React from \"react\";\r\nimport { Nova } from \"@/components/dotmates/Nova\";\r\nimport { Button } from \"@/components/ui/button\";\r\nimport { Check, Copy } from \"lucide-react\";\r\n\r\nexport function DotmateNovaDemo() {\r\n  const [size, setSize] = React.useState<number>(96);\r\n  const [copied, setCopied] = React.useState(false);\r\n\r\n  const handleCopy = () => {\r\n    navigator.clipboard.writeText(`<Nova size={${size}} />`);\r\n    setCopied(true);\r\n    setTimeout(() => setCopied(false), 2000);\r\n  };\r\n\r\n  return (\r\n    <div className=\"flex flex-col items-center justify-center gap-6 p-8 sm:p-12\">\r\n      <div className=\"group relative flex size-40 items-center justify-center rounded-3xl bg-card text-card-foreground shadow-none transition-transform duration-300 hover:scale-105\">\r\n        <Nova size={size} className=\"transition-transform duration-300\" />\r\n      </div>\r\n\r\n      <div className=\"flex flex-col items-center gap-3 text-center\">\r\n        <div className=\"space-y-0.5\">\r\n          <h3 className=\"font-medium text-foreground text-sm\">Nova</h3>\r\n          <p className=\"text-muted-foreground text-xs\">Starburst · Cosmic Spark</p>\r\n        </div>\r\n\r\n        <div className=\"flex items-center gap-2\">\r\n          {[48, 64, 96, 120].map((s) => (\r\n            <Button\r\n              key={s}\r\n              variant={size === s ? \"default\" : \"secondary\"}\r\n              size=\"sm\"\r\n              onClick={() => setSize(s)}\r\n              className=\"h-7 px-2.5 text-xs shadow-none\">\r\n              {s}px\r\n            </Button>\r\n          ))}\r\n          <Button\r\n            variant=\"outline\"\r\n            size=\"sm\"\r\n            onClick={handleCopy}\r\n            className=\"h-7 gap-1 px-2.5 text-xs shadow-none\">\r\n            {copied ? <Check className=\"size-3 text-success\" /> : <Copy className=\"size-3\" />}\r\n            <span>{copied ? \"Copied\" : \"JSX\"}</span>\r\n          </Button>\r\n        </div>\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n\r\nexport default DotmateNovaDemo;\r\n"
     },
     {
       "path": "src/components/dotmates/AvatarBase.tsx",
@@ -50,5 +54,7 @@
       "content": "import { forwardRef } from \"react\";\nimport { AvatarBase } from \"./AvatarBase\";\nimport type { AvatarConfig } from \"./AvatarBase\";\nimport { flower } from \"./shapes\";\nimport type { AvatarProps } from \"./types\";\n\nconst config: AvatarConfig = {\n  shape: flower(6, 58, 9),\n  defaultColor: \"#FF8FC2\",\n  face: { eyes: \"happy\", mouth: \"smile\", dy: 0 },\n  gloss: { cx: -18, cy: -26, rx: 15, ry: 8, rotate: -35 },\n  bounce: { cy: 56, rx: 46 },\n  anchors: { top: [0, -67], left: [-62, 0], right: [62, 0], chest: [0, 36], eyeLine: -6 },\n};\n\n/** Nova: six-lobed flower avatar. Accepts any <svg> prop plus size, title and color. */\nexport const Nova = forwardRef<SVGSVGElement, AvatarProps>(function Nova(props, ref) {\n  return <AvatarBase ref={ref} config={config} {...props} />;\n});\n"
     }
   ],
-  "categories": ["dotmates"]
+  "categories": [
+    "dotmates"
+  ]
 }

@@ -44,26 +44,48 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
     setOpen(false);
   }, [pathname]);
 
-  // Determine if user is in documentation / component block route:
-  // e.g., /docs, /docs/*, or /[category]/[name]
-  const isDocRoute = React.useMemo(() => {
-    if (!pathname) return false;
-    if (pathname === "/docs" || pathname.startsWith("/docs/")) return true;
-
-    // Component detail pages: /<category>/<name> (two path segments, e.g., /buttons/button-01)
-    const segments = pathname.split("/").filter(Boolean);
-    if (segments.length === 2 && segments[0] !== "templates" && segments[0] !== "dotmates") {
-      return true;
-    }
-    return false;
-  }, [pathname]);
-
   // Get full CategorySummary items (with blocks list) for DocsSidebar
   const docsCategories: CategorySummary[] = React.useMemo(() => {
     return getCategories();
   }, []);
 
+  // Determine if user is in documentation / component block route:
+  // e.g., /docs, /docs/*, or /[category]/[name]
+  const isDocRoute = React.useMemo(() => {
+    if (!pathname) return false;
+    if (pathname === "/docs" || pathname.startsWith("/docs/")) return true;
+    if (pathname === "/doc" || pathname.startsWith("/doc/")) return true;
+
+    // Component detail pages: /<category>/<name> (two path segments, e.g., /buttons/button-01)
+    const segments = pathname.split("/").filter(Boolean);
+    if (segments.length === 0) return false;
+    if (segments[0] === "templates" || segments[0] === "dotmates" || segments[0] === "changelog") {
+      return false;
+    }
+    if (segments.length >= 2) return true;
+    if (
+      categories.some((c) => c.name.toLowerCase() === segments[0].toLowerCase()) ||
+      docsCategories.some((c) => c.name.toLowerCase() === segments[0].toLowerCase())
+    ) {
+      return true;
+    }
+    return false;
+  }, [pathname, categories, docsCategories]);
+
+  // Close drawer/sheet on resize when crossing the corresponding desktop breakpoint
+  React.useEffect(() => {
+    const handleResize = () => {
+      const breakpoint = isDocRoute ? 1024 : 768;
+      if (window.innerWidth >= breakpoint) {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [isDocRoute]);
+
   // When inside the doc experience, open a bottom Drawer with swipe handle
+  // Trigger is lg:hidden to sync with the desktop sidebar (which is hidden below lg)
   if (isDocRoute) {
     return (
       <Drawer open={open} onOpenChange={setOpen}>
@@ -73,7 +95,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
             size="icon"
             aria-label="Open documentation menu"
             aria-expanded={open}
-            className="size-8 text-muted-foreground hover:text-foreground md:hidden">
+            className="size-8 text-muted-foreground hover:text-foreground lg:hidden">
             <Menu className="size-4.5" aria-hidden="true" />
           </Button>
         </DrawerTrigger>
@@ -82,22 +104,26 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
           <DrawerHandle />
 
           <DrawerHeader className="border-border/70 border-b p-4 text-left">
-            <DrawerTitle asChild>
-              <Link
-                href="/"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-2.5 font-medium text-foreground text-sm tracking-tight">
-                <Logo className="size-5 text-foreground" aria-hidden="true" />
-                <span>{siteConfig.name} Docs</span>
-              </Link>
-            </DrawerTitle>
-            <DrawerDescription className="sr-only">Documentation navigation menu</DrawerDescription>
+            <div className="mx-auto flex w-full max-w-2xl items-center justify-between">
+              <DrawerTitle asChild>
+                <Link
+                  href="/"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-2.5 font-medium text-foreground text-sm tracking-tight">
+                  <Logo className="size-5 text-foreground" aria-hidden="true" />
+                  <span>{siteConfig.name} Docs</span>
+                </Link>
+              </DrawerTitle>
+              <DrawerDescription className="sr-only">Documentation navigation menu</DrawerDescription>
+            </div>
           </DrawerHeader>
 
           <div className="h-[calc(85vh-7rem)] overflow-y-auto px-2 pb-6">
-            <SidebarProvider className="min-h-0 w-full">
-              <DocsSidebar categories={docsCategories} onNavigate={() => setOpen(false)} />
-            </SidebarProvider>
+            <div className="mx-auto max-w-2xl">
+              <SidebarProvider className="min-h-0 w-full">
+                <DocsSidebar categories={docsCategories} onNavigate={() => setOpen(false)} />
+              </SidebarProvider>
+            </div>
           </div>
         </DrawerContent>
       </Drawer>
