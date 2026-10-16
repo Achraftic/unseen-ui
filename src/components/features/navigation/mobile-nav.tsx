@@ -118,9 +118,9 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
             </div>
           </DrawerHeader>
 
-          <div className="h-[calc(85vh-7rem)] overflow-y-auto px-2 pb-6">
-            <div className="mx-auto max-w-2xl">
-              <SidebarProvider className="min-h-0 w-full">
+          <div className="no-scrollbar flex h-[calc(85vh-7rem)] flex-col overflow-hidden px-2 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="no-scrollbar mx-auto flex h-full min-h-0 w-full max-w-2xl flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <SidebarProvider className="flex h-full min-h-0 w-full flex-col">
                 <DocsSidebar categories={docsCategories} onNavigate={() => setOpen(false)} />
               </SidebarProvider>
             </div>

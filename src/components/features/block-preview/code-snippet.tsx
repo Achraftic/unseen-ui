@@ -49,7 +49,7 @@ export function CodeSnippet({
       )}>
       {/* Top Header Bar (if title, left controls, or right controls are provided) */}
       {hasHeader ? (
-        <div className="flex items-center justify-between gap-3 border-border/70 border-b bg-muted/40 px-3.5 py-2 text-xs">
+        <div className="flex items-center justify-between gap-3 bg-card px-3.5 py-2 text-xs">
           <div className="flex min-w-0 items-center gap-2">
             {headerLeft}
             {title && (
@@ -66,7 +66,7 @@ export function CodeSnippet({
                 value={code}
                 variant="ghost"
                 size="icon"
-                className="size-7 rounded-md border border-border/70 bg-background/80 text-muted-foreground shadow-2xs backdrop-blur-xs hover:bg-background hover:text-foreground"
+                className="size-7   "
               />
             )}
           </div>

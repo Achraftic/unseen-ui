@@ -115,11 +115,11 @@ export function DocsSidebar({
   return (
     <div
       className={cn(
-        "flex w-full flex-col gap-4 px-4 py-4  text-sidebar-foreground sm:px-6",
+        "flex h-full min-h-0 w-full flex-col gap-4 py-4 text-sidebar-foreground ",
         className,
       )}>
       {/* Quick Search & Filter */}
-      <div className="relative">
+      <div className="relative shrink-0">
         <Search
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-1/2 text-muted-foreground"
@@ -134,7 +134,7 @@ export function DocsSidebar({
         />
       </div>
 
-      <SidebarContent className="space-y-0 px-1 overflow-scroll">
+      <SidebarContent className="no-scrollbar min-h-0 flex-1 space-y-0 overflow-y-auto overflow-x-hidden px-1 pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {/* Section 1: Documentation */}
         <SidebarGroup className="p-0">
           <SidebarGroupLabel className="flex items-center gap-1.5 p-0 font-medium text-[11px] text-foreground uppercase tracking-wider">

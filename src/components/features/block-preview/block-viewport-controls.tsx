@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Monitor, Tablet, Smartphone, Fullscreen, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
 export interface BlockViewportControlsProps {
@@ -30,67 +31,45 @@ export function BlockViewportControls({
     setTimeout(() => setIsReloading(false), 450);
   };
 
+  const activePreset = activeSize >= 90 ? "100" : activeSize >= 50 ? "65" : "35";
+
   return (
-    <div
-      role="group"
-      aria-label="Viewport size presets"
-      className={cn("flex items-center rounded-md border border-border bg-muted p-0.5", className)}>
-      {/* Desktop (100%) */}
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        onClick={() => onResizePreset(100)}
-        aria-pressed={activeSize >= 90}
-        aria-label="Desktop viewport (100%)"
-        className={cn(
-          "size-7 rounded-sm transition-colors max-sm:hidden",
-          activeSize >= 90
-            ? "bg-card font-medium text-foreground shadow-xs"
-            : "text-muted-foreground hover:text-foreground",
-        )}
-        title="Desktop (100%)">
-        <Monitor className="size-3.5" aria-hidden="true" />
-        <span className="sr-only">Desktop (100%)</span>
-      </Button>
+    <Tabs
+      value={activePreset}
+      onValueChange={(val) => onResizePreset(Number(val))}>
+      <TabsList
+        role="group"
+        aria-label="Viewport size presets"
+        className={cn("", className)}>
+        {/* Desktop (100%) */}
+        <TabsTrigger
+          value="100"
+          onClick={() => onResizePreset(100)}
+          aria-label="Desktop viewport (100%)"
+          title="Desktop (100%)">
+          <Monitor className="size-3.5" aria-hidden="true" />
+          <span className="sr-only">Desktop (100%)</span>
+        </TabsTrigger>
 
-      {/* Tablet (65%) */}
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        onClick={() => onResizePreset(65)}
-        aria-pressed={activeSize >= 50 && activeSize < 90}
-        aria-label="Tablet viewport (65%)"
-        className={cn(
-          "size-7 rounded-sm transition-colors max-sm:hidden",
-          activeSize >= 50 && activeSize < 90
-            ? "bg-card font-medium text-foreground shadow-xs"
-            : "text-muted-foreground hover:text-foreground",
-        )}
-        title="Tablet (65%)">
-        <Tablet className="size-3.5" aria-hidden="true" />
-        <span className="sr-only">Tablet (65%)</span>
-      </Button>
+        {/* Tablet (65%) */}
+        <TabsTrigger
+          value="65"
+          onClick={() => onResizePreset(65)}
+          aria-label="Tablet viewport (65%)"
+          title="Tablet (65%)">
+          <Tablet className="size-3.5" aria-hidden="true" />
+          <span className="sr-only">Tablet (65%)</span>
+        </TabsTrigger>
 
-      {/* Mobile (35%) */}
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        onClick={() => onResizePreset(35)}
-        aria-pressed={activeSize < 50}
-        aria-label="Mobile viewport (35%)"
-        className={cn(
-          "size-7 rounded-sm transition-colors max-sm:hidden",
-          activeSize < 50
-            ? "bg-background font-medium text-foreground shadow-xs"
-            : "text-muted-foreground hover:text-foreground",
-        )}
-        title="Mobile (35%)">
-        <Smartphone className="size-3.5" aria-hidden="true" />
-        <span className="sr-only">Mobile (35%)</span>
-      </Button>
+        {/* Mobile (35%) */}
+        <TabsTrigger
+          value="35"
+          onClick={() => onResizePreset(35)}
+          aria-label="Mobile viewport (35%)"
+          title="Mobile (35%)">
+          <Smartphone className="size-3.5" aria-hidden="true" />
+          <span className="sr-only">Mobile (35%)</span>
+        </TabsTrigger>
 
       <Separator
         orientation="vertical"
@@ -133,8 +112,9 @@ export function BlockViewportControls({
         />
         <span className="sr-only">Reload component</span>
       </Button>
-    </div>
-  );
+    </TabsList>
+  </Tabs>
+);
 }
 
 export default BlockViewportControls;
