@@ -10,7 +10,7 @@ UnseenUI provides a first-class remote MCP server endpoint. By connecting your A
 
 UnseenUI exposes a standard JSON-RPC 2.0 streaming HTTP endpoint:
 
-- **Production URL**: `https://unseenui.com/api/mcp`
+- **Production URL**: `https://unseen-ui.vercel.app/api/mcp`
 - **Local Development URL**: `http://localhost:3000/api/mcp`
 - **Transport**: HTTP POST / Server-Sent Events (SSE)
 
@@ -32,7 +32,7 @@ Create or edit `.cursor/mcp.json` in your workspace root, or navigate to **Curso
 {
   "mcpServers": {
     "unseen-ui": {
-      "url": "https://unseenui.com/api/mcp"
+      "url": "https://unseen-ui.vercel.app/api/mcp"
     }
   }
 }
@@ -48,7 +48,7 @@ Add the UnseenUI server entry to `~/.codeium/windsurf/mcp_config.json`:
 {
   "mcpServers": {
     "unseen-ui": {
-      "serverUrl": "https://unseenui.com/api/mcp"
+      "serverUrl": "https://unseen-ui.vercel.app/api/mcp"
     }
   }
 }
@@ -62,7 +62,7 @@ In VS Code with the Cline or Roo Code extension, navigate to the MCP settings pa
 {
   "mcpServers": {
     "unseen-ui": {
-      "url": "https://unseenui.com/api/mcp",
+      "url": "https://unseen-ui.vercel.app/api/mcp",
       "type": "sse"
     }
   }
@@ -92,7 +92,7 @@ Claude Desktop connects to HTTP MCP servers via standard proxy bridge. Add the f
   "mcpServers": {
     "unseen-ui": {
       "command": "npx",
-      "args": ["-y", "mcp-proxy", "https://unseenui.com/api/mcp"]
+      "args": ["-y", "mcp-proxy", "https://unseen-ui.vercel.app/api/mcp"]
     }
   }
 }
@@ -103,7 +103,7 @@ Claude Desktop connects to HTTP MCP servers via standard proxy bridge. Add the f
 Run the following command in your terminal:
 
 ```bash
-claude mcp add unseen-ui https://unseenui.com/api/mcp
+claude mcp add unseen-ui https://unseen-ui.vercel.app/api/mcp
 ```
   </TabsContent>
 </Tabs>
