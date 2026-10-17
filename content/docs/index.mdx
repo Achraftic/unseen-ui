@@ -20,7 +20,17 @@ You own the code. No runtime dependencies, no CSS overrides, no lock-in.
 
 ## Quick Example
 
-Install any block using the official `shadcn` CLI:
+To use blocks from this registry, configure your `components.json` file with the remote registry:
+
+```json
+{
+  "registries": {
+    "@unseen-ui": "https://unseen-ui.vercel.app/r"
+  }
+}
+```
+
+Then install any block using the official `shadcn` CLI:
 
 ```bash
 npx shadcn@latest add @unseen-ui/card-master

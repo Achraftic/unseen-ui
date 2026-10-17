@@ -60,7 +60,7 @@ Preview all avatars and test interactive expressions live at [/dotmates](https:/
 
 ## Registry Configuration
 
-To install blocks using the `@unseen-ui` namespace instead of full URLs, register the source in your project's `components.json`:
+To use blocks from this registry, configure your `components.json` file with the remote registry:
 
 ```json
 {

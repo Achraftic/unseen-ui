@@ -5,6 +5,16 @@
 Website: https://unseen-ui.vercel.app
 CLI Installation: npx shadcn@latest add @unseen-ui/<block-name>
 
+To use blocks from this registry, configure your components.json file with the remote registry:
+
+```json
+{
+  "registries": {
+    "@unseen-ui": "https://unseen-ui.vercel.app/r"
+  }
+}
+```
+
 Total Blocks Available: 74
 
 ## All Component Blocks

@@ -25,6 +25,14 @@ function generateLlmsFull() {
   out += "> Open-source shadcn/ui block registry for Next.js 16 and React 19.\n\n";
   out += `Website: ${SITE_URL}\n`;
   out += `CLI Installation: npx shadcn@latest add ${CLI_PACKAGE_PREFIX}/<block-name>\n\n`;
+  out += "To use blocks from this registry, configure your components.json file with the remote registry:\n\n";
+  out += "```json\n";
+  out += "{\n";
+  out += '  "registries": {\n';
+  out += `    "${CLI_PACKAGE_PREFIX}": "${SITE_URL}/r"\n`;
+  out += "  }\n";
+  out += "}\n";
+  out += "```\n\n";
   out += `Total Blocks Available: ${blocks.length}\n\n`;
   out += "## All Component Blocks\n\n";
 
