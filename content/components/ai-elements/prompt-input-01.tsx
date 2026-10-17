@@ -17,6 +17,14 @@ import {
   ZapIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -78,12 +86,16 @@ export default function PromptInput01() {
   const [messages, setMessages] = React.useState<ThreadMessage[]>([]);
   const [isTyping, setIsTyping] = React.useState(false);
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
-  const messagesEndRef = React.useRef<HTMLDivElement>(null);
+  const streamingIntervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
   React.useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isTyping]);
+    return () => {
+      if (streamingIntervalRef.current) {
+        clearInterval(streamingIntervalRef.current);
+      }
+    };
+  }, []);
 
   const handleCopy = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
@@ -94,6 +106,11 @@ export default function PromptInput01() {
   const submitMessage = (textToSend: string, customResponse?: string) => {
     const trimmed = textToSend.trim();
     if (!trimmed || isTyping) return;
+
+    if (streamingIntervalRef.current) {
+      clearInterval(streamingIntervalRef.current);
+      streamingIntervalRef.current = null;
+    }
 
     const userMessage: ThreadMessage = {
       id: `u-${Date.now()}`,
@@ -106,18 +123,42 @@ export default function PromptInput01() {
     setPrompt("");
     setIsTyping(true);
 
+    const fullResponse =
+      customResponse ||
+      `I generated an interface plan for "${trimmed}":\n\n- Verified component tokens against warm OKLCH palette\n- Layout configured for responsive container wrapping\n- Added keyboard navigable focus states\n- Bound headless \`MessageScroller\` primitives for anchored turns`;
+
     setTimeout(() => {
-      const assistantMessage: ThreadMessage = {
-        id: `a-${Date.now()}`,
-        role: "assistant",
-        content:
-          customResponse ||
-          `I generated an interface plan for "${trimmed}":\n\n- Verified component tokens against warm OKLCH palette\n- Layout configured for responsive container wrapping\n- Added keyboard navigable focus states`,
-        timestamp: "Just now",
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
-      setIsTyping(false);
-    }, 800);
+      const assistantId = `a-${Date.now()}`;
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: assistantId,
+          role: "assistant",
+          content: "",
+          timestamp: "Just now",
+        },
+      ]);
+
+      const chunks = fullResponse.split(/(?<=\s)|(?<=\n)/);
+      let currentText = "";
+      let chunkIndex = 0;
+
+      streamingIntervalRef.current = setInterval(() => {
+        if (chunkIndex < chunks.length) {
+          currentText += chunks[chunkIndex];
+          chunkIndex++;
+          setMessages((prev) =>
+            prev.map((m) => (m.id === assistantId ? { ...m, content: currentText } : m)),
+          );
+        } else {
+          if (streamingIntervalRef.current) {
+            clearInterval(streamingIntervalRef.current);
+            streamingIntervalRef.current = null;
+          }
+          setIsTyping(false);
+        }
+      }, 35);
+    }, 350);
   };
 
   const handleSuggestionClick = (suggestion: Suggestion) => {
@@ -149,102 +190,80 @@ export default function PromptInput01() {
                 duration: shouldReduceMotion ? 0 : 0.3,
                 ease: TRANSITION_EASE,
               }}
-              className="min-h-0 flex-1 overflow-y-auto rounded-3xl p-4 outline-none">
-              <div
-                role="log"
-                aria-relevant="additions"
-                aria-busy={isTyping}
-                className="flex flex-col gap-3">
-                {messages.map((msg) =>
-                  msg.role === "user" ? (
-                    <motion.div
-                      key={msg.id}
-                      initial={shouldReduceMotion ? false : { opacity: 0, y: 8, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      transition={{
-                        duration: shouldReduceMotion ? 0 : 0.22,
-                        ease: TRANSITION_EASE,
-                      }}
-                      className="flex flex-col items-end gap-1">
-                      <div className="max-w-[85%] rounded-2xl bg-primary px-4 py-2.5 text-primary-foreground text-sm leading-relaxed sm:max-w-[75%]">
-                        <p className="whitespace-pre-wrap break-words">{msg.content}</p>
-                      </div>
-                      <div className="flex items-center gap-1.5 px-1 text-muted-foreground/60">
-                        <span className="text-[10px]">{msg.timestamp}</span>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon-xs"
-                          onClick={() => handleCopy(msg.content, msg.id)}
-                          className="size-6 text-muted-foreground hover:text-foreground"
-                          aria-label="Copy prompt">
-                          {copiedId === msg.id ? (
-                            <Check className="size-3 text-emerald-500" />
+              className="relative min-h-0 flex-1 overflow-hidden rounded-3xl p-0 outline-none">
+              <MessageScrollerProvider autoScroll defaultScrollPosition="last-anchor">
+                <MessageScroller className="relative h-full min-h-0">
+                  <MessageScrollerViewport className="h-full">
+                    <MessageScrollerContent className="flex flex-col gap-3 p-4">
+                      {messages.map((msg) => (
+                        <MessageScrollerItem
+                          key={msg.id}
+                          scrollAnchor={msg.role === "user"}
+                          className={
+                            msg.role === "user"
+                              ? "flex flex-col items-end gap-1"
+                              : "flex flex-col items-start gap-1"
+                          }>
+                          {msg.role === "user" ? (
+                            <>
+                              <div className="max-w-[85%] rounded-2xl bg-primary px-4 py-2.5 text-primary-foreground text-sm leading-relaxed sm:max-w-[75%]">
+                                <p className="whitespace-pre-wrap break-words">{msg.content}</p>
+                              </div>
+                              <div className="flex items-center gap-1.5 px-1 text-muted-foreground/60">
+                                <span className="text-[10px]">{msg.timestamp}</span>
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon-xs"
+                                  onClick={() => handleCopy(msg.content, msg.id)}
+                                  className="size-6 text-muted-foreground hover:text-foreground"
+                                  aria-label="Copy prompt">
+                                  {copiedId === msg.id ? (
+                                    <Check className="size-3 text-emerald-500" />
+                                  ) : (
+                                    <Copy className="size-3" />
+                                  )}
+                                </Button>
+                              </div>
+                            </>
                           ) : (
-                            <Copy className="size-3" />
+                            <div className="w-fit min-w-[120px] max-w-[88%] sm:max-w-[85%]">
+                              <div className="w-full rounded-2xl bg-transparent px-1 py-1 text-foreground text-sm leading-relaxed">
+                                <div className="typeset typeset-chat max-w-none text-inherit text-sm [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+                                  <MarkdownContent content={msg.content} />
+                                </div>
+                              </div>
+                              <div className="mt-1 flex items-center justify-between px-1 text-muted-foreground/60">
+                                <span className="text-[10px]">{msg.timestamp}</span>
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon-xs"
+                                  onClick={() => handleCopy(msg.content, msg.id)}
+                                  className="size-6 text-muted-foreground hover:text-foreground"
+                                  aria-label="Copy response">
+                                  {copiedId === msg.id ? (
+                                    <Check className="size-3 text-emerald-500" />
+                                  ) : (
+                                    <Copy className="size-3" />
+                                  )}
+                                </Button>
+                              </div>
+                            </div>
                           )}
-                        </Button>
-                      </div>
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key={msg.id}
-                      initial={shouldReduceMotion ? false : { opacity: 0, y: 8, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      transition={{
-                        duration: shouldReduceMotion ? 0 : 0.25,
-                        ease: TRANSITION_EASE,
-                      }}
-                      className="flex flex-col items-start gap-1">
-                      <div className="w-fit min-w-[120px] max-w-[88%] sm:max-w-[85%]">
-                        <div className="w-full rounded-2xl bg-muted/60 p-4 text-foreground text-sm leading-relaxed">
-                          <div className="typeset typeset-chat max-w-none text-inherit text-sm [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
-                            <MarkdownContent content={msg.content} />
-                          </div>
-                        </div>
-                        <div className="mt-1 flex items-center justify-between px-1 text-muted-foreground/60">
-                          <span className="text-[10px]">{msg.timestamp}</span>
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon-xs"
-                            onClick={() => handleCopy(msg.content, msg.id)}
-                            className="size-6 text-muted-foreground hover:text-foreground"
-                            aria-label="Copy response">
-                            {copiedId === msg.id ? (
-                              <Check className="size-3 text-emerald-500" />
-                            ) : (
-                              <Copy className="size-3" />
-                            )}
-                          </Button>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ),
-                )}
+                        </MessageScrollerItem>
+                      ))}
 
-                <AnimatePresence>
-                  {isTyping && (
-                    <motion.div
-                      initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{
-                        duration: shouldReduceMotion ? 0 : 0.2,
-                        ease: TRANSITION_EASE,
-                      }}
-                      className="flex w-max max-w-[85%] items-center gap-2 rounded-2xl bg-muted/50 px-4 py-2.5 text-muted-foreground text-xs">
-                      <div className="flex items-center gap-1">
-                        <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.3s]" />
-                        <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.15s]" />
-                        <span className="size-1.5 animate-bounce rounded-full bg-primary" />
-                      </div>
-                      <span>Generating interface plan...</span>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-                <div ref={messagesEndRef} />
-              </div>
+                      {isTyping && messages[messages.length - 1]?.role === "user" && (
+                        <div className="flex w-max max-w-[85%] items-center px-1 py-1">
+                          <p className="shimmer text-muted-foreground text-xs">Generating response&hellip;</p>
+                        </div>
+                      )}
+                    </MessageScrollerContent>
+                  </MessageScrollerViewport>
+                  <MessageScrollerButton />
+                </MessageScroller>
+              </MessageScrollerProvider>
             </motion.div>
           )}
         </AnimatePresence>

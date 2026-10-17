@@ -11,6 +11,14 @@ import { cn } from "@/lib/utils";
 import { Bea } from "@/components/dotmates";
 import { AnimatePresence, motion } from "motion/react";
 import { Input } from "@/components/ui/input";
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller";
 
 export interface FloatingChatButtonProps {
   className?: string;
@@ -47,7 +55,17 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
   const [isOpen, setIsOpen] = React.useState(defaultOpen);
   const [messages, setMessages] = React.useState<ChatMessage[]>(DEFAULT_MESSAGES);
   const [input, setInput] = React.useState("");
+  const [isTyping, setIsTyping] = React.useState(false);
+  const streamingIntervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
   const containerRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (streamingIntervalRef.current) {
+        clearInterval(streamingIntervalRef.current);
+      }
+    };
+  }, []);
 
   React.useEffect(() => {
     if (!isOpen) return;
@@ -75,30 +93,69 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
 
   const handleSend = (text?: string) => {
     const content = (text ?? input).trim();
-    if (!content) return;
+    if (!content || isTyping) return;
+
+    if (streamingIntervalRef.current) {
+      clearInterval(streamingIntervalRef.current);
+      streamingIntervalRef.current = null;
+    }
 
     const userMessage: ChatMessage = {
-      id: String(Date.now()),
+      id: `u-${Date.now()}`,
       sender: "user",
       content,
     };
 
     setMessages((prev) => [...prev, userMessage]);
     if (!text) setInput("");
+    setIsTyping(true);
+
+    const fullResponse =
+      content.toLowerCase().includes("doc")
+        ? "You can view the full UnseenUI documentation at /docs for installation guides, CLI flags, and OKLCH color token references."
+        : content.toLowerCase().includes("template")
+          ? "Browse our application templates at /templates to find complete dashboards, landing pages, and production-ready app layouts."
+          : `Here are the recommended resources for "${content}". You can inspect the source code, copy registry blocks, or install them directly via the shadcn CLI!`;
 
     setTimeout(() => {
+      const aiId = `ai-${Date.now()}`;
       setMessages((prev) => [
         ...prev,
         {
-          id: String(Date.now() + 1),
+          id: aiId,
           sender: "ai",
-          content: `Here are the recommended resources for "${content}".`,
+          content: "",
         },
       ]);
-    }, 450);
+
+      const chunks = fullResponse.split(/(?<=\s)|(?<=\n)/);
+      let currentText = "";
+      let chunkIndex = 0;
+
+      streamingIntervalRef.current = setInterval(() => {
+        if (chunkIndex < chunks.length) {
+          currentText += chunks[chunkIndex];
+          chunkIndex++;
+          setMessages((prev) =>
+            prev.map((m) => (m.id === aiId ? { ...m, content: currentText } : m)),
+          );
+        } else {
+          if (streamingIntervalRef.current) {
+            clearInterval(streamingIntervalRef.current);
+            streamingIntervalRef.current = null;
+          }
+          setIsTyping(false);
+        }
+      }, 30);
+    }, 300);
   };
 
   const handleNewSession = () => {
+    if (streamingIntervalRef.current) {
+      clearInterval(streamingIntervalRef.current);
+      streamingIntervalRef.current = null;
+    }
+    setIsTyping(false);
     setMessages(messages.length === 0 ? DEFAULT_MESSAGES : []);
   };
 
@@ -139,10 +196,10 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                 x: -16,
                 y: -16,
                 zIndex: 0,
-                transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
+                transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
               }}
               transition={{
-                duration: 0.38,
+                duration: 0.58,
                 ease: [0.16, 1, 0.3, 1],
               }}
               style={{ transformOrigin: "bottom right", zIndex: isOpen ? 20 : 0 }}
@@ -187,7 +244,7 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                 </div>
 
                 {/* Body: Discussion list or Empty State */}
-                <div className="flex flex-1 flex-col overflow-y-auto py-2">
+                <div className="relative flex min-h-0 flex-1 flex-col py-2">
                   {messages.length === 0 ? (
                     <div className="flex flex-1 flex-col justify-center p-3">
                       <h5 className="font-medium font-serif text-base text-foreground">
@@ -200,26 +257,41 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                       </p>
                     </div>
                   ) : (
-                    <div className="space-y-3 pr-0.5">
-                      {messages.map((message) => (
-                        <div
-                          key={message.id}
-                          className={cn(
-                            "flex",
-                            message.sender === "user" ? "justify-end" : "justify-start",
-                          )}>
-                          <div
-                            className={cn(
-                              "max-w-[85%] p-3 text-xs shadow-none",
-                              message.sender === "user"
-                                ? "rounded-2xl rounded-tr-sm bg-primary text-primary-foreground"
-                                : "rounded-2xl rounded-tl-sm bg-card text-card-foreground shadow-xs",
-                            )}>
-                            <p className="leading-relaxed">{message.content}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                    <MessageScrollerProvider autoScroll defaultScrollPosition="last-anchor">
+                      <MessageScroller className="relative h-full min-h-0">
+                        <MessageScrollerViewport className="h-full">
+                          <MessageScrollerContent className="space-y-3 px-1 py-1">
+                            {messages.map((message) => (
+                              <MessageScrollerItem
+                                key={message.id}
+                                scrollAnchor={message.sender === "user"}
+                                className={cn(
+                                  "flex",
+                                  message.sender === "user" ? "justify-end" : "justify-start",
+                                )}>
+                                <div
+                                  className={cn(
+                                    "max-w-[85%] text-xs shadow-none",
+                                    message.sender === "user"
+                                      ? "rounded-xl rounded-tr-sm bg-primary px-4 py-1.5 text-primary-foreground"
+                                      : "rounded-xl rounded-tl-sm bg-transparent px-1 py-1 text-foreground",
+                                  )}>
+                                  <p className="whitespace-pre-wrap break-words leading-relaxed">
+                                    {message.content}
+                                  </p>
+                                </div>
+                              </MessageScrollerItem>
+                            ))}
+                            {isTyping && messages[messages.length - 1]?.sender === "user" && (
+                              <div className="flex w-max items-center px-1 py-1">
+                                <p className="shimmer text-muted-foreground text-xs">Thinking&hellip;</p>
+                              </div>
+                            )}
+                          </MessageScrollerContent>
+                        </MessageScrollerViewport>
+                        <MessageScrollerButton />
+                      </MessageScroller>
+                    </MessageScrollerProvider>
                   )}
                 </div>
 

@@ -6,7 +6,15 @@
 
 import * as React from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowDown, ArrowUp, Check, ChevronDown, Copy, Plus } from "lucide-react";
+import { ArrowUp, Check, ChevronDown, Copy, Plus } from "lucide-react";
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -92,31 +100,8 @@ export default function Chat02() {
   const [messages, setMessages] = React.useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [isReplying, setIsReplying] = React.useState(false);
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
-  const [isAtBottom, setIsAtBottom] = React.useState(true);
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);
-  const scrollViewportRef = React.useRef<HTMLDivElement>(null);
-  const messagesEndRef = React.useRef<HTMLDivElement>(null);
-
-  // Monitor scroll position to follow live edge without moving reader against intent
-  const handleScroll = React.useCallback(() => {
-    const el = scrollViewportRef.current;
-    if (!el) return;
-    const threshold = 40;
-    const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight <= threshold;
-    setIsAtBottom(atBottom);
-  }, []);
-
-  const scrollToBottom = React.useCallback((behavior: ScrollBehavior = "smooth") => {
-    messagesEndRef.current?.scrollIntoView({ behavior });
-  }, []);
-
-  // Follow output only while the reader is at the live edge
-  React.useEffect(() => {
-    if (isAtBottom) {
-      scrollToBottom("smooth");
-    }
-  }, [messages, isReplying, isAtBottom, scrollToBottom]);
 
   const handleCopy = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
@@ -152,32 +137,47 @@ export default function Chat02() {
     setValue("");
     setAttachments([]);
     setIsReplying(true);
-    setIsAtBottom(true);
 
-    // Simulated AI response tailored to answer depth
-    setTimeout(
-      () => {
-        let replyContent = "";
-        if (answerDepth === "fast") {
-          replyContent = `**Fast Summary** for "${textToSend}":\n\n• **Progressive Profiling**: Request secondary data only after core activation.\n• **Contextual Cues**: Replace rigid multi-step tours with actionable micro-triggers.\n• **Streamlined Auth**: Promote one-tap OAuth buttons above text inputs.`;
-        } else if (answerDepth === "deep") {
-          replyContent = `### In-Depth Architectural Assessment\n\nComprehensive breakdown for "${textToSend}":\n\n#### 1. Progressive Profiling Architecture\nDefer secondary onboarding attributes until the user reaches their primary activation milestone. This reduces upfront cognitive friction and yields higher conversion across mobile and desktop breakpoints.\n\n#### 2. Contextual In-Flow Guidance\nEliminate rigid multi-step modal overlays. Inject inline micro-cues tethered to user scroll and interaction events, preserving full reading flow rhythm.\n\n#### 3. Frictionless Authentication Strategy\nElevate federated OAuth providers directly to the primary view with pre-warmed sessions and biometric fallbacks.`;
-        } else {
-          replyContent = `Here are 3 high-impact optimizations for your onboarding flow:\n\n1. **Progressive Profiling**: Defer secondary questions until the user reaches their initial aha moment.\n2. **Contextual Tooltips**: Replace the modal tour with inline micro-cues triggered by user action.\n3. **Frictionless Social Sign-in**: Place one-tap Google and GitHub authentication above email input.`;
+    // Simulated streaming AI response tailored to answer depth
+    let replyContent = "";
+    if (answerDepth === "fast") {
+      replyContent = `**Fast Summary** for "${textToSend}":\n\n• **Progressive Profiling**: Request secondary data only after core activation.\n• **Contextual Cues**: Replace rigid multi-step tours with actionable micro-triggers.\n• **Streamlined Auth**: Promote one-tap OAuth buttons above text inputs.`;
+    } else if (answerDepth === "deep") {
+      replyContent = `### In-Depth Architectural Assessment\n\nComprehensive breakdown for "${textToSend}":\n\n#### 1. Progressive Profiling Architecture\nDefer secondary onboarding attributes until the user reaches their primary activation milestone. This reduces upfront cognitive friction and yields higher conversion across mobile and desktop breakpoints.\n\n#### 2. Contextual In-Flow Guidance\nEliminate rigid multi-step modal overlays. Inject inline micro-cues tethered to user scroll and interaction events, preserving full reading flow rhythm.\n\n#### 3. Frictionless Authentication Strategy\nElevate federated OAuth providers directly to the primary view with pre-warmed sessions and biometric fallbacks.`;
+    } else {
+      replyContent = `Here are 3 high-impact optimizations for your onboarding flow:\n\n1. **Progressive Profiling**: Defer secondary questions until the user reaches their initial aha moment.\n2. **Contextual Tooltips**: Replace the modal tour with inline micro-cues triggered by user action.\n3. **Frictionless Social Sign-in**: Place one-tap Google and GitHub authentication above email input.`;
+    }
+
+    const streamId = `a-${Date.now()}`;
+    const assistantPlaceholder: ChatMessage = {
+      id: streamId,
+      role: "assistant",
+      content: "",
+      mode: currentMode,
+      timestamp: "Just now",
+    };
+
+    setTimeout(() => {
+      setMessages((prev) => [...prev, assistantPlaceholder]);
+
+      const tokens = replyContent.split(" ");
+      let tokenIndex = 0;
+
+      const streamTimer = setInterval(() => {
+        tokenIndex += 2;
+        const currentSlice = tokens.slice(0, tokenIndex).join(" ");
+        setMessages((prev) =>
+          prev.map((msg) =>
+            msg.id === streamId ? { ...msg, content: currentSlice } : msg,
+          ),
+        );
+
+        if (tokenIndex >= tokens.length) {
+          clearInterval(streamTimer);
+          setIsReplying(false);
         }
-
-        const assistantMessage: ChatMessage = {
-          id: `a-${Date.now()}`,
-          role: "assistant",
-          content: replyContent,
-          mode: currentMode,
-          timestamp: "Just now",
-        };
-        setMessages((prev) => [...prev, assistantMessage]);
-        setIsReplying(false);
-      },
-      answerDepth === "fast" ? 400 : answerDepth === "deep" ? 1100 : 700,
-    );
+      }, 35);
+    }, 400);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -190,120 +190,97 @@ export default function Chat02() {
   return (
     <div className="relative w-full max-w-3xl bg-background">
       <div className="flex flex-col gap-3">
-        {/* Message Transcript Viewport */}
-        <div className="relative">
-          <div
-            ref={scrollViewportRef}
-            onScroll={handleScroll}
-            role="region"
-            aria-label="Messages"
-            className="max-h-[360px] overflow-y-auto rounded-3xl p-3 outline-none transition-colors sm:p-4">
-            <div
-              role="log"
-              aria-relevant="additions"
-              aria-busy={isReplying}
-              className="flex flex-col gap-3">
-              {messages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={cn(
-                    "flex flex-col gap-1 text-sm leading-relaxed",
-                    msg.role === "user" ? "items-end" : "items-start",
-                  )}>
-                  <div
+        {/* Message Transcript Viewport with Headless Scroller */}
+        <MessageScrollerProvider
+          autoScroll
+          defaultScrollPosition="last-anchor"
+          scrollPreviousItemPeek={40}>
+          <MessageScroller className="max-h-[360px] rounded-3xl">
+            <MessageScrollerViewport className="p-3 sm:p-4">
+              <MessageScrollerContent ariaBusy={isReplying} className="gap-3">
+                {messages.map((msg) => (
+                  <MessageScrollerItem
+                    key={msg.id}
+                    messageId={msg.id}
+                    scrollAnchor={msg.role === "user"}
                     className={cn(
-                      "max-w-[92%] rounded-2xl px-3.5 py-2.5 transition-all sm:max-w-[88%] sm:px-4",
-                      msg.role === "user"
-                        ? "rounded-tr-xs bg-foreground text-background"
-                        : "rounded-tl-xs border border-border bg-muted/40 text-foreground shadow-xs",
+                      "flex flex-col gap-1 text-sm leading-relaxed",
+                      msg.role === "user" ? "items-end" : "items-start",
                     )}>
-                    {msg.mode && (
-                      <span
-                        className={cn(
-                          "mb-1.5 inline-block rounded-md py-0.5 font-semibold text-[9px] uppercase tracking-wider",
-                          msg.role === "user"
-                            ? "text-primary-foreground"
-                            : "text-muted-foreground/70",
-                        )}>
-                        {msg.mode}
-                      </span>
-                    )}
+                    <div
+                      className={cn(
+                        "max-w-[92%] transition-all sm:max-w-[88%]",
+                        msg.role === "user"
+                          ? "rounded-2xl rounded-tr-xs bg-foreground px-3.5 py-2.5 text-background sm:px-4"
+                          : "rounded-2xl rounded-tl-xs bg-transparent px-1 py-1 text-foreground",
+                      )}>
+                      {msg.mode && (
+                        <span
+                          className={cn(
+                            "mb-1.5 inline-block rounded-md py-0.5 font-semibold text-[9px] uppercase tracking-wider",
+                            msg.role === "user"
+                              ? "text-primary-foreground"
+                              : "text-muted-foreground/70",
+                          )}>
+                          {msg.mode}
+                        </span>
+                      )}
 
-                    {msg.attachments && msg.attachments.length > 0 && (
-                      <div className="mb-2 flex flex-wrap gap-1">
-                        {msg.attachments.map((name) => (
-                          <span
-                            key={name}
-                            className={cn(
-                              "rounded-md px-2 py-0.5 text-[10px]",
-                              msg.role === "user"
-                                ? "bg-primary-foreground/20 text-primary-foreground"
-                                : "bg-muted text-muted-foreground",
-                            )}>
-                            {name}
-                          </span>
-                        ))}
+                      {msg.attachments && msg.attachments.length > 0 && (
+                        <div className="mb-2 flex flex-wrap gap-1">
+                          {msg.attachments.map((name) => (
+                            <span
+                              key={name}
+                              className={cn(
+                                "rounded-md px-2 py-0.5 text-[10px]",
+                                msg.role === "user"
+                                  ? "bg-primary-foreground/20 text-primary-foreground"
+                                  : "bg-muted text-muted-foreground",
+                              )}>
+                              {name}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="typeset typeset-chat max-w-none text-inherit text-sm">
+                        <MarkdownContent content={msg.content} />
                       </div>
-                    )}
 
-                    <div className="typeset typeset-chat max-w-none text-inherit text-sm">
-                      <MarkdownContent content={msg.content} />
+                      {msg.role === "assistant" && (
+                        <div className="mt-2 flex items-center justify-end pt-1 text-[10px] text-muted-foreground">
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon-xs"
+                            onClick={() => handleCopy(msg.content, msg.id)}
+                            className="size-6 text-muted-foreground hover:text-foreground"
+                            aria-label="Copy response">
+                            {copiedId === msg.id ? (
+                              <Check className="size-3 text-emerald-500" />
+                            ) : (
+                              <Copy className="size-3" />
+                            )}
+                          </Button>
+                        </div>
+                      )}
                     </div>
+                    <span className="px-1 text-[10px] text-muted-foreground/60">{msg.timestamp}</span>
+                  </MessageScrollerItem>
+                ))}
 
-                    {msg.role === "assistant" && (
-                      <div className="mt-2 flex items-center justify-end pt-1 text-[10px] text-muted-foreground">
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon-xs"
-                          onClick={() => handleCopy(msg.content, msg.id)}
-                          className="size-6 text-muted-foreground hover:text-foreground"
-                          aria-label="Copy response">
-                          {copiedId === msg.id ? (
-                            <Check className="size-3 text-emerald-500" />
-                          ) : (
-                            <Copy className="size-3" />
-                          )}
-                        </Button>
-                      </div>
-                    )}
-                  </div>
-                  <span className="px-1 text-[10px] text-muted-foreground/60">{msg.timestamp}</span>
-                </div>
-              ))}
-
-              {isReplying && (
-                <div className="fade-in flex max-w-[85%] animate-in items-center gap-2.5 rounded-2xl rounded-tl-xs border border-border bg-muted/40 px-4 py-2.5 text-muted-foreground text-xs shadow-xs duration-300">
-                  <div className="flex items-center gap-1">
-                    <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.3s]" />
-                    <span className="size-1.5 animate-bounce rounded-full bg-primary [animation-delay:-0.15s]" />
-                    <span className="size-1.5 animate-bounce rounded-full bg-primary" />
-                  </div>
-                  <span>Synthesizing response...</span>
-                </div>
-              )}
-              <div ref={messagesEndRef} />
-            </div>
-          </div>
-
-          {/* Jump to latest button when reader scrolls away from live edge */}
-          {!isAtBottom && (
-            <div className="fade-in zoom-in-95 absolute right-4 bottom-3 z-10 animate-in duration-200">
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => {
-                  setIsAtBottom(true);
-                  scrollToBottom("smooth");
-                }}
-                className="h-7 gap-1 rounded-full px-2.5 text-xs">
-                <ArrowDown className="size-3" />
-                <span>Jump to latest</span>
-              </Button>
-            </div>
-          )}
-        </div>
+                {isReplying && (
+                  <MessageScrollerItem
+                    messageId="replying-indicator"
+                    className="fade-in flex max-w-[85%] animate-in items-center px-1 py-1 text-xs duration-300">
+                    <p className="shimmer text-muted-foreground text-xs">Thinking&hellip;</p>
+                  </MessageScrollerItem>
+                )}
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+            <MessageScrollerButton />
+          </MessageScroller>
+        </MessageScrollerProvider>
 
         {/* Gradient AI Input Bar */}
         <div

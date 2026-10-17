@@ -25,6 +25,14 @@ import {
 import { Claude, DeepSeek, Gemini, OpenAI } from "@lobehub/icons";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -178,7 +186,7 @@ export default function ChatAssistant01() {
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);
-  const messagesEndRef = React.useRef<HTMLDivElement>(null);
+  const messagesViewportRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     setIsSidebarOpen(!isMobile);
@@ -204,19 +212,39 @@ export default function ChatAssistant01() {
     setAttachedFiles([]);
     setIsSending(true);
 
-    // Simulated assistant response with thought block
+    // Simulated assistant streaming response
+    const streamId = `assistant-${Date.now()}`;
+    const fullResponseContent = `Here is the response generated using **${selectedModel.name}** based on your request. Let me know if you would like me to refine the tone or add more data points!`;
+
+    const assistantPlaceholder: Message = {
+      id: streamId,
+      role: "assistant",
+      thought:
+        "Synthesizing prompt context and matching against live enrichment knowledge base.\nIdentified relevant prospect parameters and generated structured recommendation.",
+      content: "",
+    };
+
     setTimeout(() => {
-      const assistantMessage: Message = {
-        id: `assistant-${Date.now()}`,
-        role: "assistant",
-        thought:
-          "Synthesizing prompt context and matching against live enrichment knowledge base.\nIdentified relevant prospect parameters and generated structured recommendation.",
-        content: `Here is the response generated using **${selectedModel.name}** based on your request. Let me know if you would like me to refine the tone or add more data points!`,
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
-      setIsSending(false);
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 1200);
+      setMessages((prev) => [...prev, assistantPlaceholder]);
+
+      const tokens = fullResponseContent.split(" ");
+      let tokenIndex = 0;
+
+      const timer = setInterval(() => {
+        tokenIndex += 2;
+        const currentSlice = tokens.slice(0, tokenIndex).join(" ");
+        setMessages((prev) =>
+          prev.map((msg) =>
+            msg.id === streamId ? { ...msg, content: currentSlice } : msg,
+          ),
+        );
+
+        if (tokenIndex >= tokens.length) {
+          clearInterval(timer);
+          setIsSending(false);
+        }
+      }, 35);
+    }, 450);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -408,147 +436,157 @@ export default function ChatAssistant01() {
         </div>
 
         {/* Message Stream */}
-        <div className="flex-1 overflow-y-auto p-3 sm:p-6">
-          {messages.length === 0 ? (
-            /* Empty State */
-            <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="flex size-11 items-center justify-center rounded-xl border border-border/70 bg-card text-card-foreground shadow-xs">
-                <Logo className="size-6 text-foreground" />
-              </div>
-              <h2 className="mt-4 font-normal text-2xl text-foreground tracking-tight">
-                Ready when you are.
-              </h2>
-              <p className="mt-1 max-w-sm text-muted-foreground text-xs leading-relaxed">
-                Ask questions, enrich lead pipelines, or draft personalized emails. Whenever
-                inspiration strikes, I am right here.
-              </p>
-
-              {/* Suggestions */}
-              <div className="mt-6 flex max-w-lg flex-wrap justify-center gap-2">
-                {SUGGESTIONS.map((text) => (
-                  <Button
-                    key={text}
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      setInputText(text);
-                    }}
-                    className="h-auto rounded-md border-border/60 bg-muted/30 px-3 py-1.5 text-[11px] text-foreground transition-transform hover:border-border hover:bg-muted/60 active:scale-[0.98]">
-                    {text}
-                  </Button>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {messages.map((message) => (
-                <div
-                  key={message.id}
-                  className={cn(
-                    "flex w-full flex-col",
-                    message.role === "user" ? "items-end" : "items-stretch",
-                  )}>
-                  {/* User Message */}
-                  {message.role === "user" && (
-                    <div className="max-w-[85%] rounded-xl bg-muted px-4 py-2.5 text-foreground text-sm leading-relaxed sm:max-w-[75%]">
-                      {message.attachments && message.attachments.length > 0 && (
-                        <div className="mb-2 flex flex-wrap gap-1.5">
-                          {message.attachments.map((att) => (
-                            <span
-                              key={att.name}
-                              className="flex items-center gap-1.5 rounded-md border border-border/60 bg-background/80 px-2 py-1 text-[11px]">
-                              <FileText className="size-3 text-muted-foreground" />
-                              <span>{att.name}</span>
-                              <span className="text-muted-foreground">({att.size})</span>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                      <p className="whitespace-pre-wrap">{message.content}</p>
+        <MessageScrollerProvider
+          autoScroll
+          defaultScrollPosition="last-anchor"
+          scrollPreviousItemPeek={48}
+          className="flex-1 min-h-0">
+          <MessageScroller className="h-full">
+            <MessageScrollerViewport className="p-3 sm:p-6">
+              <MessageScrollerContent ariaBusy={isSending} className="min-h-full">
+                {messages.length === 0 ? (
+                  /* Empty State */
+                  <div className="flex h-full flex-col items-center justify-center text-center">
+                    <div className="flex size-11 items-center justify-center rounded-xl border border-border/70 bg-card text-card-foreground shadow-xs">
+                      <Logo className="size-6 text-foreground" />
                     </div>
-                  )}
+                    <h2 className="mt-4 font-normal text-2xl text-foreground tracking-tight">
+                      Ready when you are.
+                    </h2>
+                    <p className="mt-1 max-w-sm text-muted-foreground text-xs leading-relaxed">
+                      Ask questions, enrich lead pipelines, or draft personalized emails. Whenever
+                      inspiration strikes, I am right here.
+                    </p>
 
-                  {/* Assistant Message */}
-                  {message.role === "assistant" && (
-                    <div className="group relative w-full space-y-2 text-foreground text-sm leading-relaxed">
-                      {/* Thought Process Dropdown (Floating Popover overlay - does not shift or push chat message) */}
-                      {message.thought && (
-                        <Popover>
-                          <PopoverTrigger asChild>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="h-7 gap-1.5 rounded-md border border-border/40 bg-muted/25 px-2.5 font-normal text-muted-foreground text-xs transition-transform hover:bg-muted/50 hover:text-foreground active:scale-[0.98]">
-                              <span className="size-1.5 rounded-full bg-muted-foreground/50" />
-                              <span className="font-medium font-sans text-xs tracking-tight">
-                                Thought Process
-                              </span>
-                              <ChevronDown className="size-3 text-muted-foreground/70" />
-                            </Button>
-                          </PopoverTrigger>
-                          <PopoverContent
-                            align="start"
-                            side="bottom"
-                            sideOffset={4}
-                            className="w-80 max-w-[90vw] origin-top-left rounded-xl border border-border/70 bg-popover/95 p-3 shadow-md backdrop-blur-md sm:w-96">
-                            <div className="mb-2 flex items-center justify-between pb-1.5 font-sans">
-                              <span className="font-medium text-foreground text-xs">
-                                Reasoning Process
-                              </span>
-                              <span className="text-[10px] text-muted-foreground">Model Trace</span>
-                            </div>
-                            <div className="max-h-52 overflow-y-auto whitespace-pre-wrap font-sans text-[11.5px] text-muted-foreground/90 leading-relaxed">
-                              {message.thought}
-                            </div>
-                          </PopoverContent>
-                        </Popover>
-                      )}
-
-                      {/* Main Message Content */}
-                      <div className="w-full rounded-xl bg-card p-4 text-card-foreground">
-                        <div className="typeset typeset-chat w-full max-w-none text-sm">
-                          <MarkdownContent content={message.content} />
-                        </div>
-
-                        {/* Message Action Footer */}
-                        <div className="mt-3 flex items-center justify-end pt-2">
-                          <Button
-                            variant="ghost"
-                            size="icon-xs"
-                            onClick={() => handleCopy(message.content, message.id)}
-                            aria-label={
-                              copiedId === message.id
-                                ? "Copied response to clipboard"
-                                : "Copy response"
-                            }
-                            title={copiedId === message.id ? "Copied" : "Copy response"}
-                            className="transition-transform active:scale-90">
-                            {copiedId === message.id ? (
-                              <Check className="size-3 text-emerald-500" />
-                            ) : (
-                              <Copy className="size-3" />
+                    {/* Suggestions */}
+                    <div className="mt-6 flex max-w-lg flex-wrap justify-center gap-2">
+                      {SUGGESTIONS.map((text) => (
+                        <Button
+                          key={text}
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            setInputText(text);
+                          }}
+                          className="h-auto rounded-md border-border/60 bg-muted/30 px-3 py-1.5 text-[11px] text-foreground transition-transform hover:border-border hover:bg-muted/60 active:scale-[0.98]">
+                          {text}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {messages.map((message) => (
+                      <MessageScrollerItem
+                        key={message.id}
+                        messageId={message.id}
+                        scrollAnchor={message.role === "user"}
+                        className={cn(
+                          "flex w-full flex-col",
+                          message.role === "user" ? "items-end" : "items-stretch",
+                        )}>
+                        {/* User Message */}
+                        {message.role === "user" && (
+                          <div className="max-w-[85%] rounded-xl bg-muted px-4 py-2.5 text-foreground text-sm leading-relaxed sm:max-w-[75%]">
+                            {message.attachments && message.attachments.length > 0 && (
+                              <div className="mb-2 flex flex-wrap gap-1.5">
+                                {message.attachments.map((att) => (
+                                  <span
+                                    key={att.name}
+                                    className="flex items-center gap-1.5 rounded-md border border-border/60 bg-background/80 px-2 py-1 text-[11px]">
+                                    <FileText className="size-3 text-muted-foreground" />
+                                    <span>{att.name}</span>
+                                    <span className="text-muted-foreground">({att.size})</span>
+                                  </span>
+                                ))}
+                              </div>
                             )}
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
+                            <p className="whitespace-pre-wrap">{message.content}</p>
+                          </div>
+                        )}
 
-              {isSending && (
-                <div
-                  role="status"
-                  aria-live="polite"
-                  className="flex items-center gap-2 text-muted-foreground text-xs">
-                  <div className="size-2 rounded-full bg-primary motion-safe:animate-pulse" />
-                  <span>Thinking and generating response…</span>
-                </div>
-              )}
-              <div ref={messagesEndRef} />
-            </div>
-          )}
-        </div>
+                        {/* Assistant Message */}
+                        {message.role === "assistant" && (
+                          <div className="group relative w-full space-y-2 text-foreground text-sm leading-relaxed">
+                            {/* Thought Process Dropdown */}
+                            {message.thought && (
+                              <Popover>
+                                <PopoverTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-7 gap-1.5 rounded-md border border-border/40 bg-muted/25 px-2.5 font-normal text-muted-foreground text-xs transition-transform hover:bg-muted/50 hover:text-foreground active:scale-[0.98]">
+                                    <span className="size-1.5 rounded-full bg-muted-foreground/50" />
+                                    <span className="font-medium font-sans text-xs tracking-tight">
+                                      Thought Process
+                                    </span>
+                                    <ChevronDown className="size-3 text-muted-foreground/70" />
+                                  </Button>
+                                </PopoverTrigger>
+                                <PopoverContent
+                                  align="start"
+                                  side="bottom"
+                                  sideOffset={4}
+                                  className="w-80 max-w-[90vw] origin-top-left rounded-xl border border-border/70 bg-popover/95 p-3 shadow-md backdrop-blur-md sm:w-96">
+                                  <div className="mb-2 flex items-center justify-between pb-1.5 font-sans">
+                                    <span className="font-medium text-foreground text-xs">
+                                      Reasoning Process
+                                    </span>
+                                    <span className="text-[10px] text-muted-foreground">Model Trace</span>
+                                  </div>
+                                  <div className="max-h-52 overflow-y-auto whitespace-pre-wrap font-sans text-[11.5px] text-muted-foreground/90 leading-relaxed">
+                                    {message.thought}
+                                  </div>
+                                </PopoverContent>
+                              </Popover>
+                            )}
+
+                            {/* Main Message Content */}
+                            <div className="w-full rounded-xl bg-transparent px-1 py-1 text-foreground">
+                              <div className="typeset typeset-chat w-full max-w-none text-sm">
+                                <MarkdownContent content={message.content} />
+                              </div>
+
+                              {/* Message Action Footer */}
+                              <div className="mt-3 flex items-center justify-end pt-2">
+                                <Button
+                                  variant="ghost"
+                                  size="icon-xs"
+                                  onClick={() => handleCopy(message.content, message.id)}
+                                  aria-label={
+                                    copiedId === message.id
+                                      ? "Copied response to clipboard"
+                                      : "Copy response"
+                                  }
+                                  title={copiedId === message.id ? "Copied" : "Copy response"}
+                                  className="transition-transform active:scale-90">
+                                  {copiedId === message.id ? (
+                                    <Check className="size-3 text-emerald-500" />
+                                  ) : (
+                                    <Copy className="size-3" />
+                                  )}
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </MessageScrollerItem>
+                    ))}
+
+                    {isSending && (
+                      <MessageScrollerItem
+                        messageId="sending-indicator"
+                        className="flex items-center px-1 py-1">
+                        <p className="shimmer text-muted-foreground text-xs">Thinking&hellip;</p>
+                      </MessageScrollerItem>
+                    )}
+                  </div>
+                )}
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+            <MessageScrollerButton />
+          </MessageScroller>
+        </MessageScrollerProvider>
 
         {/* ── Tactile Chat Input Area ── */}
         <div className="p-3 pt-0 sm:p-4 sm:pt-0">

@@ -22,7 +22,7 @@ Total Blocks Available: 74
 - Description: Curved glowing AI input bar with mode buttons (Deep Search, Reasoning) and send action.
 - Install Command: `npx shadcn@latest add @unseen-ui/chat-02`
 - URL: https://unseen-ui.vercel.app/ai-elements/chat-02
-- Registry Dependencies: button, dropdown-menu
+- Registry Dependencies: button, message-scroller, dropdown-menu
 - Dependencies: lucide-react, react-markdown, remark-gfm
 
 ### AI Chatbot Workspace (`chat-assistant-01`)
@@ -30,7 +30,7 @@ Total Blocks Available: 74
 - Description: Full-featured AI assistant with conversation history sidebar, model selector, expandable thought reasoning process, file attachments, and tactile prompt input.
 - Install Command: `npx shadcn@latest add @unseen-ui/chat-assistant-01`
 - URL: https://unseen-ui.vercel.app/ai-elements/chat-assistant-01
-- Registry Dependencies: button, badge, popover, input
+- Registry Dependencies: button, badge, message-scroller, popover, input
 - Dependencies: lucide-react, @lobehub/icons, react-markdown, remark-gfm
 
 ### Floating Chat Button (`floating-chat-button`)
@@ -38,7 +38,7 @@ Total Blocks Available: 74
 - Description: A floating action button that toggles an AI assistant chat popover or drawer widget.
 - Install Command: `npx shadcn@latest add @unseen-ui/floating-chat-button`
 - URL: https://unseen-ui.vercel.app/ai-elements/floating-chat-button
-- Registry Dependencies: button, input
+- Registry Dependencies: button, input, message-scroller
 - Dependencies: lucide-react, motion
 
 ### Interactive Chat Thread (`prompt-input-01`)
@@ -46,7 +46,7 @@ Total Blocks Available: 74
 - Description: AI prompt chat layout with suggestion cards, model switcher controls, and prompt textarea.
 - Install Command: `npx shadcn@latest add @unseen-ui/prompt-input-01`
 - URL: https://unseen-ui.vercel.app/ai-elements/prompt-input-01
-- Registry Dependencies: button
+- Registry Dependencies: button, message-scroller
 - Dependencies: lucide-react, react-markdown, remark-gfm, motion
 
 ### Glassmorphic Auth Shell (`auth-card-01`)
