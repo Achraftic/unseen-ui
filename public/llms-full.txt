@@ -15,7 +15,7 @@ To use blocks from this registry, configure your components.json file with the r
 }
 ```
 
-Total Blocks Available: 74
+Total Blocks Available: 75
 
 ## All Component Blocks
 
@@ -560,6 +560,14 @@ Total Blocks Available: 74
 - URL: https://unseen-ui.vercel.app/table/table-01
 - Registry Dependencies: badge, button, table
 - Dependencies: lucide-react
+
+### Full CRM Data Table (`table-crm`)
+- Category: table
+- Description: Production-ready CRM datagrid powered by TanStack Table featuring search, status & priority filtering, multi-column sorting, row selection with bulk actions, column visibility, and pagination.
+- Install Command: `npx shadcn@latest add @unseen-ui/table-crm`
+- URL: https://unseen-ui.vercel.app/table/table-crm
+- Registry Dependencies: avatar, badge, button, checkbox, dropdown-menu, input, table
+- Dependencies: @tanstack/react-table, lucide-react
 
 ### Team Showcase Grid (`team-01`)
 - Category: team

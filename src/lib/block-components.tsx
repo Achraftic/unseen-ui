@@ -76,6 +76,7 @@ export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
   "sidebar-01": dynamic(() => import("@content/components/sidebar/sidebar-01"), { ssr: false }),
   "sidebar-dashboard-01": dynamic(() => import("@content/components/sidebar/sidebar-dashboard-01"), { ssr: false }),
   "table-01": dynamic(() => import("@content/components/table/table-01"), { ssr: false }),
+  "table-crm": dynamic(() => import("@content/components/table/table-crm"), { ssr: false }),
   "team-01": dynamic(() => import("@content/components/team/team-01"), { ssr: false }),
   "testimonials-01": dynamic(() => import("@content/components/testimonials/testimonials-01"), { ssr: false }),
   "testimonials-02": dynamic(() => import("@content/components/testimonials/testimonials-02"), { ssr: false }),

@@ -56,10 +56,12 @@ const KNOWN_PACKAGES: Record<string, string> = {
   "react-hook-form": "react-hook-form",
   zod: "zod",
   "@hookform/resolvers": "@hookform/resolvers",
+  "@tanstack/react-table": "@tanstack/react-table",
 };
 
 // Newly added components that get the "New" badge
 const NEW_BLOCK_NAMES = new Set([
+  "table-crm",
   "not-found-01",
   "not-found-02",
   "chat-02",

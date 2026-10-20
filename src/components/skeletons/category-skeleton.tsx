@@ -59,6 +59,7 @@ import {
   Faq02Skeleton,
   Faq03Skeleton,
   Table01Skeleton,
+  TableCrmSkeleton,
   Team01Skeleton,
   Testimonials01Skeleton,
   Testimonials02Skeleton,
@@ -194,6 +195,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <Timeline01Skeleton className={className} />;
     case "table-01":
       return <Table01Skeleton className={className} />;
+    case "table-crm":
+      return <TableCrmSkeleton className={className} />;
     case "team-01":
       return <Team01Skeleton className={className} />;
     case "testimonials-01":
