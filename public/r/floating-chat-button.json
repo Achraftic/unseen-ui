@@ -11,9 +11,9 @@
   ],
   "dependencies": [
     "lucide-react",
-    "motion",
     "clsx",
-    "tailwind-merge"
+    "tailwind-merge",
+    "motion"
   ],
   "files": [
     {

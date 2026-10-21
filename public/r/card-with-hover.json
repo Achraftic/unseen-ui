@@ -3,7 +3,7 @@
   "name": "card-with-hover",
   "type": "registry:block",
   "title": "Card With Hover",
-  "description": "A pre-built Card With Hover Card block for your application.",
+  "description": "A pre-built Card With Hover Card block.",
   "registryDependencies": [
     "button"
   ],

@@ -130,7 +130,7 @@ export function DocsSidebar({
           aria-label="Filter documentation and component blocks"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="h-8 rounded-sm border-sidebar-border bg-sidebar-accent/40 pl-8 text-xs"
+          className="rounded-sm border-sidebar-border/50   focus:ring-0! transition-colors ease-in-out  focus:border-foreground/60! bg-sidebar-accent/40 pl-8 text-xs"
         />
       </div>
 
@@ -195,7 +195,7 @@ export function DocsSidebar({
                 filteredCategories.map((cat) => {
                   const isCurrentCategory =
                     activePath === `/${cat.name}` || activePath.startsWith(`/${cat.name}/`);
-                  const isOpen = query.length > 0 || openCategories[cat.name] || isCurrentCategory;
+                  const isOpen = query.length > 0 || openCategories[cat.name] ;
 
                   return (
                     <SidebarMenuItem key={cat.name}>

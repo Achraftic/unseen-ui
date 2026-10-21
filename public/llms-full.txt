@@ -156,7 +156,6 @@ Total Blocks Available: 75
 - Description: Curved inverted radius corner card with ambient glowing lighting and arrow action.
 - Install Command: `npx shadcn@latest add @unseen-ui/card-inverted`
 - URL: https://unseen-ui.vercel.app/card/card-inverted
-- Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### Job Card (`card-job`)
@@ -553,20 +552,20 @@ Total Blocks Available: 75
 - Registry Dependencies: avatar, button, card, dropdown-menu, sidebar
 - Dependencies: lucide-react
 
-### Product Inventory Table (`table-01`)
-- Category: table
-- Description: Clean data table showing product thumbnail, name, SKU, stock status badge, and price.
-- Install Command: `npx shadcn@latest add @unseen-ui/table-01`
-- URL: https://unseen-ui.vercel.app/table/table-01
-- Registry Dependencies: badge, button, table
-- Dependencies: lucide-react
-
 ### Full CRM Data Table (`table-crm`)
 - Category: table
 - Description: Production-ready CRM datagrid powered by TanStack Table featuring search, status & priority filtering, multi-column sorting, row selection with bulk actions, column visibility, and pagination.
 - Install Command: `npx shadcn@latest add @unseen-ui/table-crm`
 - URL: https://unseen-ui.vercel.app/table/table-crm
 - Registry Dependencies: avatar, badge, button, checkbox, dropdown-menu, input, table
+- Dependencies: @tanstack/react-table, lucide-react
+
+### Footwear & Sneaker Inventory Table (`table-products`)
+- Category: table
+- Description: Clean product inventory datagrid powered by TanStack Table featuring search, status filtering, category tabs, column sorting, row selection, and quick actions.
+- Install Command: `npx shadcn@latest add @unseen-ui/table-products`
+- URL: https://unseen-ui.vercel.app/table/table-products
+- Registry Dependencies: badge, button, checkbox, dropdown-menu, input, table
 - Dependencies: @tanstack/react-table, lucide-react
 
 ### Team Showcase Grid (`team-01`)

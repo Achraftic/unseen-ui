@@ -8,10 +8,10 @@
     "button"
   ],
   "dependencies": [
-    "developer-icons",
-    "lucide-react",
     "clsx",
-    "tailwind-merge"
+    "tailwind-merge",
+    "developer-icons",
+    "lucide-react"
   ],
   "files": [
     {

@@ -3,7 +3,7 @@
   "name": "card-spotlight",
   "type": "registry:block",
   "title": "Card Spotlight",
-  "description": "A pre-built Card Spotlight Card block for your application.",
+  "description": "A pre-built Card Spotlight Card block.",
   "registryDependencies": [
     "card"
   ],

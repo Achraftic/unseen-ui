@@ -9,10 +9,10 @@
   ],
   "dependencies": [
     "cn",
-    "motion",
-    "zod",
     "clsx",
-    "tailwind-merge"
+    "tailwind-merge",
+    "motion",
+    "zod"
   ],
   "files": [
     {

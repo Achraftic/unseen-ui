@@ -14,10 +14,10 @@
   "dependencies": [
     "lucide-react",
     "@lobehub/icons",
-    "react-markdown",
-    "remark-gfm",
     "clsx",
-    "tailwind-merge"
+    "tailwind-merge",
+    "react-markdown",
+    "remark-gfm"
   ],
   "files": [
     {

@@ -61,6 +61,7 @@ const KNOWN_PACKAGES: Record<string, string> = {
 
 // Newly added components that get the "New" badge
 const NEW_BLOCK_NAMES = new Set([
+  "table-products",
   "table-crm",
   "not-found-01",
   "not-found-02",

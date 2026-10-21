@@ -8,9 +8,9 @@
   "dependencies": [
     "class-variance-authority",
     "cn",
-    "lucide-react",
     "clsx",
-    "tailwind-merge"
+    "tailwind-merge",
+    "lucide-react"
   ],
   "files": [
     {
