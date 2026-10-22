@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-workflow-stepper",
+  "type": "registry:block",
+  "title": "Agent Workflow Stepper",
+  "description": "Multi-step agent execution pipeline timeline with live spinners, step completion marks, and duration logs.",
+  "registryDependencies": [
+    "badge"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "content/components/ai-elements/agent-workflow-stepper.tsx",
+      "type": "registry:component",
+      "target": "components/agent-workflow-stepper.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Check, Loader2, Circle, ArrowRight } from \"lucide-react\";\nimport { Badge } from \"@/components/ui/badge\";\n\ninterface Step {\n  id: number;\n  label: string;\n  detail: string;\n  status: \"complete\" | \"running\" | \"pending\";\n}\n\nconst STEPS: Step[] = [\n  { id: 1, label: \"Search Knowledge Base\", detail: \"Scanned 14 documentation files\", status: \"complete\" },\n  { id: 2, label: \"Evaluate Dependencies\", detail: \"Checked shadcn primitives & tokens\", status: \"complete\" },\n  { id: 3, label: \"Synthesize Solution\", detail: \"Streaming code generation in progress...\", status: \"running\" },\n  { id: 4, label: \"Validate Type Signatures\", detail: \"Awaiting generation output\", status: \"pending\" },\n];\n\nexport default function AgentWorkflowStepper() {\n  return (\n    <div className=\"w-full max-w-xl p-2 sm:p-4\">\n      <div className=\"space-y-5\">\n        {/* Header */}\n        <div className=\"flex items-center justify-between\">\n          <div>\n            <h3 className=\"text-sm font-medium text-foreground\">Multi-Step Execution</h3>\n            <p className=\"text-xs text-muted-foreground\">Autonomous workflow pipeline status</p>\n          </div>\n          <Badge variant=\"secondary\" className=\"gap-1.5 text-xs text-foreground\">\n            <span className=\"size-1.5 rounded-full bg-foreground animate-pulse\" />\n            Active\n          </Badge>\n        </div>\n\n        {/* Steps List */}\n        <div className=\"space-y-4\">\n          {STEPS.map((step, idx) => {\n            const isLast = idx === STEPS.length - 1;\n            return (\n              <div key={step.id} className=\"relative flex items-start gap-3.5\">\n                {/* Vertical connecting line */}\n                {!isLast && (\n                  <div className=\"absolute left-3.5 top-7 bottom-0 w-[1.5px] bg-muted -mb-4\" />\n                )}\n\n                {/* Status Indicator Icon */}\n                <div className=\"relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full bg-muted\">\n                  {step.status === \"complete\" && <Check className=\"size-3.5 text-foreground\" />}\n                  {step.status === \"running\" && <Loader2 className=\"size-3.5 text-foreground animate-spin\" />}\n                  {step.status === \"pending\" && <Circle className=\"size-3 text-muted-foreground/40\" />}\n                </div>\n\n                {/* Step Content */}\n                <div className=\"space-y-0.5 pt-0.5\">\n                  <div className=\"flex items-center gap-2\">\n                    <span\n                      className={`text-xs font-medium ${\n                        step.status === \"pending\" ? \"text-muted-foreground\" : \"text-foreground\"\n                      }`}\n                    >\n                      {step.label}\n                    </span>\n                  </div>\n                  <p className=\"text-[11px] text-muted-foreground leading-normal\">{step.detail}</p>\n                </div>\n              </div>\n            );\n          })}\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

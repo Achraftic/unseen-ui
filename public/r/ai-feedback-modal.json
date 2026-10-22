@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-feedback-modal",
+  "type": "registry:block",
+  "title": "AI Feedback Modal",
+  "description": "RLHF quality reporting card capturing categorical feedback on hallucination, tone, inaccuracy, and style.",
+  "registryDependencies": [
+    "button",
+    "badge"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "content/components/ai-elements/ai-feedback-modal.tsx",
+      "type": "registry:component",
+      "target": "components/ai-feedback-modal.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { ThumbsDown, Check, Send } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport { Badge } from \"@/components/ui/badge\";\n\nconst CATEGORIES = [\n  \"Inaccurate facts\",\n  \"Hallucination\",\n  \"Didn't follow prompt\",\n  \"Formatting issue\",\n  \"Superficial or lazy\",\n];\n\nexport default function AiFeedbackModal() {\n  const [selected, setSelected] = React.useState<string[]>([]);\n  const [comment, setComment] = React.useState(\"\");\n  const [submitted, setSubmitted] = React.useState(false);\n\n  const toggleCategory = (cat: string) => {\n    setSelected((prev) => (prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]));\n  };\n\n  const handleSubmit = () => {\n    if (selected.length > 0 || comment.trim()) {\n      setSubmitted(true);\n    }\n  };\n\n  return (\n    <div className=\"w-full max-w-xl p-2 sm:p-4\">\n      {submitted ? (\n        <div className=\"flex flex-col items-center justify-center py-6 text-center space-y-2\">\n          <div className=\"flex size-10 items-center justify-center rounded-full bg-muted text-foreground\">\n            <Check className=\"size-5\" />\n          </div>\n          <h4 className=\"text-sm font-medium text-foreground\">Feedback Submitted</h4>\n          <p className=\"text-xs text-muted-foreground\">Thank you for helping improve model response quality.</p>\n        </div>\n      ) : (\n        <div className=\"space-y-5\">\n          {/* Header */}\n          <div className=\"flex items-center gap-2.5\">\n            <div className=\"flex size-8 items-center justify-center rounded-xl bg-muted text-foreground\">\n              <ThumbsDown className=\"size-4\" />\n            </div>\n            <div>\n              <h3 className=\"text-sm font-medium text-foreground\">Provide Output Feedback</h3>\n              <p className=\"text-xs text-muted-foreground\">What went wrong with this generation?</p>\n            </div>\n          </div>\n\n          {/* Categorical tags */}\n          <div className=\"flex flex-wrap gap-2\">\n            {CATEGORIES.map((cat) => {\n              const isPicked = selected.includes(cat);\n              return (\n                <button\n                  key={cat}\n                  type=\"button\"\n                  onClick={() => toggleCategory(cat)}\n                  className={`rounded-full px-3 py-1 text-xs transition-colors ${\n                    isPicked\n                      ? \"bg-foreground text-background font-medium\"\n                      : \"bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground\"\n                  }`}\n                >\n                  {cat}\n                </button>\n              );\n            })}\n          </div>\n\n          {/* Optional comment */}\n          <div className=\"rounded-2xl bg-muted/30 p-3\">\n            <textarea\n              rows={2}\n              value={comment}\n              onChange={(e) => setComment(e.target.value)}\n              placeholder=\"What could be improved? (optional)\"\n              className=\"w-full resize-none bg-transparent text-xs text-foreground placeholder:text-muted-foreground focus:outline-none\"\n            />\n          </div>\n\n          {/* Footer Submit */}\n          <div className=\"flex justify-end gap-2\">\n            <Button\n              variant=\"default\"\n              size=\"sm\"\n              onClick={handleSubmit}\n              disabled={selected.length === 0 && !comment.trim()}\n              className=\"h-8 gap-1.5 text-xs\"\n            >\n              <span>Submit Feedback</span>\n              <Send className=\"size-3\" />\n            </Button>\n          </div>\n        </div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "ai-elements"
+  ]
+}

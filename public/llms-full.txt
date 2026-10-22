@@ -15,9 +15,57 @@ To use blocks from this registry, configure your components.json file with the r
 }
 ```
 
-Total Blocks Available: 75
+Total Blocks Available: 85
 
 ## All Component Blocks
+
+### Agent Workflow Stepper (`agent-workflow-stepper`)
+- Category: ai-elements
+- Description: Multi-step agent execution pipeline timeline with live spinners, step completion marks, and duration logs.
+- Install Command: `npx shadcn@latest add @unseen-ui/agent-workflow-stepper`
+- URL: https://unseen-ui.vercel.app/ai-elements/agent-workflow-stepper
+- Registry Dependencies: badge
+- Dependencies: lucide-react
+
+### AI Branching Switcher (`ai-branching-switcher`)
+- Category: ai-elements
+- Description: Alternative completion pagination bar allowing navigation between model regenerations and parallel completion branches.
+- Install Command: `npx shadcn@latest add @unseen-ui/ai-branching-switcher`
+- URL: https://unseen-ui.vercel.app/ai-elements/ai-branching-switcher
+- Registry Dependencies: button
+- Dependencies: lucide-react
+
+### AI Citation Popover (`ai-citation-popover`)
+- Category: ai-elements
+- Description: Interactive citation badge preview with smooth hover transitions, persistent click support, and grounded source verification.
+- Install Command: `npx shadcn@latest add @unseen-ui/ai-citation-popover`
+- URL: https://unseen-ui.vercel.app/ai-elements/ai-citation-popover
+- Registry Dependencies: button, badge, hover-card
+- Dependencies: lucide-react, react-markdown, remark-gfm
+
+### AI App Connector Matrix (`ai-connector-matrix`)
+- Category: ai-elements
+- Description: AI integration hub opened via a Connect button dialog featuring split-pane browsing with interactive detail view and tool capabilities on the right.
+- Install Command: `npx shadcn@latest add @unseen-ui/ai-connector-matrix`
+- URL: https://unseen-ui.vercel.app/ai-elements/ai-connector-matrix
+- Registry Dependencies: button, badge, dialog
+- Dependencies: lucide-react, @lobehub/icons
+
+### AI Diff Stream View (`ai-diff-stream-view`)
+- Category: ai-elements
+- Description: Generative diff preview component displaying line additions, deletions, and one-click accept or discard controls.
+- Install Command: `npx shadcn@latest add @unseen-ui/ai-diff-stream-view`
+- URL: https://unseen-ui.vercel.app/ai-elements/ai-diff-stream-view
+- Registry Dependencies: button, badge
+- Dependencies: lucide-react
+
+### AI Feedback Modal (`ai-feedback-modal`)
+- Category: ai-elements
+- Description: RLHF quality reporting card capturing categorical feedback on hallucination, tone, inaccuracy, and style.
+- Install Command: `npx shadcn@latest add @unseen-ui/ai-feedback-modal`
+- URL: https://unseen-ui.vercel.app/ai-elements/ai-feedback-modal
+- Registry Dependencies: button, badge
+- Dependencies: lucide-react
 
 ### AI Model Selector (`ai-model-selector-01`)
 - Category: ai-elements
@@ -27,13 +75,21 @@ Total Blocks Available: 75
 - Registry Dependencies: button, badge, popover
 - Dependencies: lucide-react, @lobehub/icons
 
-### Gradient Prompt Bar (`chat-02`)
+### AI Reasoning Inspector (`ai-reasoning-inspector`)
 - Category: ai-elements
-- Description: Curved glowing AI input bar with mode buttons (Deep Search, Reasoning) and send action.
-- Install Command: `npx shadcn@latest add @unseen-ui/chat-02`
-- URL: https://unseen-ui.vercel.app/ai-elements/chat-02
-- Registry Dependencies: button, message-scroller, dropdown-menu
-- Dependencies: lucide-react, react-markdown, remark-gfm
+- Description: Collapsible chain-of-thought drawer displaying internal reasoning tokens, execution duration, and animated step-by-step logic.
+- Install Command: `npx shadcn@latest add @unseen-ui/ai-reasoning-inspector`
+- URL: https://unseen-ui.vercel.app/ai-elements/ai-reasoning-inspector
+- Registry Dependencies: button
+- Dependencies: lucide-react, motion
+
+### AI Tool Call Card (`ai-tool-call-card`)
+- Category: ai-elements
+- Description: Human-in-the-loop review card for AI function calls with inspectable payloads and approve/reject actions.
+- Install Command: `npx shadcn@latest add @unseen-ui/ai-tool-call-card`
+- URL: https://unseen-ui.vercel.app/ai-elements/ai-tool-call-card
+- Registry Dependencies: button, badge
+- Dependencies: lucide-react
 
 ### AI Chatbot Workspace (`chat-assistant-01`)
 - Category: ai-elements
@@ -51,6 +107,14 @@ Total Blocks Available: 75
 - Registry Dependencies: button, input, message-scroller
 - Dependencies: lucide-react, motion
 
+### Prompt Enhancer Bar (`prompt-enhancer-bar`)
+- Category: ai-elements
+- Description: Action bar with one-click prompt engineering buttons to expand, simplify, specify persona, or format user prompts.
+- Install Command: `npx shadcn@latest add @unseen-ui/prompt-enhancer-bar`
+- URL: https://unseen-ui.vercel.app/ai-elements/prompt-enhancer-bar
+- Registry Dependencies: button
+- Dependencies: lucide-react
+
 ### Interactive Chat Thread (`prompt-input-01`)
 - Category: ai-elements
 - Description: AI prompt chat layout with suggestion cards, model switcher controls, and prompt textarea.
@@ -58,6 +122,22 @@ Total Blocks Available: 75
 - URL: https://unseen-ui.vercel.app/ai-elements/prompt-input-01
 - Registry Dependencies: button, message-scroller
 - Dependencies: lucide-react, react-markdown, remark-gfm, motion
+
+### Prompt Template Matrix (`prompt-template-matrix`)
+- Category: ai-elements
+- Description: Curated role preset matrix with temperature tuning slider and quick-switch system prompts.
+- Install Command: `npx shadcn@latest add @unseen-ui/prompt-template-matrix`
+- URL: https://unseen-ui.vercel.app/ai-elements/prompt-template-matrix
+- Registry Dependencies: button, badge
+- Dependencies: lucide-react
+
+### Voice Session Orb (`voice-session-orb`)
+- Category: ai-elements
+- Description: Minimalist audio AI session interface with pulsating visualizer waves, live speech transcript, and interruption controls.
+- Install Command: `npx shadcn@latest add @unseen-ui/voice-session-orb`
+- URL: https://unseen-ui.vercel.app/ai-elements/voice-session-orb
+- Registry Dependencies: button, badge
+- Dependencies: lucide-react
 
 ### Glassmorphic Auth Shell (`auth-card-01`)
 - Category: auth

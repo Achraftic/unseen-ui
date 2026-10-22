@@ -191,7 +191,7 @@ export function DocsSidebar({
         className,
       )}>
       {/* Quick Search & Filter */}
-      <div className="relative shrink-0">
+      <div className="relative shrink-0 ">
         <Search
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-1/2 text-muted-foreground"
@@ -202,7 +202,7 @@ export function DocsSidebar({
           aria-label="Filter documentation and component blocks"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="rounded-sm border-sidebar-border/50 focus:ring-0! transition-colors ease-in-out focus:border-foreground/60! bg-sidebar-accent/40 pl-8 text-xs"
+          className="rounded-sm border-border focus:ring-0! transition-colors ease-in-out focus:border-foreground/60! bg-card pl-8 text-xs"
         />
       </div>
 

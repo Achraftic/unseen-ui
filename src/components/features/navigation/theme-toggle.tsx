@@ -21,7 +21,7 @@ export function ThemeToggle() {
 
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       size="icon-sm"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}

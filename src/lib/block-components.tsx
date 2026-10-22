@@ -6,11 +6,21 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
 export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
+  "agent-workflow-stepper": dynamic(() => import("@content/components/ai-elements/agent-workflow-stepper"), { ssr: false }),
+  "ai-branching-switcher": dynamic(() => import("@content/components/ai-elements/ai-branching-switcher"), { ssr: false }),
+  "ai-citation-popover": dynamic(() => import("@content/components/ai-elements/ai-citation-popover"), { ssr: false }),
+  "ai-connector-matrix": dynamic(() => import("@content/components/ai-elements/ai-connector-matrix"), { ssr: false }),
+  "ai-diff-stream-view": dynamic(() => import("@content/components/ai-elements/ai-diff-stream-view"), { ssr: false }),
+  "ai-feedback-modal": dynamic(() => import("@content/components/ai-elements/ai-feedback-modal"), { ssr: false }),
   "ai-model-selector-01": dynamic(() => import("@content/components/ai-elements/ai-model-selector-01"), { ssr: false }),
-  "chat-02": dynamic(() => import("@content/components/ai-elements/chat-02"), { ssr: false }),
+  "ai-reasoning-inspector": dynamic(() => import("@content/components/ai-elements/ai-reasoning-inspector"), { ssr: false }),
+  "ai-tool-call-card": dynamic(() => import("@content/components/ai-elements/ai-tool-call-card"), { ssr: false }),
   "chat-assistant-01": dynamic(() => import("@content/components/ai-elements/chat-assistant-01"), { ssr: false }),
   "floating-chat-button": dynamic(() => import("@content/components/ai-elements/floating-chat-button"), { ssr: false }),
+  "prompt-enhancer-bar": dynamic(() => import("@content/components/ai-elements/prompt-enhancer-bar"), { ssr: false }),
   "prompt-input-01": dynamic(() => import("@content/components/ai-elements/prompt-input-01"), { ssr: false }),
+  "prompt-template-matrix": dynamic(() => import("@content/components/ai-elements/prompt-template-matrix"), { ssr: false }),
+  "voice-session-orb": dynamic(() => import("@content/components/ai-elements/voice-session-orb"), { ssr: false }),
   "auth-card-01": dynamic(() => import("@content/components/auth/auth-card-01"), { ssr: false }),
   "forgot-password-01": dynamic(() => import("@content/components/auth/forgot-password-01"), { ssr: false }),
   "login-gradient": dynamic(() => import("@content/components/auth/login-gradient"), { ssr: false }),

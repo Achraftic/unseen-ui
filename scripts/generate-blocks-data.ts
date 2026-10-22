@@ -65,7 +65,6 @@ const NEW_BLOCK_NAMES = new Set([
   "table-crm",
   "not-found-01",
   "not-found-02",
-  "chat-02",
   "card-with-hover",
   "button-collection-01",
   "button-aurora",

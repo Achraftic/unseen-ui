@@ -110,8 +110,6 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
     // ---------------- AI ELEMENTS / CHAT CATEGORY ----------------
     case "ai-model-selector-01":
       return <AiModelSelector01Skeleton className={className} />;
-    case "chat-02":
-      return <Chat02Skeleton className={className} />;
     case "chat-assistant-01":
       return <ChatAssistant01Skeleton className={className} />;
     case "prompt-input-01":
