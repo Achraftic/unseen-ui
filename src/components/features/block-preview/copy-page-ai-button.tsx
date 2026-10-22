@@ -37,7 +37,7 @@ export function CopyPageAiButton({ block, className = "" }: CopyPageAiButtonProp
       size="sm"
       onClick={handleCopy}
       className={cn(
-        "gap-1.5 bg-card px-2.5 font-medium text-muted-foreground text-xs shadow-sm hover:bg-card/90 hover:text-foreground",
+        "gap-1.5 bg-card px-2.5 font-medium text-foreground text-xs shadow-sm hover:bg-card/90",
         className,
       )}
       title="Copy page markdown for AI agents (Cursor, Claude, Copilot, ChatGPT)">

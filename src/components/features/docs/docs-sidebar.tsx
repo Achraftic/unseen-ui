@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, Zap, Terminal, ChevronRight, Search, Blocks } from "lucide-react";
@@ -20,6 +20,14 @@ import {
   SidebarInput,
 } from "@/components/ui/sidebar";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
+import { motion, useReducedMotion } from "motion/react";
+
+const ACTIVE_SPRING_TRANSITION = {
+  type: "spring" as const,
+  stiffness: 380,
+  damping: 32,
+  mass: 1,
+};
 
 export interface DocsSidebarProps {
   readonly categories: CategorySummary[];
@@ -51,6 +59,7 @@ export function DocsSidebar({
 }: DocsSidebarProps) {
   const pathname = usePathname();
   const activePath = currentPath ?? pathname;
+  const shouldReduceMotion = useReducedMotion();
 
   // Filter out dotmates from the doc sidebar
   const availableCategories = useMemo(() => {
@@ -68,6 +77,15 @@ export function DocsSidebar({
     }
     return initial;
   });
+
+  // Keep active category open whenever path changes
+  useEffect(() => {
+    for (const cat of availableCategories) {
+      if (activePath === `/${cat.name}` || activePath.startsWith(`/${cat.name}/`)) {
+        setOpenCategories((prev) => (prev[cat.name] ? prev : { ...prev, [cat.name]: true }));
+      }
+    }
+  }, [activePath, availableCategories]);
 
   const toggleCategory = (catName: string) => {
     setOpenCategories((prev) => ({
@@ -112,10 +130,64 @@ export function DocsSidebar({
     return availableCategories.reduce((acc, cat) => acc + cat.count, 0);
   }, [availableCategories]);
 
+  // Single floating indicator state (tracks offsetTop, offsetLeft, width, and height of active or hovered item)
+  const [hoveredPath, setHoveredPath] = useState<string | null>(null);
+  const [indicatorRect, setIndicatorRect] = useState<{
+    top: number;
+    left: number;
+    width: number;
+    height: number;
+  } | null>(null);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<Map<string, HTMLElement>>(new Map());
+
+  const registerItemRef = useCallback((href: string, el: HTMLElement | null) => {
+    if (el) {
+      itemRefs.current.set(href, el);
+    } else {
+      itemRefs.current.delete(href);
+    }
+  }, []);
+
+  // Update floating indicator bounds whenever active path, hovered path, or collapsible state changes
+  useEffect(() => {
+    const updateIndicator = () => {
+      const container = containerRef.current;
+      const targetPath = hoveredPath ?? activePath;
+      const targetEl = itemRefs.current.get(targetPath);
+
+      if (container && targetEl) {
+        const containerRect = container.getBoundingClientRect();
+        const targetRect = targetEl.getBoundingClientRect();
+
+        setIndicatorRect({
+          top: targetRect.top - containerRect.top + container.scrollTop,
+          left: targetRect.left - containerRect.left,
+          width: targetRect.width,
+          height: targetRect.height,
+        });
+      } else {
+        setIndicatorRect(null);
+      }
+    };
+
+    updateIndicator();
+    const frameId = requestAnimationFrame(updateIndicator);
+    const timeoutId = setTimeout(updateIndicator, 150);
+
+    window.addEventListener("resize", updateIndicator);
+    return () => {
+      cancelAnimationFrame(frameId);
+      clearTimeout(timeoutId);
+      window.removeEventListener("resize", updateIndicator);
+    };
+  }, [activePath, hoveredPath, openCategories, filteredCategories, filteredDocLinks]);
+
   return (
     <div
       className={cn(
-        "flex h-full min-h-0 w-full flex-col gap-4 py-4 text-sidebar-foreground ",
+        "flex h-full min-h-0 w-full flex-col gap-4 py-4 text-sidebar-foreground",
         className,
       )}>
       {/* Quick Search & Filter */}
@@ -130,11 +202,31 @@ export function DocsSidebar({
           aria-label="Filter documentation and component blocks"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="rounded-sm border-sidebar-border/50   focus:ring-0! transition-colors ease-in-out  focus:border-foreground/60! bg-sidebar-accent/40 pl-8 text-xs"
+          className="rounded-sm border-sidebar-border/50 focus:ring-0! transition-colors ease-in-out focus:border-foreground/60! bg-sidebar-accent/40 pl-8 text-xs"
         />
       </div>
 
-      <SidebarContent className="no-scrollbar min-h-0 flex-1 space-y-0 overflow-y-auto overflow-x-hidden px-1 pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <SidebarContent
+        ref={containerRef}
+        onMouseLeave={() => setHoveredPath(null)}
+        className="no-scrollbar relative min-h-0 flex-1 space-y-0 overflow-y-auto overflow-x-hidden px-1 pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {/* Single Floating Indicator that moves from place to place across the entire sidebar on click and hover */}
+        {indicatorRect && (
+          <motion.div
+            aria-hidden="true"
+            initial={false}
+            animate={{
+              top: indicatorRect.top,
+              left: indicatorRect.left,
+              width: indicatorRect.width,
+              height: indicatorRect.height,
+              opacity: 1,
+            }}
+            transition={shouldReduceMotion ? { duration: 0 } : ACTIVE_SPRING_TRANSITION}
+            className="pointer-events-none absolute z-0 rounded-sm bg-sidebar-accent"
+          />
+        )}
+
         {/* Section 1: Documentation */}
         <SidebarGroup className="p-0">
           <SidebarGroupLabel className="flex items-center gap-1.5 p-0 font-medium text-[11px] text-foreground uppercase tracking-wider">
@@ -145,25 +237,27 @@ export function DocsSidebar({
             <SidebarMenu className="gap-0.5">
               {filteredDocLinks.map((item) => {
                 const isActive = activePath === item.href;
-                const _Icon = item.icon;
+                const isHovered = hoveredPath === item.href;
+                const isHighlighted = isHovered || (isActive && !hoveredPath);
+
                 return (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton
                       asChild
-                      isActive={isActive}
                       size="sm"
-                      className={cn(
-                        "rounded-sm! px-2.5 py-1.5 font-normal transition-colors",
-                        isActive
-                          ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
-                          : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
-                      )}>
+                      className="relative rounded-sm px-2.5 py-1.5 font-normal transition-colors hover:bg-transparent">
                       <Link
+                        ref={(el) => registerItemRef(item.href, el)}
                         href={item.href}
                         onClick={onNavigate}
-                        className="flex items-center px-2">
-                        {/* <Icon className="size-3.5 shrink-0 opacity-70" /> */}
-                        <span>{item.label}</span>
+                        onMouseEnter={() => setHoveredPath(item.href)}
+                        className={cn(
+                          "relative flex w-full items-center px-2 py-1 transition-colors",
+                          isHighlighted
+                            ? "font-medium text-sidebar-accent-foreground"
+                            : "text-muted-foreground hover:text-sidebar-foreground",
+                        )}>
+                        <span className="relative z-10">{item.label}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -195,7 +289,7 @@ export function DocsSidebar({
                 filteredCategories.map((cat) => {
                   const isCurrentCategory =
                     activePath === `/${cat.name}` || activePath.startsWith(`/${cat.name}/`);
-                  const isOpen = query.length > 0 || openCategories[cat.name] ;
+                  const isOpen = query.length > 0 || openCategories[cat.name];
 
                   return (
                     <SidebarMenuItem key={cat.name}>
@@ -233,25 +327,30 @@ export function DocsSidebar({
                             {cat.blocks.map((blockName) => {
                               const blockHref = `/${cat.name}/${blockName}`;
                               const isBlockActive = activePath === blockHref;
+                              const isBlockHovered = hoveredPath === blockHref;
+                              const isHighlighted = isBlockHovered || (isBlockActive && !hoveredPath);
 
                               return (
                                 <SidebarMenuSubItem key={blockName}>
                                   <SidebarMenuSubButton
                                     asChild
                                     size="sm"
-                                    isActive={isBlockActive}
-                                    className={cn(
-                                      "truncate text-xs transition-colors",
-                                      isBlockActive
-                                        ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
-                                        : "text-muted-foreground/80 hover:text-sidebar-foreground",
-                                    )}>
+                                    className="truncate p-0 text-xs transition-colors hover:bg-transparent">
                                     <Link
+                                      ref={(el) => registerItemRef(blockHref, el)}
                                       href={blockHref}
                                       onClick={onNavigate}
+                                      onMouseEnter={() => setHoveredPath(blockHref)}
                                       title={formatBlockName(blockName)}
-                                      className="truncate">
-                                      {formatBlockName(blockName)}
+                                      className={cn(
+                                        "relative flex h-full w-full items-center truncate rounded-sm px-2 py-1 transition-colors",
+                                        isHighlighted
+                                          ? "font-medium text-sidebar-accent-foreground"
+                                          : "text-muted-foreground/80 hover:text-sidebar-foreground",
+                                      )}>
+                                      <span className="relative z-10 truncate">
+                                        {formatBlockName(blockName)}
+                                      </span>
                                     </Link>
                                   </SidebarMenuSubButton>
                                 </SidebarMenuSubItem>
