@@ -6,12 +6,14 @@
 
 import * as React from "react";
 import { ChevronLeft, ChevronRight, RotateCcw, Copy, Check } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Button } from "@/components/ui/button";
 
 const RESPONSES = [
-  "Option 1: You can implement this using React context to minimize prop drilling across your feature components.",
-  "Option 2: A lighter approach is using zustand with localized selectors to prevent excessive re-renders.",
-  "Option 3: If you need URL synchronization, use search parameters via nuqs or native Next.js useRouter.",
+  "**Option 1 (Context API)**: Implement state using React context with localized providers to minimize prop drilling across your feature components.",
+  "**Option 2 (Micro-Store)**: A lighter approach uses `zustand` with granular selectors to eliminate redundant tree re-renders.",
+  "**Option 3 (URL Sync)**: Synchronize search parameters via `nuqs` or Next.js `useSearchParams()` for bookmarkable, shareable UI states.",
 ];
 
 export default function AiBranchingSwitcher() {
@@ -29,7 +31,11 @@ export default function AiBranchingSwitcher() {
       <div className="space-y-4">
         {/* Dynamic response content */}
         <div className="min-h-[64px] rounded-2xl bg-muted/30 p-4 text-foreground text-sm leading-relaxed">
-          {RESPONSES[index]}
+          <div className="typeset typeset-chat [&>p]:mb-0 [&>code]:rounded-sm [&>code]:bg-muted [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-xs">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {RESPONSES[index]}
+            </ReactMarkdown>
+          </div>
         </div>
 
         {/* Footer pagination and actions */}

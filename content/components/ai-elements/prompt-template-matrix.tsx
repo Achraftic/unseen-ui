@@ -20,25 +20,23 @@ interface Template {
 const TEMPLATES: Template[] = [
   {
     id: "coder",
-    name: "Senior Architect",
+    name: "Architect",
     icon: Code2,
-    description:
-      "Generates clean TypeScript code adhering to best practices and performance standards.",
+    description: "Generates clean TypeScript with best practices.",
     temperature: 0.2,
   },
   {
     id: "writer",
-    name: "Product Copywriter",
+    name: "Copywriter",
     icon: PenTool,
-    description: "Crafts engaging headlines and UX microcopy with high clarity and zero fluff.",
+    description: "Crafts clear headlines and UX microcopy.",
     temperature: 0.7,
   },
   {
     id: "brainstormer",
-    name: "Strategy Ideator",
+    name: "Ideator",
     icon: Lightbulb,
-    description:
-      "Explores divergent possibilities, risk analysis, and alternative solution angles.",
+    description: "Explores options, risks, and solutions.",
     temperature: 0.9,
   },
 ];
@@ -59,9 +57,9 @@ export default function PromptTemplateMatrix() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="font-medium text-foreground text-sm">Agent Persona & Parameters</h3>
+            <h3 className="font-medium text-foreground text-sm">Persona & Parameters</h3>
             <p className="text-muted-foreground text-xs">
-              Select a persona template to automatically configure behavior
+              Select a persona to tune behavior
             </p>
           </div>
           <Badge variant="secondary" className="text-xs">

@@ -19,6 +19,8 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 export interface FloatingChatButtonProps {
   className?: string;
@@ -272,12 +274,20 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                                   className={cn(
                                     "max-w-[85%] text-xs shadow-none",
                                     message.sender === "user"
-                                      ? "rounded-xl rounded-tr-sm bg-primary px-4 py-1.5 text-primary-foreground"
+                                      ? "rounded-xl rounded-tr-sm bg-primary px-3 py-1.5 text-primary-foreground"
                                       : "rounded-xl rounded-tl-sm bg-transparent px-1 py-1 text-foreground",
                                   )}>
-                                  <p className="whitespace-pre-wrap break-words leading-relaxed">
-                                    {message.content}
-                                  </p>
+                                  {message.sender === "user" ? (
+                                    <p className="whitespace-pre-wrap break-words leading-relaxed">
+                                      {message.content}
+                                    </p>
+                                  ) : (
+                                    <div className="typeset typeset-chat text-xs leading-relaxed [&>p]:mb-1.5 [&>p:last-child]:mb-0 [&>ul]:mb-1.5 [&>ol]:mb-1.5 [&>ul]:list-disc [&>ol]:list-decimal [&>ul]:pl-3.5 [&>ol]:pl-3.5 [&>pre]:my-1.5 [&>pre]:rounded-md [&>pre]:bg-muted [&>pre]:p-2 [&>code]:rounded-sm [&>code]:bg-muted/70 [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-[11px]">
+                                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                        {message.content}
+                                      </ReactMarkdown>
+                                    </div>
+                                  )}
                                 </div>
                               </MessageScrollerItem>
                             ))}
