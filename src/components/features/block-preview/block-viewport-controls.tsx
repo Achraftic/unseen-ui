@@ -34,13 +34,8 @@ export function BlockViewportControls({
   const activePreset = activeSize >= 90 ? "100" : activeSize >= 50 ? "65" : "35";
 
   return (
-    <Tabs
-      value={activePreset}
-      onValueChange={(val) => onResizePreset(Number(val))}>
-      <TabsList
-        role="group"
-        aria-label="Viewport size presets"
-        className={cn("", className)}>
+    <Tabs value={activePreset} onValueChange={(val) => onResizePreset(Number(val))}>
+      <TabsList role="group" aria-label="Viewport size presets" className={cn("", className)}>
         {/* Desktop (100%) */}
         <TabsTrigger
           value="100"
@@ -71,50 +66,50 @@ export function BlockViewportControls({
           <span className="sr-only">Mobile (35%)</span>
         </TabsTrigger>
 
-      <Separator
-        orientation="vertical"
-        className="mx-1 data-[orientation=vertical]:h-4 max-sm:hidden"
-      />
-
-      {/* Fullscreen Preview */}
-      <Button
-        asChild
-        variant="ghost"
-        size="icon"
-        className="size-7 rounded-sm text-muted-foreground hover:text-foreground"
-        title="Open fullscreen preview">
-        <Link
-          href={`/preview/${blockName}`}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Open fullscreen preview">
-          <Fullscreen className="size-3.5" aria-hidden="true" />
-          <span className="sr-only">Open fullscreen preview</span>
-        </Link>
-      </Button>
-
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        onClick={handleReload}
-        disabled={isReloading}
-        aria-busy={isReloading}
-        aria-label="Reload component preview"
-        className="size-7 rounded-sm text-muted-foreground hover:text-foreground active:scale-95"
-        title="Reload component">
-        <RotateCw
-          aria-hidden="true"
-          className={cn(
-            "size-3.5 transition-transform duration-300",
-            isReloading && "animate-spin",
-          )}
+        <Separator
+          orientation="vertical"
+          className="mx-1 data-[orientation=vertical]:h-4 max-sm:hidden"
         />
-        <span className="sr-only">Reload component</span>
-      </Button>
-    </TabsList>
-  </Tabs>
-);
+
+        {/* Fullscreen Preview */}
+        <Button
+          asChild
+          variant="ghost"
+          size="icon"
+          className="size-7 rounded-sm text-muted-foreground hover:text-foreground"
+          title="Open fullscreen preview">
+          <Link
+            href={`/preview/${blockName}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open fullscreen preview">
+            <Fullscreen className="size-3.5" aria-hidden="true" />
+            <span className="sr-only">Open fullscreen preview</span>
+          </Link>
+        </Button>
+
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={handleReload}
+          disabled={isReloading}
+          aria-busy={isReloading}
+          aria-label="Reload component preview"
+          className="size-7 rounded-sm text-muted-foreground hover:text-foreground active:scale-95"
+          title="Reload component">
+          <RotateCw
+            aria-hidden="true"
+            className={cn(
+              "size-3.5 transition-transform duration-300",
+              isReloading && "animate-spin",
+            )}
+          />
+          <span className="sr-only">Reload component</span>
+        </Button>
+      </TabsList>
+    </Tabs>
+  );
 }
 
 export default BlockViewportControls;

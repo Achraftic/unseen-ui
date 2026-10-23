@@ -62,12 +62,7 @@ export function CodeSnippet({
           <div className="flex items-center gap-2">
             {headerRight}
             {!hideCopy && code && (
-              <CopyButton
-                value={code}
-                variant="ghost"
-                size="icon"
-                className="size-7   "
-              />
+              <CopyButton value={code} variant="ghost" size="icon" className="size-7" />
             )}
           </div>
         </div>

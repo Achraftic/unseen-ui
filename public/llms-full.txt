@@ -48,7 +48,7 @@ Total Blocks Available: 85
 - Description: AI integration hub opened via a Connect button dialog featuring split-pane browsing with interactive detail view and tool capabilities on the right.
 - Install Command: `npx shadcn@latest add @unseen-ui/ai-connector-matrix`
 - URL: https://unseen-ui.vercel.app/ai-elements/ai-connector-matrix
-- Registry Dependencies: button, badge, dialog
+- Registry Dependencies: button, dialog
 - Dependencies: lucide-react, @lobehub/icons
 
 ### AI Diff Stream View (`ai-diff-stream-view`)
@@ -64,7 +64,7 @@ Total Blocks Available: 85
 - Description: RLHF quality reporting card capturing categorical feedback on hallucination, tone, inaccuracy, and style.
 - Install Command: `npx shadcn@latest add @unseen-ui/ai-feedback-modal`
 - URL: https://unseen-ui.vercel.app/ai-elements/ai-feedback-modal
-- Registry Dependencies: button, badge
+- Registry Dependencies: button
 - Dependencies: lucide-react
 
 ### AI Model Selector (`ai-model-selector-01`)
@@ -72,7 +72,7 @@ Total Blocks Available: 85
 - Description: Tactile AI model switcher popover displaying provider badges, status checkmarks, and brand icons.
 - Install Command: `npx shadcn@latest add @unseen-ui/ai-model-selector-01`
 - URL: https://unseen-ui.vercel.app/ai-elements/ai-model-selector-01
-- Registry Dependencies: button, badge, popover
+- Registry Dependencies: button, badge, popover, separator, dropdown-menu
 - Dependencies: lucide-react, @lobehub/icons
 
 ### AI Reasoning Inspector (`ai-reasoning-inspector`)
@@ -128,7 +128,7 @@ Total Blocks Available: 85
 - Description: Curated role preset matrix with temperature tuning slider and quick-switch system prompts.
 - Install Command: `npx shadcn@latest add @unseen-ui/prompt-template-matrix`
 - URL: https://unseen-ui.vercel.app/ai-elements/prompt-template-matrix
-- Registry Dependencies: button, badge
+- Registry Dependencies: badge
 - Dependencies: lucide-react
 
 ### Voice Session Orb (`voice-session-orb`)

@@ -17,23 +17,24 @@ export default function VoiceSessionOrb() {
     <div className="w-full max-w-xl p-2 sm:p-4">
       <div className="flex flex-col items-center space-y-6 text-center">
         {/* Status Badge */}
-        <Badge variant="secondary" className="gap-1.5 text-xs text-foreground">
-          <span className="size-1.5 rounded-full bg-foreground animate-ping" />
+        <Badge variant="secondary" className="gap-1.5 text-foreground text-xs">
+          <span className="size-1.5 animate-ping rounded-full bg-foreground" />
           {sessionState === "speaking" ? "AI Speaking" : "Listening..."}
         </Badge>
 
         {/* Pulsing Voice Orb Visualizer */}
         <div className="relative flex size-28 items-center justify-center">
-          <div className="absolute inset-0 rounded-full bg-muted/60 animate-ping opacity-40 duration-1000" />
-          <div className="absolute inset-2 rounded-full bg-muted/80 animate-pulse duration-700" />
+          <div className="absolute inset-0 animate-ping rounded-full bg-muted/60 opacity-40 duration-1000" />
+          <div className="absolute inset-2 animate-pulse rounded-full bg-muted/80 duration-700" />
           <div className="relative flex size-16 items-center justify-center rounded-full bg-foreground text-background">
             <Volume2 className="size-6 animate-pulse" />
           </div>
         </div>
 
         {/* Live Audio Transcript Preview */}
-        <div className="max-w-sm rounded-2xl bg-muted/30 p-3 text-xs leading-relaxed text-muted-foreground">
-          &ldquo;I have analyzed your component architecture and prepared the draft for review.&rdquo;
+        <div className="max-w-sm rounded-2xl bg-muted/30 p-3 text-muted-foreground text-xs leading-relaxed">
+          &ldquo;I have analyzed your component architecture and prepared the draft for
+          review.&rdquo;
         </div>
 
         {/* Controls */}
@@ -42,8 +43,7 @@ export default function VoiceSessionOrb() {
             variant="outline"
             size="icon"
             className="size-9 rounded-full"
-            onClick={() => setIsMuted(!isMuted)}
-          >
+            onClick={() => setIsMuted(!isMuted)}>
             {isMuted ? <MicOff className="size-4" /> : <Mic className="size-4" />}
           </Button>
 
@@ -51,8 +51,7 @@ export default function VoiceSessionOrb() {
             variant="default"
             size="sm"
             onClick={() => setSessionState(sessionState === "speaking" ? "listening" : "speaking")}
-            className="h-9 gap-1.5 rounded-full px-4 text-xs"
-          >
+            className="h-9 gap-1.5 rounded-full px-4 text-xs">
             <Square className="size-3.5 fill-current" />
             <span>Interrupt</span>
           </Button>

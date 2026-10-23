@@ -110,12 +110,11 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
     if (!text) setInput("");
     setIsTyping(true);
 
-    const fullResponse =
-      content.toLowerCase().includes("doc")
-        ? "You can view the full UnseenUI documentation at /docs for installation guides, CLI flags, and OKLCH color token references."
-        : content.toLowerCase().includes("template")
-          ? "Browse our application templates at /templates to find complete dashboards, landing pages, and production-ready app layouts."
-          : `Here are the recommended resources for "${content}". You can inspect the source code, copy registry blocks, or install them directly via the shadcn CLI!`;
+    const fullResponse = content.toLowerCase().includes("doc")
+      ? "You can view the full UnseenUI documentation at /docs for installation guides, CLI flags, and OKLCH color token references."
+      : content.toLowerCase().includes("template")
+        ? "Browse our application templates at /templates to find complete dashboards, landing pages, and production-ready app layouts."
+        : `Here are the recommended resources for "${content}". You can inspect the source code, copy registry blocks, or install them directly via the shadcn CLI!`;
 
     setTimeout(() => {
       const aiId = `ai-${Date.now()}`;
@@ -284,7 +283,9 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                             ))}
                             {isTyping && messages[messages.length - 1]?.sender === "user" && (
                               <div className="flex w-max items-center px-1 py-1">
-                                <p className="shimmer text-muted-foreground text-xs">Thinking&hellip;</p>
+                                <p className="shimmer text-muted-foreground text-xs">
+                                  Thinking&hellip;
+                                </p>
                               </div>
                             )}
                           </MessageScrollerContent>

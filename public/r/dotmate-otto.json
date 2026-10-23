@@ -4,21 +4,15 @@
   "type": "registry:block",
   "title": "Otto DotMate Avatar",
   "description": "Otto: a capsule vector avatar (Warm Optimist) with expressive styling.",
-  "registryDependencies": [
-    "button"
-  ],
-  "dependencies": [
-    "lucide-react"
-  ],
+  "registryDependencies": ["button"],
+  "dependencies": ["lucide-react"],
   "files": [
     {
       "path": "content/components/dotmates/dotmate-otto.tsx",
       "type": "registry:component",
       "target": "components/dotmate-otto.tsx",
-      "content": "\"use client\";\r\n\r\nimport * as React from \"react\";\r\nimport { Otto } from \"@/components/dotmates/Otto\";\r\nimport { Button } from \"@/components/ui/button\";\r\nimport { Check, Copy } from \"lucide-react\";\r\n\r\nexport function DotmateOttoDemo() {\r\n  const [size, setSize] = React.useState<number>(96);\r\n  const [copied, setCopied] = React.useState(false);\r\n\r\n  const handleCopy = () => {\r\n    navigator.clipboard.writeText(`<Otto size={${size}} />`);\r\n    setCopied(true);\r\n    setTimeout(() => setCopied(false), 2000);\r\n  };\r\n\r\n  return (\r\n    <div className=\"flex flex-col items-center justify-center gap-6 p-8 sm:p-12\">\r\n      <div className=\"group relative flex size-40 items-center justify-center rounded-3xl bg-card text-card-foreground shadow-none transition-transform duration-300 hover:scale-105\">\r\n        <Otto size={size} className=\"transition-transform duration-300\" />\r\n      </div>\r\n\r\n      <div className=\"flex flex-col items-center gap-3 text-center\">\r\n        <div className=\"space-y-0.5\">\r\n          <h3 className=\"font-medium text-foreground text-sm\">Otto</h3>\r\n          <p className=\"text-muted-foreground text-xs\">Capsule · Warm Optimist</p>\r\n        </div>\r\n\r\n        <div className=\"flex items-center gap-2\">\r\n          {[48, 64, 96, 120].map((s) => (\r\n            <Button\r\n              key={s}\r\n              variant={size === s ? \"default\" : \"secondary\"}\r\n              size=\"sm\"\r\n              onClick={() => setSize(s)}\r\n              className=\"h-7 px-2.5 text-xs shadow-none\">\r\n              {s}px\r\n            </Button>\r\n          ))}\r\n          <Button\r\n            variant=\"outline\"\r\n            size=\"sm\"\r\n            onClick={handleCopy}\r\n            className=\"h-7 gap-1 px-2.5 text-xs shadow-none\">\r\n            {copied ? <Check className=\"size-3 text-success\" /> : <Copy className=\"size-3\" />}\r\n            <span>{copied ? \"Copied\" : \"JSX\"}</span>\r\n          </Button>\r\n        </div>\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n\r\nexport default DotmateOttoDemo;\r\n"
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Otto } from \"@/components/dotmates/Otto\";\nimport { Button } from \"@/components/ui/button\";\nimport { Check, Copy } from \"lucide-react\";\n\nexport function DotmateOttoDemo() {\n  const [size, setSize] = React.useState<number>(96);\n  const [copied, setCopied] = React.useState(false);\n\n  const handleCopy = () => {\n    navigator.clipboard.writeText(`<Otto size={${size}} />`);\n    setCopied(true);\n    setTimeout(() => setCopied(false), 2000);\n  };\n\n  return (\n    <div className=\"flex flex-col items-center justify-center gap-6 p-8 sm:p-12\">\n      <div className=\"group relative flex size-40 items-center justify-center rounded-3xl bg-card text-card-foreground shadow-none transition-transform duration-300 hover:scale-105\">\n        <Otto size={size} className=\"transition-transform duration-300\" />\n      </div>\n\n      <div className=\"flex flex-col items-center gap-3 text-center\">\n        <div className=\"space-y-0.5\">\n          <h3 className=\"font-medium text-foreground text-sm\">Otto</h3>\n          <p className=\"text-muted-foreground text-xs\">Capsule · Warm Optimist</p>\n        </div>\n\n        <div className=\"flex items-center gap-2\">\n          {[48, 64, 96, 120].map((s) => (\n            <Button\n              key={s}\n              variant={size === s ? \"default\" : \"secondary\"}\n              size=\"sm\"\n              onClick={() => setSize(s)}\n              className=\"h-7 px-2.5 text-xs shadow-none\">\n              {s}px\n            </Button>\n          ))}\n          <Button\n            variant=\"outline\"\n            size=\"sm\"\n            onClick={handleCopy}\n            className=\"h-7 gap-1 px-2.5 text-xs shadow-none\">\n            {copied ? <Check className=\"size-3 text-success\" /> : <Copy className=\"size-3\" />}\n            <span>{copied ? \"Copied\" : \"JSX\"}</span>\n          </Button>\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport default DotmateOttoDemo;\n"
     }
   ],
-  "categories": [
-    "dotmates"
-  ]
+  "categories": ["dotmates"]
 }

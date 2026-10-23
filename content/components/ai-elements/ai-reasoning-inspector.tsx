@@ -27,22 +27,21 @@ export default function AiReasoningInspector() {
           <div className="flex items-center gap-2.5">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-foreground">Thought Process</span>
-                <span className="text-[10px] text-muted-foreground">
-                  2.4s
-                </span>
+                <span className="font-medium text-foreground text-sm">Thought Process</span>
+                <span className="text-[10px] text-muted-foreground">2.4s</span>
               </div>
-              <p className="text-xs text-muted-foreground">Generated 842 reasoning tokens</p>
+              <p className="text-muted-foreground text-xs">Generated 842 reasoning tokens</p>
             </div>
           </div>
           <Button
             variant="ghost"
             size="sm"
             onClick={() => setIsOpen(!isOpen)}
-            className="h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
-          >
+            className="h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground">
             <span>{isOpen ? "Hide logic" : "Show logic"}</span>
-            <ChevronDown className={cn("size-3.5 transition-transform duration-200", isOpen && "rotate-180")} />
+            <ChevronDown
+              className={cn("size-3.5 transition-transform duration-200", isOpen && "rotate-180")}
+            />
           </Button>
         </div>
 
@@ -54,10 +53,9 @@ export default function AiReasoningInspector() {
               animate={{ opacity: 1, height: "auto", y: 0 }}
               exit={{ opacity: 0, height: 0, y: -4 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden"
-            >
-              <div className="space-y-3 rounded-2xl bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
-                <div className="flex items-center gap-2 text-foreground font-medium">
+              className="overflow-hidden">
+              <div className="space-y-3 rounded-2xl bg-muted/40 p-4 text-muted-foreground text-xs leading-relaxed">
+                <div className="flex items-center gap-2 font-medium text-foreground">
                   <ListOrdered className="size-3.5 text-foreground" />
                   <span>Step-by-step breakdown</span>
                 </div>
@@ -68,9 +66,8 @@ export default function AiReasoningInspector() {
                       initial={{ opacity: 0, x: -6 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.08 * (idx + 1), duration: 0.2 }}
-                      className="flex items-start gap-2 text-xs"
-                    >
-                      <CheckCircle2 className="size-3.5 mt-0.5 text-foreground shrink-0" />
+                      className="flex items-start gap-2 text-xs">
+                      <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-foreground" />
                       <span>{step}</span>
                     </motion.div>
                   ))}
@@ -85,9 +82,10 @@ export default function AiReasoningInspector() {
         </AnimatePresence>
 
         {/* AI Final Response Preview */}
-        <div className="pt-2 text-sm text-foreground">
+        <div className="pt-2 text-foreground text-sm">
           <p>
-            Here is the requested solution. The reasoning above validated that all dependencies are strictly contained and follow semantic tokens.
+            Here is the requested solution. The reasoning above validated that all dependencies are
+            strictly contained and follow semantic tokens.
           </p>
         </div>
       </div>

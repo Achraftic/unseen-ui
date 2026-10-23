@@ -204,7 +204,7 @@ export function TableCrmSkeleton({ className = "" }: BaseSkeletonProps) {
         </div>
 
         {/* Header row */}
-        <div className="flex items-center justify-between border-b border-border/40 py-1 text-xs">
+        <div className="flex items-center justify-between border-border/40 border-b py-1 text-xs">
           <div className="flex items-center gap-1.5">
             <div className="size-2 rounded-xs bg-muted" />
             <div className="h-1.5 w-12 rounded-xs bg-muted-foreground/60" />
@@ -233,7 +233,7 @@ export function TableCrmSkeleton({ className = "" }: BaseSkeletonProps) {
         </div>
 
         {/* Footer pagination */}
-        <div className="flex items-center justify-between border-t border-border/40 pt-1.5">
+        <div className="flex items-center justify-between border-border/40 border-t pt-1.5">
           <div className="h-1.5 w-16 rounded-xs bg-muted-foreground/40" />
           <div className="flex gap-1">
             <div className="size-3 rounded-xs bg-muted" />

@@ -180,10 +180,7 @@ If this is not the right component, the full library index is at ${origin}/llms.
  * Generates an LLM-optimized documentation markdown page for a single block.
  * Tailored for AI coding agents (Cursor, Claude, Copilot, ChatGPT).
  */
-export function generateBlockPageAiPrompt(
-  block: BlockData,
-  origin: string = SITE_URL,
-): string {
+export function generateBlockPageAiPrompt(block: BlockData, origin: string = SITE_URL): string {
   const { exportName } = getBlockExportInfo(block);
   const cleanDesc = (block.description || "").replace(/—/g, " - ").trim();
   const installCmd = `npx shadcn@latest add ${CLI_PACKAGE_PREFIX}/${block.name}`;
@@ -204,12 +201,12 @@ export function generateBlockPageAiPrompt(
 
   if (block.registryDependencies && block.registryDependencies.length > 0) {
     text += `## Registry Dependencies\n\n`;
-    text += block.registryDependencies.map((dep) => `- ${dep}`).join("\n") + "\n\n";
+    text += `${block.registryDependencies.map((dep) => `- ${dep}`).join("\n")}\n\n`;
   }
 
   if (block.dependencies && block.dependencies.length > 0) {
     text += `## Dependencies\n\n`;
-    text += block.dependencies.map((dep) => `- ${dep}`).join("\n") + "\n\n";
+    text += `${block.dependencies.map((dep) => `- ${dep}`).join("\n")}\n\n`;
   }
 
   text += `## Usage Example\n\n`;
@@ -220,4 +217,3 @@ export function generateBlockPageAiPrompt(
 
   return text;
 }
-

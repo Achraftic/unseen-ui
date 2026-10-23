@@ -4,11 +4,7 @@
  */
 "use client";
 
-import {
-  flexRender,
-  type RowSelectionState,
-  type SortingState,
-} from "@tanstack/react-table";
+import { flexRender, type RowSelectionState, type SortingState } from "@tanstack/react-table";
 import {
   type LegacyColumnDef as ColumnDef,
   getCoreRowModel,
@@ -61,13 +57,7 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 
-export type DealStage =
-  | "Lead"
-  | "Qualified"
-  | "Proposal"
-  | "Negotiation"
-  | "Won"
-  | "Lost";
+export type DealStage = "Lead" | "Qualified" | "Proposal" | "Negotiation" | "Won" | "Lost";
 
 export type Priority = "High" | "Medium" | "Low";
 
@@ -234,10 +224,7 @@ const INITIAL_DEALS: CrmDeal[] = [
   },
 ];
 
-const STAGE_CONFIG: Record<
-  DealStage,
-  { label: string; dotClass: string; badgeClass: string }
-> = {
+const STAGE_CONFIG: Record<DealStage, { label: string; dotClass: string; badgeClass: string }> = {
   Won: {
     label: "Won",
     dotClass: "bg-emerald-500",
@@ -276,24 +263,23 @@ const STAGE_CONFIG: Record<
   },
 };
 
-const PRIORITY_CONFIG: Record<Priority, { label: string; badgeClass: string }> =
-  {
-    High: {
-      label: "High",
-      badgeClass:
-        "border border-destructive/20 bg-destructive/10 text-destructive inset-shadow-xs inset-shadow-destructive/20 dark:border-destructive/30",
-    },
-    Medium: {
-      label: "Medium",
-      badgeClass:
-        "border border-amber-500/20 bg-amber-500/10 text-amber-600 inset-shadow-xs inset-shadow-amber-500/20 dark:border-amber-500/30 dark:text-amber-400",
-    },
-    Low: {
-      label: "Low",
-      badgeClass:
-        "border border-border/40 bg-muted text-muted-foreground inset-shadow-xs inset-shadow-foreground/10",
-    },
-  };
+const PRIORITY_CONFIG: Record<Priority, { label: string; badgeClass: string }> = {
+  High: {
+    label: "High",
+    badgeClass:
+      "border border-destructive/20 bg-destructive/10 text-destructive inset-shadow-xs inset-shadow-destructive/20 dark:border-destructive/30",
+  },
+  Medium: {
+    label: "Medium",
+    badgeClass:
+      "border border-amber-500/20 bg-amber-500/10 text-amber-600 inset-shadow-xs inset-shadow-amber-500/20 dark:border-amber-500/30 dark:text-amber-400",
+  },
+  Low: {
+    label: "Low",
+    badgeClass:
+      "border border-border/40 bg-muted text-muted-foreground inset-shadow-xs inset-shadow-foreground/10",
+  },
+};
 
 const formatCurrency = (amount: number) => {
   return new Intl.NumberFormat("en-US", {
@@ -305,26 +291,18 @@ const formatCurrency = (amount: number) => {
 
 export default function TableCrm() {
   const [data, setData] = React.useState<CrmDeal[]>(INITIAL_DEALS);
-  const [sorting, setSorting] = React.useState<SortingState>([
-    { id: "value", desc: true },
-  ]);
+  const [sorting, setSorting] = React.useState<SortingState>([{ id: "value", desc: true }]);
   const [globalFilter, setGlobalFilter] = React.useState<string>("");
   const [stageFilter, setStageFilter] = React.useState<string>("All");
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
-  const [columnVisibility, setColumnVisibility] =
-    React.useState<Record<string, boolean>>({});
+  const [columnVisibility, setColumnVisibility] = React.useState<Record<string, boolean>>({});
 
   // Handlers for record updates
-  const handleStageChange = React.useCallback(
-    (dealId: string, newStage: DealStage) => {
-      setData((prev) =>
-        prev.map((deal) =>
-          deal.id === dealId ? { ...deal, stage: newStage } : deal,
-        ),
-      );
-    },
-    [],
-  );
+  const handleStageChange = React.useCallback((dealId: string, newStage: DealStage) => {
+    setData((prev) =>
+      prev.map((deal) => (deal.id === dealId ? { ...deal, stage: newStage } : deal)),
+    );
+  }, []);
 
   const handleDeleteDeal = React.useCallback((dealId: string) => {
     setData((prev) => prev.filter((deal) => deal.id !== dealId));
@@ -337,15 +315,11 @@ export default function TableCrm() {
 
   const handleBulkStageChange = React.useCallback(
     (newStage: DealStage) => {
-      const selectedIds = Object.keys(rowSelection).filter(
-        (id) => rowSelection[id],
-      );
+      const selectedIds = Object.keys(rowSelection).filter((id) => rowSelection[id]);
       if (selectedIds.length === 0) return;
 
       setData((prev) =>
-        prev.map((deal) =>
-          selectedIds.includes(deal.id) ? { ...deal, stage: newStage } : deal,
-        ),
+        prev.map((deal) => (selectedIds.includes(deal.id) ? { ...deal, stage: newStage } : deal)),
       );
       setRowSelection({});
     },
@@ -353,9 +327,7 @@ export default function TableCrm() {
   );
 
   const handleBulkDelete = React.useCallback(() => {
-    const selectedIds = Object.keys(rowSelection).filter(
-      (id) => rowSelection[id],
-    );
+    const selectedIds = Object.keys(rowSelection).filter((id) => rowSelection[id]);
     if (selectedIds.length === 0) return;
 
     setData((prev) => prev.filter((deal) => !selectedIds.includes(deal.id)));
@@ -389,9 +361,7 @@ export default function TableCrm() {
       `"${d.lastContact}"`,
     ]);
 
-    const csvContent = [headers.join(","), ...rows.map((r) => r.join(","))].join(
-      "\n",
-    );
+    const csvContent = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -412,9 +382,7 @@ export default function TableCrm() {
               table.getIsAllPageRowsSelected() ||
               (table.getIsSomePageRowsSelected() && "indeterminate")
             }
-            onCheckedChange={(value) =>
-              table.toggleAllPageRowsSelected(!!value)
-            }
+            onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
             aria-label="Select all rows"
             className="shadow-none"
           />
@@ -440,13 +408,9 @@ export default function TableCrm() {
               variant="ghost"
               size="sm"
               onClick={() => column.toggleSorting(isSorted === "asc")}
-              className="-ml-3 h-8 text-xs font-medium text-muted-foreground hover:text-foreground"
+              className="-ml-3 h-8 font-medium text-muted-foreground text-xs hover:text-foreground"
               aria-sort={
-                isSorted === "asc"
-                  ? "ascending"
-                  : isSorted === "desc"
-                    ? "descending"
-                    : "none"
+                isSorted === "asc" ? "ascending" : isSorted === "desc" ? "descending" : "none"
               }>
               Customer
               {isSorted === "asc" ? (
@@ -473,9 +437,7 @@ export default function TableCrm() {
                 </AvatarFallback>
               </Avatar>
               <div className="flex flex-col">
-                <span className="font-medium text-foreground text-sm">
-                  {deal.leadName}
-                </span>
+                <span className="font-medium text-foreground text-sm">{deal.leadName}</span>
                 <span className="text-muted-foreground text-xs">{deal.email}</span>
               </div>
             </div>
@@ -492,13 +454,9 @@ export default function TableCrm() {
               variant="ghost"
               size="sm"
               onClick={() => column.toggleSorting(isSorted === "asc")}
-              className="-ml-3 h-8 text-xs font-medium text-muted-foreground hover:text-foreground"
+              className="-ml-3 h-8 font-medium text-muted-foreground text-xs hover:text-foreground"
               aria-sort={
-                isSorted === "asc"
-                  ? "ascending"
-                  : isSorted === "desc"
-                    ? "descending"
-                    : "none"
+                isSorted === "asc" ? "ascending" : isSorted === "desc" ? "descending" : "none"
               }>
               Company
               {isSorted === "asc" ? (
@@ -513,10 +471,8 @@ export default function TableCrm() {
         },
         cell: ({ row }) => (
           <div className="flex flex-col">
-            <span className="font-medium text-foreground text-sm">
-              {row.original.company}
-            </span>
-            <span className="mt-1 w-fit rounded-md border border-border/40 bg-muted/60 px-2 py-0.5 font-normal text-[10px] text-muted-foreground inset-shadow-xs inset-shadow-foreground/10">
+            <span className="font-medium text-foreground text-sm">{row.original.company}</span>
+            <span className="inset-shadow-foreground/10 inset-shadow-xs mt-1 w-fit rounded-md border border-border/40 bg-muted/60 px-2 py-0.5 font-normal text-[10px] text-muted-foreground">
               {row.original.industry}
             </span>
           </div>
@@ -535,10 +491,7 @@ export default function TableCrm() {
                 "h-6 gap-1.5 rounded-full px-2.5 font-medium text-[11px]",
                 config.badgeClass,
               )}>
-              <span
-                className={cn("size-1.5 rounded-full", config.dotClass)}
-                aria-hidden="true"
-              />
+              <span className={cn("size-1.5 rounded-full", config.dotClass)} aria-hidden="true" />
               {config.label}
             </Badge>
           );
@@ -555,13 +508,9 @@ export default function TableCrm() {
                 variant="ghost"
                 size="sm"
                 onClick={() => column.toggleSorting(isSorted === "asc")}
-                className="-mr-3 h-8 text-xs font-medium text-muted-foreground hover:text-foreground"
+                className="-mr-3 h-8 font-medium text-muted-foreground text-xs hover:text-foreground"
                 aria-sort={
-                  isSorted === "asc"
-                    ? "ascending"
-                    : isSorted === "desc"
-                      ? "descending"
-                      : "none"
+                  isSorted === "asc" ? "ascending" : isSorted === "desc" ? "descending" : "none"
                 }>
                 Deal Value
                 {isSorted === "asc" ? (
@@ -576,7 +525,7 @@ export default function TableCrm() {
           );
         },
         cell: ({ row }) => (
-          <div className="text-right font-medium  text-foreground text-sm tabular-nums">
+          <div className="text-right font-medium text-foreground text-sm tabular-nums">
             {formatCurrency(row.original.value)}
           </div>
         ),
@@ -590,10 +539,7 @@ export default function TableCrm() {
           return (
             <Badge
               variant="secondary"
-              className={cn(
-                "h-5 rounded-md px-2 font-medium text-[10px]",
-                config.badgeClass,
-              )}>
+              className={cn("h-5 rounded-md px-2 font-medium text-[10px]", config.badgeClass)}>
               {config.label}
             </Badge>
           );
@@ -618,7 +564,7 @@ export default function TableCrm() {
         accessorKey: "lastContact",
         header: "Last Activity",
         cell: ({ row }) => (
-          <span className=" text-muted-foreground text-xs tabular-nums">
+          <span className="text-muted-foreground text-xs tabular-nums">
             {row.original.lastContact}
           </span>
         ),
@@ -641,9 +587,7 @@ export default function TableCrm() {
                     <Ellipsis className="size-4" aria-hidden="true" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="end"
-                  className="w-44 rounded-xl p-1.5 shadow-none">
+                <DropdownMenuContent align="end" className="w-44 rounded-xl p-1.5 shadow-none">
                   <DropdownMenuLabel className="px-2 py-1 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
                     Deal Actions
                   </DropdownMenuLabel>
@@ -682,8 +626,7 @@ export default function TableCrm() {
   // Filtered dataset for global and stage filtering
   const filteredData = React.useMemo(() => {
     return data.filter((item) => {
-      const matchesStage =
-        stageFilter === "All" || item.stage === stageFilter;
+      const matchesStage = stageFilter === "All" || item.stage === stageFilter;
       if (!matchesStage) return false;
 
       if (!globalFilter.trim()) return true;
@@ -716,9 +659,7 @@ export default function TableCrm() {
     getPaginationRowModel: getPaginationRowModel(),
   });
 
-  const selectedCount = Object.keys(rowSelection).filter(
-    (id) => rowSelection[id],
-  ).length;
+  const selectedCount = Object.keys(rowSelection).filter((id) => rowSelection[id]).length;
 
   const resetAllFilters = React.useCallback(() => {
     setGlobalFilter("");
@@ -766,9 +707,7 @@ export default function TableCrm() {
                     onClick={() => setStageFilter(stage)}
                     className="flex cursor-pointer items-center justify-between rounded-lg px-2 py-1.5 text-xs">
                     <span>{stage === "All" ? "All Stages" : stage}</span>
-                    {stageFilter === stage && (
-                      <Check className="size-3.5 text-foreground" />
-                    )}
+                    {stageFilter === stage && <Check className="size-3.5 text-foreground" />}
                   </DropdownMenuItem>
                 ),
               )}
@@ -794,15 +733,12 @@ export default function TableCrm() {
               <DropdownMenuSeparator />
               {table
                 .getAllColumns()
-                .filter(
-                  (column) =>
-                    typeof column.accessorFn !== "undefined" && column.getCanHide(),
-                )
+                .filter((column) => typeof column.accessorFn !== "undefined" && column.getCanHide())
                 .map((column) => {
                   return (
                     <DropdownMenuCheckboxItem
                       key={column.id}
-                      className="cursor-pointer capitalize text-xs"
+                      className="cursor-pointer text-xs capitalize"
                       checked={column.getIsVisible()}
                       onCheckedChange={(value) => column.toggleVisibility(!!value)}>
                       {column.id === "leadName" ? "Customer" : column.id}
@@ -860,7 +796,7 @@ export default function TableCrm() {
             {globalFilter && (
               <Badge
                 variant="secondary"
-                className="gap-1 rounded-md border border-border/40 bg-muted px-2 py-0.5 font-normal text-foreground text-xs inset-shadow-xs inset-shadow-foreground/10">
+                className="inset-shadow-foreground/10 inset-shadow-xs gap-1 rounded-md border border-border/40 bg-muted px-2 py-0.5 font-normal text-foreground text-xs">
                 Search: &ldquo;{globalFilter}&rdquo;
                 <X
                   className="size-3 cursor-pointer opacity-70 hover:opacity-100"
@@ -872,7 +808,7 @@ export default function TableCrm() {
             {stageFilter !== "All" && (
               <Badge
                 variant="secondary"
-                className="gap-1 rounded-md border border-border/40 bg-muted px-2 py-0.5 font-normal text-foreground text-xs inset-shadow-xs inset-shadow-foreground/10">
+                className="inset-shadow-foreground/10 inset-shadow-xs gap-1 rounded-md border border-border/40 bg-muted px-2 py-0.5 font-normal text-foreground text-xs">
                 Stage: {stageFilter}
                 <X
                   className="size-3 cursor-pointer opacity-70 hover:opacity-100"
@@ -895,7 +831,7 @@ export default function TableCrm() {
 
       {/* Bulk Actions Banner */}
       {selectedCount > 0 && (
-        <div className="fade-in flex flex-wrap items-center justify-between gap-3 rounded-xl bg-muted/60 p-2.5 px-4 animate-in text-xs duration-200">
+        <div className="fade-in flex animate-in flex-wrap items-center justify-between gap-3 rounded-xl bg-muted/60 p-2.5 px-4 text-xs duration-200">
           <div className="flex items-center gap-2">
             <span className="font-medium text-foreground">
               {selectedCount} of {data.length} deal(s) selected
@@ -918,16 +854,16 @@ export default function TableCrm() {
                   Select Stage
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                {(["Lead", "Qualified", "Proposal", "Negotiation", "Won", "Lost"] as DealStage[]).map(
-                  (stage) => (
-                    <DropdownMenuItem
-                      key={stage}
-                      onClick={() => handleBulkStageChange(stage)}
-                      className="cursor-pointer text-xs">
-                      {stage}
-                    </DropdownMenuItem>
-                  ),
-                )}
+                {(
+                  ["Lead", "Qualified", "Proposal", "Negotiation", "Won", "Lost"] as DealStage[]
+                ).map((stage) => (
+                  <DropdownMenuItem
+                    key={stage}
+                    onClick={() => handleBulkStageChange(stage)}
+                    className="cursor-pointer text-xs">
+                    {stage}
+                  </DropdownMenuItem>
+                ))}
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -957,7 +893,6 @@ export default function TableCrm() {
       <div
         role="region"
         aria-label="CRM Deals and Accounts Datagrid"
-        tabIndex={0}
         className="w-full overflow-x-auto rounded-xl border border-border/40 focus:outline-none focus:ring-1 focus:ring-ring/40">
         <Table className="min-w-[840px] text-xs sm:text-sm">
           <TableHeader>
@@ -967,13 +902,10 @@ export default function TableCrm() {
                   return (
                     <TableHead
                       key={header.id}
-                      className="h-10 text-xs font-medium text-muted-foreground">
+                      className="h-10 font-medium text-muted-foreground text-xs">
                       {header.isPlaceholder
                         ? null
-                        : flexRender(
-                            header.column.columnDef.header,
-                            header.getContext(),
-                          )}
+                        : flexRender(header.column.columnDef.header, header.getContext())}
                     </TableHead>
                   );
                 })}
@@ -989,26 +921,19 @@ export default function TableCrm() {
                   className="transition-colors hover:bg-muted/40 data-[state=selected]:bg-muted/60">
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id} className="py-3">
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
-                      )}
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
                 </TableRow>
               ))
             ) : (
               <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className="h-44 text-center">
+                <TableCell colSpan={columns.length} className="h-44 text-center">
                   <div className="flex flex-col items-center justify-center space-y-2.5">
                     <div className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
                       <Filter className="size-5" aria-hidden="true" />
                     </div>
-                    <p className="font-medium text-foreground text-sm">
-                      No matching deals found
-                    </p>
+                    <p className="font-medium text-foreground text-sm">No matching deals found</p>
                     <p className="text-muted-foreground text-xs">
                       Try adjusting your keywords, stage filter, or column options.
                     </p>
@@ -1030,20 +955,19 @@ export default function TableCrm() {
       </div>
 
       {/* Pagination Footer */}
-      <div className="flex flex-col items-center justify-between gap-3 pt-2 sm:flex-row text-xs">
+      <div className="flex flex-col items-center justify-between gap-3 pt-2 text-xs sm:flex-row">
         {/* Left: Row Count & Selection Info */}
         <div className="text-muted-foreground">
           {selectedCount > 0 ? (
             <span>
-              <strong className="font-medium text-foreground">{selectedCount}</strong>{" "}
-              of {filteredData.length} row(s) selected
+              <strong className="font-medium text-foreground">{selectedCount}</strong> of{" "}
+              {filteredData.length} row(s) selected
             </span>
           ) : (
             <span>
               Showing{" "}
               <strong className="font-medium text-foreground">
-                {table.getState().pagination.pageIndex *
-                  table.getState().pagination.pageSize +
+                {table.getState().pagination.pageIndex * table.getState().pagination.pageSize +
                   (filteredData.length > 0 ? 1 : 0)}
               </strong>{" "}
               to{" "}
@@ -1054,10 +978,7 @@ export default function TableCrm() {
                   filteredData.length,
                 )}
               </strong>{" "}
-              of{" "}
-              <strong className="font-medium text-foreground">
-                {filteredData.length}
-              </strong>{" "}
+              of <strong className="font-medium text-foreground">{filteredData.length}</strong>{" "}
               deals
             </span>
           )}

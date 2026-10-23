@@ -16,11 +16,7 @@ interface RegisteredItem {
 interface MessageScrollerContextValue {
   viewportRef: React.RefObject<HTMLDivElement | null>;
   contentRef: React.RefObject<HTMLDivElement | null>;
-  registerItem: (
-    id: string,
-    element: HTMLElement,
-    isAnchor: boolean,
-  ) => () => void;
+  registerItem: (id: string, element: HTMLElement, isAnchor: boolean) => () => void;
   scrollToMessage: (
     messageId: string,
     options?: { behavior?: ScrollBehavior; block?: ScrollLogicalPosition },
@@ -40,9 +36,7 @@ interface MessageScrollerContextValue {
   scrollPreviousItemPeek: number;
 }
 
-const MessageScrollerContext = React.createContext<MessageScrollerContextValue | null>(
-  null,
-);
+const MessageScrollerContext = React.createContext<MessageScrollerContextValue | null>(null);
 
 export function useMessageScroller(): {
   scrollToMessage: (
@@ -57,9 +51,7 @@ export function useMessageScroller(): {
 } {
   const context = React.useContext(MessageScrollerContext);
   if (!context) {
-    throw new Error(
-      "useMessageScroller must be used within a <MessageScrollerProvider>",
-    );
+    throw new Error("useMessageScroller must be used within a <MessageScrollerProvider>");
   }
   return {
     scrollToMessage: context.scrollToMessage,
@@ -77,9 +69,7 @@ export function useMessageScrollerVisibility(): {
 } {
   const context = React.useContext(MessageScrollerContext);
   if (!context) {
-    throw new Error(
-      "useMessageScrollerVisibility must be used within a <MessageScrollerProvider>",
-    );
+    throw new Error("useMessageScrollerVisibility must be used within a <MessageScrollerProvider>");
   }
 
   React.useEffect(() => {
@@ -98,9 +88,7 @@ export function useMessageScrollerScrollable(): {
 } {
   const context = React.useContext(MessageScrollerContext);
   if (!context) {
-    throw new Error(
-      "useMessageScrollerScrollable must be used within a <MessageScrollerProvider>",
-    );
+    throw new Error("useMessageScrollerScrollable must be used within a <MessageScrollerProvider>");
   }
   return {
     start: context.canScrollStart,
@@ -132,16 +120,12 @@ export function MessageScrollerProvider({
   const itemCounterRef = React.useRef(0);
   const queuedScrollMessageIdRef = React.useRef<string | null>(null);
 
-  const [isPendingScroll, setIsPendingScroll] = React.useState(
-    defaultScrollPosition !== "start",
-  );
+  const [isPendingScroll, setIsPendingScroll] = React.useState(defaultScrollPosition !== "start");
   const [canScrollStart, setCanScrollStart] = React.useState(false);
   const [canScrollEnd, setCanScrollEnd] = React.useState(false);
   const [isAutoScrolling, setIsAutoScrolling] = React.useState(false);
 
-  const [currentAnchorId, setCurrentAnchorId] = React.useState<string | null>(
-    null,
-  );
+  const [currentAnchorId, setCurrentAnchorId] = React.useState<string | null>(null);
   const [visibleMessageIds, setVisibleMessageIds] = React.useState<string[]>([]);
   const visibilitySubscribersCountRef = React.useRef(0);
 
@@ -151,8 +135,8 @@ export function MessageScrollerProvider({
   const isInitializedRef = React.useRef(false);
 
   // Prepend preservation references
-  const firstVisibleItemIdRef = React.useRef<string | null>(null);
-  const firstVisibleOffsetTopRef = React.useRef<number>(0);
+  const _firstVisibleItemIdRef = React.useRef<string | null>(null);
+  const _firstVisibleOffsetTopRef = React.useRef<number>(0);
 
   const subscribeVisibility = React.useCallback(() => {
     visibilitySubscribersCountRef.current += 1;
@@ -222,47 +206,53 @@ export function MessageScrollerProvider({
   }, [scrollPreviousItemPeek]);
 
   // Programmatic scroll to end (strictly scoped to viewport, NEVER scrolls window)
-  const scrollToEnd = React.useCallback((options?: { behavior?: ScrollBehavior }) => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
+  const scrollToEnd = React.useCallback(
+    (options?: { behavior?: ScrollBehavior }) => {
+      const viewport = viewportRef.current;
+      if (!viewport) return;
 
-    isFollowingLiveEdgeRef.current = true;
-    const targetTop = viewport.scrollHeight - viewport.clientHeight;
+      isFollowingLiveEdgeRef.current = true;
+      const targetTop = viewport.scrollHeight - viewport.clientHeight;
 
-    if (options?.behavior === "smooth") {
-      setIsAutoScrolling(true);
-      viewport.scrollTo({ top: targetTop, behavior: "smooth" });
-      const timer = setTimeout(() => {
-        setIsAutoScrolling(false);
+      if (options?.behavior === "smooth") {
+        setIsAutoScrolling(true);
+        viewport.scrollTo({ top: targetTop, behavior: "smooth" });
+        const timer = setTimeout(() => {
+          setIsAutoScrolling(false);
+          updateScrollability();
+        }, 450);
+        return () => clearTimeout(timer);
+      } else {
+        viewport.scrollTop = targetTop;
         updateScrollability();
-      }, 450);
-      return () => clearTimeout(timer);
-    } else {
-      viewport.scrollTop = targetTop;
-      updateScrollability();
-    }
-  }, [updateScrollability]);
+      }
+    },
+    [updateScrollability],
+  );
 
   // Programmatic scroll to start
-  const scrollToStart = React.useCallback((options?: { behavior?: ScrollBehavior }) => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
+  const scrollToStart = React.useCallback(
+    (options?: { behavior?: ScrollBehavior }) => {
+      const viewport = viewportRef.current;
+      if (!viewport) return;
 
-    isFollowingLiveEdgeRef.current = false;
+      isFollowingLiveEdgeRef.current = false;
 
-    if (options?.behavior === "smooth") {
-      setIsAutoScrolling(true);
-      viewport.scrollTo({ top: 0, behavior: "smooth" });
-      const timer = setTimeout(() => {
-        setIsAutoScrolling(false);
+      if (options?.behavior === "smooth") {
+        setIsAutoScrolling(true);
+        viewport.scrollTo({ top: 0, behavior: "smooth" });
+        const timer = setTimeout(() => {
+          setIsAutoScrolling(false);
+          updateScrollability();
+        }, 450);
+        return () => clearTimeout(timer);
+      } else {
+        viewport.scrollTop = 0;
         updateScrollability();
-      }, 450);
-      return () => clearTimeout(timer);
-    } else {
-      viewport.scrollTop = 0;
-      updateScrollability();
-    }
-  }, [updateScrollability]);
+      }
+    },
+    [updateScrollability],
+  );
 
   // Programmatic scroll to a specific message item
   const scrollToMessage = React.useCallback(
@@ -371,10 +361,7 @@ export function MessageScrollerProvider({
       }
 
       if (lastAnchorItem && lastAnchorId) {
-        const targetTop = Math.max(
-          0,
-          lastAnchorItem.element.offsetTop - scrollPreviousItemPeek,
-        );
+        const targetTop = Math.max(0, lastAnchorItem.element.offsetTop - scrollPreviousItemPeek);
         viewport.scrollTop = targetTop;
         setCurrentAnchorId(lastAnchorId);
       } else {
@@ -387,12 +374,7 @@ export function MessageScrollerProvider({
       updateScrollability();
       updateVisibility();
     }
-  }, [
-    defaultScrollPosition,
-    scrollPreviousItemPeek,
-    updateScrollability,
-    updateVisibility,
-  ]);
+  }, [defaultScrollPosition, scrollPreviousItemPeek, updateScrollability, updateVisibility]);
 
   // Set up resize and mutation observer for live edge following and prepend preservation
   React.useEffect(() => {
@@ -474,11 +456,7 @@ export function MessageScrollerProvider({
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (
-        ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(
-          e.key,
-        )
-      ) {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
         handleUserIntent();
       }
     };
@@ -535,7 +513,7 @@ export function MessageScrollerProvider({
 
   return (
     <MessageScrollerContext.Provider value={contextValue}>
-      <div className={cn("relative flex h-full w-full flex-col min-h-0", className)}>
+      <div className={cn("relative flex h-full min-h-0 w-full flex-col", className)}>
         {children}
       </div>
     </MessageScrollerContext.Provider>
@@ -544,11 +522,7 @@ export function MessageScrollerProvider({
 
 export interface MessageScrollerProps extends React.HTMLAttributes<HTMLDivElement> {}
 
-export function MessageScroller({
-  className,
-  children,
-  ...props
-}: MessageScrollerProps) {
+export function MessageScroller({ className, children, ...props }: MessageScrollerProps) {
   const context = React.useContext(MessageScrollerContext);
 
   const scrollableAttr =
@@ -564,18 +538,14 @@ export function MessageScroller({
     <div
       data-scrollable={scrollableAttr}
       data-autoscrolling={context?.isAutoScrolling ? "true" : undefined}
-      className={cn(
-        "relative flex h-full w-full min-h-0 flex-col overflow-hidden",
-        className,
-      )}
+      className={cn("relative flex h-full min-h-0 w-full flex-col overflow-hidden", className)}
       {...props}>
       {children}
     </div>
   );
 }
 
-export interface MessageScrollerViewportProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface MessageScrollerViewportProps extends React.HTMLAttributes<HTMLDivElement> {
   suppressHydrationWarning?: boolean;
 }
 
@@ -587,9 +557,7 @@ export function MessageScrollerViewport({
 }: MessageScrollerViewportProps) {
   const context = React.useContext(MessageScrollerContext);
   if (!context) {
-    throw new Error(
-      "MessageScrollerViewport must be used within a MessageScrollerProvider",
-    );
+    throw new Error("MessageScrollerViewport must be used within a MessageScrollerProvider");
   }
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
@@ -610,12 +578,11 @@ export function MessageScrollerViewport({
       ref={context.viewportRef}
       role="region"
       aria-label="Messages"
-      tabIndex={0}
       onScroll={handleScroll}
       data-pending-scroll={context.isPendingScroll ? "" : undefined}
       data-autoscrolling={context.isAutoScrolling ? "true" : undefined}
       className={cn(
-        "w-full flex-1 min-h-0 overflow-y-auto outline-none data-[pending-scroll]:invisible",
+        "min-h-0 w-full flex-1 overflow-y-auto outline-none data-[pending-scroll]:invisible",
         className,
       )}
       {...props}>
@@ -624,8 +591,7 @@ export function MessageScrollerViewport({
   );
 }
 
-export interface MessageScrollerContentProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface MessageScrollerContentProps extends React.HTMLAttributes<HTMLDivElement> {
   ariaBusy?: boolean;
 }
 
@@ -637,9 +603,7 @@ export function MessageScrollerContent({
 }: MessageScrollerContentProps) {
   const context = React.useContext(MessageScrollerContext);
   if (!context) {
-    throw new Error(
-      "MessageScrollerContent must be used within a MessageScrollerProvider",
-    );
+    throw new Error("MessageScrollerContent must be used within a MessageScrollerProvider");
   }
 
   return (
@@ -648,15 +612,14 @@ export function MessageScrollerContent({
       role="log"
       aria-relevant="additions"
       aria-busy={ariaBusy}
-      className={cn("flex flex-col min-h-full", className)}
+      className={cn("flex min-h-full flex-col", className)}
       {...props}>
       {children}
     </div>
   );
 }
 
-export interface MessageScrollerItemProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface MessageScrollerItemProps extends React.HTMLAttributes<HTMLDivElement> {
   messageId?: string;
   scrollAnchor?: boolean;
 }
@@ -709,9 +672,7 @@ export function MessageScrollerButton({
 }: MessageScrollerButtonProps) {
   const context = React.useContext(MessageScrollerContext);
   if (!context) {
-    throw new Error(
-      "MessageScrollerButton must be used within a MessageScrollerProvider",
-    );
+    throw new Error("MessageScrollerButton must be used within a MessageScrollerProvider");
   }
 
   const isEnd = direction === "end";
@@ -732,8 +693,8 @@ export function MessageScrollerButton({
     <div
       className={cn(
         "pointer-events-none absolute right-4 bottom-4 z-10 transition-all duration-200",
-        !canScroll && "opacity-0 translate-y-1 invisible",
-        canScroll && "pointer-events-auto opacity-100 translate-y-0",
+        !canScroll && "invisible translate-y-1 opacity-0",
+        canScroll && "pointer-events-auto translate-y-0 opacity-100",
       )}>
       <Button
         type="button"
@@ -744,17 +705,13 @@ export function MessageScrollerButton({
         aria-label={isEnd ? "Scroll to latest messages" : "Scroll to earliest messages"}
         onClick={handleClick}
         className={cn(
-          "h-8 gap-1.5 rounded-full px-3 text-xs font-normal shadow-none transition-all",
+          "h-8 gap-1.5 rounded-full px-3 font-normal text-xs shadow-none transition-all",
           className,
         )}
         {...props}>
         {children ?? (
           <>
-            {isEnd ? (
-              <ArrowDown className="size-3.5" />
-            ) : (
-              <ArrowUp className="size-3.5" />
-            )}
+            {isEnd ? <ArrowDown className="size-3.5" /> : <ArrowUp className="size-3.5" />}
             <span>{isEnd ? "Jump to latest" : "Jump to earliest"}</span>
           </>
         )}

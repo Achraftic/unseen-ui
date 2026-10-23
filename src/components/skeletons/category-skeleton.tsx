@@ -14,7 +14,6 @@ import {
 } from "./card-skeletons";
 import {
   AiModelSelector01Skeleton,
-  Chat02Skeleton,
   ChatAssistant01Skeleton,
   PromptInput01Skeleton,
   FloatingChatButtonSkeleton,
@@ -59,7 +58,6 @@ import {
   Faq02Skeleton,
   Faq03Skeleton,
   TableProductsSkeleton,
-  Table01Skeleton,
   TableCrmSkeleton,
   Team01Skeleton,
   Testimonials01Skeleton,

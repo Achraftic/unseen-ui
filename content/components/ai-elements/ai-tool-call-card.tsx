@@ -5,7 +5,7 @@
 "use client";
 
 import * as React from "react";
-import { Terminal, Check, X, ShieldAlert, ChevronRight } from "lucide-react";
+import { Terminal, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -23,22 +23,25 @@ export default function AiToolCallCard() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-foreground">Action Authorization</span>
-                <Badge variant="outline" className="text-[10px] uppercase font-mono">
+                <span className="font-medium text-foreground text-sm">Action Authorization</span>
+                <Badge variant="outline" className="font-mono text-[10px] uppercase">
                   tool: send_invitation
                 </Badge>
               </div>
-              <p className="text-xs text-muted-foreground">The AI requested permission to execute an external call</p>
+              <p className="text-muted-foreground text-xs">
+                The AI requested permission to execute an external call
+              </p>
             </div>
           </div>
         </div>
 
         {/* Function Arguments / Payload */}
         <div className="rounded-2xl bg-muted/40 p-4 font-mono text-xs">
-          <div className="text-muted-foreground mb-1.5">// Function Payload</div>
-          <div className="text-foreground space-y-0.5">
+          <div className="mb-1.5 text-muted-foreground">{/* Function Payload */}</div>
+          <div className="space-y-0.5 text-foreground">
             <div>
-              <span className="text-muted-foreground">recipient:</span> &quot;alex.dev@example.com&quot;
+              <span className="text-muted-foreground">recipient:</span>{" "}
+              &quot;alex.dev@example.com&quot;
             </div>
             <div>
               <span className="text-muted-foreground">role:</span> &quot;workspace_admin&quot;
@@ -56,8 +59,7 @@ export default function AiToolCallCard() {
               variant="outline"
               size="sm"
               onClick={() => setStatus("rejected")}
-              className="h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
-            >
+              className="h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground">
               <X className="size-3.5" />
               <span>Reject</span>
             </Button>
@@ -65,15 +67,16 @@ export default function AiToolCallCard() {
               variant="default"
               size="sm"
               onClick={() => setStatus("approved")}
-              className="h-8 gap-1.5 text-xs"
-            >
+              className="h-8 gap-1.5 text-xs">
               <Check className="size-3.5" />
               <span>Approve Action</span>
             </Button>
           </div>
         ) : (
-          <div className="rounded-2xl bg-muted/20 p-3 text-center text-xs text-foreground font-medium">
-            {status === "approved" ? "✓ Action approved and executed successfully." : "✕ Action execution cancelled."}
+          <div className="rounded-2xl bg-muted/20 p-3 text-center font-medium text-foreground text-xs">
+            {status === "approved"
+              ? "✓ Action approved and executed successfully."
+              : "✕ Action execution cancelled."}
           </div>
         )}
       </div>

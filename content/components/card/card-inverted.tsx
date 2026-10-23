@@ -10,12 +10,12 @@ export default function CardInverted() {
   const tags = ["Accessible", "Customizable", "Open Source"];
 
   return (
-    <div className="relative z-0 overflow-hidden   rounded-3xl">
-      <div className="inverted-radius min-h-60 h-max min-w-80   bg-card" />
+    <div className="relative z-0 overflow-hidden rounded-3xl">
+      <div className="inverted-radius h-max min-h-60 min-w-80 bg-card" />
       {/* Ambient hardcoded glowing gradients */}
       <div className="absolute right-0 bottom-0 size-32 rounded-full bg-gradient-to-tl from-[#0055FF]/70 via-[#3171C6]/40 to-transparent blur-2xl" />
       <div className="absolute top-36 right-0 size-28 rounded-full bg-gradient-to-bl from-[#0055FF]/30 to-[#3171C6]/20 blur-2xl" />
-      <div className="group absolute top-0 right-2 z-20 grid size-14 cursor-pointer place-items-center rounded-full border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9]  transition-transform duration-300 ">
+      <div className="group absolute top-0 right-2 z-20 grid size-14 cursor-pointer place-items-center rounded-full border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] transition-transform duration-300">
         <ArrowUpRight
           size={36}
           strokeWidth={1.75}
@@ -30,9 +30,7 @@ export default function CardInverted() {
         </h2>
         <div className="flex flex-wrap gap-2 text-foreground text-xs">
           {tags.map((tag, i) => (
-            <span key={i}>
-              {tag}
-            </span>
+            <span key={i}>{tag}</span>
           ))}
         </div>
       </div>

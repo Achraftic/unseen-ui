@@ -7,7 +7,6 @@
 import * as React from "react";
 import { ThumbsDown, Check, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 
 const CATEGORIES = [
   "Inaccurate facts",
@@ -35,12 +34,14 @@ export default function AiFeedbackModal() {
   return (
     <div className="w-full max-w-xl p-2 sm:p-4">
       {submitted ? (
-        <div className="flex flex-col items-center justify-center py-6 text-center space-y-2">
+        <div className="flex flex-col items-center justify-center space-y-2 py-6 text-center">
           <div className="flex size-10 items-center justify-center rounded-full bg-muted text-foreground">
             <Check className="size-5" />
           </div>
-          <h4 className="text-sm font-medium text-foreground">Feedback Submitted</h4>
-          <p className="text-xs text-muted-foreground">Thank you for helping improve model response quality.</p>
+          <h4 className="font-medium text-foreground text-sm">Feedback Submitted</h4>
+          <p className="text-muted-foreground text-xs">
+            Thank you for helping improve model response quality.
+          </p>
         </div>
       ) : (
         <div className="space-y-5">
@@ -50,8 +51,8 @@ export default function AiFeedbackModal() {
               <ThumbsDown className="size-4" />
             </div>
             <div>
-              <h3 className="text-sm font-medium text-foreground">Provide Output Feedback</h3>
-              <p className="text-xs text-muted-foreground">What went wrong with this generation?</p>
+              <h3 className="font-medium text-foreground text-sm">Provide Output Feedback</h3>
+              <p className="text-muted-foreground text-xs">What went wrong with this generation?</p>
             </div>
           </div>
 
@@ -66,10 +67,9 @@ export default function AiFeedbackModal() {
                   onClick={() => toggleCategory(cat)}
                   className={`rounded-full px-3 py-1 text-xs transition-colors ${
                     isPicked
-                      ? "bg-foreground text-background font-medium"
+                      ? "bg-foreground font-medium text-background"
                       : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
-                  }`}
-                >
+                  }`}>
                   {cat}
                 </button>
               );
@@ -83,7 +83,7 @@ export default function AiFeedbackModal() {
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="What could be improved? (optional)"
-              className="w-full resize-none bg-transparent text-xs text-foreground placeholder:text-muted-foreground focus:outline-none"
+              className="w-full resize-none bg-transparent text-foreground text-xs placeholder:text-muted-foreground focus:outline-none"
             />
           </div>
 
@@ -94,8 +94,7 @@ export default function AiFeedbackModal() {
               size="sm"
               onClick={handleSubmit}
               disabled={selected.length === 0 && !comment.trim()}
-              className="h-8 gap-1.5 text-xs"
-            >
+              className="h-8 gap-1.5 text-xs">
               <span>Submit Feedback</span>
               <Send className="size-3" />
             </Button>

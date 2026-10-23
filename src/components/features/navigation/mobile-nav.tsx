@@ -114,7 +114,9 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
                   <span>{siteConfig.name} Docs</span>
                 </Link>
               </DrawerTitle>
-              <DrawerDescription className="sr-only">Documentation navigation menu</DrawerDescription>
+              <DrawerDescription className="sr-only">
+                Documentation navigation menu
+              </DrawerDescription>
             </div>
           </DrawerHeader>
 

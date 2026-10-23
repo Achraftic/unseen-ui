@@ -136,9 +136,9 @@ export default function OtpForm() {
                 }}
                 type="text"
                 inputMode="numeric"
-                autoComplete="one-time-code" 
-                data-1p-ignore   
-                data-lpignore="true" 
+                autoComplete="one-time-code"
+                data-1p-ignore
+                data-lpignore="true"
                 spellCheck={false}
                 maxLength={1}
                 aria-label={`Digit ${index + 1} of 4`}

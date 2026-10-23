@@ -5,8 +5,7 @@
 "use client";
 
 import * as React from "react";
-import { Code2, PenTool, Lightbulb, Bot, Check, Sliders } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Code2, PenTool, Lightbulb, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +22,8 @@ const TEMPLATES: Template[] = [
     id: "coder",
     name: "Senior Architect",
     icon: Code2,
-    description: "Generates clean TypeScript code adhering to best practices and performance standards.",
+    description:
+      "Generates clean TypeScript code adhering to best practices and performance standards.",
     temperature: 0.2,
   },
   {
@@ -37,7 +37,8 @@ const TEMPLATES: Template[] = [
     id: "brainstormer",
     name: "Strategy Ideator",
     icon: Lightbulb,
-    description: "Explores divergent possibilities, risk analysis, and alternative solution angles.",
+    description:
+      "Explores divergent possibilities, risk analysis, and alternative solution angles.",
     temperature: 0.9,
   },
 ];
@@ -58,8 +59,10 @@ export default function PromptTemplateMatrix() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-medium text-foreground">Agent Persona & Parameters</h3>
-            <p className="text-xs text-muted-foreground">Select a persona template to automatically configure behavior</p>
+            <h3 className="font-medium text-foreground text-sm">Agent Persona & Parameters</h3>
+            <p className="text-muted-foreground text-xs">
+              Select a persona template to automatically configure behavior
+            </p>
           </div>
           <Badge variant="secondary" className="text-xs">
             Temp {temp}
@@ -79,14 +82,18 @@ export default function PromptTemplateMatrix() {
                   "cursor-pointer rounded-2xl p-4 transition-all",
                   isSelected
                     ? "bg-muted text-foreground ring-1 ring-ring"
-                    : "bg-muted/40 text-muted-foreground hover:bg-muted/70"
-                )}
-              >
+                    : "bg-muted/40 text-muted-foreground hover:bg-muted/70",
+                )}>
                 <div className="flex items-center justify-between pb-2">
-                  <Icon className={cn("size-4", isSelected ? "text-foreground" : "text-muted-foreground")} />
+                  <Icon
+                    className={cn(
+                      "size-4",
+                      isSelected ? "text-foreground" : "text-muted-foreground",
+                    )}
+                  />
                   {isSelected && <Check className="size-3.5 text-foreground" />}
                 </div>
-                <h4 className="text-xs font-medium text-foreground">{t.name}</h4>
+                <h4 className="font-medium text-foreground text-xs">{t.name}</h4>
                 <p className="mt-1 line-clamp-2 text-[11px] text-muted-foreground leading-normal">
                   {t.description}
                 </p>
@@ -96,7 +103,7 @@ export default function PromptTemplateMatrix() {
         </div>
 
         {/* Temperature Fine Tuning */}
-        <div className="rounded-2xl bg-muted/30 p-4 space-y-2">
+        <div className="space-y-2 rounded-2xl bg-muted/30 p-4">
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-foreground">Creativity / Temperature</span>
             <span className="text-muted-foreground">{temp}</span>
@@ -108,9 +115,9 @@ export default function PromptTemplateMatrix() {
             step="0.05"
             value={temp}
             onChange={(e) => setTemp(parseFloat(e.target.value))}
-            className="w-full accent-foreground cursor-pointer"
+            className="w-full cursor-pointer accent-foreground"
           />
-          <div className="flex justify-between text-[10px] text-muted-foreground pt-1">
+          <div className="flex justify-between pt-1 text-[10px] text-muted-foreground">
             <span>Precise (0.0)</span>
             <span>Balanced (0.5)</span>
             <span>Creative (1.0)</span>

@@ -186,7 +186,7 @@ export default function ChatAssistant01() {
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);
-  const messagesViewportRef = React.useRef<HTMLDivElement>(null);
+  const _messagesViewportRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     setIsSidebarOpen(!isMobile);
@@ -234,9 +234,7 @@ export default function ChatAssistant01() {
         tokenIndex += 2;
         const currentSlice = tokens.slice(0, tokenIndex).join(" ");
         setMessages((prev) =>
-          prev.map((msg) =>
-            msg.id === streamId ? { ...msg, content: currentSlice } : msg,
-          ),
+          prev.map((msg) => (msg.id === streamId ? { ...msg, content: currentSlice } : msg)),
         );
 
         if (tokenIndex >= tokens.length) {
@@ -440,7 +438,7 @@ export default function ChatAssistant01() {
           autoScroll
           defaultScrollPosition="last-anchor"
           scrollPreviousItemPeek={48}
-          className="flex-1 min-h-0">
+          className="min-h-0 flex-1">
           <MessageScroller className="h-full">
             <MessageScrollerViewport className="p-3 sm:p-6">
               <MessageScrollerContent ariaBusy={isSending} className="min-h-full">
@@ -532,7 +530,9 @@ export default function ChatAssistant01() {
                                     <span className="font-medium text-foreground text-xs">
                                       Reasoning Process
                                     </span>
-                                    <span className="text-[10px] text-muted-foreground">Model Trace</span>
+                                    <span className="text-[10px] text-muted-foreground">
+                                      Model Trace
+                                    </span>
                                   </div>
                                   <div className="max-h-52 overflow-y-auto whitespace-pre-wrap font-sans text-[11.5px] text-muted-foreground/90 leading-relaxed">
                                     {message.thought}

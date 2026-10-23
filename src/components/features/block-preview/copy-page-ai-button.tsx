@@ -22,7 +22,7 @@ export function CopyPageAiButton({ block, className = "" }: CopyPageAiButtonProp
       const content = generateBlockPageAiPrompt(block, origin);
       await navigator.clipboard.writeText(content);
       setCopied(true);
-  
+
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error("Failed to copy block page for AI agent:", err);
@@ -48,7 +48,7 @@ export function CopyPageAiButton({ block, className = "" }: CopyPageAiButtonProp
         </>
       ) : (
         <>
-          <Copy className="size-3.5 " aria-hidden="true" />
+          <Copy className="size-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Copy Page </span>
           <span className="sm:hidden">Copy for AI</span>
         </>

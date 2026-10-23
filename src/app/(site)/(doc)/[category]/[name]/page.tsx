@@ -1,7 +1,5 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { codeToHtml } from "shiki";
 import { getAllBlocks, getBlock, getAdjacentBlocks } from "@/lib/registry";
 
@@ -158,15 +156,12 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
       <JsonLd data={blockStructuredData} />
       <div className="w-full">
         {/* Breadcrumbs / Back navigation */}
-       
 
         {/* Block Header */}
         <div className="mb-10 space-y-3.5">
           <div className="flex flex-wrap-reverse items-center justify-between gap-4">
             <div className="relative inline-flex items-center">
-              <h1 className="  text-3xl text-foreground tracking-tight sm:text-4xl">
-                {block.title}
-              </h1>
+              <h1 className="text-3xl text-foreground tracking-tight sm:text-4xl">{block.title}</h1>
               {block.isNew && (
                 <Badge className="absolute -top-4 -right-5 sm:-right-10" variant="info">
                   New

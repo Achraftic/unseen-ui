@@ -39,7 +39,7 @@ export function MetallicButtonOutline({
     <div
       className={cn(
         "group relative inline-flex items-center justify-center overflow-hidden rounded-md p-[2px] transition-all duration-200 hover:brightness-105 active:scale-[0.98]",
-        "[&_[data-slot=button]]:border-0 [&_[data-slot=button]]:shadow-none [&_[data-slot=button]]:rounded-[inherit]",
+        "[&_[data-slot=button]]:rounded-[inherit] [&_[data-slot=button]]:border-0 [&_[data-slot=button]]:shadow-none",
         className,
       )}>
       {/* Background Liquid Metallic Paint Shader - Acts as the animated metallic outline/ring */}
@@ -63,7 +63,7 @@ export function MetallicButtonOutline({
       </div>
 
       {/* Button content sitting inside the metallic ring */}
-      <div className="relative z-10 flex size-full items-center justify-center rounded-[inherit] overflow-hidden">
+      <div className="relative z-10 flex size-full items-center justify-center overflow-hidden rounded-[inherit]">
         {children}
       </div>
     </div>

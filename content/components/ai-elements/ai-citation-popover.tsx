@@ -10,11 +10,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from "@/components/ui/hover-card";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 
 interface SourceItem {
   id: number;
@@ -75,8 +71,7 @@ export default function AiCitationPopover() {
         <HoverCardTrigger asChild>
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-md bg-muted px-1.5 py-0.5 text-xs font-mono font-medium text-foreground transition-all duration-150 hover:bg-muted/80 hover:scale-105 active:scale-95 mx-0.5 align-baseline cursor-pointer"
-          >
+            className="mx-0.5 inline-flex cursor-pointer items-center justify-center rounded-md bg-muted px-1.5 py-0.5 align-baseline font-medium font-mono text-foreground text-xs transition-all duration-150 hover:scale-105 hover:bg-muted/80 active:scale-95">
             [{id}]
           </button>
         </HoverCardTrigger>
@@ -84,11 +79,10 @@ export default function AiCitationPopover() {
           align="start"
           side="bottom"
           sideOffset={8}
-          className="w-80 rounded-2xl bg-card p-4 shadow-none backdrop-blur-md"
-        >
+          className="w-80 rounded-2xl bg-card p-4 shadow-none backdrop-blur-md">
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <div className="flex items-center gap-1.5 text-muted-foreground text-xs">
                 <BookOpen className="size-3.5" />
                 <span>{item.domain}</span>
               </div>
@@ -98,13 +92,13 @@ export default function AiCitationPopover() {
               </Badge>
             </div>
             <div>
-              <h4 className="text-sm font-medium text-foreground leading-snug">{item.title}</h4>
-              <p className="mt-1.5 text-xs text-muted-foreground line-clamp-3 leading-relaxed">
+              <h4 className="font-medium text-foreground text-sm leading-snug">{item.title}</h4>
+              <p className="mt-1.5 line-clamp-3 text-muted-foreground text-xs leading-relaxed">
                 &ldquo;{item.snippet}&rdquo;
               </p>
             </div>
             <div className="pt-1">
-              <Button variant="outline" size="sm" className="w-full h-8 text-xs gap-1.5" asChild>
+              <Button variant="outline" size="sm" className="h-8 w-full gap-1.5 text-xs" asChild>
                 <a href={item.url} target="_blank" rel="noreferrer">
                   <span>Open verified source</span>
                   <ExternalLink className="size-3" />
@@ -148,21 +142,20 @@ export default function AiCitationPopover() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <BookCheck className="size-4 text-foreground" />
-            <span className="text-xs font-medium text-foreground">AI Grounded Synthesis</span>
+            <span className="font-medium text-foreground text-xs">AI Grounded Synthesis</span>
           </div>
-          <span className="text-xs text-muted-foreground">Hover citations to preview</span>
+          <span className="text-muted-foreground text-xs">Hover citations to preview</span>
         </div>
 
         {/* Real Markdown Answer Viewport */}
-        <div className="typeset typeset-chat text-sm leading-relaxed text-foreground [&>p]:mb-3 [&>ul]:mb-3 [&>h3]:text-sm [&>h3]:font-medium [&>h3]:mt-4 [&>h3]:mb-2">
+        <div className="typeset typeset-chat text-foreground text-sm leading-relaxed [&>h3]:mt-4 [&>h3]:mb-2 [&>h3]:font-medium [&>h3]:text-sm [&>p]:mb-3 [&>ul]:mb-3">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
               p: ({ children }) => <p>{parseWithCitations(children)}</p>,
               li: ({ children }) => <li>{parseWithCitations(children)}</li>,
               strong: ({ children }) => <strong>{parseWithCitations(children)}</strong>,
-            }}
-          >
+            }}>
             {markdownText}
           </ReactMarkdown>
         </div>

@@ -256,7 +256,9 @@ export default function PromptInput01() {
 
                       {isTyping && messages[messages.length - 1]?.role === "user" && (
                         <div className="flex w-max max-w-[85%] items-center px-1 py-1">
-                          <p className="shimmer text-muted-foreground text-xs">Generating response&hellip;</p>
+                          <p className="shimmer text-muted-foreground text-xs">
+                            Generating response&hellip;
+                          </p>
                         </div>
                       )}
                     </MessageScrollerContent>

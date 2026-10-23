@@ -50,7 +50,7 @@ export function SearchDialog({ categories, blocks }: SearchDialogProps) {
         size="sm"
         onClick={() => setOpen(true)}
         aria-label="Search blocks and categories"
-        className="hidden h-8 gap-2  px-2.5 text-muted-foreground text-xs hover:text-foreground sm:flex">
+        className="hidden h-8 gap-2 px-2.5 text-muted-foreground text-xs hover:text-foreground sm:flex">
         <Search className="size-3.5" aria-hidden="true" />
         <span className="hidden sm:inline">Search blocks...</span>
         <span className="sm:hidden">Search</span>
