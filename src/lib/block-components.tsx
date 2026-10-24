@@ -27,6 +27,7 @@ export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
   "login-with-email": dynamic(() => import("@content/components/auth/login-with-email"), { ssr: false }),
   "button-ambient-radiant": dynamic(() => import("@content/components/buttons/button-ambient-radiant"), { ssr: false }),
   "button-aurora": dynamic(() => import("@content/components/buttons/button-aurora"), { ssr: false }),
+  "button-blurred-triangles": dynamic(() => import("@content/components/buttons/button-blurred-triangles"), { ssr: false }),
   "button-collection-01": dynamic(() => import("@content/components/buttons/button-collection-01"), { ssr: false }),
   "button-editorial-pill": dynamic(() => import("@content/components/buttons/button-editorial-pill"), { ssr: false }),
   "button-frosted-glass": dynamic(() => import("@content/components/buttons/button-frosted-glass"), { ssr: false }),

@@ -22,3 +22,4 @@ export const ButtonTactileWrapPillSkeleton = ButtonCollection01Skeleton;
 export const ButtonSolarBeamSkeleton = ButtonCollection01Skeleton;
 export const ButtonEditorialPillSkeleton = ButtonCollection01Skeleton;
 export const ButtonSocialAuthSkeleton = ButtonCollection01Skeleton;
+export const ButtonBlurredTrianglesSkeleton = ButtonCollection01Skeleton;

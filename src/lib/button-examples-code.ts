@@ -394,6 +394,47 @@ export function SocialAuthCompact() {
 }`,
       };
 
+    case "button-blurred-triangles":
+      return {
+        sizesCode: `import { BlurredTrianglesButton } from "@/components/button-blurred-triangles";
+
+export function BlurredTrianglesButtonSizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <BlurredTrianglesButton size="xs">Extra Small</BlurredTrianglesButton>
+      <BlurredTrianglesButton size="sm">Small</BlurredTrianglesButton>
+      <BlurredTrianglesButton size="default">Default</BlurredTrianglesButton>
+      <BlurredTrianglesButton size="lg">Large</BlurredTrianglesButton>
+    </div>
+  );
+}`,
+        iconCode: `import { BlurredTrianglesButton } from "@/components/button-blurred-triangles";
+import { ArrowUpRight } from "lucide-react";
+
+export function BlurredTrianglesButtonWithIcon() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <BlurredTrianglesButton size="xs">
+        <span>Deploy</span>
+        <ArrowUpRight />
+      </BlurredTrianglesButton>
+      <BlurredTrianglesButton size="sm">
+        <span>Get Started</span>
+        <ArrowUpRight />
+      </BlurredTrianglesButton>
+      <BlurredTrianglesButton size="default">
+        <span>Get Started Free</span>
+        <ArrowUpRight />
+      </BlurredTrianglesButton>
+      <BlurredTrianglesButton size="lg">
+        <span>Explore Project</span>
+        <ArrowUpRight />
+      </BlurredTrianglesButton>
+    </div>
+  );
+}`,
+      };
+
     default:
       return null;
   }

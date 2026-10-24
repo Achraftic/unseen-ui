@@ -75,6 +75,7 @@ const NEW_BLOCK_NAMES = new Set([
   "button-tactile-wrap-pill",
   "button-solar-beam",
   "button-editorial-pill",
+  "button-blurred-triangles",
   "header-03",
   "pricing-03",
   "testimonials-02",

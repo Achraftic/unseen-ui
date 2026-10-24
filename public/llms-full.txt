@@ -15,7 +15,7 @@ To use blocks from this registry, configure your components.json file with the r
 }
 ```
 
-Total Blocks Available: 87
+Total Blocks Available: 88
 
 ## All Component Blocks
 
@@ -180,6 +180,13 @@ Total Blocks Available: 87
 - Description: Vibrant violet button featuring a luminous refracting light beam, smooth ring glow, and 4 engineered sizes.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-aurora`
 - URL: https://unseen-ui.vercel.app/buttons/button-aurora
+- Dependencies: class-variance-authority, cn, lucide-react
+
+### Blurred Triangles Button (`button-blurred-triangles`)
+- Category: buttons
+- Description: Modern emerald button featuring three concentric nested triangles in shifting tonal shades with ambient optical blur and micro-motion depth.
+- Install Command: `npx shadcn@latest add @unseen-ui/button-blurred-triangles`
+- URL: https://unseen-ui.vercel.app/buttons/button-blurred-triangles
 - Dependencies: class-variance-authority, cn, lucide-react
 
 ### Button Styles Collection (`button-collection-01`)

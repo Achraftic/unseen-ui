@@ -65,6 +65,13 @@ const BUTTON_SIZES_COMPONENTS: Record<string, ComponentType> = {
     () => import("@content/components/buttons/button-social-auth").then((m) => m.SocialAuthSolid),
     { ssr: false },
   ),
+  "button-blurred-triangles": dynamic(
+    () =>
+      import("@content/components/buttons/button-blurred-triangles").then(
+        (m) => m.ButtonBlurredTrianglesSizes,
+      ),
+    { ssr: false },
+  ),
 };
 
 const BUTTON_ICON_COMPONENTS: Record<string, ComponentType> = {
@@ -128,6 +135,13 @@ const BUTTON_ICON_COMPONENTS: Record<string, ComponentType> = {
   ),
   "button-social-auth": dynamic(
     () => import("@content/components/buttons/button-social-auth").then((m) => m.SocialAuthCompact),
+    { ssr: false },
+  ),
+  "button-blurred-triangles": dynamic(
+    () =>
+      import("@content/components/buttons/button-blurred-triangles").then(
+        (m) => m.ButtonBlurredTrianglesWithIcon,
+      ),
     { ssr: false },
   ),
 };

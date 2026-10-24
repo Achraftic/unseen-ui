@@ -13,6 +13,7 @@ import { TactileWrapPillButton } from "./button-tactile-wrap-pill";
 import { SolarBeamButton } from "./button-solar-beam";
 import { GraylessButton } from "./button-grayless";
 import { EditorialPillButton } from "./button-editorial-pill";
+import { BlurredTrianglesButton } from "./button-blurred-triangles";
 import {
   GoogleAuthButton,
   GithubAuthButton,
@@ -92,6 +93,14 @@ export default function ButtonCollection01() {
         <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
           <span className="text-muted-foreground text-xs">Editorial Pill</span>
           <EditorialPillButton>Book a call</EditorialPillButton>
+        </div>
+
+        {/* Blurred Triangles */}
+        <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
+          <span className="text-muted-foreground text-xs">Blurred Triangles</span>
+          <BlurredTrianglesButton>
+            <span>Launch Prism</span>
+          </BlurredTrianglesButton>
         </div>
 
         {/* Social Auth - Google */}
