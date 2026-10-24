@@ -15,7 +15,7 @@ To use blocks from this registry, configure your components.json file with the r
 }
 ```
 
-Total Blocks Available: 86
+Total Blocks Available: 87
 
 ## All Component Blocks
 
@@ -209,6 +209,14 @@ Total Blocks Available: 86
 - Install Command: `npx shadcn@latest add @unseen-ui/button-grayless`
 - URL: https://unseen-ui.vercel.app/buttons/button-grayless
 - Dependencies: class-variance-authority, cn, lucide-react
+
+### Social Auth Buttons (`button-social-auth`)
+- Category: buttons
+- Description: Cohesive OAuth authentication buttons for Google, GitHub, Apple, Microsoft, X, Discord, and GitLab with tactile single-surface alignment and self-contained SVGs.
+- Install Command: `npx shadcn@latest add @unseen-ui/button-social-auth`
+- URL: https://unseen-ui.vercel.app/buttons/button-social-auth
+- Registry Dependencies: button
+- Dependencies: class-variance-authority, cn
 
 ### Soft Destructive Button (`button-soft-destructive`)
 - Category: buttons

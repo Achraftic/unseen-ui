@@ -58,9 +58,7 @@ export default function PromptTemplateMatrix() {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-medium text-foreground text-sm">Persona & Parameters</h3>
-            <p className="text-muted-foreground text-xs">
-              Select a persona to tune behavior
-            </p>
+            <p className="text-muted-foreground text-xs">Select a persona to tune behavior</p>
           </div>
           <Badge variant="secondary" className="text-xs">
             Temp {temp}

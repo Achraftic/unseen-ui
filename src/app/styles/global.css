@@ -141,7 +141,7 @@
   --success-subtle: oklch(0.96 0.04 145);
   --success-subtle-foreground: oklch(0.4 0.15 145);
 
-  --info-subtle: oklch(0.96 0.035 250);
+  --info-subtle: oklch(0.95 0.035 250);
   --info-subtle-foreground: oklch(0.42 0.16 250);
 
   --warning-subtle: oklch(0.96 0.04 75);

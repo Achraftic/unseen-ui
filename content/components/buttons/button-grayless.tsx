@@ -10,7 +10,7 @@ import { cn } from "cn";
 import { ArrowUpRight, Check, ChevronRight } from "lucide-react";
 
 const graylessButtonVariants = cva(
-  "relative inset-shadow-xs inset-shadow-neutral-300/70 inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-0 bg-neutral-500 font-medium text-white shadow-neutral-500/45 shadow-md ring-1 ring-neutral-500 transition-colors duration-150 hover:bg-neutral-600 ease-in-out  focus-visible:ring-1 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 active:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform",
+  "relative inset-shadow-neutral-300/70 inset-shadow-xs inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-0 bg-neutral-500 font-medium text-white shadow-md shadow-neutral-500/45 ring-1 ring-neutral-500 transition-colors duration-150 ease-in-out hover:bg-neutral-600 focus-visible:ring-1 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 active:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform",
   {
     variants: {
       size: {
@@ -45,7 +45,7 @@ export function GraylessButton({
       {...props}>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-[3px] h-4 w-5/6 rotate-0 rounded-full bg-neutral-400/70 mask-b-from-3%"
+        className="mask-b-from-3% pointer-events-none absolute top-[3px] h-4 w-5/6 rotate-0 rounded-full bg-neutral-400/70"
       />
       {children}
     </button>

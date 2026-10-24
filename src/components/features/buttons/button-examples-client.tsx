@@ -51,8 +51,7 @@ const BUTTON_SIZES_COMPONENTS: Record<string, ComponentType> = {
     { ssr: false },
   ),
   "button-grayless": dynamic(
-    () =>
-      import("@content/components/buttons/button-grayless").then((m) => m.ButtonGraylessSizes),
+    () => import("@content/components/buttons/button-grayless").then((m) => m.ButtonGraylessSizes),
     { ssr: false },
   ),
   "button-editorial-pill": dynamic(
@@ -60,6 +59,10 @@ const BUTTON_SIZES_COMPONENTS: Record<string, ComponentType> = {
       import("@content/components/buttons/button-editorial-pill").then(
         (m) => m.ButtonEditorialPillSizes,
       ),
+    { ssr: false },
+  ),
+  "button-social-auth": dynamic(
+    () => import("@content/components/buttons/button-social-auth").then((m) => m.SocialAuthSolid),
     { ssr: false },
   ),
 };
@@ -113,9 +116,7 @@ const BUTTON_ICON_COMPONENTS: Record<string, ComponentType> = {
   ),
   "button-grayless": dynamic(
     () =>
-      import("@content/components/buttons/button-grayless").then(
-        (m) => m.ButtonGraylessWithIcon,
-      ),
+      import("@content/components/buttons/button-grayless").then((m) => m.ButtonGraylessWithIcon),
     { ssr: false },
   ),
   "button-editorial-pill": dynamic(
@@ -123,6 +124,10 @@ const BUTTON_ICON_COMPONENTS: Record<string, ComponentType> = {
       import("@content/components/buttons/button-editorial-pill").then(
         (m) => m.ButtonEditorialPillWithIcon,
       ),
+    { ssr: false },
+  ),
+  "button-social-auth": dynamic(
+    () => import("@content/components/buttons/button-social-auth").then((m) => m.SocialAuthCompact),
     { ssr: false },
   ),
 };
@@ -147,39 +152,51 @@ export function ButtonExamplesClient({
 
   if (!SizesComp && !IconComp) return null;
 
+  const isSocialAuth = blockName === "button-social-auth";
+
   return (
     <div className="mt-16 space-y-12">
       {/* Examples Header */}
       <div className="space-y-1 border-border/60 border-b pb-3">
         <h2 className="font-medium text-foreground text-xl tracking-tight">Examples</h2>
         <p className="text-muted-foreground text-sm">
-          Explore sizes and icon variations with copy-ready code snippets.
+          {isSocialAuth
+            ? "Explore solid contrast and compact icon variations with copy-ready code snippets."
+            : "Explore sizes and icon variations with copy-ready code snippets."}
         </p>
       </div>
 
-      {/* Section 2: Sizes */}
+      {/* Section 2: Sizes or Solid Contrast */}
       {SizesComp && (
         <div className="space-y-4">
           <div className="space-y-1">
-            <h3 className="font-medium text-base text-foreground tracking-tight">Sizes</h3>
+            <h3 className="font-medium text-base text-foreground tracking-tight">
+              {isSocialAuth ? "Solid Contrast" : "Sizes"}
+            </h3>
             <p className="text-muted-foreground text-xs leading-relaxed">
-              Available in 4 engineered scale options:{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
-                xs
-              </code>
-              ,{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
-                sm
-              </code>
-              ,{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
-                default
-              </code>
-              , and{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
-                lg
-              </code>
-              .
+              {isSocialAuth ? (
+                "High-contrast inverted buttons tailored for dark surfaces and emphasized login states."
+              ) : (
+                <>
+                  Available in 4 engineered scale options:{" "}
+                  <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                    xs
+                  </code>
+                  ,{" "}
+                  <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                    sm
+                  </code>
+                  ,{" "}
+                  <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                    default
+                  </code>
+                  , and{" "}
+                  <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                    lg
+                  </code>
+                  .
+                </>
+              )}
             </p>
           </div>
 
@@ -205,14 +222,17 @@ export function ButtonExamplesClient({
         </div>
       )}
 
-      {/* Section 3: With Icon */}
+      {/* Section 3: With Icon or Compact Icon */}
       {IconComp && (
         <div className="space-y-4">
           <div className="space-y-1">
-            <h3 className="font-medium text-base text-foreground tracking-tight">With Icon</h3>
+            <h3 className="font-medium text-base text-foreground tracking-tight">
+              {isSocialAuth ? "Compact Icon" : "With Icon"}
+            </h3>
             <p className="text-muted-foreground text-xs leading-relaxed">
-              Leading and trailing icons feature proportional dimensions and responsive optical
-              padding.
+              {isSocialAuth
+                ? "Minimal icon-only buttons with accessible labels formatted for compact dialogs and modals."
+                : "Leading and trailing icons feature proportional dimensions and responsive optical padding."}
             </p>
           </div>
 

@@ -282,7 +282,7 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                                       {message.content}
                                     </p>
                                   ) : (
-                                    <div className="typeset typeset-chat text-xs leading-relaxed [&>p]:mb-1.5 [&>p:last-child]:mb-0 [&>ul]:mb-1.5 [&>ol]:mb-1.5 [&>ul]:list-disc [&>ol]:list-decimal [&>ul]:pl-3.5 [&>ol]:pl-3.5 [&>pre]:my-1.5 [&>pre]:rounded-md [&>pre]:bg-muted [&>pre]:p-2 [&>code]:rounded-sm [&>code]:bg-muted/70 [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-[11px]">
+                                    <div className="typeset typeset-chat text-xs leading-relaxed [&>code]:rounded-sm [&>code]:bg-muted/70 [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-[11px] [&>ol]:mb-1.5 [&>ol]:list-decimal [&>ol]:pl-3.5 [&>p:last-child]:mb-0 [&>p]:mb-1.5 [&>pre]:my-1.5 [&>pre]:rounded-md [&>pre]:bg-muted [&>pre]:p-2 [&>ul]:mb-1.5 [&>ul]:list-disc [&>ul]:pl-3.5">
                                       <ReactMarkdown remarkPlugins={[remarkGfm]}>
                                         {message.content}
                                       </ReactMarkdown>

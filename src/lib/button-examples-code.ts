@@ -348,6 +348,52 @@ export function EditorialPillButtonWithIcon() {
 }`,
       };
 
+    case "button-social-auth":
+      return {
+        sizesCode: `import {
+  GoogleAuthButton,
+  GithubAuthButton,
+  AppleAuthButton,
+  MicrosoftAuthButton,
+  XAuthButton,
+} from "@/components/button-social-auth";
+
+export function SocialAuthSolid() {
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2.5">
+      <GoogleAuthButton variant="default" className="h-11 w-full" />
+      <GithubAuthButton variant="default" className="h-11 w-full" />
+      <AppleAuthButton variant="default" className="h-11 w-full" />
+      <MicrosoftAuthButton variant="default" className="h-11 w-full" />
+      <XAuthButton variant="default" className="h-11 w-full" />
+    </div>
+  );
+}`,
+        iconCode: `import {
+  GoogleAuthButton,
+  GithubAuthButton,
+  AppleAuthButton,
+  MicrosoftAuthButton,
+  XAuthButton,
+  DiscordAuthButton,
+  GitLabAuthButton,
+} from "@/components/button-social-auth";
+
+export function SocialAuthCompact() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <GoogleAuthButton iconOnly className="size-11" aria-label="Sign in with Google" />
+      <GithubAuthButton iconOnly className="size-11" aria-label="Sign in with GitHub" />
+      <AppleAuthButton iconOnly className="size-11" aria-label="Sign in with Apple" />
+      <MicrosoftAuthButton iconOnly className="size-11" aria-label="Sign in with Microsoft" />
+      <XAuthButton iconOnly className="size-11" aria-label="Sign in with X" />
+      <DiscordAuthButton iconOnly className="size-11" aria-label="Sign in with Discord" />
+      <GitLabAuthButton iconOnly className="size-11" aria-label="Sign in with GitLab" />
+    </div>
+  );
+}`,
+      };
+
     default:
       return null;
   }

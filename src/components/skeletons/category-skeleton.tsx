@@ -168,6 +168,7 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
     case "button-solar-beam":
     case "button-grayless":
     case "button-editorial-pill":
+    case "button-social-auth":
       return <ButtonCollection01Skeleton className={className} />;
 
     // ---------------- MARKETING & DISPLAY ----------------

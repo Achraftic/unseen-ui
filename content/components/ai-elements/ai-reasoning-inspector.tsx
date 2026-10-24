@@ -39,7 +39,7 @@ export default function AiReasoningInspector() {
             variant="ghost"
             size="sm"
             onClick={() => setIsOpen(!isOpen)}
-            className="h-7 gap-1 px-2 text-muted-foreground text-[11px] hover:text-foreground">
+            className="h-7 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground">
             <span>{isOpen ? "Hide logic" : "Show logic"}</span>
             <ChevronDown
               className={cn("size-3 transition-transform duration-200", isOpen && "rotate-180")}
@@ -56,8 +56,8 @@ export default function AiReasoningInspector() {
               exit={{ opacity: 0, height: 0, y: -4 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden">
-              <div className="space-y-2 rounded-xl bg-muted/40 p-3 text-muted-foreground text-[11px] leading-relaxed">
-                <div className="flex items-center gap-1.5 font-medium text-foreground text-[11px]">
+              <div className="space-y-2 rounded-xl bg-muted/40 p-3 text-[11px] text-muted-foreground leading-relaxed">
+                <div className="flex items-center gap-1.5 font-medium text-[11px] text-foreground">
                   <ListOrdered className="size-3 text-foreground" />
                   <span>Step-by-step breakdown</span>
                 </div>
@@ -85,7 +85,7 @@ export default function AiReasoningInspector() {
 
         {/* AI Final Response Preview */}
         <div className="pt-2 text-foreground text-sm leading-relaxed">
-          <div className="typeset typeset-chat [&>p]:mb-2 [&>p:last-child]:mb-0 [&>strong]:font-semibold [&>code]:rounded-sm [&>code]:bg-muted [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-xs">
+          <div className="typeset typeset-chat [&>code]:rounded-sm [&>code]:bg-muted [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-xs [&>p:last-child]:mb-0 [&>p]:mb-2 [&>strong]:font-semibold">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {`Here is the requested solution. The reasoning above validated that all **dependencies** are strictly contained, follow semantic design tokens, and meet \`WCAG 2.2\` standards.`}
             </ReactMarkdown>
