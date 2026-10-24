@@ -7,7 +7,7 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { ArrowRight, ChevronRight, Check } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Check } from "lucide-react";
 
 const tactileGradientVariants = cva(
   "inset-shadow-[#e9e8e5] inset-shadow-xs inline-flex shrink-0 cursor-pointer items-center justify-center border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs transition-all duration-150 hover:bg-[#004BD9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055FF] focus-visible:ring-offset-2 active:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform",
@@ -73,7 +73,7 @@ export function ButtonTactileGradientWithIcon() {
       </TactileGradientButton>
       <TactileGradientButton size="default">
         <span>Primary Action</span>
-        <ArrowRight />
+        <ArrowUpRight />
       </TactileGradientButton>
       <TactileGradientButton size="lg">
         <span>Primary Action</span>

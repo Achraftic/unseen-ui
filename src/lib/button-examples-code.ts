@@ -20,7 +20,7 @@ export function AuroraButtonSizes() {
   );
 }`,
         iconCode: `import { AuroraButton } from "@/components/button-aurora";
-import { Zap, ArrowRight } from "lucide-react";
+import { Zap, ArrowUpRight } from "lucide-react";
 
 export function AuroraButtonWithIcon() {
   return (
@@ -35,11 +35,11 @@ export function AuroraButtonWithIcon() {
       </AuroraButton>
       <AuroraButton size="default">
         <span>Get Started Free</span>
-        <ArrowRight />
+        <ArrowUpRight />
       </AuroraButton>
       <AuroraButton size="lg">
         <span>Get Started Free</span>
-        <ArrowRight />
+        <ArrowUpRight />
       </AuroraButton>
     </div>
   );
@@ -61,7 +61,7 @@ export function TactileGradientButtonSizes() {
   );
 }`,
         iconCode: `import { TactileGradientButton } from "@/components/button-tactile-gradient";
-import { Check, ArrowRight, ChevronRight } from "lucide-react";
+import { Check, ArrowUpRight, ChevronRight } from "lucide-react";
 
 export function TactileGradientButtonWithIcon() {
   return (
@@ -76,7 +76,7 @@ export function TactileGradientButtonWithIcon() {
       </TactileGradientButton>
       <TactileGradientButton size="default">
         <span>Primary Action</span>
-        <ArrowRight />
+        <ArrowUpRight />
       </TactileGradientButton>
       <TactileGradientButton size="lg">
         <span>Primary Action</span>
@@ -143,7 +143,7 @@ export function AmbientRadiantButtonSizes() {
   );
 }`,
         iconCode: `import { AmbientRadiantButton } from "@/components/button-ambient-radiant";
-import { Zap, Crown, ArrowRight } from "lucide-react";
+import { Zap, Crown, ArrowUpRight } from "lucide-react";
 
 export function AmbientRadiantButtonWithIcon() {
   return (
@@ -162,7 +162,7 @@ export function AmbientRadiantButtonWithIcon() {
       </AmbientRadiantButton>
       <AmbientRadiantButton size="lg">
         <span>Upgrade Plan</span>
-        <ArrowRight />
+        <ArrowUpRight />
       </AmbientRadiantButton>
     </div>
   );
@@ -253,7 +253,7 @@ export function SolarBeamButtonSizes() {
   );
 }`,
         iconCode: `import { SolarBeamButton } from "@/components/button-solar-beam";
-import { Sun, Flame, ArrowRight } from "lucide-react";
+import { Sun, Flame, ArrowUpRight } from "lucide-react";
 
 export function SolarBeamButtonWithIcon() {
   return (
@@ -268,12 +268,53 @@ export function SolarBeamButtonWithIcon() {
       </SolarBeamButton>
       <SolarBeamButton size="default">
         <span>Get Started Free</span>
-        <ArrowRight />
+        <ArrowUpRight />
       </SolarBeamButton>
       <SolarBeamButton size="lg">
         <span>Get Started Free</span>
-        <ArrowRight />
+        <ArrowUpRight />
       </SolarBeamButton>
+    </div>
+  );
+}`,
+      };
+
+    case "button-grayless":
+      return {
+        sizesCode: `import { GraylessButton } from "@/components/button-grayless";
+
+export function GraylessButtonSizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <GraylessButton size="xs">Extra Small</GraylessButton>
+      <GraylessButton size="sm">Small</GraylessButton>
+      <GraylessButton size="default">Default</GraylessButton>
+      <GraylessButton size="lg">Large</GraylessButton>
+    </div>
+  );
+}`,
+        iconCode: `import { GraylessButton } from "@/components/button-grayless";
+import { Check, ChevronRight, ArrowUpRight } from "lucide-react";
+
+export function GraylessButtonWithIcon() {
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <GraylessButton size="xs">
+        <Check />
+        <span>Get Started</span>
+      </GraylessButton>
+      <GraylessButton size="sm">
+        <ChevronRight />
+        <span>Get Started</span>
+      </GraylessButton>
+      <GraylessButton size="default">
+        <span>Get Started Free</span>
+        <ArrowUpRight />
+      </GraylessButton>
+      <GraylessButton size="lg">
+        <span>Get Started Free</span>
+        <ArrowUpRight />
+      </GraylessButton>
     </div>
   );
 }`,

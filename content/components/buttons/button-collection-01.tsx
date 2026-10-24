@@ -11,6 +11,7 @@ import { AmbientRadiantButton } from "./button-ambient-radiant";
 import { SoftDestructiveButton } from "./button-soft-destructive";
 import { TactileWrapPillButton } from "./button-tactile-wrap-pill";
 import { SolarBeamButton } from "./button-solar-beam";
+import { GraylessButton } from "./button-grayless";
 import { EditorialPillButton } from "./button-editorial-pill";
 
 export default function ButtonCollection01() {
@@ -70,6 +71,14 @@ export default function ButtonCollection01() {
           <SolarBeamButton>
             <span>Get Started Free</span>
           </SolarBeamButton>
+        </div>
+
+        {/* Grayless */}
+        <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
+          <span className="text-muted-foreground text-xs">Grayless</span>
+          <GraylessButton>
+            <span>Get Started Free</span>
+          </GraylessButton>
         </div>
 
         {/* Editorial Pill */}

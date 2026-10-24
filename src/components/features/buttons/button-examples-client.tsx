@@ -50,6 +50,11 @@ const BUTTON_SIZES_COMPONENTS: Record<string, ComponentType> = {
       import("@content/components/buttons/button-solar-beam").then((m) => m.ButtonSolarBeamSizes),
     { ssr: false },
   ),
+  "button-grayless": dynamic(
+    () =>
+      import("@content/components/buttons/button-grayless").then((m) => m.ButtonGraylessSizes),
+    { ssr: false },
+  ),
   "button-editorial-pill": dynamic(
     () =>
       import("@content/components/buttons/button-editorial-pill").then(
@@ -103,6 +108,13 @@ const BUTTON_ICON_COMPONENTS: Record<string, ComponentType> = {
     () =>
       import("@content/components/buttons/button-solar-beam").then(
         (m) => m.ButtonSolarBeamWithIcon,
+      ),
+    { ssr: false },
+  ),
+  "button-grayless": dynamic(
+    () =>
+      import("@content/components/buttons/button-grayless").then(
+        (m) => m.ButtonGraylessWithIcon,
       ),
     { ssr: false },
   ),

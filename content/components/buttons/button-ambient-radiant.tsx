@@ -7,7 +7,7 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { Crown, ArrowRight, Zap } from "lucide-react";
+import { Crown, ArrowUpRight, Zap } from "lucide-react";
 
 const ambientRadiantVariants = cva(
   "relative inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-gradient-to-tr from-white via-[#8347E9] to-white font-medium text-white shadow-sm ring-1 ring-[#8347E9] transition-all duration-150 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8347E9] focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform",
@@ -77,7 +77,7 @@ export function ButtonAmbientRadiantWithIcon() {
       </AmbientRadiantButton>
       <AmbientRadiantButton size="lg">
         <span>Upgrade Plan</span>
-        <ArrowRight />
+        <ArrowUpRight />
       </AmbientRadiantButton>
     </div>
   );
