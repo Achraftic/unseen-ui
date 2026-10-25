@@ -7,9 +7,8 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { Flame, ArrowUpRight, Sun } from "lucide-react";
 
-const solarButtonVariants = cva(
+export const solarButtonVariants = cva(
   "relative inset-shadow-sm inset-shadow-white/80 inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-0 bg-[#FF5C00] font-medium text-white shadow-[#FF5C00]/45 shadow-lg ring-2 ring-[#FF5C00] transition-all duration-150 hover:bg-[#E65000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5C00] focus-visible:ring-offset-2 active:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform",
   {
     variants: {
@@ -33,7 +32,7 @@ export interface SolarBeamButtonProps
 export function SolarBeamButton({
   className,
   size,
-  children,
+  children = "Get Started Free",
   disabled,
   ...props
 }: SolarBeamButtonProps) {
@@ -52,46 +51,4 @@ export function SolarBeamButton({
   );
 }
 
-export function ButtonSolarBeamSizes() {
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10">
-      <SolarBeamButton size="xs">Extra Small</SolarBeamButton>
-      <SolarBeamButton size="sm">Small</SolarBeamButton>
-      <SolarBeamButton size="default">Default</SolarBeamButton>
-      <SolarBeamButton size="lg">Large</SolarBeamButton>
-    </div>
-  );
-}
-
-export function ButtonSolarBeamWithIcon() {
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10">
-      <SolarBeamButton size="xs">
-        <Sun />
-        <span>Get Started</span>
-      </SolarBeamButton>
-      <SolarBeamButton size="sm">
-        <Flame />
-        <span>Get Started</span>
-      </SolarBeamButton>
-      <SolarBeamButton size="default">
-        <span>Get Started Free</span>
-        <ArrowUpRight />
-      </SolarBeamButton>
-      <SolarBeamButton size="lg">
-        <span>Get Started Free</span>
-        <ArrowUpRight />
-      </SolarBeamButton>
-    </div>
-  );
-}
-
-export default function ButtonSolarBeamPreview() {
-  return (
-    <div className="flex w-full items-center justify-center p-8 sm:p-12">
-      <SolarBeamButton>
-        <span>Get Started Free</span>
-      </SolarBeamButton>
-    </div>
-  );
-}
+export default SolarBeamButton;

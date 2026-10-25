@@ -7,9 +7,8 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import {  ArrowUpRight,  } from "lucide-react";
 
-const TRIANGLES_CONFIG = {
+export const TRIANGLES_CONFIG = {
   base: "bg-[#059669] hover:bg-[#047857] ring-2 ring-[#10B981] text-white shadow-[#059669]/45 shadow-lg",
   triangles: {
     outer: "#064E3B",
@@ -19,7 +18,7 @@ const TRIANGLES_CONFIG = {
   glow: "bg-[#10B981]/35",
 } as const;
 
-const blurredTrianglesButtonVariants = cva(
+export const blurredTrianglesButtonVariants = cva(
   "group relative inset-shadow-sm inset-shadow-white inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md border-0 font-medium font-serif! transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2 active:translate-y-px active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform",
   {
     variants: {
@@ -43,7 +42,7 @@ export interface BlurredTrianglesButtonProps
 export function BlurredTrianglesButton({
   className,
   size = "default",
-  children,
+  children = "Get Started Free",
   disabled,
   ...props
 }: BlurredTrianglesButtonProps) {
@@ -55,12 +54,10 @@ export function BlurredTrianglesButton({
       disabled={disabled}
       className={cn(blurredTrianglesButtonVariants({ size }), TRIANGLES_CONFIG.base, className)}
       {...props}>
-      {/* Lower Ambient Beam Reflection (Solar Beam Style) */}
-    
       {/* Decorative Layer: Ambient Glow & 3 Concentric Blurred Triangles */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0  flex select-none items-center justify-center overflow-hidden">
+        className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden">
         {/* Soft Radial Ambient Aura */}
         <div
           className={cn(
@@ -75,7 +72,7 @@ export function BlurredTrianglesButton({
         {/* 3 Layered Triangles in Different Emerald Shades with Optical Blur */}
         <svg
           viewBox="0 0 100 100"
-          className="absolute size-28 -top-4 shrink-0 transition-transform duration-500 ease-out group-hover:scale-110">
+          className="absolute -top-4 size-28 shrink-0 transition-transform duration-500 ease-out group-hover:scale-110">
           <defs>
             <filter id={`blur-outer-${filterId}`} x="-100%" y="-100%" width="300%" height="300%">
               <feGaussianBlur stdDeviation="14" />
@@ -125,48 +122,4 @@ export function BlurredTrianglesButton({
   );
 }
 
-export function ButtonBlurredTrianglesSizes() {
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10">
-      <BlurredTrianglesButton size="xs">Extra Small</BlurredTrianglesButton>
-      <BlurredTrianglesButton size="sm">Small</BlurredTrianglesButton>
-      <BlurredTrianglesButton size="default">Default</BlurredTrianglesButton>
-      <BlurredTrianglesButton size="lg">Large</BlurredTrianglesButton>
-    </div>
-  );
-}
-
-export function ButtonBlurredTrianglesWithIcon() {
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10">
-      <BlurredTrianglesButton size="xs">
-        <span>Deploy</span>
-        <ArrowUpRight />
-      </BlurredTrianglesButton>
-      <BlurredTrianglesButton size="sm">
-        <span>Get Started</span>
-        <ArrowUpRight />
-      </BlurredTrianglesButton>
-      <BlurredTrianglesButton size="default">
-        <span>Get Started Free</span>
-        <ArrowUpRight />
-      </BlurredTrianglesButton>
-      <BlurredTrianglesButton size="lg">
-        <span>Explore Project</span>
-        <ArrowUpRight />
-      </BlurredTrianglesButton>
-    </div>
-  );
-}
-
-export default function ButtonBlurredTrianglesPreview() {
-  return (
-    <div className="flex w-full flex-col items-center justify-center gap-4 p-8 sm:p-12">
-      <BlurredTrianglesButton size="lg">
-        <span>Get Started Free</span>
-        <ArrowUpRight className="size-4" />
-      </BlurredTrianglesButton>
-    
-    </div>
-  );
-}
+export default BlurredTrianglesButton;

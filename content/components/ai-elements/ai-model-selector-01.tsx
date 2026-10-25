@@ -197,10 +197,4 @@ export function AiModelSelector({
   );
 }
 
-export default function AiModelSelector01() {
-  return (
-    <div className="flex w-full items-center justify-center p-3 sm:p-6">
-      <AiModelSelector />
-    </div>
-  );
-}
+export default AiModelSelector;

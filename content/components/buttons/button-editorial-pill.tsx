@@ -9,7 +9,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
 
-const editorialPillVariants = cva(
+export const editorialPillVariants = cva(
   "group relative inline-flex shrink-0 cursor-pointer items-center rounded-full border border-primary transition-all duration-200 hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none",
   {
     variants: {
@@ -26,7 +26,7 @@ const editorialPillVariants = cva(
   },
 );
 
-const editorialLabelVariants = cva(
+export const editorialLabelVariants = cva(
   "rounded-full bg-primary font-serif text-primary-foreground italic leading-none transition-colors",
   {
     variants: {
@@ -43,7 +43,7 @@ const editorialLabelVariants = cva(
   },
 );
 
-const editorialIconVariants = cva(
+export const editorialIconVariants = cva(
   "flex aspect-square shrink-0 items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground transition-all duration-200 group-hover:translate-x-px group-hover:-translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
@@ -69,7 +69,7 @@ export interface EditorialPillButtonProps
 export function EditorialPillButton({
   className,
   size = "default",
-  children,
+  children = "Explore All",
   icon,
   disabled,
   ...props
@@ -90,32 +90,4 @@ export function EditorialPillButton({
   );
 }
 
-export function ButtonEditorialPillSizes() {
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10">
-      <EditorialPillButton size="xs">Extra Small</EditorialPillButton>
-      <EditorialPillButton size="sm">Small</EditorialPillButton>
-      <EditorialPillButton size="default">Default</EditorialPillButton>
-      <EditorialPillButton size="lg">Large</EditorialPillButton>
-    </div>
-  );
-}
-
-export function ButtonEditorialPillWithIcon() {
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10">
-      <EditorialPillButton size="xs">Book a call</EditorialPillButton>
-      <EditorialPillButton size="sm">Schedule meeting</EditorialPillButton>
-      <EditorialPillButton size="default">Consultation</EditorialPillButton>
-      <EditorialPillButton size="lg">Reserve session</EditorialPillButton>
-    </div>
-  );
-}
-
-export default function ButtonEditorialPillPreview() {
-  return (
-    <div className="flex w-full items-center justify-center p-8 sm:p-12">
-      <EditorialPillButton>Book a call</EditorialPillButton>
-    </div>
-  );
-}
+export default EditorialPillButton;

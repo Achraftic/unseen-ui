@@ -226,36 +226,4 @@ export function SocialAuthStandard({ className }: { className?: string }) {
   );
 }
 
-export function SocialAuthSolid({ className }: { className?: string }) {
-  return (
-    <div className={cn("flex w-full max-w-xs flex-col gap-2.5", className)}>
-      <GoogleAuthButton variant="default" className="h-11 w-full" />
-      <GithubAuthButton variant="default" className="h-11 w-full" />
-      <AppleAuthButton variant="default" className="h-11 w-full" />
-      <MicrosoftAuthButton variant="default" className="h-11 w-full" />
-      <XAuthButton variant="default" className="h-11 w-full" />
-    </div>
-  );
-}
-
-export function SocialAuthCompact({ className }: { className?: string }) {
-  return (
-    <div className={cn("flex flex-wrap items-center justify-center gap-3", className)}>
-      <GoogleAuthButton iconOnly className="size-11" aria-label="Sign in with Google" />
-      <GithubAuthButton iconOnly className="size-11" aria-label="Sign in with GitHub" />
-      <AppleAuthButton iconOnly className="size-11" aria-label="Sign in with Apple" />
-      <MicrosoftAuthButton iconOnly className="size-11" aria-label="Sign in with Microsoft" />
-      <XAuthButton iconOnly className="size-11" aria-label="Sign in with X" />
-      <DiscordAuthButton iconOnly className="size-11" aria-label="Sign in with Discord" />
-      <GitLabAuthButton iconOnly className="size-11" aria-label="Sign in with GitLab" />
-    </div>
-  );
-}
-
-export default function ButtonSocialAuth() {
-  return (
-    <div className="flex w-full items-center justify-center p-8 sm:p-12">
-      <SocialAuthStandard />
-    </div>
-  );
-}
+export default SocialAuthStandard;

@@ -39,10 +39,6 @@ export interface RegistryManifest {
 }
 
 const KNOWN_PACKAGES: Record<string, string> = {
-  cn: "cn",
-  "lucide-react": "lucide-react",
-  clsx: "clsx",
-  "tailwind-merge": "tailwind-merge",
   "class-variance-authority": "class-variance-authority",
   "motion/react": "motion",
   motion: "motion",
@@ -58,6 +54,9 @@ const KNOWN_PACKAGES: Record<string, string> = {
   "@hookform/resolvers": "@hookform/resolvers",
   "@tanstack/react-table": "@tanstack/react-table",
 };
+
+// Dependencies already present in standard initialized shadcn/ui projects
+const IGNORED_DEPENDENCIES = new Set(["clsx", "tailwind-merge", "lucide-react"]);
 
 // Newly added components that get the "New" badge
 const NEW_BLOCK_NAMES = new Set([
@@ -202,7 +201,7 @@ function extractDependencies(content: string) {
   }
 
   return {
-    dependencies: Array.from(dependencies),
+    dependencies: Array.from(dependencies).filter((d) => !IGNORED_DEPENDENCIES.has(d)),
     registryDependencies: Array.from(registryDependencies),
   };
 }
@@ -239,13 +238,27 @@ export function generateBlocksData() {
       const name = path.basename(file, ".tsx");
       const relativePath = `content/components/${category}/${file}`;
 
-      const { title, description, tags, isNew } = extractMetadata(content, file, category);
-      const { dependencies, registryDependencies } = extractDependencies(content);
-      const { exportName, isDefaultExport } = extractExportInfo(content, name);
-
       function cleanSourceCode(content: string): string {
-        return content.replace(/^\/\*\*[\s\S]*?@title[\s\S]*?\*\/\r?\n?/m, "").trimStart();
+        let cleaned = content.replace(/^\/\*\*[\s\S]*?@title[\s\S]*?\*\/\r?\n?/m, "").trimStart();
+
+        // Strip standalone demo/example functions: Sizes, WithIcon, Preview
+        cleaned = cleaned.replace(
+          /export\s+function\s+[A-Za-z0-9_]*(?:Sizes|WithIcon|Preview)\s*\([^)]*\)\s*\{[\s\S]*?\n\}\r?\n?/g,
+          "",
+        );
+        // Strip default preview export wrappers: export default function *Preview() { ... }
+        cleaned = cleaned.replace(
+          /export\s+default\s+function\s+[A-Za-z0-9_]*Preview\s*\([^)]*\)\s*\{[\s\S]*?\n\}\r?\n?/g,
+          "",
+        );
+
+        return cleaned.trim();
       }
+
+      const cleanedCode = cleanSourceCode(content);
+      const { title, description, tags, isNew } = extractMetadata(content, file, category);
+      const { dependencies, registryDependencies } = extractDependencies(cleanedCode);
+      const { exportName, isDefaultExport } = extractExportInfo(cleanedCode, name);
 
       blocks[name] = {
         name,
@@ -253,7 +266,7 @@ export function generateBlocksData() {
         description,
         category,
         path: relativePath,
-        code: cleanSourceCode(content),
+        code: cleanedCode,
         dependencies,
         registryDependencies: registryDependencies.filter((d) => d !== name),
         tags,

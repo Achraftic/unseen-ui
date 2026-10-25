@@ -11,10 +11,6 @@ const REGISTRY_DIR = path.join(ROOT_DIR, "public/r");
 const REGISTRY_INDEX_FILE = path.join(REGISTRY_DIR, "registry.json");
 
 const KNOWN_PACKAGES: Record<string, string> = {
-  cn: "cn",
-  "lucide-react": "lucide-react",
-  clsx: "clsx",
-  "tailwind-merge": "tailwind-merge",
   "class-variance-authority": "class-variance-authority",
   "motion/react": "motion",
   motion: "motion",
@@ -30,6 +26,9 @@ const KNOWN_PACKAGES: Record<string, string> = {
   "@hookform/resolvers": "@hookform/resolvers",
   "@tanstack/react-table": "@tanstack/react-table",
 };
+
+// Dependencies already present in standard initialized shadcn/ui projects
+const IGNORED_DEPENDENCIES = new Set(["clsx", "tailwind-merge", "lucide-react"]);
 
 interface RegistryItem {
   $schema: string;
@@ -99,11 +98,6 @@ function extractDependencies(content: string) {
       }
     }
 
-    if (importPath === "@/lib/utils" || importPath === "cn") {
-      dependencies.add("clsx");
-      dependencies.add("tailwind-merge");
-    }
-
     if (importPath.startsWith("@/components/ui/")) {
       const parts = importPath.split("/");
       const uiName = parts[parts.length - 1].replace(/\.tsx?$/, "");
@@ -114,13 +108,26 @@ function extractDependencies(content: string) {
   }
 
   return {
-    dependencies: Array.from(dependencies),
+    dependencies: Array.from(dependencies).filter((d) => !IGNORED_DEPENDENCIES.has(d)),
     registryDependencies: Array.from(registryDependencies),
   };
 }
 
 function cleanSourceCode(content: string): string {
-  return content.replace(/^\/\*\*[\s\S]*?@title[\s\S]*?\*\/\r?\n?/m, "").trimStart();
+  let cleaned = content.replace(/^\/\*\*[\s\S]*?@title[\s\S]*?\*\/\r?\n?/m, "").trimStart();
+
+  // Strip standalone demo/example functions: Sizes, WithIcon, Preview
+  cleaned = cleaned.replace(
+    /export\s+function\s+[A-Za-z0-9_]*(?:Sizes|WithIcon|Preview)\s*\([^)]*\)\s*\{[\s\S]*?\n\}\r?\n?/g,
+    "",
+  );
+  // Strip default preview export wrappers: export default function *Preview() { ... }
+  cleaned = cleaned.replace(
+    /export\s+default\s+function\s+[A-Za-z0-9_]*Preview\s*\([^)]*\)\s*\{[\s\S]*?\n\}\r?\n?/g,
+    "",
+  );
+
+  return cleaned.trim();
 }
 
 export function generateRegistry() {
@@ -151,8 +158,9 @@ export function generateRegistry() {
       currentBlockNames.add(name);
 
       const relativePath = `content/components/${category}/${file}`;
+      const cleanedCode = cleanSourceCode(content);
       const { title, description } = extractMetadata(content, file, category);
-      const { dependencies, registryDependencies } = extractDependencies(content);
+      const { dependencies, registryDependencies } = extractDependencies(cleanedCode);
 
       const registryItem: RegistryItem = {
         $schema: "https://ui.shadcn.com/schema/registry-item.json",
@@ -167,7 +175,7 @@ export function generateRegistry() {
             path: relativePath,
             type: "registry:component",
             target: `components/${file}`,
-            content: cleanSourceCode(content),
+            content: cleanedCode,
           },
         ],
         categories: [category],

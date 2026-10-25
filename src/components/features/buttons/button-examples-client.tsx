@@ -6,142 +6,91 @@ import { CodeSnippet } from "@/components/features/block-preview/code-snippet";
 import { CopyButton } from "@/components/features/block-preview/copy-button";
 
 const BUTTON_SIZES_COMPONENTS: Record<string, ComponentType> = {
-  "button-aurora": dynamic(
-    () => import("@content/components/buttons/button-aurora").then((m) => m.ButtonAuroraSizes),
-    { ssr: false },
-  ),
+  "button-aurora": dynamic(() => import("./button-examples").then((m) => m.ButtonAuroraSizes), {
+    ssr: false,
+  }),
   "button-tactile-gradient": dynamic(
-    () =>
-      import("@content/components/buttons/button-tactile-gradient").then(
-        (m) => m.ButtonTactileGradientSizes,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonTactileGradientSizes),
     { ssr: false },
   ),
   "button-frosted-glass": dynamic(
-    () =>
-      import("@content/components/buttons/button-frosted-glass").then(
-        (m) => m.ButtonFrostedGlassSizes,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonFrostedGlassSizes),
     { ssr: false },
   ),
   "button-ambient-radiant": dynamic(
-    () =>
-      import("@content/components/buttons/button-ambient-radiant").then(
-        (m) => m.ButtonAmbientRadiantSizes,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonAmbientRadiantSizes),
     { ssr: false },
   ),
   "button-soft-destructive": dynamic(
-    () =>
-      import("@content/components/buttons/button-soft-destructive").then(
-        (m) => m.ButtonSoftDestructiveSizes,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonSoftDestructiveSizes),
     { ssr: false },
   ),
   "button-tactile-wrap-pill": dynamic(
-    () =>
-      import("@content/components/buttons/button-tactile-wrap-pill").then(
-        (m) => m.ButtonTactileWrapPillSizes,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonTactileWrapPillSizes),
     { ssr: false },
   ),
   "button-solar-beam": dynamic(
-    () =>
-      import("@content/components/buttons/button-solar-beam").then((m) => m.ButtonSolarBeamSizes),
+    () => import("./button-examples").then((m) => m.ButtonSolarBeamSizes),
     { ssr: false },
   ),
-  "button-grayless": dynamic(
-    () => import("@content/components/buttons/button-grayless").then((m) => m.ButtonGraylessSizes),
-    { ssr: false },
-  ),
+  "button-grayless": dynamic(() => import("./button-examples").then((m) => m.ButtonGraylessSizes), {
+    ssr: false,
+  }),
   "button-editorial-pill": dynamic(
-    () =>
-      import("@content/components/buttons/button-editorial-pill").then(
-        (m) => m.ButtonEditorialPillSizes,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonEditorialPillSizes),
     { ssr: false },
   ),
-  "button-social-auth": dynamic(
-    () => import("@content/components/buttons/button-social-auth").then((m) => m.SocialAuthSolid),
-    { ssr: false },
-  ),
+  "button-social-auth": dynamic(() => import("./button-examples").then((m) => m.SocialAuthSolid), {
+    ssr: false,
+  }),
   "button-blurred-triangles": dynamic(
-    () =>
-      import("@content/components/buttons/button-blurred-triangles").then(
-        (m) => m.ButtonBlurredTrianglesSizes,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonBlurredTrianglesSizes),
     { ssr: false },
   ),
 };
 
 const BUTTON_ICON_COMPONENTS: Record<string, ComponentType> = {
-  "button-aurora": dynamic(
-    () => import("@content/components/buttons/button-aurora").then((m) => m.ButtonAuroraWithIcon),
-    { ssr: false },
-  ),
+  "button-aurora": dynamic(() => import("./button-examples").then((m) => m.ButtonAuroraWithIcon), {
+    ssr: false,
+  }),
   "button-tactile-gradient": dynamic(
-    () =>
-      import("@content/components/buttons/button-tactile-gradient").then(
-        (m) => m.ButtonTactileGradientWithIcon,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonTactileGradientWithIcon),
     { ssr: false },
   ),
   "button-frosted-glass": dynamic(
-    () =>
-      import("@content/components/buttons/button-frosted-glass").then(
-        (m) => m.ButtonFrostedGlassWithIcon,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonFrostedGlassWithIcon),
     { ssr: false },
   ),
   "button-ambient-radiant": dynamic(
-    () =>
-      import("@content/components/buttons/button-ambient-radiant").then(
-        (m) => m.ButtonAmbientRadiantWithIcon,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonAmbientRadiantWithIcon),
     { ssr: false },
   ),
   "button-soft-destructive": dynamic(
-    () =>
-      import("@content/components/buttons/button-soft-destructive").then(
-        (m) => m.ButtonSoftDestructiveWithIcon,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonSoftDestructiveWithIcon),
     { ssr: false },
   ),
   "button-tactile-wrap-pill": dynamic(
-    () =>
-      import("@content/components/buttons/button-tactile-wrap-pill").then(
-        (m) => m.ButtonTactileWrapPillWithIcon,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonTactileWrapPillWithIcon),
     { ssr: false },
   ),
   "button-solar-beam": dynamic(
-    () =>
-      import("@content/components/buttons/button-solar-beam").then(
-        (m) => m.ButtonSolarBeamWithIcon,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonSolarBeamWithIcon),
     { ssr: false },
   ),
   "button-grayless": dynamic(
-    () =>
-      import("@content/components/buttons/button-grayless").then((m) => m.ButtonGraylessWithIcon),
+    () => import("./button-examples").then((m) => m.ButtonGraylessWithIcon),
     { ssr: false },
   ),
   "button-editorial-pill": dynamic(
-    () =>
-      import("@content/components/buttons/button-editorial-pill").then(
-        (m) => m.ButtonEditorialPillWithIcon,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonEditorialPillWithIcon),
     { ssr: false },
   ),
   "button-social-auth": dynamic(
-    () => import("@content/components/buttons/button-social-auth").then((m) => m.SocialAuthCompact),
+    () => import("./button-examples").then((m) => m.SocialAuthCompact),
     { ssr: false },
   ),
   "button-blurred-triangles": dynamic(
-    () =>
-      import("@content/components/buttons/button-blurred-triangles").then(
-        (m) => m.ButtonBlurredTrianglesWithIcon,
-      ),
+    () => import("./button-examples").then((m) => m.ButtonBlurredTrianglesWithIcon),
     { ssr: false },
   ),
 };

@@ -9,7 +9,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { ArrowRight } from "lucide-react";
 
-const wrapPillVariants = cva(
+export const wrapPillVariants = cva(
   "group inline-flex shrink-0 cursor-pointer items-center rounded-full border border-border/80 bg-card text-card-foreground shadow-foreground/5 shadow-md outline-4 outline-border/20 backdrop-blur-md transition-all duration-300 hover:border-border hover:bg-card hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none",
   {
     variants: {
@@ -26,7 +26,7 @@ const wrapPillVariants = cva(
   },
 );
 
-const innerBadgeVariants = cva(
+export const innerBadgeVariants = cva(
   "inset-shadow-primary-foreground/30 inset-shadow-xs flex items-center justify-center rounded-full bg-primary font-medium text-primary-foreground tracking-tight shadow-xs transition-colors",
   {
     variants: {
@@ -43,7 +43,7 @@ const innerBadgeVariants = cva(
   },
 );
 
-const iconCircleVariants = cva(
+export const iconCircleVariants = cva(
   "flex shrink-0 items-center justify-center rounded-full border-2 border-foreground/70 text-card-foreground transition-all duration-300 ease-in-out group-hover:border-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
@@ -69,7 +69,7 @@ export interface TactileWrapPillButtonProps
 export function TactileWrapPillButton({
   className,
   size = "default",
-  children,
+  children = "Primary Action",
   icon,
   disabled,
   ...props
@@ -92,32 +92,4 @@ export function TactileWrapPillButton({
   );
 }
 
-export function ButtonTactileWrapPillSizes() {
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10">
-      <TactileWrapPillButton size="xs">Extra Small</TactileWrapPillButton>
-      <TactileWrapPillButton size="sm">Small</TactileWrapPillButton>
-      <TactileWrapPillButton size="default">Default</TactileWrapPillButton>
-      <TactileWrapPillButton size="lg">Large</TactileWrapPillButton>
-    </div>
-  );
-}
-
-export function ButtonTactileWrapPillWithIcon() {
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-3 p-6 sm:gap-4 sm:p-10">
-      <TactileWrapPillButton size="xs">Get Started</TactileWrapPillButton>
-      <TactileWrapPillButton size="sm">Explore Catalog</TactileWrapPillButton>
-      <TactileWrapPillButton size="default">Start Free Trial</TactileWrapPillButton>
-      <TactileWrapPillButton size="lg">Browse Components</TactileWrapPillButton>
-    </div>
-  );
-}
-
-export default function ButtonTactileWrapPillPreview() {
-  return (
-    <div className="flex w-full items-center justify-center p-8 sm:p-12">
-      <TactileWrapPillButton>Get Started</TactileWrapPillButton>
-    </div>
-  );
-}
+export default TactileWrapPillButton;
