@@ -94,10 +94,10 @@ export function DotmatesCollection() {
   };
 
   return (
-    <div className="bg-card text-card-foreground grid grid-cols-1 items-center gap-10 rounded-3xl p-6 shadow-none sm:p-8 md:p-12 lg:grid-cols-12 lg:gap-12 xl:gap-14">
+    <div className="bg-card text-card-foreground inset-control-shadow grid grid-cols-1 items-center gap-10 rounded-3xl p-6 shadow-none sm:p-8 md:p-12 lg:grid-cols-12 lg:gap-12 xl:gap-14">
       {/* Left: Live Avatar Canvas */}
       <div className="flex flex-col items-center justify-center gap-6 sm:gap-7 lg:col-span-4">
-        <div className="bg-muted/40 relative flex min-h-[240px] w-full items-center justify-center rounded-2xl p-8 sm:min-h-[280px]">
+        <div className="bg-muted/40 inset-control-shadow relative flex min-h-[240px] w-full items-center justify-center rounded-2xl p-8 sm:min-h-[280px]">
           <div className="transition-transform duration-300 hover:scale-105">
             <ActiveComponent
               size={activeSize}

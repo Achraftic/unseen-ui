@@ -33,7 +33,7 @@ export function DotmateRosterCard({ meta, isAnimated = true }: DotmateRosterCard
   const isJsxCopied = copiedAction === "jsx";
 
   return (
-    <div className="group bg-card outline-border flex flex-col justify-between rounded-3xl p-6 shadow-none transition-colors hover:outline-1">
+    <div className="group bg-card inset-control-shadow flex flex-col justify-between rounded-3xl p-6 shadow-none transition-colors hover:outline-1">
       {/* Avatar Preview */}
       <div className="bg-muted/30 flex min-h-[140px] items-center justify-center rounded-2xl p-6">
         <div className="transition-transform duration-300 group-hover:scale-110">
@@ -63,7 +63,7 @@ export function DotmateRosterCard({ meta, isAnimated = true }: DotmateRosterCard
       {/* Action Buttons */}
       <div className="mt-6 flex items-center gap-2 pt-2">
         <Button
-          variant="outline"
+          variant="toolbar"
           size="sm"
           onClick={handleCopyCli}
           className="flex-1 gap-1 text-[11px] shadow-none"
@@ -82,7 +82,7 @@ export function DotmateRosterCard({ meta, isAnimated = true }: DotmateRosterCard
         </Button>
 
         <Button
-          variant="secondary"
+          variant="toolbar"
           size="sm"
           onClick={handleCopyJsx}
           className="flex-1 gap-1 text-[11px] shadow-none"
