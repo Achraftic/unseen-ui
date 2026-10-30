@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import type { BlockData } from "@/lib/registry";
 import { generateBlockPageAiPrompt } from "@/lib/block-usage";
-import { cn } from "@/lib/utils";
 
 export interface CopyPageAiButtonProps {
   readonly block: BlockData;
@@ -33,13 +32,10 @@ export function CopyPageAiButton({ block, className = "" }: CopyPageAiButtonProp
   return (
     <Button
       type="button"
-      variant="ghost"
-      size="sm"
+      variant="toolbar"
+      size="toolbar"
       onClick={handleCopy}
-      className={cn(
-        "gap-1.5 bg-card px-2.5 font-medium text-foreground text-xs shadow-sm hover:bg-card/90",
-        className,
-      )}
+      className={className}
       title="Copy page markdown for AI agents (Cursor, Claude, Copilot, ChatGPT)">
       {copied ? (
         <>

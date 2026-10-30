@@ -14,7 +14,7 @@ export function DocsThemeSwitcher() {
   }, []);
 
   if (!mounted) {
-    return <div aria-hidden="true" className="h-8 w-[5.5rem]" />;
+    return <div aria-hidden="true" className="h-8 w-22" />;
   }
 
   return (

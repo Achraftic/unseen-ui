@@ -190,7 +190,7 @@ export function DocsSidebar({
   return (
     <div
       className={cn(
-        "flex h-full min-h-0 w-full  flex-col gap-4 pt-4 py-2 text-sidebar-foreground",
+        "flex h-full min-h-0 w-full  flex-col gap-4 pt-4 pb-2 text-sidebar-foreground",
         className,
       )}>
       {/* Quick Search & Filter */}

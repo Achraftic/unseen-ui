@@ -87,16 +87,16 @@ export function CliCommand({
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-md border border-border bg-accent p-0.5 transition-colors",
+        "inline-flex items-center rounded-md  bg-accent  inset-control-shadow p-0.5 transition-colors ",
         className,
       )}>
       {/* Segmented Package Manager Switcher */}
       <DropdownMenu>
         <DropdownMenuTrigger className="focus:ring-1!" asChild>
           <Button
-            variant="ghost"
+            variant="toolbar"
             aria-label={`Select package manager, currently ${packageManager}`}
-            className="h-8 gap-1.5 rounded-sm border-none bg-card px-2 font-semibold text-foreground text-xs shadow-sm transition-colors hover:bg-background">
+            className="h-8 gap-1.5 rounded-sm border-none px-2 font-semibold text-xs transition-colors hover:bg-background">
             <PackageManagerIcon pm={packageManager} className="size-3" aria-hidden="true" />
             <span>{packageManager}</span>
           </Button>
@@ -132,7 +132,7 @@ export function CliCommand({
         type="button"
         onClick={onCopy}
         aria-label={`Copy ${packageManager} command: ${activeCommand}`}
-        className="flex w-full cursor-pointer items-center gap-1.5 overflow-hidden rounded-xs border-0 bg-transparent px-1.5 text-left font-mono text-xs outline-none hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+        className="flex w-full cursor-pointer  items-center gap-1.5 overflow-hidden rounded-xs border-0 bg-transparent px-1.5 text-left font-mono text-xs outline-none hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
         title={`Copy ${packageManager} command: ${activeCommand}`}>
         <span className="select-none text-muted-foreground/50" aria-hidden="true">
           $

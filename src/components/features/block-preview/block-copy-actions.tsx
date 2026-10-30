@@ -25,8 +25,8 @@ export interface BlockCopyActionsProps {
     readonly code: string;
     readonly category?: string;
   };
-  readonly variant?: "outline" | "ghost" | "default";
-  readonly size?: "sm" | "icon";
+  readonly variant?: "outline" | "ghost" | "default" | "toolbar";
+  readonly size?: "sm" | "icon" | "toolbar";
   readonly className?: string;
 }
 
@@ -44,8 +44,8 @@ function getSiteOrigin(): string {
 
 export function BlockCopyActions({
   block,
-  variant = "outline",
-  size = "sm",
+  variant = "toolbar",
+  size = "toolbar",
   className = "",
 }: BlockCopyActionsProps) {
   const [copiedType, setCopiedType] = React.useState<"code" | "md" | "prompt" | null>(null);
@@ -146,7 +146,6 @@ export function BlockCopyActions({
             variant={variant}
             size={size}
             onClick={handleCopyCode}
-            className="h-9 gap-1.5 bg-card px-2.5 font-medium text-foreground text-xs shadow-sm hover:bg-card/90"
             title="Copy raw code">
             <Copy className="size-3.5" />
             <span>Code</span>

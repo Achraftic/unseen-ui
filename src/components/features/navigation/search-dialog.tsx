@@ -46,7 +46,7 @@ export function SearchDialog({ categories, blocks }: SearchDialogProps) {
   return (
     <>
       <Button
-        variant="outline"
+        variant="toolbar"
         size="sm"
         onClick={() => setOpen(true)}
         aria-label="Search blocks and categories"

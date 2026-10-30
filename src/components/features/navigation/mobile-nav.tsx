@@ -103,8 +103,8 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
 
         <DrawerContent className="max-h-[85vh] p-0">
           <DrawerHandle />
-          <div className="no-scrollbar flex h-[calc(85vh-7rem)] flex-col overflow-hidden px-2 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="no-scrollbar mx-auto flex h-full min-h-0 w-full max-w-2xl flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="no-scrollbar flex h-[calc(85vh-7rem)] flex-col overflow-hidden px-2 pb-4 scrollbar-none [&::-webkit-scrollbar]:hidden">
+            <div className="no-scrollbar mx-auto flex h-full min-h-0 w-full max-w-2xl flex-col scrollbar-none [&::-webkit-scrollbar]:hidden">
               <SidebarProvider className="flex h-full min-h-0 w-full flex-col">
                 <DocsSidebar categories={docsCategories} onNavigate={() => setOpen(false)} />
               </SidebarProvider>
@@ -170,7 +170,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
                   className={cn(
                     "flex items-center justify-between rounded-lg px-3 py-2 font-medium text-sm transition-colors",
                     isActive
-                      ? "bg-accent text-accent-foreground"
+                      ? "bg-accent text-accent-foreground inset-control-shadow"
                       : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
                   )}>
                   <div className="flex items-center gap-2.5">
@@ -205,7 +205,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
                         className={cn(
                           "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors",
                           isActive
-                            ? "bg-accent font-medium text-accent-foreground"
+                            ? "bg-accent font-medium text-accent-foreground inset-control-shadow"
                             : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
                         )}>
                         <span className="truncate">{cat.title}</span>
