@@ -40,7 +40,7 @@ export function BlockPreviewCanvas({
         defaultSize={100}
         minSize={30}
         onResize={handlePanelResize}>
-        <div className="flex min-h-[380px] w-full items-center justify-center overflow-x-auto p-4 sm:p-6 md:p-8">
+        <div className="relative flex min-h-[380px] w-full items-center justify-center overflow-x-auto p-4 sm:p-6 md:p-8">
           {Component ? (
             <Component key={reloadKey} />
           ) : (

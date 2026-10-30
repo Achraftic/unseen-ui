@@ -9,7 +9,7 @@ import { ArrowUp, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Bea } from "@/components/dotmates";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Input } from "@/components/ui/input";
 import {
   MessageScroller,
@@ -58,8 +58,17 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
   const [messages, setMessages] = React.useState<ChatMessage[]>(DEFAULT_MESSAGES);
   const [input, setInput] = React.useState("");
   const [isTyping, setIsTyping] = React.useState(false);
+  const [isHelpPromptVisible, setIsHelpPromptVisible] = React.useState(!defaultOpen);
+  const shouldReduceMotion = useReducedMotion();
   const streamingIntervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
   const containerRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (!isHelpPromptVisible) return;
+
+    const timeoutId = window.setTimeout(() => setIsHelpPromptVisible(false), 4000);
+    return () => window.clearTimeout(timeoutId);
+  }, [isHelpPromptVisible]);
 
   React.useEffect(() => {
     return () => {
@@ -163,14 +172,17 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
   return (
     <div
       className={cn(
-        "absolute right-0 bottom-0 flex items-center justify-center p-6 sm:p-10",
+        "fixed right-0 bottom-0 z-50 flex items-center justify-center p-6 sm:p-10",
         className,
       )}>
       <div ref={containerRef} className="relative">
         <Button
           size="icon"
           variant="secondary"
-          onClick={() => setIsOpen((prev) => !prev)}
+          onClick={() => {
+            setIsHelpPromptVisible(false);
+            setIsOpen((prev) => !prev);
+          }}
           aria-expanded={isOpen}
           aria-haspopup="dialog"
           aria-label={isOpen ? "Close AI chat assistant" : "Open AI chat assistant"}
@@ -184,6 +196,36 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
             <Bea animated className="size-10 transition-transform" />
           )}
         </Button>
+        <AnimatePresence>
+          {!isOpen && isHelpPromptVisible && (
+            <motion.div
+              initial={{
+                opacity: 0,
+                transform: shouldReduceMotion ? "translateY(0)" : "translateY(6px) scale(0.97)",
+              }}
+              animate={{ opacity: 1, transform: "translateY(0) scale(1)" }}
+              exit={{
+                opacity: 0,
+                transform: shouldReduceMotion ? "translateY(0)" : "translateY(6px) scale(0.97)",
+              }}
+              transition={{
+                duration: shouldReduceMotion ? 0.15 : 0.2,
+                ease: [0.23, 1, 0.32, 1],
+              }}
+              style={{ transformOrigin: "bottom right" }}
+              className="absolute right-6 bottom-11 mb-3">
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setIsHelpPromptVisible(false);
+                  setIsOpen(true);
+                }}
+                className="bg-card text-card-foreground h-10 rounded-full rounded-br-none px-4 text-sm shadow-none">
+                Hi 👋 there! Need help?
+              </Button>
+            </motion.div>
+          )}
+        </AnimatePresence>
         <AnimatePresence>
           {isOpen && (
             <motion.div
