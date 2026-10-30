@@ -28,7 +28,7 @@ export function SiteHeader({ className, searchData }: SiteHeaderProps) {
             <SearchDialog categories={searchData.categories} blocks={searchData.blocks} />
           )}
 
-          <GithubStarButton />
+          {/* <GithubStarButton /> */}
 
           <ThemeToggle />
         </div>

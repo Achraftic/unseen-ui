@@ -15,7 +15,7 @@ To use blocks from this registry, configure your components.json file with the r
 }
 ```
 
-Total Blocks Available: 88
+Total Blocks Available: 86
 
 ## All Component Blocks
 
@@ -80,13 +80,6 @@ Total Blocks Available: 88
 - Registry Dependencies: button
 - Dependencies: motion, react-markdown, remark-gfm
 
-### AI Tool Call Card (`ai-tool-call-card`)
-- Category: ai-elements
-- Description: Human-in-the-loop review card for AI function calls with inspectable payloads and approve/reject actions.
-- Install Command: `npx shadcn@latest add @unseen-ui/ai-tool-call-card`
-- URL: https://unseen-ui.vercel.app/ai-elements/ai-tool-call-card
-- Registry Dependencies: button, badge
-
 ### AI Chatbot Workspace (`chat-assistant-01`)
 - Category: ai-elements
 - Description: Full-featured AI assistant with conversation history sidebar, model selector, expandable thought reasoning process, file attachments, and tactile prompt input.
@@ -124,13 +117,6 @@ Total Blocks Available: 88
 - Install Command: `npx shadcn@latest add @unseen-ui/prompt-template-matrix`
 - URL: https://unseen-ui.vercel.app/ai-elements/prompt-template-matrix
 - Registry Dependencies: badge
-
-### Voice Session Orb (`voice-session-orb`)
-- Category: ai-elements
-- Description: Minimalist audio AI session interface with pulsating visualizer waves, live speech transcript, and interruption controls.
-- Install Command: `npx shadcn@latest add @unseen-ui/voice-session-orb`
-- URL: https://unseen-ui.vercel.app/ai-elements/voice-session-orb
-- Registry Dependencies: button, badge
 
 ### Glassmorphic Auth Shell (`auth-card-01`)
 - Category: auth
