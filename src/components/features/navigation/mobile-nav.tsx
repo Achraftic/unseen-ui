@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Box, FileText, LayoutTemplate, Smile, ExternalLink } from "lucide-react";
+import { Menu, Box, FileText, LayoutTemplate, Smile, ExternalLink, PanelBottom } from "lucide-react";
 import Logo from "@/components/features/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -91,36 +91,19 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger asChild>
           <Button
-            variant="ghost"
-            size="icon"
+            variant="outline"
+            size="icon-sm"
             aria-label="Open documentation menu"
             aria-expanded={open}
-            className="size-8 text-muted-foreground hover:text-foreground lg:hidden">
-            <Menu className="size-4.5" aria-hidden="true" />
+            className="lg:hidden "
+           >
+            <PanelBottom  aria-hidden="true" />
           </Button>
         </DrawerTrigger>
 
         <DrawerContent className="max-h-[85vh] p-0">
           <DrawerHandle />
-
-          <DrawerHeader className="border-border/70 border-b p-4 text-left">
-            <div className="mx-auto flex w-full max-w-2xl items-center justify-between">
-              <DrawerTitle asChild>
-                <Link
-                  href="/"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-2.5 font-medium text-foreground text-sm tracking-tight">
-                  <Logo className="size-5 text-foreground" aria-hidden="true" />
-                  <span>{siteConfig.name} Docs</span>
-                </Link>
-              </DrawerTitle>
-              <DrawerDescription className="sr-only">
-                Documentation navigation menu
-              </DrawerDescription>
-            </div>
-          </DrawerHeader>
-
-          <div className="no-scrollbar flex h-[calc(85vh-7rem)] flex-col overflow-hidden px-2 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="no-scrollbar flex h-[calc(85vh-7rem)] flex-col overflow-hidden px-2 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="no-scrollbar mx-auto flex h-full min-h-0 w-full max-w-2xl flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <SidebarProvider className="flex h-full min-h-0 w-full flex-col">
                 <DocsSidebar categories={docsCategories} onNavigate={() => setOpen(false)} />

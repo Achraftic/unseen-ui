@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/sheet";
 import { DocsSidebar } from "./docs-sidebar";
 import type { CategorySummary } from "@/lib/registry";
+import { MobileNav } from "../navigation";
 
 export interface MobileDocsNavProps {
   readonly categories: CategorySummary[];
@@ -24,38 +25,18 @@ export function MobileDocsNav({ categories }: MobileDocsNavProps) {
 
   return (
     <div className="flex items-center justify-between rounded-xl border border-border/80 bg-card/60 p-2.5 backdrop-blur-xs">
-      <div className="flex items-center gap-2">
-        <span className="rounded-md bg-muted px-2 py-0.5 font-medium text-[11px] text-foreground">
-          Navigation
-        </span>
-        <span className="truncate text-muted-foreground text-xs">Documentation & Blocks</span>
-      </div>
-
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetTrigger asChild>
-          <Button
+      <Button
             variant="outline"
             size="sm"
+            onClick={()=>setOpen(prev=>!prev)}
             className="h-8 gap-1.5 rounded-lg px-2.5 text-xs shadow-none">
             <PanelLeft className="size-3.5" />
             <span>Browse</span>
             <ChevronRight className="size-3 opacity-60" />
           </Button>
-        </SheetTrigger>
-        <SheetContent side="left" className="w-[300px] p-0 sm:w-80">
-          <SheetHeader className="border-border/70 border-b p-4 text-left">
-            <SheetTitle className="font-medium text-sm">Docs & Blocks</SheetTitle>
-            <SheetDescription className="text-xs">
-              Explore guides, registry categories, and components
-            </SheetDescription>
-          </SheetHeader>
-          <div className="h-[calc(100vh-5rem)] overflow-y-auto px-2">
-            <SidebarProvider className="min-h-0 w-full">
-              <DocsSidebar categories={categories} onNavigate={() => setOpen(false)} />
-            </SidebarProvider>
-          </div>
-        </SheetContent>
-      </Sheet>
+          {open && <MobileNav categories={categories}/> }
+
+      
     </div>
   );
 }

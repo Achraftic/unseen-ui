@@ -8,7 +8,7 @@ export default function DocGroupLayout({ children }: { children: React.ReactNode
 
   return (
     <div className="relative flex min-h-screen w-full flex-col">
-      <SiteHeader searchData={searchData} />
+      {/* <SiteHeader searchData={searchData} /> */}
       <main id="main-content" className="w-full flex-1">
         <DocsShell categories={categories}>{children}</DocsShell>
       </main>

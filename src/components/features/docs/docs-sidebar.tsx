@@ -21,6 +21,9 @@ import {
 } from "@/components/ui/sidebar";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import { motion, useReducedMotion } from "motion/react";
+import { Logo } from "../brand";
+import { siteConfig } from "@/lib/site";
+import { DocsThemeSwitcher } from "./docs-theme-switcher";
 
 const ACTIVE_SPRING_TRANSITION = {
   type: "spring" as const,
@@ -187,10 +190,20 @@ export function DocsSidebar({
   return (
     <div
       className={cn(
-        "flex h-full min-h-0 w-full flex-col gap-4 py-4 text-sidebar-foreground",
+        "flex h-full min-h-0 w-full  flex-col gap-4 pt-4 py-2 text-sidebar-foreground",
         className,
       )}>
       {/* Quick Search & Filter */}
+      <div className="flex justify-between">
+
+       <Link
+        href="/"
+        className="flex items-center gap-2.5 font-medium text-foreground text-sm tracking-tight">
+        <Logo className="size-5 text-foreground" aria-hidden="true" />
+        <span>{siteConfig.name}</span>
+      </Link>
+         <DocsThemeSwitcher />
+          </div>
       <div className="relative shrink-0">
         <Search
           aria-hidden="true"
@@ -301,7 +314,7 @@ export function DocsSidebar({
                           <SidebarMenuButton
                             size="sm"
                             className={cn(
-                              "flex w-full items-center justify-between rounded-sm px-2.5 py-1.5 font-normal text-xs transition-colors",
+                              "flex cursor-pointer w-full items-center justify-between rounded-sm px-2.5 py-1.5 font-normal text-xs transition-colors",
                               isCurrentCategory
                                 ? "font-medium text-sidebar-foreground"
                                 : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
