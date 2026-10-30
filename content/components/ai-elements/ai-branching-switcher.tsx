@@ -30,8 +30,8 @@ export default function AiBranchingSwitcher() {
     <div className="w-full max-w-xl p-2 sm:p-4">
       <div className="space-y-4">
         {/* Dynamic response content */}
-        <div className="min-h-[64px] rounded-2xl bg-muted/30 p-4 text-foreground text-sm leading-relaxed">
-          <div className="typeset typeset-chat [&>code]:rounded-sm [&>code]:bg-muted [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-xs [&>p]:mb-0">
+        <div className="bg-muted/30 text-foreground min-h-[64px] rounded-2xl p-4 text-sm leading-relaxed">
+          <div className="typeset typeset-chat [&>code]:bg-muted [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-xs [&>p]:mb-0">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{RESPONSES[index]}</ReactMarkdown>
           </div>
         </div>
@@ -48,7 +48,7 @@ export default function AiBranchingSwitcher() {
               onClick={() => setIndex((i) => Math.max(0, i - 1))}>
               <ChevronLeft className="size-3.5" />
             </Button>
-            <span className="px-1 font-medium text-muted-foreground text-xs">
+            <span className="text-muted-foreground px-1 text-xs font-medium">
               {index + 1} / {RESPONSES.length}
             </span>
             <Button
@@ -67,15 +67,15 @@ export default function AiBranchingSwitcher() {
               variant="ghost"
               size="sm"
               onClick={handleCopy}
-              className="h-7 px-2 text-muted-foreground text-xs">
+              className="text-muted-foreground h-7 px-2 text-xs">
               {copied ? (
-                <Check className="mr-1 size-3 text-foreground" />
+                <Check className="text-foreground mr-1 size-3" />
               ) : (
                 <Copy className="mr-1 size-3" />
               )}
               {copied ? "Copied" : "Copy"}
             </Button>
-            <Button variant="ghost" size="sm" className="h-7 px-2 text-muted-foreground text-xs">
+            <Button variant="ghost" size="sm" className="text-muted-foreground h-7 px-2 text-xs">
               <RotateCcw className="mr-1 size-3" />
               Regenerate
             </Button>

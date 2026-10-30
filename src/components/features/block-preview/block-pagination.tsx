@@ -25,16 +25,16 @@ export function BlockPagination({ prevBlock, nextBlock, className }: BlockPagina
           asChild
           variant="link"
           size="lg"
-          className="group h-auto flex-1 justify-start gap-3.5 p-4 hover:bg-muted sm:max-w-[320px]">
+          className="group hover:bg-muted h-auto flex-1 justify-start gap-3.5 p-4 sm:max-w-[320px]">
           <Link href={`/${prevBlock.category}/${prevBlock.name}`}>
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:bg-background group-hover:text-foreground">
+            <div className="text-muted-foreground group-hover:bg-background group-hover:text-foreground flex size-8 shrink-0 items-center justify-center rounded-xl transition-colors transition-transform duration-200 group-hover:-translate-x-0.5">
               <ChevronLeft className="size-4" />
             </div>
             <div className="flex flex-col items-start gap-0.5 overflow-hidden text-left">
-              <span className="text-[11px] text-muted-foreground capitalize">
+              <span className="text-muted-foreground text-[11px] capitalize">
                 {prevBlock.category}
               </span>
-              <span className="truncate font-medium text-foreground text-sm">
+              <span className="text-foreground truncate text-sm font-medium">
                 {prevBlock.title}
               </span>
             </div>
@@ -49,17 +49,17 @@ export function BlockPagination({ prevBlock, nextBlock, className }: BlockPagina
           asChild
           variant="ghost"
           size="lg"
-          className="group h-auto flex-1 justify-end gap-3.5 p-4 transition-colors hover:bg-muted sm:ml-auto sm:max-w-[320px]">
+          className="group hover:bg-muted h-auto flex-1 justify-end gap-3.5 p-4 transition-colors sm:ml-auto sm:max-w-[320px]">
           <Link href={`/${nextBlock.category}/${nextBlock.name}`}>
             <div className="flex flex-col items-end gap-0.5 overflow-hidden text-right">
-              <span className="text-[11px] text-muted-foreground capitalize">
+              <span className="text-muted-foreground text-[11px] capitalize">
                 {nextBlock.category}
               </span>
-              <span className="truncate font-medium text-foreground text-sm">
+              <span className="text-foreground truncate text-sm font-medium">
                 {nextBlock.title}
               </span>
             </div>
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-background group-hover:text-foreground">
+            <div className="text-muted-foreground group-hover:bg-background group-hover:text-foreground flex size-8 shrink-0 items-center justify-center rounded-xl transition-colors transition-transform duration-200 group-hover:translate-x-0.5">
               <ChevronRight className="size-4" />
             </div>
           </Link>

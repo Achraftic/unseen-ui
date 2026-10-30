@@ -31,10 +31,10 @@ export default function LoginGradient() {
   };
 
   return (
-    <div className="relative z-0 w-full max-w-sm overflow-hidden rounded-2xl bg-card px-6 py-12 text-card-foreground shadow-xs">
+    <div className="bg-card text-card-foreground relative z-0 w-full max-w-sm overflow-hidden rounded-2xl px-6 py-12 shadow-xs">
       <Logo className="mx-auto size-10 sm:size-12" />
       <div className="mt-6 mb-5 space-y-1 text-center sm:mt-8 sm:mb-6 sm:space-y-1.5">
-        <h2 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl md:text-3xl">
+        <h2 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl md:text-3xl">
           Welcome back!
         </h2>
         <p className="text-muted-foreground text-xs sm:text-sm">
@@ -83,14 +83,14 @@ export default function LoginGradient() {
           />
           <Label
             htmlFor="remember-me"
-            className="cursor-pointer text-muted-foreground text-xs sm:text-sm">
+            className="text-muted-foreground cursor-pointer text-xs sm:text-sm">
             Remember me
           </Label>
         </div>
         <div className="pt-2">
           <Button
             type="submit"
-            className="inset-shadow-[#e9e8e5] inset-shadow-xs h-10 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
+            className="h-10 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs inset-shadow-xs inset-shadow-[#e9e8e5] hover:bg-[#004BD9] active:translate-y-px">
             Sign in
           </Button>
         </div>

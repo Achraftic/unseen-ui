@@ -705,7 +705,7 @@ export function MessageScrollerButton({
         aria-label={isEnd ? "Scroll to latest messages" : "Scroll to earliest messages"}
         onClick={handleClick}
         className={cn(
-          "h-8 gap-1.5 rounded-full px-3 font-normal text-xs shadow-none transition-all",
+          "h-8 gap-1.5 rounded-full px-3 text-xs font-normal shadow-none transition-all",
           className,
         )}
         {...props}>

@@ -21,13 +21,13 @@ export function DotmateNovaDemo() {
 
   return (
     <div className="flex flex-col items-center justify-center gap-6 p-8 sm:p-12">
-      <div className="group relative flex size-40 items-center justify-center rounded-3xl bg-card text-card-foreground shadow-none transition-transform duration-300 hover:scale-105">
+      <div className="group bg-card text-card-foreground relative flex size-40 items-center justify-center rounded-3xl shadow-none transition-transform duration-300 hover:scale-105">
         <Nova size={size} className="transition-transform duration-300" />
       </div>
 
       <div className="flex flex-col items-center gap-3 text-center">
         <div className="space-y-0.5">
-          <h3 className="font-medium text-foreground text-sm">Nova</h3>
+          <h3 className="text-foreground text-sm font-medium">Nova</h3>
           <p className="text-muted-foreground text-xs">Starburst · Cosmic Spark</p>
         </div>
 
@@ -47,7 +47,7 @@ export function DotmateNovaDemo() {
             size="sm"
             onClick={handleCopy}
             className="h-7 gap-1 px-2.5 text-xs shadow-none">
-            {copied ? <Check className="size-3 text-success" /> : <Copy className="size-3" />}
+            {copied ? <Check className="text-success size-3" /> : <Copy className="size-3" />}
             <span>{copied ? "Copied" : "JSX"}</span>
           </Button>
         </div>

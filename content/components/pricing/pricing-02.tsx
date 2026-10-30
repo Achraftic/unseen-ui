@@ -75,16 +75,16 @@ export default function Pricing02() {
     <div className="w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
       {/* Header */}
       <div className="mb-10 text-center">
-        <h2 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+        <h2 className="text-foreground text-3xl font-medium tracking-tight sm:text-4xl">
           Predictable Plans for Any Stage
         </h2>
-        <p className="mx-auto mt-2 max-w-xl text-muted-foreground text-sm leading-relaxed sm:text-base">
+        <p className="text-muted-foreground mx-auto mt-2 max-w-xl text-sm leading-relaxed sm:text-base">
           Choose the right plan to accelerate your pipeline. Switch or cancel anytime with zero
           hidden fees.
         </p>
 
         {/* Billing Switcher */}
-        <div className="mt-6 inline-flex max-w-full items-center overflow-x-auto rounded-xl border border-border bg-muted/50 p-1 text-xs">
+        <div className="border-border bg-muted/50 mt-6 inline-flex max-w-full items-center overflow-x-auto rounded-xl border p-1 text-xs">
           <Button
             type="button"
             variant="ghost"
@@ -110,7 +110,7 @@ export default function Pricing02() {
                 : "text-muted-foreground hover:text-foreground",
             )}>
             <span>Annual billing</span>
-            <span className="rounded-md border border-[#0055FF]/30 bg-[#0055FF]/10 px-1.5 py-0.2 text-[#0055FF] text-[10px] dark:text-[#38bdf8]">
+            <span className="py-0.2 rounded-md border border-[#0055FF]/30 bg-[#0055FF]/10 px-1.5 text-[10px] text-[#0055FF] dark:text-[#38bdf8]">
               -25%
             </span>
           </Button>
@@ -126,9 +126,9 @@ export default function Pricing02() {
             <div
               key={plan.id}
               className={cn(
-                "relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-card p-5 text-card-foreground shadow-xs transition-all duration-300 sm:p-6",
+                "bg-card text-card-foreground relative flex flex-col justify-between overflow-hidden rounded-2xl border p-5 shadow-xs transition-all duration-300 sm:p-6",
                 plan.popular
-                  ? "border-[#0055FF]/50 shadow-[#0055FF]/5 shadow-md ring-1 ring-[#0055FF]/30"
+                  ? "border-[#0055FF]/50 shadow-md ring-1 shadow-[#0055FF]/5 ring-[#0055FF]/30"
                   : "border-border hover:border-foreground/20",
               )}>
               {/* Popular Glow Backdrop */}
@@ -142,23 +142,23 @@ export default function Pricing02() {
               <div>
                 {/* Plan Header */}
                 <div className="flex items-center justify-between">
-                  <h3 className="font-medium text-foreground text-lg tracking-tight">
+                  <h3 className="text-foreground text-lg font-medium tracking-tight">
                     {plan.name}
                   </h3>
                   {plan.popular && (
-                    <span className="rounded-full border border-[#0055FF]/30 bg-[#0055FF]/10 px-2.5 py-0.5 font-medium text-[#0055FF] text-xs dark:text-[#38bdf8]">
+                    <span className="rounded-full border border-[#0055FF]/30 bg-[#0055FF]/10 px-2.5 py-0.5 text-xs font-medium text-[#0055FF] dark:text-[#38bdf8]">
                       Most Popular
                     </span>
                   )}
                 </div>
 
-                <p className="mt-2 min-h-0 text-muted-foreground text-xs leading-relaxed md:min-h-10">
+                <p className="text-muted-foreground mt-2 min-h-0 text-xs leading-relaxed md:min-h-10">
                   {plan.tagline}
                 </p>
 
                 {/* Price Display */}
                 <div className="mt-4 flex items-baseline gap-1 pb-2">
-                  <span className="font-semibold text-4xl text-foreground tracking-tight">
+                  <span className="text-foreground text-4xl font-semibold tracking-tight">
                     ${price}
                   </span>
                   <span className="text-muted-foreground text-xs">
@@ -172,11 +172,11 @@ export default function Pricing02() {
 
                 {/* Feature Checklist */}
                 <div className="mt-6 space-y-2.5">
-                  <span className="font-medium text-foreground text-xs">Included features:</span>
+                  <span className="text-foreground text-xs font-medium">Included features:</span>
                   <ul className="space-y-2 text-xs">
                     {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2 text-muted-foreground">
-                        <div className="mt-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <li key={feature} className="text-muted-foreground flex items-start gap-2">
+                        <div className="bg-primary/10 text-primary mt-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-full">
                           <Check className="size-2.5 stroke-[2.5]" />
                         </div>
                         <span className="leading-tight">{feature}</span>
@@ -189,12 +189,12 @@ export default function Pricing02() {
               {/* Action Button */}
               <div className="mt-8 pt-2">
                 {plan.popular ? (
-                  <Button className="inset-shadow-[#e9e8e5] inset-shadow-xs h-9 w-full gap-2 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
+                  <Button className="h-9 w-full gap-2 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs inset-shadow-xs inset-shadow-[#e9e8e5] hover:bg-[#004BD9] active:translate-y-px">
                     <span>{plan.ctaText}</span>
                     <ArrowRight className="size-3.5" />
                   </Button>
                 ) : (
-                  <Button variant="outline" className="h-9 w-full rounded-lg font-medium text-xs">
+                  <Button variant="outline" className="h-9 w-full rounded-lg text-xs font-medium">
                     {plan.ctaText}
                   </Button>
                 )}

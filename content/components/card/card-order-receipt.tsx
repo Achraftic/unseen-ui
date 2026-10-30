@@ -24,20 +24,20 @@ export default function CardOrderReceipt() {
   };
 
   return (
-    <div className="w-full max-w-sm rounded-t-2xl rounded-b-none bg-card p-4 pb-8 text-card-foreground [-webkit-mask-image:radial-gradient(circle_at_50%_100%,transparent_8px,#000_8.5px)] [-webkit-mask-repeat:repeat-x] [-webkit-mask-size:24px_100%] [mask-image:radial-gradient(circle_at_50%_100%,transparent_8px,#000_8.5px)] [mask-repeat:repeat-x] [mask-size:24px_100%] sm:p-5 sm:pb-9">
+    <div className="bg-card text-card-foreground w-full max-w-sm rounded-t-2xl rounded-b-none [mask-image:radial-gradient(circle_at_50%_100%,transparent_8px,#000_8.5px)] [mask-size:24px_100%] [mask-repeat:repeat-x] p-4 pb-8 [-webkit-mask-image:radial-gradient(circle_at_50%_100%,transparent_8px,#000_8.5px)] [-webkit-mask-repeat:repeat-x] [-webkit-mask-size:24px_100%] sm:p-5 sm:pb-9">
       <div className="flex items-center justify-between pb-2">
         <div>
-          <span className="font-medium text-base text-foreground">Order #{order.id}</span>
+          <span className="text-foreground text-base font-medium">Order #{order.id}</span>
           <p className="text-muted-foreground text-xs">{order.timestamp}</p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-0.5 font-medium text-success text-xs">
+        <span className="bg-success/10 text-success inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium">
           <CheckCircle2 className="size-3" />
           {order.status}
         </span>
       </div>
 
       <div className="mt-4 space-y-2">
-        <span className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
+        <span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
           Items Ordered
         </span>
         <div className="space-y-1.5">
@@ -53,22 +53,22 @@ export default function CardOrderReceipt() {
       </div>
 
       <div className="mt-4 space-y-1.5 pt-1 text-xs">
-        <div className="flex justify-between text-muted-foreground">
+        <div className="text-muted-foreground flex justify-between">
           <span>Subtotal</span>
           <span>{order.subtotal}</span>
         </div>
-        <div className="flex justify-between text-muted-foreground">
+        <div className="text-muted-foreground flex justify-between">
           <span>Tax</span>
           <span>{order.tax}</span>
         </div>
-        <div className="flex justify-between pt-1 font-medium text-foreground text-sm">
+        <div className="text-foreground flex justify-between pt-1 text-sm font-medium">
           <span>Total Paid</span>
           <span>{order.total}</span>
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-2 rounded-xl bg-muted p-2.5 text-muted-foreground text-xs">
-        <CreditCard className="size-4 text-primary" />
+      <div className="bg-muted text-muted-foreground mt-4 flex items-center gap-2 rounded-xl p-2.5 text-xs">
+        <CreditCard className="text-primary size-4" />
         <span>Paid via {order.paymentMethod}</span>
       </div>
     </div>

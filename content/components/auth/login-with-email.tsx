@@ -36,20 +36,20 @@ export default function LoginWithEmail() {
 
   return (
     <div className="flex w-full items-center justify-center p-1 sm:p-4">
-      <div className="flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-card p-3 text-card-foreground shadow-none sm:rounded-3xl sm:p-4 md:min-h-[680px] md:flex-row">
+      <div className="bg-card text-card-foreground flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl p-3 shadow-none sm:rounded-3xl sm:p-4 md:min-h-[680px] md:flex-row">
         {/* Left column: Login form with relaxed airy spacing */}
         <div className="flex flex-col justify-between p-4 sm:p-8 md:p-14">
           <div>
-            <Logo className="size-8 text-foreground sm:size-9" aria-hidden="true" />
+            <Logo className="text-foreground size-8 sm:size-9" aria-hidden="true" />
             <div className="mt-6 mb-6 space-y-1.5 sm:mt-8 sm:mb-8 sm:space-y-2">
-              <h2 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl md:text-3xl">
+              <h2 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl md:text-3xl">
                 Welcome back
               </h2>
               <p className="text-muted-foreground text-xs sm:text-sm">
                 First time here?{" "}
                 <a
                   href="#"
-                  className="font-medium text-foreground underline-offset-4 hover:underline">
+                  className="text-foreground font-medium underline-offset-4 hover:underline">
                   Sign up for free
                 </a>
               </p>
@@ -79,7 +79,7 @@ export default function LoginWithEmail() {
                   Sign in
                 </Button>
 
-                <div className="relative my-2 flex items-center justify-center text-muted-foreground text-xs uppercase tracking-wider">
+                <div className="text-muted-foreground relative my-2 flex items-center justify-center text-xs tracking-wider uppercase">
                   <span>or continue with</span>
                 </div>
 
@@ -91,13 +91,13 @@ export default function LoginWithEmail() {
             </form>
           </div>
 
-          <p className="pt-6 text-muted-foreground text-xs">
+          <p className="text-muted-foreground pt-6 text-xs">
             By proceeding, you agree to our Terms of Service and Privacy Policy.
           </p>
         </div>
 
         {/* Right column: Promotional hero cover photo with seamless rounded corners */}
-        <div className="relative hidden min-h-[360px] flex-1 overflow-hidden rounded-3xl bg-muted md:block">
+        <div className="bg-muted relative hidden min-h-[360px] flex-1 overflow-hidden rounded-3xl md:block">
           <Image
             src={IMAGE_URL}
             alt="Abstract architectural background"
@@ -106,7 +106,7 @@ export default function LoginWithEmail() {
             className="object-cover"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-8 text-white/90">
-            <p className="font-medium text-sm italic leading-relaxed">
+            <p className="text-sm leading-relaxed font-medium italic">
               &ldquo;The journey of a thousand miles begins with a single step.&rdquo;
             </p>
           </div>

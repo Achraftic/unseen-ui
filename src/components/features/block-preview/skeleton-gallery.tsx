@@ -28,7 +28,7 @@ export function SkeletonGallery({ blocks, categories }: SkeletonGalleryProps) {
           variant={selectedCategory === "all" ? "default" : "outline"}
           size="sm"
           onClick={() => setSelectedCategory("all")}
-          className="h-8 rounded-lg px-3.5 font-medium text-xs">
+          className="h-8 rounded-lg px-3.5 text-xs font-medium">
           All ({blocks.length})
         </Button>
 
@@ -39,7 +39,7 @@ export function SkeletonGallery({ blocks, categories }: SkeletonGalleryProps) {
             variant={selectedCategory === cat.name ? "default" : "outline"}
             size="sm"
             onClick={() => setSelectedCategory(cat.name)}
-            className="h-8 rounded-lg px-3.5 font-medium text-xs capitalize">
+            className="h-8 rounded-lg px-3.5 text-xs font-medium capitalize">
             {cat.title} ({cat.count})
           </Button>
         ))}
@@ -51,24 +51,24 @@ export function SkeletonGallery({ blocks, categories }: SkeletonGalleryProps) {
           <Link
             key={block.name}
             href={`/${block.category}/${block.name}`}
-            className="group preview-card flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card text-card-foreground transition-all duration-200">
+            className="group preview-card border-border bg-card text-card-foreground flex flex-col justify-between overflow-hidden rounded-2xl border transition-all duration-200">
             {/* Wireframe Skeleton Preview */}
-            <div className="flex aspect-4/3 w-full items-center justify-center bg-muted/20 transition-colors group-hover:bg-muted/40">
+            <div className="bg-muted/20 group-hover:bg-muted/40 flex aspect-4/3 w-full items-center justify-center transition-colors">
               <CategorySkeleton name={block.name} category={block.category} />
             </div>
 
             {/* Block Card Footer */}
             <div className="flex items-center justify-between p-4">
               <div>
-                <h3 className="font-medium text-foreground text-xs underline-offset-4 transition-colors group-hover:underline">
+                <h3 className="text-foreground text-xs font-medium underline-offset-4 transition-colors group-hover:underline">
                   {block.title}
                 </h3>
-                <span className="text-[11px] text-muted-foreground capitalize">
+                <span className="text-muted-foreground text-[11px] capitalize">
                   {block.category}
                 </span>
               </div>
 
-              <span className="text-[10px] text-muted-foreground/60">View →</span>
+              <span className="text-muted-foreground/60 text-[10px]">View →</span>
             </div>
           </Link>
         ))}

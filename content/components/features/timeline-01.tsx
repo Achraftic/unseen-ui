@@ -70,16 +70,16 @@ export default function Timeline01() {
       {/* Header */}
       <div className="mb-10 flex flex-col items-center justify-between gap-6 text-center sm:mb-16">
         <div className="space-y-1.5">
-          <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
+          <h2 className="text-foreground text-2xl font-medium tracking-tight sm:text-3xl">
             Experience and Milestones
           </h2>
-          <p className="mx-auto max-w-lg text-muted-foreground text-xs leading-relaxed sm:text-sm">
+          <p className="text-muted-foreground mx-auto max-w-lg text-xs leading-relaxed sm:text-sm">
             Professional roles, engineering milestones, and academic foundation.
           </p>
         </div>
 
         {/* Filter Pills with Hairline Border */}
-        <div className="flex items-center justify-center rounded-xl border border-border bg-muted/30 p-1 text-xs">
+        <div className="border-border bg-muted/30 flex items-center justify-center rounded-xl border p-1 text-xs">
           {(["all", "work", "education"] as const).map((key) => (
             <Button
               key={key}
@@ -88,9 +88,9 @@ export default function Timeline01() {
               size="sm"
               onClick={() => setFilter(key)}
               className={cn(
-                "h-8 rounded-lg px-3.5 py-1 font-medium text-xs capitalize shadow-none transition-all",
+                "h-8 rounded-lg px-3.5 py-1 text-xs font-medium capitalize shadow-none transition-all",
                 filter === key
-                  ? "bg-card text-card-foreground shadow-none hover:bg-card hover:text-card-foreground"
+                  ? "bg-card text-card-foreground hover:bg-card hover:text-card-foreground shadow-none"
                   : "text-muted-foreground hover:text-foreground",
               )}>
               {key === "all" ? "All" : key === "work" ? "Industry" : "Academic"}
@@ -102,7 +102,7 @@ export default function Timeline01() {
       {/* Centered Timeline Stream */}
       <div className="relative space-y-12 sm:space-y-16">
         {/* Continuous Center Vertical Line (md+) and Left Vertical Line (mobile) */}
-        <div className="absolute top-0 bottom-0 left-4 w-px bg-border md:left-1/2 md:-translate-x-1/2" />
+        <div className="bg-border absolute top-0 bottom-0 left-4 w-px md:left-1/2 md:-translate-x-1/2" />
 
         {filteredItems.map((item, index) => {
           const Icon = item.type === "work" ? (item.current ? Laptop : Briefcase) : GraduationCap;
@@ -134,14 +134,14 @@ export default function Timeline01() {
                   "w-full md:w-[calc(50%-2.5rem)]",
                   isEven ? "md:mr-auto" : "md:ml-auto",
                 )}>
-                <div className="rounded-3xl border border-border bg-card p-4 text-card-foreground shadow-none transition-colors duration-200 hover:border-foreground/20 sm:p-8">
+                <div className="border-border bg-card text-card-foreground hover:border-foreground/20 rounded-3xl border p-4 shadow-none transition-colors duration-200 sm:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-medium text-foreground text-lg tracking-tight sm:text-xl">
+                      <span className="text-foreground text-lg font-medium tracking-tight sm:text-xl">
                         {item.role}
                       </span>
                       {item.current && (
-                        <span className="rounded-full bg-primary/10 px-2.5 py-0.5 font-medium text-[11px] text-primary">
+                        <span className="bg-primary/10 text-primary rounded-full px-2.5 py-0.5 text-[11px] font-medium">
                           Active
                         </span>
                       )}
@@ -149,13 +149,13 @@ export default function Timeline01() {
                     <span className="text-muted-foreground text-xs sm:text-sm">{item.period}</span>
                   </div>
 
-                  <div className="mt-1.5 flex items-center gap-2 text-muted-foreground text-xs sm:text-sm">
-                    <span className="font-medium text-foreground">{item.organization}</span>
+                  <div className="text-muted-foreground mt-1.5 flex items-center gap-2 text-xs sm:text-sm">
+                    <span className="text-foreground font-medium">{item.organization}</span>
                     <span>•</span>
                     <span>{item.location}</span>
                   </div>
 
-                  <p className="mt-4 text-muted-foreground text-xs leading-relaxed sm:text-sm">
+                  <p className="text-muted-foreground mt-4 text-xs leading-relaxed sm:text-sm">
                     {item.description}
                   </p>
 
@@ -164,7 +164,7 @@ export default function Timeline01() {
                     {item.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-lg border border-border bg-muted/20 px-2.5 py-1 font-medium text-[11px] text-muted-foreground">
+                        className="border-border bg-muted/20 text-muted-foreground rounded-lg border px-2.5 py-1 text-[11px] font-medium">
                         {skill}
                       </span>
                     ))}

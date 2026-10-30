@@ -87,7 +87,7 @@ export default function CardWithHover() {
       </div>
 
       {/* Floating Price Badge */}
-      <span className="absolute top-4 left-4 z-20 rounded-full border border-white/20 bg-black/40 px-2.5 py-1 text-white text-xs backdrop-blur-md">
+      <span className="absolute top-4 left-4 z-20 rounded-full border border-white/20 bg-black/40 px-2.5 py-1 text-xs text-white backdrop-blur-md">
         {cardData.price}
       </span>
 
@@ -95,15 +95,15 @@ export default function CardWithHover() {
       <div className="relative z-20 flex h-full w-full items-end p-5">
         <div className="flex w-full flex-col gap-2.5">
           <div className="flex flex-col">
-            <h3 className="font-medium text-lg text-white tracking-tight">{cardData.title}</h3>
-            <span className="text-white/80 text-xs">{cardData.subtitle}</span>
+            <h3 className="text-lg font-medium tracking-tight text-white">{cardData.title}</h3>
+            <span className="text-xs text-white/80">{cardData.subtitle}</span>
           </div>
 
           <div className="flex flex-wrap gap-1.5">
             {cardData.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-white/20 bg-white/5 px-2 py-0.5 text-white/80 text-xs backdrop-blur-xs">
+                className="rounded-full border border-white/20 bg-white/5 px-2 py-0.5 text-xs text-white/80 backdrop-blur-xs">
                 {tag}
               </span>
             ))}
@@ -123,7 +123,7 @@ export default function CardWithHover() {
             </Button>
           </div>
 
-          <div className="flex items-center justify-between pt-1 font-normal text-white/70 text-xs">
+          <div className="flex items-center justify-between pt-1 text-xs font-normal text-white/70">
             <p>
               Weight: <span className="font-medium text-white">{cardData.weight}</span>
             </p>

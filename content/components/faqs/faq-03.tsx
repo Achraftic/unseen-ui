@@ -53,12 +53,12 @@ export default function Faq03() {
     <section className="w-full max-w-6xl p-2 sm:p-6 lg:p-8">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
         {/* Editorial Left Card */}
-        <div className="flex flex-1 flex-col justify-between gap-6 rounded-3xl border border-border/60 bg-card p-4 text-card-foreground sm:p-8 md:p-10">
+        <div className="border-border/60 bg-card text-card-foreground flex flex-1 flex-col justify-between gap-6 rounded-3xl border p-4 sm:p-8 md:p-10">
           <div className="space-y-3">
-            <span className="font-medium text-[#FB4623] text-xs uppercase tracking-widest">
+            <span className="text-xs font-medium tracking-widest text-[#FB4623] uppercase">
               FAQ
             </span>
-            <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl md:text-4xl">
+            <h2 className="text-foreground text-2xl font-medium tracking-tight sm:text-3xl md:text-4xl">
               Questions, <span className="text-[#FB4623]">Answers</span>
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed sm:text-base">
@@ -78,8 +78,8 @@ export default function Faq03() {
         </div>
 
         {/* Right Accordion */}
-        <div className="flex flex-1 flex-col gap-4 rounded-3xl border border-border/50 bg-muted/40 p-3 sm:p-6 md:p-8">
-          <p className="text-center font-medium text-foreground text-lg sm:text-xl md:text-2xl">
+        <div className="border-border/50 bg-muted/40 flex flex-1 flex-col gap-4 rounded-3xl border p-3 sm:p-6 md:p-8">
+          <p className="text-foreground text-center text-lg font-medium sm:text-xl md:text-2xl">
             Your Questions, Answered
           </p>
 
@@ -100,14 +100,14 @@ export default function Faq03() {
                     }
                   }}
                   onClick={() => handleToggle(index)}
-                  className="group cursor-pointer rounded-2xl border border-border/50 bg-card/80 p-4 transition-all duration-200 hover:border-[#FB4623]/40 hover:bg-card sm:p-5">
+                  className="group border-border/50 bg-card/80 hover:bg-card cursor-pointer rounded-2xl border p-4 transition-all duration-200 hover:border-[#FB4623]/40 sm:p-5">
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="font-medium text-foreground text-sm sm:text-base">
+                    <h3 className="text-foreground text-sm font-medium sm:text-base">
                       {item.question}
                     </h3>
                     <Plus
                       className={cn(
-                        "size-4.5 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:text-foreground",
+                        "text-muted-foreground group-hover:text-foreground size-4.5 shrink-0 transition-transform duration-200",
                         isActive && "rotate-45 text-[#FB4623] group-hover:text-[#FB4623]",
                       )}
                     />

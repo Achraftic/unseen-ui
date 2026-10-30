@@ -15,12 +15,12 @@ export default function PreviewError({
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background p-8 text-center">
+    <div className="bg-background flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center">
       <div className="space-y-2">
-        <h2 className="font-medium text-foreground text-lg tracking-tight">
+        <h2 className="text-foreground text-lg font-medium tracking-tight">
           Preview failed to render
         </h2>
-        <p className="max-w-sm text-muted-foreground text-sm">
+        <p className="text-muted-foreground max-w-sm text-sm">
           This block encountered an error during rendering.
         </p>
       </div>

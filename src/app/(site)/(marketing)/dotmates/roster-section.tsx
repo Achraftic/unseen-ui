@@ -21,7 +21,7 @@ export function DotmatesRosterSection(_props: DotmatesRosterSectionProps = {}) {
       {/* Roster Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h2 className="font-medium text-2xl text-foreground tracking-tight">
+          <h2 className="text-foreground text-2xl font-medium tracking-tight">
             Individual Avatar Blocks
           </h2>
           <p className="text-muted-foreground text-sm">
@@ -37,12 +37,12 @@ export function DotmatesRosterSection(_props: DotmatesRosterSectionProps = {}) {
             className="gap-1.5 text-xs shadow-none">
             {isAllAnimated ? (
               <>
-                <Pause className="size-3.5 text-foreground" />
+                <Pause className="text-foreground size-3.5" />
                 <span>Animate All ({DOTMATES_METADATA.length})</span>
               </>
             ) : (
               <>
-                <Play className="size-3.5 text-muted-foreground" />
+                <Play className="text-muted-foreground size-3.5" />
                 <span>Play Animation</span>
               </>
             )}

@@ -41,10 +41,10 @@ export default function Testimonials01() {
     <section className="w-full px-2 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
-          <span className="font-medium text-primary text-xs uppercase tracking-wider">
+          <span className="text-primary text-xs font-medium tracking-wider uppercase">
             User Feedback
           </span>
-          <h2 className="mt-2 font-medium text-2xl text-foreground tracking-tight sm:text-3xl lg:text-4xl">
+          <h2 className="text-foreground mt-2 text-2xl font-medium tracking-tight sm:text-3xl lg:text-4xl">
             Trusted By Modern Product Teams
           </h2>
         </div>
@@ -54,7 +54,7 @@ export default function Testimonials01() {
             <div
               key={item.author}
               className={cn(
-                "flex flex-col justify-between rounded-2xl bg-card p-4 text-card-foreground sm:p-5",
+                "bg-card text-card-foreground flex flex-col justify-between rounded-2xl p-4 sm:p-5",
                 index === 1 && "md:col-start-2 md:row-start-2",
                 index === 2 && "md:col-start-3",
               )}>
@@ -64,13 +64,13 @@ export default function Testimonials01() {
                 className="mb-8 size-20 rounded-xl object-cover sm:mb-24 sm:size-22"
               />
 
-              <p className="font-medium text-foreground/90 text-sm leading-relaxed sm:text-base">
+              <p className="text-foreground/90 text-sm leading-relaxed font-medium sm:text-base">
                 "{item.quote}"
               </p>
 
               <div className="mt-4 pt-1">
-                <span className="block font-medium text-foreground text-sm">{item.author}</span>
-                <span className="block text-muted-foreground text-xs">{item.role}</span>
+                <span className="text-foreground block text-sm font-medium">{item.author}</span>
+                <span className="text-muted-foreground block text-xs">{item.role}</span>
               </div>
             </div>
           ))}

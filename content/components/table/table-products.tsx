@@ -259,7 +259,7 @@ export default function TableProducts() {
               variant="ghost"
               size="sm"
               onClick={() => column.toggleSorting(isSorted === "asc")}
-              className="-ml-3 h-8 font-medium text-muted-foreground text-xs transition-transform duration-160 ease-out hover:text-foreground active:scale-[0.97]"
+              className="text-muted-foreground hover:text-foreground -ml-3 h-8 text-xs font-medium transition-transform duration-160 ease-out active:scale-[0.97]"
               aria-sort={
                 isSorted === "asc" ? "ascending" : isSorted === "desc" ? "descending" : "none"
               }>
@@ -278,7 +278,7 @@ export default function TableProducts() {
           const product = row.original;
           return (
             <div className="flex items-center gap-3">
-              <div className="relative size-10 shrink-0 overflow-hidden rounded-xl bg-muted/60 ring-1 ring-border/20 sm:size-11">
+              <div className="bg-muted/60 ring-border/20 relative size-10 shrink-0 overflow-hidden rounded-xl ring-1 sm:size-11">
                 <Image
                   src={product.imageUrl}
                   alt={product.name}
@@ -288,13 +288,13 @@ export default function TableProducts() {
                 />
               </div>
               <div className="flex min-w-0 flex-col">
-                <span className="truncate font-medium text-foreground text-sm">{product.name}</span>
+                <span className="text-foreground truncate text-sm font-medium">{product.name}</span>
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] text-muted-foreground tracking-tight">
+                  <span className="text-muted-foreground text-[11px] tracking-tight">
                     {product.sku}
                   </span>
-                  <span className="hidden text-muted-foreground/60 text-xs sm:inline">&bull;</span>
-                  <span className="hidden max-w-[200px] truncate text-muted-foreground text-xs sm:inline">
+                  <span className="text-muted-foreground/60 hidden text-xs sm:inline">&bull;</span>
+                  <span className="text-muted-foreground hidden max-w-[200px] truncate text-xs sm:inline">
                     {product.description}
                   </span>
                 </div>
@@ -305,18 +305,18 @@ export default function TableProducts() {
       },
       {
         accessorKey: "category",
-        header: () => <span className="font-medium text-muted-foreground text-xs">Category</span>,
+        header: () => <span className="text-muted-foreground text-xs font-medium">Category</span>,
         cell: ({ row }) => (
           <Badge
             variant="secondary"
-            className="rounded-lg border-0 bg-muted/60 font-normal text-muted-foreground text-xs shadow-none">
+            className="bg-muted/60 text-muted-foreground rounded-lg border-0 text-xs font-normal shadow-none">
             {row.original.category}
           </Badge>
         ),
       },
       {
         accessorKey: "status",
-        header: () => <span className="font-medium text-muted-foreground text-xs">Status</span>,
+        header: () => <span className="text-muted-foreground text-xs font-medium">Status</span>,
         cell: ({ row }) => {
           const status = row.original.status;
           const statusConfig = {
@@ -341,7 +341,7 @@ export default function TableProducts() {
           return (
             <Badge
               variant={statusConfig.badgeVariant}
-              className="gap-1.5 rounded-full border-0 px-2.5 py-0.5 font-normal text-xs shadow-none">
+              className="gap-1.5 rounded-full border-0 px-2.5 py-0.5 text-xs font-normal shadow-none">
               <span className={cn("size-1.5 rounded-full", statusConfig.dotClass)} />
               {status}
             </Badge>
@@ -359,7 +359,7 @@ export default function TableProducts() {
                 variant="ghost"
                 size="sm"
                 onClick={() => column.toggleSorting(isSorted === "asc")}
-                className="-mr-3 h-8 font-medium text-muted-foreground text-xs transition-transform duration-160 ease-out hover:text-foreground active:scale-[0.97]"
+                className="text-muted-foreground hover:text-foreground -mr-3 h-8 text-xs font-medium transition-transform duration-160 ease-out active:scale-[0.97]"
                 aria-sort={
                   isSorted === "asc" ? "ascending" : isSorted === "desc" ? "descending" : "none"
                 }>
@@ -395,7 +395,7 @@ export default function TableProducts() {
                 variant="ghost"
                 size="sm"
                 onClick={() => column.toggleSorting(isSorted === "asc")}
-                className="-mr-3 h-8 font-medium text-muted-foreground text-xs transition-transform duration-160 ease-out hover:text-foreground active:scale-[0.97]"
+                className="text-muted-foreground hover:text-foreground -mr-3 h-8 text-xs font-medium transition-transform duration-160 ease-out active:scale-[0.97]"
                 aria-sort={
                   isSorted === "asc" ? "ascending" : isSorted === "desc" ? "descending" : "none"
                 }>
@@ -413,7 +413,7 @@ export default function TableProducts() {
         },
         cell: ({ row }) => (
           <div className="text-right">
-            <span className="font-medium text-foreground text-sm tabular-nums">
+            <span className="text-foreground text-sm font-medium tabular-nums">
               {formatCurrency(row.original.price)}
             </span>
           </div>
@@ -432,7 +432,7 @@ export default function TableProducts() {
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="size-8 text-muted-foreground transition-transform duration-160 ease-out hover:text-foreground active:scale-[0.97]"
+                    className="text-muted-foreground hover:text-foreground size-8 transition-transform duration-160 ease-out active:scale-[0.97]"
                     aria-label={`Actions for ${product.name}`}>
                     <Ellipsis className="size-4" aria-hidden="true" />
                   </Button>
@@ -463,7 +463,7 @@ export default function TableProducts() {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
                     onClick={() => handleDeleteProduct(product.id)}
-                    className="cursor-pointer text-destructive text-xs focus:text-destructive">
+                    className="text-destructive focus:text-destructive cursor-pointer text-xs">
                     Archive Product
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -519,17 +519,17 @@ export default function TableProducts() {
   const selectedCount = Object.keys(rowSelection).filter((id) => rowSelection[id]).length;
 
   return (
-    <div className="w-full space-y-5 rounded-2xl bg-card p-5 text-card-foreground shadow-none sm:rounded-3xl sm:p-7 md:p-8">
+    <div className="bg-card text-card-foreground w-full space-y-5 rounded-2xl p-5 shadow-none sm:rounded-3xl sm:p-7 md:p-8">
       {/* Header section */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <h2 className="font-medium text-foreground text-lg tracking-tight sm:text-xl">
+            <h2 className="text-foreground text-lg font-medium tracking-tight sm:text-xl">
               Footwear &amp; Sneaker Inventory
             </h2>
             <Badge
               variant="secondary"
-              className="rounded-md border-0 bg-muted px-2 py-0.5 font-normal text-[11px] text-muted-foreground shadow-none">
+              className="bg-muted text-muted-foreground rounded-md border-0 px-2 py-0.5 text-[11px] font-normal shadow-none">
               {data.length} Total SKUs
             </Badge>
           </div>
@@ -544,14 +544,14 @@ export default function TableProducts() {
         {/* Search Input */}
         <div className="relative w-full max-w-xs">
           <Search
-            className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground"
+            className="text-muted-foreground absolute top-1/2 left-3 size-3.5 -translate-y-1/2"
             aria-hidden="true"
           />
           <Input
             value={globalFilter}
             onChange={(e) => setGlobalFilter(e.target.value)}
             placeholder="Search footwear or SKU..."
-            className="h-9 rounded-xl border-0 bg-muted/40 pr-8 pl-8 text-xs shadow-none focus-visible:ring-1 focus-visible:ring-ring sm:text-sm"
+            className="bg-muted/40 focus-visible:ring-ring h-9 rounded-xl border-0 pr-8 pl-8 text-xs shadow-none focus-visible:ring-1 sm:text-sm"
             aria-label="Search products"
           />
           {globalFilter && (
@@ -560,7 +560,7 @@ export default function TableProducts() {
               variant="ghost"
               size="icon"
               onClick={() => setGlobalFilter("")}
-              className="absolute top-1/2 right-1 size-6 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground absolute top-1/2 right-1 size-6 -translate-y-1/2"
               aria-label="Clear search">
               <X className="size-3" aria-hidden="true" />
             </Button>
@@ -579,7 +579,7 @@ export default function TableProducts() {
                 size="sm"
                 onClick={() => setCategoryFilter(cat)}
                 className={cn(
-                  "h-8 rounded-xl px-3 font-medium text-xs shadow-none transition-all duration-160 ease-out active:scale-[0.97]",
+                  "h-8 rounded-xl px-3 text-xs font-medium shadow-none transition-all duration-160 ease-out active:scale-[0.97]",
                   isActive
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
@@ -593,9 +593,9 @@ export default function TableProducts() {
 
       {/* Contextual Bulk Action Bar */}
       {selectedCount > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-accent/30 p-2.5 text-xs">
+        <div className="bg-accent/30 flex flex-wrap items-center justify-between gap-2 rounded-xl p-2.5 text-xs">
           <div className="flex items-center gap-2 pl-1.5">
-            <span className="font-medium text-foreground">
+            <span className="text-foreground font-medium">
               {selectedCount} {selectedCount === 1 ? "product" : "products"} selected
             </span>
           </div>
@@ -605,7 +605,7 @@ export default function TableProducts() {
               variant="ghost"
               size="sm"
               onClick={() => handleBulkStatus("In Stock")}
-              className="h-7 text-muted-foreground text-xs transition-transform duration-160 ease-out hover:text-foreground active:scale-[0.97]">
+              className="text-muted-foreground hover:text-foreground h-7 text-xs transition-transform duration-160 ease-out active:scale-[0.97]">
               <Check className="mr-1 size-3" />
               Mark In Stock
             </Button>
@@ -614,7 +614,7 @@ export default function TableProducts() {
               variant="ghost"
               size="sm"
               onClick={handleBulkDelete}
-              className="h-7 text-destructive text-xs transition-transform duration-160 ease-out hover:bg-destructive/10 hover:text-destructive active:scale-[0.97]">
+              className="text-destructive hover:bg-destructive/10 hover:text-destructive h-7 text-xs transition-transform duration-160 ease-out active:scale-[0.97]">
               <Trash2 className="mr-1 size-3" />
               Delete Selected
             </Button>
@@ -631,7 +631,7 @@ export default function TableProducts() {
       )}
 
       {/* Table Container */}
-      <div className="overflow-hidden rounded-xl bg-card">
+      <div className="bg-card overflow-hidden rounded-xl">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -652,7 +652,7 @@ export default function TableProducts() {
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
-                  className="border-border/30 transition-colors hover:bg-muted/40">
+                  className="border-border/30 hover:bg-muted/40 transition-colors">
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id} className="py-3 text-xs">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -664,7 +664,7 @@ export default function TableProducts() {
               <TableRow>
                 <TableCell colSpan={columns.length} className="h-32 text-center">
                   <div className="flex flex-col items-center justify-center space-y-2">
-                    <Package className="size-6 text-muted-foreground/50" aria-hidden="true" />
+                    <Package className="text-muted-foreground/50 size-6" aria-hidden="true" />
                     <p className="text-muted-foreground text-sm">
                       No products match your criteria.
                     </p>
@@ -677,22 +677,22 @@ export default function TableProducts() {
       </div>
 
       {/* Pagination Footer */}
-      <div className="flex flex-col items-center justify-between gap-3 pt-2 text-muted-foreground text-xs sm:flex-row">
+      <div className="text-muted-foreground flex flex-col items-center justify-between gap-3 pt-2 text-xs sm:flex-row">
         <div>
           Showing{" "}
-          <span className="font-medium text-foreground tabular-nums">
+          <span className="text-foreground font-medium tabular-nums">
             {table.getRowModel().rows.length > 0
               ? table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1
               : 0}
           </span>{" "}
           to{" "}
-          <span className="font-medium text-foreground tabular-nums">
+          <span className="text-foreground font-medium tabular-nums">
             {Math.min(
               (table.getState().pagination.pageIndex + 1) * table.getState().pagination.pageSize,
               filteredData.length,
             )}
           </span>{" "}
-          of <span className="font-medium text-foreground tabular-nums">{filteredData.length}</span>{" "}
+          of <span className="text-foreground font-medium tabular-nums">{filteredData.length}</span>{" "}
           items
         </div>
 

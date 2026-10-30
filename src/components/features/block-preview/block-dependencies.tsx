@@ -26,7 +26,7 @@ export function BlockDependencies({
 
   return (
     <div className={cn("space-y-3", className)}>
-      <h3 className="font-medium text-base text-foreground tracking-tight">Dependencies</h3>
+      <h3 className="text-foreground text-base font-medium tracking-tight">Dependencies</h3>
       {uniqueDeps.length > 0 ? (
         <CliCommand
           packages={uniqueDeps}

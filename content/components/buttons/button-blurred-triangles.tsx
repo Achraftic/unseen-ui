@@ -19,7 +19,7 @@ export const TRIANGLES_CONFIG = {
 } as const;
 
 export const blurredTrianglesButtonVariants = cva(
-  "group relative inset-shadow-sm inset-shadow-white inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md border-0 font-medium font-serif! transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2 active:translate-y-px active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform",
+  "group relative inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md border-0 font-serif! font-medium inset-shadow-sm inset-shadow-white transition-all duration-150 focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-px active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform",
   {
     variants: {
       size: {
@@ -57,7 +57,7 @@ export function BlurredTrianglesButton({
       {/* Decorative Layer: Ambient Glow & 3 Concentric Blurred Triangles */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden">
+        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none">
         {/* Soft Radial Ambient Aura */}
         <div
           className={cn(
@@ -108,7 +108,7 @@ export function BlurredTrianglesButton({
             points="50,38 70,76 30,76"
             fill={TRIANGLES_CONFIG.triangles.inner}
             filter={`url(#blur-inner-${filterId})`}
-            className="origin-center transition-all duration-500 ease-out group-hover:-rotate-6 group-hover:scale-115"
+            className="origin-center transition-all duration-500 ease-out group-hover:scale-115 group-hover:-rotate-6"
             opacity="1"
           />
         </svg>

@@ -44,16 +44,16 @@ export function CodeSnippet({
   return (
     <div
       className={cn(
-        "group preview-card relative overflow-hidden rounded-md border border-border bg-muted/20 text-card-foreground shadow-sm transition-colors",
+        "group preview-card bg-muted/60 text-card-foreground relative overflow-hidden rounded-md transition-colors",
         className,
       )}>
       {/* Top Header Bar (if title, left controls, or right controls are provided) */}
       {hasHeader ? (
-        <div className="flex items-center justify-between gap-3 bg-card px-3.5 py-2 text-xs">
+        <div className="bg-card flex items-center justify-between gap-3 px-3.5 py-2 text-xs">
           <div className="flex min-w-0 items-center gap-2">
             {headerLeft}
             {title && (
-              <span className="truncate font-medium font-mono text-[11.5px] text-foreground/85">
+              <span className="text-foreground/85 truncate font-mono text-[11.5px] font-medium">
                 {title}
               </span>
             )}
@@ -75,7 +75,7 @@ export function CodeSnippet({
               value={code}
               variant="ghost"
               size="icon"
-              className="size-7 rounded-md border border-border/70 bg-background/80 text-muted-foreground shadow-2xs backdrop-blur-xs hover:bg-background hover:text-foreground"
+              className="border-border/70 bg-background/80 text-muted-foreground hover:bg-background hover:text-foreground size-7 rounded-md border shadow-2xs backdrop-blur-xs"
             />
           </div>
         )
@@ -89,7 +89,7 @@ export function CodeSnippet({
               "not-typeset p-4 font-mono text-xs leading-relaxed",
               !hasHeader && !hideCopy && code ? "pr-12" : "",
               "[&_.shiki]:m-0! [&_.shiki]:border-none! [&_.shiki]:bg-transparent! [&_.shiki]:p-0!",
-              "[&_pre]:overflow-visible! [&_pre]:m-0! [&_pre]:rounded-none! [&_pre]:border-none! [&_pre]:bg-transparent! [&_pre]:p-0!",
+              "[&_pre]:m-0! [&_pre]:overflow-visible! [&_pre]:rounded-none! [&_pre]:border-none! [&_pre]:bg-transparent! [&_pre]:p-0!",
               "[&_code]:border-none! [&_code]:bg-transparent! [&_code]:p-0! [&_code]:font-mono! [&_code]:text-xs!",
             )}
             dangerouslySetInnerHTML={{ __html: codeHtml }}
@@ -97,7 +97,7 @@ export function CodeSnippet({
         ) : children ? (
           <div
             className={cn(
-              "not-typeset p-4 font-mono text-foreground text-xs leading-relaxed",
+              "not-typeset text-foreground p-4 font-mono text-xs leading-relaxed",
               !hasHeader && !hideCopy && code ? "pr-12" : "",
               "[&_pre]:m-0! [&_pre]:rounded-none! [&_pre]:border-none! [&_pre]:bg-transparent! [&_pre]:p-0!",
               "[&_code]:bg-transparent! [&_code]:p-0! [&_code]:font-mono! [&_code]:text-xs!",
@@ -107,10 +107,10 @@ export function CodeSnippet({
         ) : (
           <pre
             className={cn(
-              "not-typeset m-0! overflow-x-auto border-none! bg-transparent! p-4 font-mono text-foreground text-xs leading-relaxed",
+              "not-typeset text-foreground m-0! overflow-x-auto border-none! bg-transparent! p-4 font-mono text-xs leading-relaxed",
               !hasHeader && !hideCopy && code ? "pr-12" : "",
             )}>
-            {prefix && <span className="mr-2 select-none text-muted-foreground/60">{prefix}</span>}
+            {prefix && <span className="text-muted-foreground/60 mr-2 select-none">{prefix}</span>}
             <code>{code}</code>
           </pre>
         )}

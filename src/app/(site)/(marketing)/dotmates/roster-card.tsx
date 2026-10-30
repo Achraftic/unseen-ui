@@ -33,9 +33,9 @@ export function DotmateRosterCard({ meta, isAnimated = true }: DotmateRosterCard
   const isJsxCopied = copiedAction === "jsx";
 
   return (
-    <div className="group flex flex-col justify-between rounded-3xl bg-card p-6 shadow-none outline-border transition-colors hover:outline-1">
+    <div className="group bg-card outline-border flex flex-col justify-between rounded-3xl p-6 shadow-none transition-colors hover:outline-1">
       {/* Avatar Preview */}
-      <div className="flex min-h-[140px] items-center justify-center rounded-2xl bg-muted/30 p-6">
+      <div className="bg-muted/30 flex min-h-[140px] items-center justify-center rounded-2xl p-6">
         <div className="transition-transform duration-300 group-hover:scale-110">
           {Comp ? <Comp size={76} animated={isAnimated} /> : null}
         </div>
@@ -44,7 +44,7 @@ export function DotmateRosterCard({ meta, isAnimated = true }: DotmateRosterCard
       {/* Meta details */}
       <div className="mt-4 space-y-2">
         <div className="flex items-center justify-between">
-          <span className="font-medium text-foreground text-sm">{meta.name}</span>
+          <span className="text-foreground text-sm font-medium">{meta.name}</span>
           <div
             className="size-3.5 rounded-full"
             style={{
@@ -70,7 +70,7 @@ export function DotmateRosterCard({ meta, isAnimated = true }: DotmateRosterCard
           title={`Copy CLI command for ${meta.name}`}>
           {isCliCopied ? (
             <>
-              <Check className="size-3 text-success" />
+              <Check className="text-success size-3" />
               <span>Copied</span>
             </>
           ) : (
@@ -89,7 +89,7 @@ export function DotmateRosterCard({ meta, isAnimated = true }: DotmateRosterCard
           title={`Copy JSX for ${meta.name}`}>
           {isJsxCopied ? (
             <>
-              <Check className="size-3 text-success" />
+              <Check className="text-success size-3" />
               <span>Copied</span>
             </>
           ) : (

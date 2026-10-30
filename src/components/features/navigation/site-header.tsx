@@ -2,7 +2,6 @@ import { MainNav } from "./main-nav";
 import { MobileNav } from "./mobile-nav";
 import { SearchDialog } from "./search-dialog";
 import { ThemeToggle } from "./theme-toggle";
-import { GithubStarButton } from "./github-star-button";
 import type { SearchBlockItem, SearchCategoryItem } from "@/lib/registry";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +15,7 @@ export interface SiteHeaderProps {
 
 export function SiteHeader({ className, searchData }: SiteHeaderProps) {
   return (
-    <header className={cn("sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md", className)}>
+    <header className={cn("bg-background/80 sticky top-0 z-50 w-full backdrop-blur-md", className)}>
       <div className="mx-auto flex h-12 items-center justify-between px-2 sm:px-6">
         <div className="flex items-center gap-1.5">
           <MobileNav categories={searchData?.categories} />

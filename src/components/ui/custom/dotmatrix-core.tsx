@@ -1415,43 +1415,53 @@ export function createPathWaveResolver(getPathNorm: NormFn): DotAnimationResolve
 
 type PathWaveComponentProps = DotMatrixCommonProps;
 
+type ConfiguredPathWaveComponentProps = PathWaveComponentProps & {
+  resolve: DotAnimationResolver;
+};
+
+function PathWaveComponent({
+  resolve,
+  pattern = "full",
+  animated = true,
+  hoverAnimated = false,
+  speed = 1,
+  ...rest
+}: ConfiguredPathWaveComponentProps) {
+  const reducedMotion = usePrefersReducedMotion();
+  const {
+    phase: matrixPhase,
+    onMouseEnter,
+    onMouseLeave,
+  } = useDotMatrixPhases({
+    animated: Boolean(animated && !reducedMotion),
+    hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
+    speed,
+  });
+  return (
+    <DotMatrixBase
+      {...rest}
+      speed={speed}
+      pattern={pattern}
+      animated={animated}
+      phase={matrixPhase}
+      reducedMotion={reducedMotion}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      animationResolver={resolve}
+    />
+  );
+}
+
 export function createPathWaveComponent(displayName: string, getPathNorm: NormFn) {
   const resolve = createPathWaveResolver(getPathNorm);
 
-  function PathWaveComponent({
-    pattern = "full",
-    animated = true,
-    hoverAnimated = false,
-    speed = 1,
-    ...rest
-  }: PathWaveComponentProps) {
-    const reducedMotion = usePrefersReducedMotion();
-    const {
-      phase: matrixPhase,
-      onMouseEnter,
-      onMouseLeave,
-    } = useDotMatrixPhases({
-      animated: Boolean(animated && !reducedMotion),
-      hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
-      speed,
-    });
-    return (
-      <DotMatrixBase
-        {...rest}
-        speed={speed}
-        pattern={pattern}
-        animated={animated}
-        phase={matrixPhase}
-        reducedMotion={reducedMotion}
-        onMouseEnter={onMouseEnter}
-        onMouseLeave={onMouseLeave}
-        animationResolver={resolve}
-      />
-    );
+  // biome-ignore lint/correctness/noComponentHookFactories: Factories create stable configured component types at module scope.
+  function ConfiguredPathWaveComponent(props: PathWaveComponentProps) {
+    return <PathWaveComponent {...props} resolve={resolve} />;
   }
 
-  PathWaveComponent.displayName = displayName;
-  return PathWaveComponent;
+  ConfiguredPathWaveComponent.displayName = displayName;
+  return ConfiguredPathWaveComponent;
 }
 
 export function createDiagonalWave3Resolver(
@@ -1479,6 +1489,43 @@ export function createDiagonalWave3Resolver(
 }
 
 type DiagonalWave3ComponentProps = DotMatrixCommonProps;
+type ConfiguredDiagonalWave3ComponentProps = DiagonalWave3ComponentProps & {
+  resolve: DotAnimationResolver;
+};
+
+function DiagonalWave3Component({
+  resolve,
+  pattern = "full",
+  animated = true,
+  hoverAnimated = false,
+  speed = 1.15,
+  ...rest
+}: ConfiguredDiagonalWave3ComponentProps) {
+  const reducedMotion = usePrefersReducedMotion();
+  const {
+    phase: matrixPhase,
+    onMouseEnter,
+    onMouseLeave,
+  } = useDotMatrixPhases({
+    animated: Boolean(animated && !reducedMotion),
+    hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
+    speed,
+  });
+
+  return (
+    <DotMatrix3Base
+      {...rest}
+      speed={speed}
+      pattern={pattern}
+      animated={animated}
+      phase={matrixPhase}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      reducedMotion={reducedMotion}
+      animationResolver={resolve}
+    />
+  );
+}
 
 export function createDiagonalWave3Component(
   displayName: string,
@@ -1486,87 +1533,76 @@ export function createDiagonalWave3Component(
 ) {
   const resolve = createDiagonalWave3Resolver(direction);
 
-  function DiagonalWave3Component({
-    pattern = "full",
-    animated = true,
-    hoverAnimated = false,
-    speed = 1.15,
-    ...rest
-  }: DiagonalWave3ComponentProps) {
-    const reducedMotion = usePrefersReducedMotion();
-    const {
-      phase: matrixPhase,
-      onMouseEnter,
-      onMouseLeave,
-    } = useDotMatrixPhases({
-      animated: Boolean(animated && !reducedMotion),
-      hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
-      speed,
-    });
-
-    return (
-      <DotMatrix3Base
-        {...rest}
-        speed={speed}
-        pattern={pattern}
-        animated={animated}
-        phase={matrixPhase}
-        onMouseEnter={onMouseEnter}
-        onMouseLeave={onMouseLeave}
-        reducedMotion={reducedMotion}
-        animationResolver={resolve}
-      />
-    );
+  // biome-ignore lint/correctness/noComponentHookFactories: Factories create stable configured component types at module scope.
+  function ConfiguredDiagonalWave3Component(props: DiagonalWave3ComponentProps) {
+    return <DiagonalWave3Component {...props} resolve={resolve} />;
   }
 
-  DiagonalWave3Component.displayName = displayName;
-  return DiagonalWave3Component;
+  ConfiguredDiagonalWave3Component.displayName = displayName;
+  return ConfiguredDiagonalWave3Component;
 }
 
 type Dotm3x3ComponentProps = DotMatrixCommonProps;
+type ConfiguredDotm3x3ComponentProps = Dotm3x3ComponentProps & {
+  animationResolver: DotAnimationResolver;
+  defaultSpeed: number;
+};
+
+function Dotm3x3Component({
+  animationResolver,
+  defaultSpeed,
+  pattern = "full",
+  dotShape = "circle",
+  animated = true,
+  hoverAnimated = false,
+  speed = defaultSpeed,
+  ...rest
+}: ConfiguredDotm3x3ComponentProps) {
+  const reducedMotion = usePrefersReducedMotion();
+  const {
+    phase: matrixPhase,
+    onMouseEnter,
+    onMouseLeave,
+  } = useDotMatrixPhases({
+    animated: Boolean(animated && !reducedMotion),
+    hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
+    speed,
+  });
+
+  return (
+    <DotMatrix3Base
+      {...rest}
+      speed={speed}
+      pattern={pattern}
+      dotShape={dotShape}
+      animated={animated}
+      phase={matrixPhase}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      reducedMotion={reducedMotion}
+      animationResolver={animationResolver}
+    />
+  );
+}
 
 export function createDotm3x3Component(
   displayName: string,
   animationResolver: DotAnimationResolver,
   defaultSpeed = 1.15,
 ) {
-  function Dotm3x3Component({
-    pattern = "full",
-    dotShape = "circle",
-    animated = true,
-    hoverAnimated = false,
-    speed = defaultSpeed,
-    ...rest
-  }: Dotm3x3ComponentProps) {
-    const reducedMotion = usePrefersReducedMotion();
-    const {
-      phase: matrixPhase,
-      onMouseEnter,
-      onMouseLeave,
-    } = useDotMatrixPhases({
-      animated: Boolean(animated && !reducedMotion),
-      hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
-      speed,
-    });
-
+  // biome-ignore lint/correctness/noComponentHookFactories: Factories create stable configured component types at module scope.
+  function ConfiguredDotm3x3Component(props: Dotm3x3ComponentProps) {
     return (
-      <DotMatrix3Base
-        {...rest}
-        speed={speed}
-        pattern={pattern}
-        dotShape={dotShape}
-        animated={animated}
-        phase={matrixPhase}
-        onMouseEnter={onMouseEnter}
-        onMouseLeave={onMouseLeave}
-        reducedMotion={reducedMotion}
+      <Dotm3x3Component
+        {...props}
         animationResolver={animationResolver}
+        defaultSpeed={defaultSpeed}
       />
     );
   }
 
-  Dotm3x3Component.displayName = displayName;
-  return Dotm3x3Component;
+  ConfiguredDotm3x3Component.displayName = displayName;
+  return ConfiguredDotm3x3Component;
 }
 
 const GLYPH_SPIN_BASE_OPACITY = 0.09;
@@ -1613,72 +1649,83 @@ function glyphSpinOpacity(
 }
 
 type GlyphSpin3ComponentProps = DotMatrixCommonProps;
+type ConfiguredGlyphSpin3ComponentProps = GlyphSpin3ComponentProps & {
+  glyph: readonly number[];
+  defaultSpeed: number;
+};
+
+function GlyphSpin3Component({
+  glyph,
+  defaultSpeed,
+  speed = defaultSpeed,
+  pattern = "full",
+  dotShape = "circle",
+  animated = true,
+  hoverAnimated = false,
+  ...rest
+}: ConfiguredGlyphSpin3ComponentProps) {
+  const reducedMotion = usePrefersReducedMotion();
+  const {
+    phase: matrixPhase,
+    onMouseEnter,
+    onMouseLeave,
+  } = useDotMatrixPhases({
+    animated: Boolean(animated && !reducedMotion),
+    hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
+    speed,
+  });
+  const cyclePhase = useCyclePhase({
+    active: !reducedMotion && matrixPhase !== "idle",
+    cycleMsBase: GLYPH_SPIN_CYCLE_MS_BASE,
+    speed,
+  });
+
+  const animationResolver = useMemo<DotAnimationResolver>(() => {
+    const scaledPhase = cyclePhase * GLYPH_SPIN_ROTATION_STEPS;
+    const turns = Math.floor(scaledPhase) % GLYPH_SPIN_ROTATION_STEPS;
+    const segmentT = glyphSpinSmoothstep(scaledPhase - Math.floor(scaledPhase));
+    const current = rotate3x3(glyph, turns);
+    const next = rotate3x3(glyph, turns + 1);
+
+    return ({ isActive, index, reducedMotion: rm, phase }) => {
+      if (!isActive) {
+        return { className: "dmx-inactive" };
+      }
+
+      if (rm || phase === "idle") {
+        return { style: { opacity: glyphSpinOpacity(glyph, glyph, index, 0) } };
+      }
+
+      return { style: { opacity: glyphSpinOpacity(current, next, index, segmentT) } };
+    };
+  }, [cyclePhase, glyph]);
+
+  return (
+    <DotMatrix3Base
+      {...rest}
+      speed={speed}
+      pattern={pattern}
+      dotShape={dotShape}
+      animated={animated}
+      phase={matrixPhase}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      reducedMotion={reducedMotion}
+      animationResolver={animationResolver}
+    />
+  );
+}
 
 export function createGlyphSpin3Component(
   displayName: string,
   glyph: readonly number[],
   defaultSpeed = 1,
 ) {
-  function GlyphSpin3Component({
-    speed = defaultSpeed,
-    pattern = "full",
-    dotShape = "circle",
-    animated = true,
-    hoverAnimated = false,
-    ...rest
-  }: GlyphSpin3ComponentProps) {
-    const reducedMotion = usePrefersReducedMotion();
-    const {
-      phase: matrixPhase,
-      onMouseEnter,
-      onMouseLeave,
-    } = useDotMatrixPhases({
-      animated: Boolean(animated && !reducedMotion),
-      hoverAnimated: Boolean(hoverAnimated && !reducedMotion),
-      speed,
-    });
-    const cyclePhase = useCyclePhase({
-      active: !reducedMotion && matrixPhase !== "idle",
-      cycleMsBase: GLYPH_SPIN_CYCLE_MS_BASE,
-      speed,
-    });
-
-    const animationResolver = useMemo<DotAnimationResolver>(() => {
-      const scaledPhase = cyclePhase * GLYPH_SPIN_ROTATION_STEPS;
-      const turns = Math.floor(scaledPhase) % GLYPH_SPIN_ROTATION_STEPS;
-      const segmentT = glyphSpinSmoothstep(scaledPhase - Math.floor(scaledPhase));
-      const current = rotate3x3(glyph, turns);
-      const next = rotate3x3(glyph, turns + 1);
-
-      return ({ isActive, index, reducedMotion: rm, phase }) => {
-        if (!isActive) {
-          return { className: "dmx-inactive" };
-        }
-
-        if (rm || phase === "idle") {
-          return { style: { opacity: glyphSpinOpacity(glyph, glyph, index, 0) } };
-        }
-
-        return { style: { opacity: glyphSpinOpacity(current, next, index, segmentT) } };
-      };
-    }, [cyclePhase]);
-
-    return (
-      <DotMatrix3Base
-        {...rest}
-        speed={speed}
-        pattern={pattern}
-        dotShape={dotShape}
-        animated={animated}
-        phase={matrixPhase}
-        onMouseEnter={onMouseEnter}
-        onMouseLeave={onMouseLeave}
-        reducedMotion={reducedMotion}
-        animationResolver={animationResolver}
-      />
-    );
+  // biome-ignore lint/correctness/noComponentHookFactories: Factories create stable configured component types at module scope.
+  function ConfiguredGlyphSpin3Component(props: GlyphSpin3ComponentProps) {
+    return <GlyphSpin3Component {...props} glyph={glyph} defaultSpeed={defaultSpeed} />;
   }
 
-  GlyphSpin3Component.displayName = displayName;
-  return GlyphSpin3Component;
+  ConfiguredGlyphSpin3Component.displayName = displayName;
+  return ConfiguredGlyphSpin3Component;
 }

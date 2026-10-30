@@ -94,10 +94,10 @@ export function DotmatesCollection() {
   };
 
   return (
-    <div className="grid grid-cols-1 items-center gap-10 rounded-3xl bg-card p-6 text-card-foreground shadow-none sm:p-8 md:p-12 lg:grid-cols-12 lg:gap-12 xl:gap-14">
+    <div className="bg-card text-card-foreground grid grid-cols-1 items-center gap-10 rounded-3xl p-6 shadow-none sm:p-8 md:p-12 lg:grid-cols-12 lg:gap-12 xl:gap-14">
       {/* Left: Live Avatar Canvas */}
       <div className="flex flex-col items-center justify-center gap-6 sm:gap-7 lg:col-span-4">
-        <div className="relative flex min-h-[240px] w-full items-center justify-center rounded-2xl bg-muted/40 p-8 sm:min-h-[280px]">
+        <div className="bg-muted/40 relative flex min-h-[240px] w-full items-center justify-center rounded-2xl p-8 sm:min-h-[280px]">
           <div className="transition-transform duration-300 hover:scale-105">
             <ActiveComponent
               size={activeSize}
@@ -110,7 +110,7 @@ export function DotmatesCollection() {
 
         <div className="flex w-full items-center justify-between px-1">
           <div className="space-y-0.5">
-            <h2 className="font-medium text-foreground text-lg">{selectedMeta.name}</h2>
+            <h2 className="text-foreground text-lg font-medium">{selectedMeta.name}</h2>
             <p className="text-muted-foreground text-xs">
               {selectedMeta.shapeName} · {selectedMeta.personality}
             </p>
@@ -122,7 +122,7 @@ export function DotmatesCollection() {
             className="gap-1.5 text-xs shadow-none">
             {copiedType === "jsx" ? (
               <>
-                <Check className="size-3.5 text-success" />
+                <Check className="text-success size-3.5" />
                 <span>Copied JSX</span>
               </>
             ) : (
@@ -139,7 +139,7 @@ export function DotmatesCollection() {
       <div className="space-y-7 sm:space-y-8 lg:col-span-8">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="font-medium text-foreground text-sm">Character Studio</span>
+            <span className="text-foreground text-sm font-medium">Character Studio</span>
             <Button
               variant={isAnimated ? "secondary" : "outline"}
               size="xs"
@@ -147,12 +147,12 @@ export function DotmatesCollection() {
               className="h-6 gap-1 px-2 text-[11px] shadow-none">
               {isAnimated ? (
                 <>
-                  <Pause className="size-3 text-foreground" />
+                  <Pause className="text-foreground size-3" />
                   <span>Blink & Idle ON</span>
                 </>
               ) : (
                 <>
-                  <Play className="size-3 text-muted-foreground" />
+                  <Play className="text-muted-foreground size-3" />
                   <span>Blink & Idle OFF</span>
                 </>
               )}
@@ -164,14 +164,14 @@ export function DotmatesCollection() {
             onClick={handleReset}
             aria-label="Reset character customization"
             title="Reset character customization"
-            className="h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground">
+            className="text-muted-foreground hover:text-foreground h-8 gap-1.5 text-xs">
             <RefreshCw className="size-3" aria-hidden="true" />
           </Button>
         </div>
 
         {/* Color Palettes */}
         <div className="flex flex-col gap-2.5">
-          <span className="font-medium text-muted-foreground text-xs tracking-wider">
+          <span className="text-muted-foreground text-xs font-medium tracking-wider">
             Body Color
           </span>
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
@@ -187,7 +187,7 @@ export function DotmatesCollection() {
                   className={cn(
                     "size-7 rounded-full p-0 transition-transform active:scale-95",
                     isSelected
-                      ? "ring-2 ring-foreground ring-offset-2 ring-offset-card"
+                      ? "ring-foreground ring-offset-card ring-2 ring-offset-2"
                       : "opacity-80 hover:opacity-100",
                   )}
                   aria-label={`Select color ${color}`}
@@ -202,7 +202,7 @@ export function DotmatesCollection() {
           <div className="flex-wrap gap-5 gap-y-7 max-sm:flex max-sm:basis-full sm:space-y-7">
             {/* Eyes Expressions */}
             <div className="flex flex-col gap-2.5">
-              <span className="font-medium text-muted-foreground text-xs tracking-wider">
+              <span className="text-muted-foreground text-xs font-medium tracking-wider">
                 Eye Expression
               </span>
               <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -220,7 +220,7 @@ export function DotmatesCollection() {
 
             {/* Mouth Expressions */}
             <div className="flex flex-col gap-2.5">
-              <span className="font-medium text-muted-foreground text-xs tracking-wider">
+              <span className="text-muted-foreground text-xs font-medium tracking-wider">
                 Mouth Expression
               </span>
               <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -238,7 +238,7 @@ export function DotmatesCollection() {
 
             {/* Size Scaling */}
             <div className="flex flex-col gap-2.5">
-              <span className="font-medium text-muted-foreground text-xs tracking-wider">
+              <span className="text-muted-foreground text-xs font-medium tracking-wider">
                 Scale Preview ({activeSize}px)
               </span>
               <div className="flex items-center gap-2">
@@ -257,7 +257,7 @@ export function DotmatesCollection() {
 
           {/* Characters on the right */}
           <div className="flex flex-1 flex-col gap-2.5">
-            <span className="font-medium text-muted-foreground text-xs tracking-wider">
+            <span className="text-muted-foreground text-xs font-medium tracking-wider">
               Characters
             </span>
 
@@ -271,16 +271,16 @@ export function DotmatesCollection() {
                     key={meta.id}
                     onClick={() => setSelectedId(meta.id)}
                     className={cn(
-                      "group flex w-13 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl bg-muted/20 px-1 py-1.5 shadow-none transition-all duration-200 hover:bg-muted/50",
+                      "group bg-muted/20 hover:bg-muted/50 flex w-13 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 shadow-none transition-all duration-200",
                       isSelected
-                        ? "bg-muted/60 ring-2 ring-foreground/80"
+                        ? "bg-muted/60 ring-foreground/80 ring-2"
                         : "opacity-80 hover:opacity-100",
                     )}>
                     <div className="transition-transform duration-200 group-hover:scale-110">
                       {Comp ? <Comp size={30} animated={isAnimated} /> : null}
                     </div>
                     <div className="text-center">
-                      <span className="font-medium text-[11px] text-foreground leading-tight">
+                      <span className="text-foreground text-[11px] leading-tight font-medium">
                         {meta.name}
                       </span>
                     </div>

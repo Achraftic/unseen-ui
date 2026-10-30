@@ -10,7 +10,7 @@ import { cn } from "cn";
 import { ArrowRight } from "lucide-react";
 
 export const wrapPillVariants = cva(
-  "group inline-flex shrink-0 cursor-pointer items-center rounded-full border border-border/80 bg-card text-card-foreground shadow-foreground/5 shadow-md outline-4 outline-border/20 backdrop-blur-md transition-all duration-300 hover:border-border hover:bg-card hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none",
+  "group border-border/80 bg-card text-card-foreground shadow-foreground/5 outline-border/20 hover:border-border hover:bg-card focus-visible:ring-ring inline-flex shrink-0 cursor-pointer items-center rounded-full border shadow-md outline-4 backdrop-blur-md transition-all duration-300 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none",
   {
     variants: {
       size: {
@@ -27,7 +27,7 @@ export const wrapPillVariants = cva(
 );
 
 export const innerBadgeVariants = cva(
-  "inset-shadow-primary-foreground/30 inset-shadow-xs flex items-center justify-center rounded-full bg-primary font-medium text-primary-foreground tracking-tight shadow-xs transition-colors",
+  "inset-shadow-primary-foreground/30 bg-primary text-primary-foreground flex items-center justify-center rounded-full font-medium tracking-tight shadow-xs inset-shadow-xs transition-colors",
   {
     variants: {
       size: {
@@ -44,7 +44,7 @@ export const innerBadgeVariants = cva(
 );
 
 export const iconCircleVariants = cva(
-  "flex shrink-0 items-center justify-center rounded-full border-2 border-foreground/70 text-card-foreground transition-all duration-300 ease-in-out group-hover:border-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "border-foreground/70 text-card-foreground group-hover:border-foreground flex shrink-0 items-center justify-center rounded-full border-2 transition-all duration-300 ease-in-out [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       size: {

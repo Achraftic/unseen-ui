@@ -190,24 +190,23 @@ export function DocsSidebar({
   return (
     <div
       className={cn(
-        "flex h-full min-h-0 w-full  flex-col gap-4 pt-4 pb-2 text-sidebar-foreground",
+        "text-sidebar-foreground flex h-full min-h-0 w-full flex-col gap-4 pt-4 pb-2",
         className,
       )}>
       {/* Quick Search & Filter */}
       <div className="flex justify-between">
-
-       <Link
-        href="/"
-        className="flex items-center gap-2.5 font-medium text-foreground text-sm tracking-tight">
-        <Logo className="size-5 text-foreground" aria-hidden="true" />
-        <span>{siteConfig.name}</span>
-      </Link>
-         <DocsThemeSwitcher />
-          </div>
+        <Link
+          href="/"
+          className="text-foreground flex items-center gap-2.5 text-sm font-medium tracking-tight">
+          <Logo className="text-foreground size-5" aria-hidden="true" />
+          <span>{siteConfig.name}</span>
+        </Link>
+        <DocsThemeSwitcher />
+      </div>
       <div className="relative shrink-0">
         <Search
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-1/2 text-muted-foreground"
+          className="text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-1/2"
         />
         <SidebarInput
           type="search"
@@ -215,14 +214,14 @@ export function DocsSidebar({
           aria-label="Filter documentation and component blocks"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="rounded-sm border-border bg-card pl-8 text-xs transition-colors ease-in-out focus:border-foreground/60! focus:ring-0!"
+          className="border-border bg-card focus:border-foreground/60! rounded-sm pl-8 text-xs transition-colors ease-in-out focus:ring-0!"
         />
       </div>
 
       <SidebarContent
         ref={containerRef}
         onMouseLeave={() => setHoveredPath(null)}
-        className="no-scrollbar relative min-h-0 flex-1 space-y-0 overflow-y-auto overflow-x-hidden px-1 pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        className="no-scrollbar relative min-h-0 flex-1 [scrollbar-width:none] space-y-0 overflow-x-hidden overflow-y-auto px-1 pb-8 [&::-webkit-scrollbar]:hidden">
         {/* Single Floating Indicator that moves from place to place across the entire sidebar on click and hover */}
         {indicatorRect && (
           <motion.div
@@ -236,13 +235,13 @@ export function DocsSidebar({
               opacity: 1,
             }}
             transition={shouldReduceMotion ? { duration: 0 } : ACTIVE_SPRING_TRANSITION}
-            className="pointer-events-none absolute z-0 rounded-sm bg-sidebar-accent"
+            className="bg-sidebar-accent pointer-events-none absolute z-0 rounded-sm"
           />
         )}
 
         {/* Section 1: Documentation */}
         <SidebarGroup className="p-0">
-          <SidebarGroupLabel className="flex items-center gap-1.5 p-0 font-medium text-[11px] text-foreground uppercase tracking-wider">
+          <SidebarGroupLabel className="text-foreground flex items-center gap-1.5 p-0 text-[11px] font-medium tracking-wider uppercase">
             <BookOpen className="size-3.5 shrink-0" />
             Documentation
           </SidebarGroupLabel>
@@ -258,6 +257,7 @@ export function DocsSidebar({
                     <SidebarMenuButton
                       asChild
                       size="sm"
+                      isActive={isActive}
                       className="relative rounded-sm px-2.5 py-1.5 font-normal transition-colors hover:bg-transparent">
                       <Link
                         ref={(el) => registerItemRef(item.href, el)}
@@ -267,7 +267,7 @@ export function DocsSidebar({
                         className={cn(
                           "relative flex w-full items-center px-2 py-1 transition-colors",
                           isHighlighted
-                            ? "font-medium text-sidebar-accent-foreground"
+                            ? "text-sidebar-accent-foreground font-medium"
                             : "text-muted-foreground hover:text-sidebar-foreground",
                         )}>
                         <span className="relative z-10">{item.label}</span>
@@ -283,11 +283,11 @@ export function DocsSidebar({
         {/* Section 2: Component Blocks */}
         <SidebarGroup className="p-0">
           <div className="flex items-center justify-between px-2">
-            <SidebarGroupLabel className="flex items-center gap-1.5 p-0 font-medium text-[11px] text-foreground uppercase tracking-wider">
+            <SidebarGroupLabel className="text-foreground flex items-center gap-1.5 p-0 text-[11px] font-medium tracking-wider uppercase">
               <Blocks className="size-3.5 shrink-0" />
               Components
             </SidebarGroupLabel>
-            <span className="rounded-sm bg-sidebar-accent/80 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+            <span className="bg-sidebar-accent/80 text-muted-foreground rounded-sm px-1.5 py-0.5 font-mono text-[10px]">
               {totalBlocks}
             </span>
           </div>
@@ -295,7 +295,7 @@ export function DocsSidebar({
           <SidebarGroupContent className="mt-1">
             <SidebarMenu className="gap-0.5">
               {filteredCategories.length === 0 ? (
-                <div className="px-2 py-4 text-center text-muted-foreground text-xs">
+                <div className="text-muted-foreground px-2 py-4 text-center text-xs">
                   No matching blocks found
                 </div>
               ) : (
@@ -313,29 +313,30 @@ export function DocsSidebar({
                         <CollapsibleTrigger asChild>
                           <SidebarMenuButton
                             size="sm"
+                            isActive={isCurrentCategory}
                             className={cn(
-                              "flex cursor-pointer w-full items-center justify-between rounded-sm px-2.5 py-1.5 font-normal text-xs transition-colors",
+                              "flex w-full cursor-pointer items-center justify-between rounded-sm px-2.5 py-1.5 text-xs font-normal transition-colors",
                               isCurrentCategory
-                                ? "font-medium text-sidebar-foreground"
+                                ? "text-sidebar-foreground font-medium"
                                 : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
                             )}>
                             <div className="flex items-center gap-2 truncate px-1">
                               <span className="truncate">{cat.title}</span>
                             </div>
                             <div className="flex shrink-0 items-center gap-1.5">
-                              <span className="text-[10px] text-muted-foreground/70">
+                              <span className="text-muted-foreground/70 text-[10px]">
                                 {cat.count}
                               </span>
                               <ChevronRight
                                 aria-hidden="true"
-                                className="size-3 text-muted-foreground/60 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
+                                className="text-muted-foreground/60 size-3 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
                               />
                             </div>
                           </SidebarMenuButton>
                         </CollapsibleTrigger>
 
                         <CollapsibleContent>
-                          <SidebarMenuSub className="my-0.5 border-sidebar-border/70 py-0.5">
+                          <SidebarMenuSub className="border-sidebar-border/70 my-0.5 py-0.5">
                             {/* Individual Blocks */}
                             {cat.blocks.map((blockName) => {
                               const blockHref = `/${cat.name}/${blockName}`;
@@ -349,6 +350,7 @@ export function DocsSidebar({
                                   <SidebarMenuSubButton
                                     asChild
                                     size="sm"
+                                    isActive={isBlockActive}
                                     className="truncate p-0 text-xs transition-colors hover:bg-transparent">
                                     <Link
                                       ref={(el) => registerItemRef(blockHref, el)}
@@ -359,7 +361,7 @@ export function DocsSidebar({
                                       className={cn(
                                         "relative flex h-full w-full items-center truncate rounded-sm px-2 py-1 transition-colors",
                                         isHighlighted
-                                          ? "font-medium text-sidebar-accent-foreground"
+                                          ? "text-sidebar-accent-foreground font-medium"
                                           : "text-muted-foreground/80 hover:text-sidebar-foreground",
                                       )}>
                                       <span className="relative z-10 truncate">

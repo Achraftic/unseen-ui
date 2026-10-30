@@ -48,11 +48,11 @@ export default async function DocsPage({ params }: DocsPageProps) {
       <JsonLd data={structuredData} />
       <article className="w-full">
         <header className="mb-8 space-y-2 border-none py-0">
-          <h1 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+          <h1 className="text-foreground text-3xl font-medium tracking-tight sm:text-4xl">
             {doc.title}
           </h1>
           {doc.description && (
-            <p className="max-w-3xl text-muted-foreground text-sm leading-relaxed sm:text-base">
+            <p className="text-muted-foreground max-w-3xl text-sm leading-relaxed sm:text-base">
               {doc.description}
             </p>
           )}

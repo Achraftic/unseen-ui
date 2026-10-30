@@ -49,7 +49,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
   return (
     <footer
       className={cn(
-        "relative w-full overflow-hidden bg-background text-muted-foreground",
+        "bg-background text-muted-foreground relative w-full overflow-hidden",
         className,
       )}>
       <div className="site-container relative z-10 flex flex-col gap-14 pt-[var(--section-py)] pb-10">
@@ -60,12 +60,12 @@ export function SiteFooter({ className }: SiteFooterProps) {
           <div className="space-y-4 md:col-span-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 font-medium text-base text-foreground tracking-tight">
-              <Logo className="size-5 text-foreground" aria-hidden="true" />
+              className="text-foreground inline-flex items-center gap-2.5 text-base font-medium tracking-tight">
+              <Logo className="text-foreground size-5" aria-hidden="true" />
               <span>{siteConfig.name}</span>
             </Link>
 
-            <p className="max-w-xs text-muted-foreground text-xs leading-relaxed sm:text-sm">
+            <p className="text-muted-foreground max-w-xs text-xs leading-relaxed sm:text-sm">
               Modern UI blocks for React & Next.js. Free to use, easy to customize.
             </p>
           </div>
@@ -73,7 +73,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
           {/* Directory Links */}
           {FOOTER_SECTIONS.map((section) => (
             <div key={section.title} className="space-y-3 text-xs sm:text-sm">
-              <h3 className="font-medium text-foreground text-xs uppercase tracking-wider">
+              <h3 className="text-foreground text-xs font-medium tracking-wider uppercase">
                 {section.title}
               </h3>
               <ul className="space-y-2">
@@ -82,7 +82,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
                     <Link
                       href={link.href}
                       {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                      className="inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground">
+                      className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-colors">
                       <span>{link.label}</span>
                       {link.external && <span className="sr-only"> (opens in a new tab)</span>}
                     </Link>
@@ -94,10 +94,10 @@ export function SiteFooter({ className }: SiteFooterProps) {
         </div>
 
         {/* Bottom Metadata Bar */}
-        <div className="mask-b-from-24 pointer-events-none relative flex select-none justify-center overflow-hidden pb-0">
+        <div className="pointer-events-none relative flex justify-center overflow-hidden mask-b-from-24 pb-0 select-none">
           <Logo
             aria-hidden="true"
-            className="-mb-[4%] size-64 text-foreground/[0.04] transition-all sm:-mb-[28%] sm:size-84 md:-mb-[32%] md:size-96 lg:-mb-[18%] lg:size-[28rem] dark:text-foreground/[0.035]"
+            className="text-foreground/[0.04] dark:text-foreground/[0.035] -mb-[4%] size-64 transition-all sm:-mb-[28%] sm:size-84 md:-mb-[32%] md:size-96 lg:-mb-[18%] lg:size-[28rem]"
           />
         </div>
         <div className="mt-12 flex flex-col items-center justify-between gap-4 text-xs sm:flex-row">
@@ -106,17 +106,17 @@ export function SiteFooter({ className }: SiteFooterProps) {
           </p>
 
           <div className="flex items-center gap-4 text-xs">
-            <Link href="/docs" className="transition-colors hover:text-foreground">
+            <Link href="/docs" className="hover:text-foreground transition-colors">
               Docs
             </Link>
-            <Link href="/changelog" className="transition-colors hover:text-foreground">
+            <Link href="/changelog" className="hover:text-foreground transition-colors">
               Changelog
             </Link>
             <Link
               href={siteConfig.links.github}
               target="_blank"
               rel="noreferrer"
-              className="transition-colors hover:text-foreground">
+              className="hover:text-foreground transition-colors">
               <span>GitHub</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </Link>

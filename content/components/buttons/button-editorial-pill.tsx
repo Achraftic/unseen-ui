@@ -10,7 +10,7 @@ import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
 
 export const editorialPillVariants = cva(
-  "group relative inline-flex shrink-0 cursor-pointer items-center rounded-full border border-primary transition-all duration-200 hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none",
+  "group border-primary focus-visible:ring-ring relative inline-flex shrink-0 cursor-pointer items-center rounded-full border transition-all duration-200 hover:bg-transparent focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none",
   {
     variants: {
       size: {
@@ -27,7 +27,7 @@ export const editorialPillVariants = cva(
 );
 
 export const editorialLabelVariants = cva(
-  "rounded-full bg-primary font-serif text-primary-foreground italic leading-none transition-colors",
+  "bg-primary text-primary-foreground rounded-full font-serif leading-none italic transition-colors",
   {
     variants: {
       size: {
@@ -44,7 +44,7 @@ export const editorialLabelVariants = cva(
 );
 
 export const editorialIconVariants = cva(
-  "flex aspect-square shrink-0 items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground transition-all duration-200 group-hover:translate-x-px group-hover:-translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "border-primary bg-primary text-primary-foreground flex aspect-square shrink-0 items-center justify-center rounded-full border transition-all duration-200 group-hover:translate-x-px group-hover:-translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       size: {

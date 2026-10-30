@@ -73,14 +73,14 @@ export function HeroSection({ className }: HeroSectionProps) {
         <motion.h1
           id="hero-heading"
           variants={itemVariants}
-          className="lea max-w-md bg-linear-to-b from-foreground via-foreground/90 to-foreground/70 bg-clip-text font-light text-2xl text-4xl text-transparent tracking-tight sm:max-w-xl sm:text-5xl sm:leading-tight">
+          className="lea from-foreground via-foreground/90 to-foreground/70 max-w-md bg-linear-to-b bg-clip-text text-2xl text-4xl font-light tracking-tight text-transparent sm:max-w-xl sm:text-5xl sm:leading-tight">
           Things I designed when standard UI felt flat
         </motion.h1>
 
         {/* Hero Description */}
         <motion.p
           variants={itemVariants}
-          className="mt-3.5 max-w-lg text-center text-muted-foreground text-sm leading-relaxed sm:mt-4 sm:text-base">
+          className="text-muted-foreground mt-3.5 max-w-lg text-center text-sm leading-relaxed sm:mt-4 sm:text-base">
           A curated shelf of tactile, responsive component blocks.
           <br className="max-[400px]:hidden" />
           Production-ready primitives ready to copy or install.
@@ -96,7 +96,7 @@ export function HeroSection({ className }: HeroSectionProps) {
           <div className="relative">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-7 left-1/2 z-20 flex w-max -translate-x-3 select-none items-start gap-1 text-muted-foreground">
+              className="text-muted-foreground pointer-events-none absolute -bottom-7 left-1/2 z-20 flex w-max -translate-x-3 items-start gap-1 select-none">
               {/* Organic hand-drawn curved arrow pointing up-left towards button */}
               <svg
                 aria-hidden="true"
@@ -107,11 +107,11 @@ export function HeroSection({ className }: HeroSectionProps) {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="size-4 -rotate-12 -scale-x-100 text-muted-foreground/80 transition-transform sm:size-4.5">
+                className="text-muted-foreground/80 size-4 -scale-x-100 -rotate-12 transition-transform sm:size-4.5">
                 <path d="M14 44 C 24 38, 38 28, 46 16" />
                 <path d="M38 14 L 47 16 L 48 25" />
               </svg>
-              <span className="-rotate-2 select-none font-handwriting text-muted-foreground text-sm tracking-wide sm:text-base">
+              <span className="font-handwriting text-muted-foreground -rotate-2 text-sm tracking-wide select-none sm:text-base">
                 how it works
               </span>
             </div>

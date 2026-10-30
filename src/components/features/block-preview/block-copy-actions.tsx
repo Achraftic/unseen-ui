@@ -142,11 +142,7 @@ export function BlockCopyActions({
     <div className={cn("inline-flex items-center -space-x-px", className)}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button
-            variant={variant}
-            size={size}
-            onClick={handleCopyCode}
-            title="Copy raw code">
+          <Button variant={variant} size={size} onClick={handleCopyCode} title="Copy raw code">
             <Copy className="size-3.5" />
             <span>Code</span>
             <ChevronDown className="size-3.5" />
@@ -158,9 +154,9 @@ export function BlockCopyActions({
               onClick={handleCopyCode}
               className="flex cursor-pointer items-center gap-2 text-xs">
               {copiedType === "code" ? (
-                <Check className="size-3.5 text-success" />
+                <Check className="text-success size-3.5" />
               ) : (
-                <Copy className="size-3.5 text-muted-foreground" />
+                <Copy className="text-muted-foreground size-3.5" />
               )}
               <span>Copy Code</span>
             </DropdownMenuItem>
@@ -168,9 +164,9 @@ export function BlockCopyActions({
               onClick={handleCopyMarkdown}
               className="flex cursor-pointer items-center gap-2 text-xs">
               {copiedType === "md" ? (
-                <Check className="size-3.5 text-success" />
+                <Check className="text-success size-3.5" />
               ) : (
-                <FileText className="size-3.5 text-muted-foreground" />
+                <FileText className="text-muted-foreground size-3.5" />
               )}
               <span>Copy as Markdown</span>
             </DropdownMenuItem>
@@ -178,9 +174,9 @@ export function BlockCopyActions({
               onClick={handleCopyPrompt}
               className="flex cursor-pointer items-center gap-2 text-xs">
               {copiedType === "prompt" ? (
-                <Check className="size-3.5 text-success" />
+                <Check className="text-success size-3.5" />
               ) : (
-                <Sparkles className="size-3.5 text-muted-foreground" />
+                <Sparkles className="text-muted-foreground size-3.5" />
               )}
               <span>Copy as AI Prompt</span>
             </DropdownMenuItem>
@@ -189,36 +185,36 @@ export function BlockCopyActions({
           <DropdownMenuSeparator />
 
           <DropdownMenuGroup>
-            <DropdownMenuLabel className="px-2 py-1 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
+            <DropdownMenuLabel className="text-muted-foreground px-2 py-1 text-[11px] font-medium tracking-wider uppercase">
               Open in
             </DropdownMenuLabel>
             <DropdownMenuItem
               onClick={() => handleOpenIn("chatgpt")}
               className="group flex cursor-pointer items-center gap-2 text-xs">
-              <ChatGptIcon className="size-3.5 text-muted-foreground transition-colors group-hover:text-foreground group-data-[highlighted]:text-foreground" />
+              <ChatGptIcon className="text-muted-foreground group-hover:text-foreground group-data-[highlighted]:text-foreground size-3.5 transition-colors" />
               <span>ChatGPT</span>
-              <ArrowUpRight className="ml-auto size-3.5 text-muted-foreground/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground group-data-[highlighted]:translate-x-0.5 group-data-[highlighted]:-translate-y-0.5 group-data-[highlighted]:text-foreground" />
+              <ArrowUpRight className="text-muted-foreground/60 group-hover:text-foreground group-data-[highlighted]:text-foreground ml-auto size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-data-[highlighted]:translate-x-0.5 group-data-[highlighted]:-translate-y-0.5" />
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => handleOpenIn("claude")}
               className="group flex cursor-pointer items-center gap-2 text-xs">
-              <ClaudeIcon className="size-3.5 text-muted-foreground transition-colors group-hover:text-foreground group-data-[highlighted]:text-foreground" />
+              <ClaudeIcon className="text-muted-foreground group-hover:text-foreground group-data-[highlighted]:text-foreground size-3.5 transition-colors" />
               <span>Claude</span>
-              <ArrowUpRight className="ml-auto size-3.5 text-muted-foreground/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground group-data-[highlighted]:translate-x-0.5 group-data-[highlighted]:-translate-y-0.5 group-data-[highlighted]:text-foreground" />
+              <ArrowUpRight className="text-muted-foreground/60 group-hover:text-foreground group-data-[highlighted]:text-foreground ml-auto size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-data-[highlighted]:translate-x-0.5 group-data-[highlighted]:-translate-y-0.5" />
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => handleOpenIn("cursor")}
               className="group flex cursor-pointer items-center gap-2 text-xs">
-              <CursorIcon className="size-3.5 text-muted-foreground transition-colors group-hover:text-foreground group-data-[highlighted]:text-foreground" />
+              <CursorIcon className="text-muted-foreground group-hover:text-foreground group-data-[highlighted]:text-foreground size-3.5 transition-colors" />
               <span>Cursor</span>
-              <ArrowUpRight className="ml-auto size-3.5 text-muted-foreground/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground group-data-[highlighted]:translate-x-0.5 group-data-[highlighted]:-translate-y-0.5 group-data-[highlighted]:text-foreground" />
+              <ArrowUpRight className="text-muted-foreground/60 group-hover:text-foreground group-data-[highlighted]:text-foreground ml-auto size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-data-[highlighted]:translate-x-0.5 group-data-[highlighted]:-translate-y-0.5" />
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => handleOpenIn("v0")}
               className="group flex cursor-pointer items-center gap-2 text-xs">
-              <V0Icon className="size-3.5 text-muted-foreground transition-colors group-hover:text-foreground group-data-[highlighted]:text-foreground" />
+              <V0Icon className="text-muted-foreground group-hover:text-foreground group-data-[highlighted]:text-foreground size-3.5 transition-colors" />
               <span>v0</span>
-              <ArrowUpRight className="ml-auto size-3.5 text-muted-foreground/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground group-data-[highlighted]:translate-x-0.5 group-data-[highlighted]:-translate-y-0.5 group-data-[highlighted]:text-foreground" />
+              <ArrowUpRight className="text-muted-foreground/60 group-hover:text-foreground group-data-[highlighted]:text-foreground ml-auto size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-data-[highlighted]:translate-x-0.5 group-data-[highlighted]:-translate-y-0.5" />
             </DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>

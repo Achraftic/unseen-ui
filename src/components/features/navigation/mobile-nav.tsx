@@ -3,7 +3,15 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Box, FileText, LayoutTemplate, Smile, ExternalLink, PanelBottom } from "lucide-react";
+import {
+  Menu,
+  Box,
+  FileText,
+  LayoutTemplate,
+  Smile,
+  ExternalLink,
+  PanelBottom,
+} from "lucide-react";
 import Logo from "@/components/features/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -15,15 +23,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import {
-  Drawer,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-  DrawerHandle,
-} from "@/components/ui/drawer";
+import { Drawer, DrawerContent, DrawerTrigger, DrawerHandle } from "@/components/ui/drawer";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { DocsSidebar } from "@/components/features/docs/docs-sidebar";
 import { siteConfig } from "@/lib/site";
@@ -91,20 +91,19 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger asChild>
           <Button
-            variant="outline"
+            variant="toolbar"
             size="icon-sm"
             aria-label="Open documentation menu"
             aria-expanded={open}
-            className="lg:hidden "
-           >
-            <PanelBottom  aria-hidden="true" />
+            className="lg:hidden">
+            <PanelBottom aria-hidden="true" />
           </Button>
         </DrawerTrigger>
 
         <DrawerContent className="max-h-[85vh] p-0">
           <DrawerHandle />
-          <div className="no-scrollbar flex h-[calc(85vh-7rem)] flex-col overflow-hidden px-2 pb-4 scrollbar-none [&::-webkit-scrollbar]:hidden">
-            <div className="no-scrollbar mx-auto flex h-full min-h-0 w-full max-w-2xl flex-col scrollbar-none [&::-webkit-scrollbar]:hidden">
+          <div className="no-scrollbar flex h-[calc(85vh-7rem)] scrollbar-none flex-col overflow-hidden px-2 pb-4 [&::-webkit-scrollbar]:hidden">
+            <div className="no-scrollbar mx-auto flex h-full min-h-0 w-full max-w-2xl scrollbar-none flex-col [&::-webkit-scrollbar]:hidden">
               <SidebarProvider className="flex h-full min-h-0 w-full flex-col">
                 <DocsSidebar categories={docsCategories} onNavigate={() => setOpen(false)} />
               </SidebarProvider>
@@ -124,7 +123,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
           size="icon"
           aria-label="Open navigation menu"
           aria-expanded={open}
-          className="size-8 text-muted-foreground hover:text-foreground md:hidden">
+          className="text-muted-foreground hover:text-foreground size-8 md:hidden">
           <Menu className="size-4.5" aria-hidden="true" />
         </Button>
       </SheetTrigger>
@@ -136,8 +135,8 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
             <Link
               href="/"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2.5 font-medium text-foreground text-sm tracking-tight">
-              <Logo className="size-5 text-foreground" aria-hidden="true" />
+              className="text-foreground flex items-center gap-2.5 text-sm font-medium tracking-tight">
+              <Logo className="text-foreground size-5" aria-hidden="true" />
               <span>{siteConfig.name}</span>
             </Link>
           </SheetTitle>
@@ -168,7 +167,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
                   aria-current={isActive ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "flex items-center justify-between rounded-lg px-3 py-2 font-medium text-sm transition-colors",
+                    "flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                     isActive
                       ? "bg-accent text-accent-foreground inset-control-shadow"
                       : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
@@ -186,7 +185,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
           {/* Categories Section */}
           {categories && categories.length > 0 && (
             <div className="space-y-2">
-              <div className="px-3 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
+              <div className="text-muted-foreground px-3 text-[11px] font-medium tracking-wider uppercase">
                 Categories
               </div>
               <div className="grid grid-cols-2 gap-1">
@@ -205,11 +204,11 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
                         className={cn(
                           "flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors",
                           isActive
-                            ? "bg-accent font-medium text-accent-foreground inset-control-shadow"
+                            ? "bg-accent text-accent-foreground inset-control-shadow font-medium"
                             : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
                         )}>
                         <span className="truncate">{cat.title}</span>
-                        <span className="text-[10px] text-muted-foreground">{cat.count}</span>
+                        <span className="text-muted-foreground text-[10px]">{cat.count}</span>
                       </Link>
                     );
                   })}
@@ -225,7 +224,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
               href={siteConfig.links.github}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 text-muted-foreground text-xs hover:text-foreground">
+              className="text-muted-foreground hover:text-foreground flex items-center gap-1.5 text-xs">
               <span>GitHub</span>
               <ExternalLink className="size-3" />
             </Link>
@@ -233,7 +232,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
               href={siteConfig.links.shadcn}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 text-muted-foreground text-xs hover:text-foreground">
+              className="text-muted-foreground hover:text-foreground flex items-center gap-1.5 text-xs">
               <span>shadcn/ui</span>
               <ExternalLink className="size-3" />
             </Link>

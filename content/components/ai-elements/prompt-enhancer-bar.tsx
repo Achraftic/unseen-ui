@@ -35,24 +35,24 @@ export default function PromptEnhancerBar() {
         {/* Label & status */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Wand2 className="size-4 text-foreground" />
-            <span className="font-medium text-foreground text-sm">Prompt Enhancer</span>
+            <Wand2 className="text-foreground size-4" />
+            <span className="text-foreground text-sm font-medium">Prompt Enhancer</span>
           </div>
           {isEnhanced && (
-            <span className="flex items-center gap-1 text-muted-foreground text-xs">
-              <Check className="size-3 text-foreground" />
+            <span className="text-muted-foreground flex items-center gap-1 text-xs">
+              <Check className="text-foreground size-3" />
               Optimized
             </span>
           )}
         </div>
 
         {/* Text Area / Input Display */}
-        <div className="relative rounded-2xl bg-muted/30 p-4">
+        <div className="bg-muted/30 relative rounded-2xl p-4">
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             rows={3}
-            className="w-full resize-none bg-transparent text-foreground text-sm placeholder:text-muted-foreground focus:outline-none"
+            className="text-foreground placeholder:text-muted-foreground w-full resize-none bg-transparent text-sm focus:outline-none"
             placeholder="Type your prompt here..."
           />
         </div>

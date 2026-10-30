@@ -18,8 +18,8 @@ export default function AiDiffStreamView() {
         {/* Top File bar */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <FileCode className="size-4 text-foreground" />
-            <span className="font-medium font-mono text-foreground text-xs">lib/utils.ts</span>
+            <FileCode className="text-foreground size-4" />
+            <span className="text-foreground font-mono text-xs font-medium">lib/utils.ts</span>
             <Badge variant="secondary" className="text-[10px]">
               +3 / -2
             </Badge>
@@ -33,7 +33,7 @@ export default function AiDiffStreamView() {
                   variant="outline"
                   size="sm"
                   onClick={() => setResolved("discarded")}
-                  className="h-7 px-2.5 text-muted-foreground text-xs hover:text-foreground">
+                  className="text-muted-foreground hover:text-foreground h-7 px-2.5 text-xs">
                   <Trash2 className="mr-1 size-3" />
                   Discard
                 </Button>
@@ -51,27 +51,27 @@ export default function AiDiffStreamView() {
         </div>
 
         {/* Diff Content Box */}
-        <div className="overflow-x-auto rounded-2xl bg-muted/40 p-4 font-mono text-xs leading-relaxed">
-          <div className="select-none text-muted-foreground opacity-50">
+        <div className="bg-muted/40 overflow-x-auto rounded-2xl p-4 font-mono text-xs leading-relaxed">
+          <div className="text-muted-foreground opacity-50 select-none">
             1 import &#123; clsx, type ClassValue &#125; from &quot;clsx&quot;;
           </div>
-          <div className="select-none text-muted-foreground opacity-50">
+          <div className="text-muted-foreground opacity-50 select-none">
             2 import &#123; twMerge &#125; from &quot;tailwind-merge&quot;;
           </div>
-          <div className="select-none text-muted-foreground opacity-50">3 </div>
-          <div className="-mx-2 rounded bg-destructive/10 px-2 py-0.5 text-destructive">
+          <div className="text-muted-foreground opacity-50 select-none">3 </div>
+          <div className="bg-destructive/10 text-destructive -mx-2 rounded px-2 py-0.5">
             - export function cn(...inputs: any[]) &#123;
           </div>
-          <div className="-mx-2 rounded bg-destructive/10 px-2 py-0.5 text-destructive">
+          <div className="bg-destructive/10 text-destructive -mx-2 rounded px-2 py-0.5">
             - return twMerge(inputs);
           </div>
-          <div className="-mx-2 rounded bg-foreground/10 px-2 py-0.5 font-medium text-foreground">
+          <div className="bg-foreground/10 text-foreground -mx-2 rounded px-2 py-0.5 font-medium">
             + export function cn(...inputs: ClassValue[]) &#123;
           </div>
-          <div className="-mx-2 rounded bg-foreground/10 px-2 py-0.5 font-medium text-foreground">
+          <div className="bg-foreground/10 text-foreground -mx-2 rounded px-2 py-0.5 font-medium">
             + return twMerge(clsx(inputs));
           </div>
-          <div className="select-none text-muted-foreground opacity-50">6 &#125;</div>
+          <div className="text-muted-foreground opacity-50 select-none">6 &#125;</div>
         </div>
       </div>
     </div>

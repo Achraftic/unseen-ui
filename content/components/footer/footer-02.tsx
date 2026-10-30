@@ -48,10 +48,10 @@ export default function Footer02() {
   };
 
   return (
-    <footer className="relative w-full overflow-hidden rounded-2xl p-4 text-foreground sm:p-6 md:p-8 lg:p-10">
+    <footer className="text-foreground relative w-full overflow-hidden rounded-2xl p-4 sm:p-6 md:p-8 lg:p-10">
       <div className="relative z-10">
         {/* Large interactive CTA */}
-        <div className="group mb-10 inline-flex flex-wrap items-center gap-3 font-serif text-5xl tracking-tight transition-colors hover:text-muted-foreground sm:text-6xl">
+        <div className="group hover:text-muted-foreground mb-10 inline-flex flex-wrap items-center gap-3 font-serif text-5xl tracking-tight transition-colors sm:text-6xl">
           <a href="#contact" className="cursor-pointer uppercase">
             Get In Touch
           </a>
@@ -62,7 +62,7 @@ export default function Footer02() {
         <div className="grid grid-cols-1 gap-8 text-sm sm:grid-cols-3 sm:gap-12">
           {/* Navigate */}
           <div className="space-y-2">
-            <p className="font-semibold text-muted-foreground text-xs uppercase tracking-wider">
+            <p className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
               Navigate
             </p>
             <ul className="space-y-1.5">
@@ -70,7 +70,7 @@ export default function Footer02() {
                 <li key={item.name}>
                   <a
                     href={item.href}
-                    className="text-foreground/80 transition-colors hover:text-foreground hover:underline">
+                    className="text-foreground/80 hover:text-foreground transition-colors hover:underline">
                     {item.name}
                   </a>
                 </li>
@@ -80,7 +80,7 @@ export default function Footer02() {
 
           {/* Social */}
           <div className="space-y-2">
-            <p className="font-semibold text-muted-foreground text-xs uppercase tracking-wider">
+            <p className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
               Connect
             </p>
             <ul className="space-y-1.5">
@@ -90,7 +90,7 @@ export default function Footer02() {
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-foreground/80 transition-colors hover:text-foreground hover:underline">
+                    className="text-foreground/80 hover:text-foreground transition-colors hover:underline">
                     {item.name}
                   </a>
                 </li>
@@ -100,10 +100,10 @@ export default function Footer02() {
 
           {/* Location & Time */}
           <div className="space-y-2 sm:col-span-1">
-            <p className="font-semibold text-muted-foreground text-xs uppercase tracking-wider">
+            <p className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
               Location
             </p>
-            <div className="space-y-1 text-foreground/80 text-sm">
+            <div className="text-foreground/80 space-y-1 text-sm">
               <p className="flex items-center gap-2">
                 <span className="text-muted-foreground">Local time:</span>
                 <span className="font-mono text-xs">{time || "12:00:00"}</span>
@@ -114,7 +114,7 @@ export default function Footer02() {
               </p>
               <p className="flex items-center gap-2">
                 <span className="text-muted-foreground">Status:</span>
-                <span className="inline-flex items-center gap-1.5 text-foreground text-xs">
+                <span className="text-foreground inline-flex items-center gap-1.5 text-xs">
                   <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
                   Available for projects
                 </span>
@@ -124,7 +124,7 @@ export default function Footer02() {
         </div>
 
         {/* Bottom meta row */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 pt-6 text-muted-foreground text-xs sm:flex-row">
+        <div className="text-muted-foreground mt-12 flex flex-col items-center justify-between gap-4 pt-6 text-xs sm:flex-row">
           <p>© {new Date().getFullYear()} Achraf. All rights reserved.</p>
 
           <Button
@@ -132,7 +132,7 @@ export default function Footer02() {
             variant="ghost"
             size="sm"
             onClick={scrollToTop}
-            className="h-auto p-0 font-normal text-muted-foreground transition-colors hover:bg-transparent hover:text-foreground">
+            className="text-muted-foreground hover:text-foreground h-auto p-0 font-normal transition-colors hover:bg-transparent">
             <span>Back to top</span>
             <ArrowUpRight size={14} strokeWidth={1.5} />
           </Button>

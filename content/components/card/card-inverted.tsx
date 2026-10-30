@@ -11,7 +11,7 @@ export default function CardInverted() {
 
   return (
     <div className="relative z-0 overflow-hidden rounded-3xl">
-      <div className="inverted-radius h-max min-h-60 min-w-80 bg-card" />
+      <div className="inverted-radius bg-card h-max min-h-60 min-w-80" />
       {/* Ambient hardcoded glowing gradients */}
       <div className="absolute right-0 bottom-0 size-32 rounded-full bg-gradient-to-tl from-[#0055FF]/70 via-[#3171C6]/40 to-transparent blur-2xl" />
       <div className="absolute top-36 right-0 size-28 rounded-full bg-gradient-to-bl from-[#0055FF]/30 to-[#3171C6]/20 blur-2xl" />
@@ -24,11 +24,11 @@ export default function CardInverted() {
       </div>
 
       <div className="absolute inset-0 z-10 flex flex-col justify-between p-5 text-left">
-        <span className="font-medium text-foreground text-sm">Explore Components</span>
-        <h2 className="font-light text-2xl text-foreground leading-tight sm:text-3xl">
+        <span className="text-foreground text-sm font-medium">Explore Components</span>
+        <h2 className="text-foreground text-2xl leading-tight font-light sm:text-3xl">
           Discover Why People Love Us
         </h2>
-        <div className="flex flex-wrap gap-2 text-foreground text-xs">
+        <div className="text-foreground flex flex-wrap gap-2 text-xs">
           {tags.map((tag, i) => (
             <span key={i}>{tag}</span>
           ))}

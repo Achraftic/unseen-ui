@@ -19,7 +19,7 @@ export function DocsThemeSwitcher() {
 
   return (
     <Tabs value={theme ?? "system"} onValueChange={setTheme}>
-      <TabsList aria-label="Color theme" className="py-0 h-8!">
+      <TabsList aria-label="Color theme" className="h-8! py-0">
         <TabsTrigger
           value="light"
           aria-label="Light theme"

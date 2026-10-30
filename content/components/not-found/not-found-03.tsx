@@ -12,7 +12,7 @@ function SkyGlow() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       {/* Top Fade */}
-      <div className="absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-background via-background/60 to-transparent" />
+      <div className="from-background via-background/60 absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b to-transparent" />
 
       {/* Radial Sky Glow using authentic Resume Builder electric blue tones */}
       <div className="absolute top-1/2 left-1/2 h-[360px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-[100%] bg-radial from-[#3171C6]/35 via-[#0055FF]/15 to-transparent opacity-75 blur-3xl sm:w-[950px]" />
@@ -38,18 +38,18 @@ function LogoIcon({ className }: { className?: string }) {
 
 export default function NotFound03() {
   return (
-    <div className="relative flex min-h-[480px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-background p-4 sm:p-12 md:p-16 lg:min-h-[640px]">
+    <div className="border-border bg-background relative flex min-h-[480px] w-full flex-col justify-between overflow-hidden rounded-2xl border p-4 sm:p-12 md:p-16 lg:min-h-[640px]">
       <SkyGlow />
 
-      <div className="pointer-events-none flex w-full select-none justify-end">
-        <span className="font-light text-[80px] text-foreground/15 leading-none sm:text-[180px] md:text-[240px] lg:text-[280px]">
+      <div className="pointer-events-none flex w-full justify-end select-none">
+        <span className="text-foreground/15 text-[80px] leading-none font-light sm:text-[180px] md:text-[240px] lg:text-[280px]">
           404
         </span>
       </div>
 
       <div className="relative z-10 flex w-full flex-col gap-5 text-start">
-        <LogoIcon className="size-8 shrink-0 text-foreground" />
-        <p className="max-w-md font-normal text-2xl text-foreground leading-tight tracking-tight sm:max-w-2xl sm:text-3xl md:text-4xl">
+        <LogoIcon className="text-foreground size-8 shrink-0" />
+        <p className="text-foreground max-w-md text-2xl leading-tight font-normal tracking-tight sm:max-w-2xl sm:text-3xl md:text-4xl">
           We looked everywhere, but couldn&apos;t find the page you&apos;re looking for.
         </p>
 
@@ -60,7 +60,7 @@ export default function NotFound03() {
             onClick={() => {
               if (typeof window !== "undefined") window.history.back();
             }}
-            className="inset-shadow-white inset-shadow-xs gap-2 rounded-lg border border-border/80 bg-background bg-linear-to-b from-background to-muted/25 font-medium text-foreground shadow-xs hover:border-border hover:bg-muted/70 hover:text-foreground active:translate-y-px dark:inset-shadow-white/10 dark:border-border/60 dark:bg-card/40 dark:from-card/60 dark:to-card/20 dark:hover:bg-card/80">
+            className="border-border/80 bg-background from-background to-muted/25 text-foreground hover:border-border hover:bg-muted/70 hover:text-foreground dark:border-border/60 dark:bg-card/40 dark:from-card/60 dark:to-card/20 dark:hover:bg-card/80 gap-2 rounded-lg border bg-linear-to-b font-medium shadow-xs inset-shadow-xs inset-shadow-white active:translate-y-px dark:inset-shadow-white/10">
             <ArrowLeft className="size-4" />
             <span>Go Back</span>
           </Button>
@@ -68,7 +68,7 @@ export default function NotFound03() {
           <Button
             size="lg"
             asChild
-            className="inset-shadow-[#e9e8e5] inset-shadow-xs gap-2 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
+            className="gap-2 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs inset-shadow-xs inset-shadow-[#e9e8e5] hover:bg-[#004BD9] active:translate-y-px">
             <Link href="/">
               <House className="size-4" />
               <span>Back to Dashboard</span>

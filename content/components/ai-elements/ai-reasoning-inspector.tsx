@@ -29,17 +29,17 @@ export default function AiReasoningInspector() {
           <div className="flex items-center gap-2">
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-medium text-foreground text-xs">Thought Process</span>
-                <span className="text-[9px] text-muted-foreground">2.4s</span>
+                <span className="text-foreground text-xs font-medium">Thought Process</span>
+                <span className="text-muted-foreground text-[9px]">2.4s</span>
               </div>
-              <p className="text-[10px] text-muted-foreground">Generated 842 reasoning tokens</p>
+              <p className="text-muted-foreground text-[10px]">Generated 842 reasoning tokens</p>
             </div>
           </div>
           <Button
             variant="ghost"
             size="sm"
             onClick={() => setIsOpen(!isOpen)}
-            className="h-7 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground">
+            className="text-muted-foreground hover:text-foreground h-7 gap-1 px-2 text-[11px]">
             <span>{isOpen ? "Hide logic" : "Show logic"}</span>
             <ChevronDown
               className={cn("size-3 transition-transform duration-200", isOpen && "rotate-180")}
@@ -56,9 +56,9 @@ export default function AiReasoningInspector() {
               exit={{ opacity: 0, height: 0, y: -4 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden">
-              <div className="space-y-2 rounded-xl bg-muted/40 p-3 text-[11px] text-muted-foreground leading-relaxed">
-                <div className="flex items-center gap-1.5 font-medium text-[11px] text-foreground">
-                  <ListOrdered className="size-3 text-foreground" />
+              <div className="bg-muted/40 text-muted-foreground space-y-2 rounded-xl p-3 text-[11px] leading-relaxed">
+                <div className="text-foreground flex items-center gap-1.5 text-[11px] font-medium">
+                  <ListOrdered className="text-foreground size-3" />
                   <span>Step-by-step breakdown</span>
                 </div>
                 <div className="space-y-1.5 pl-0.5">
@@ -69,12 +69,12 @@ export default function AiReasoningInspector() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.08 * (idx + 1), duration: 0.2 }}
                       className="flex items-start gap-1.5 text-[11px]">
-                      <CheckCircle2 className="mt-0.5 size-3 shrink-0 text-foreground" />
+                      <CheckCircle2 className="text-foreground mt-0.5 size-3 shrink-0" />
                       <span>{step}</span>
                     </motion.div>
                   ))}
                 </div>
-                <div className="flex items-center gap-1.5 pt-0.5 text-[10px] text-muted-foreground/80">
+                <div className="text-muted-foreground/80 flex items-center gap-1.5 pt-0.5 text-[10px]">
                   <Clock className="size-2.5" />
                   <span>Completed in 2,418ms with 0 hallucination alerts</span>
                 </div>
@@ -84,8 +84,8 @@ export default function AiReasoningInspector() {
         </AnimatePresence>
 
         {/* AI Final Response Preview */}
-        <div className="pt-2 text-foreground text-sm leading-relaxed">
-          <div className="typeset typeset-chat [&>code]:rounded-sm [&>code]:bg-muted [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-xs [&>p:last-child]:mb-0 [&>p]:mb-2 [&>strong]:font-semibold">
+        <div className="text-foreground pt-2 text-sm leading-relaxed">
+          <div className="typeset typeset-chat [&>code]:bg-muted [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-xs [&>p]:mb-2 [&>p:last-child]:mb-0 [&>strong]:font-semibold">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {`Here is the requested solution. The reasoning above validated that all **dependencies** are strictly contained, follow semantic design tokens, and meet \`WCAG 2.2\` standards.`}
             </ReactMarkdown>

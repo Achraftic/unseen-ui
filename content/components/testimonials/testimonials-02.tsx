@@ -67,10 +67,10 @@ export default function Testimonials02() {
   return (
     <section className="w-full max-w-6xl px-3 py-8 sm:px-6">
       <div className="mx-auto max-w-2xl text-center">
-        <h2 className="font-medium text-2xl text-foreground tracking-tight sm:text-4xl">
+        <h2 className="text-foreground text-2xl font-medium tracking-tight sm:text-4xl">
           Loved by Growing Businesses
         </h2>
-        <p className="mt-3 text-muted-foreground text-sm leading-relaxed sm:text-base">
+        <p className="text-muted-foreground mt-3 text-sm leading-relaxed sm:text-base">
           Real feedback from storefronts, cafes, and hospitality teams using our counter systems
           daily.
         </p>
@@ -80,13 +80,13 @@ export default function Testimonials02() {
         {TESTIMONIALS.map((item, idx) => (
           <div
             key={idx}
-            className="relative mb-4 flex break-inside-avoid flex-col justify-between gap-6 rounded-2xl bg-card bg-gradient-to-bl p-4.5 text-card-foreground shadow-xs sm:mb-6 sm:gap-8 sm:p-6">
+            className="bg-card text-card-foreground relative mb-4 flex break-inside-avoid flex-col justify-between gap-6 rounded-2xl bg-gradient-to-bl p-4.5 shadow-xs sm:mb-6 sm:gap-8 sm:p-6">
             {/* Large Stylized Watermark Quote */}
-            <span className="pointer-events-none absolute top-2 left-4 select-none font-serif text-5xl text-muted-foreground/15 sm:text-6xl">
+            <span className="text-muted-foreground/15 pointer-events-none absolute top-2 left-4 font-serif text-5xl select-none sm:text-6xl">
               &ldquo;
             </span>
 
-            <blockquote className="relative z-10 mt-2 pt-3 font-medium text-foreground text-sm leading-relaxed sm:pt-4 sm:text-base">
+            <blockquote className="text-foreground relative z-10 mt-2 pt-3 text-sm leading-relaxed font-medium sm:pt-4 sm:text-base">
               {item.quote}
             </blockquote>
 
@@ -101,7 +101,7 @@ export default function Testimonials02() {
                 />
               </div>
               <div>
-                <h4 className="font-medium text-foreground text-sm leading-snug">{item.name}</h4>
+                <h4 className="text-foreground text-sm leading-snug font-medium">{item.name}</h4>
                 <p className="text-muted-foreground text-xs">
                   {item.role} &middot; <span className="text-foreground/70">{item.company}</span>
                 </p>

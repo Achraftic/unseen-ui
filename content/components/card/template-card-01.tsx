@@ -32,10 +32,10 @@ export default function TemplatePreviewCard() {
 
   return (
     <div className="flex w-full items-center justify-center p-2 sm:p-6">
-      <div className="relative flex w-full max-w-sm flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card text-card-foreground">
+      <div className="border-border bg-card text-card-foreground relative flex w-full max-w-sm flex-col justify-between overflow-hidden rounded-2xl border">
         {/* Image Thumbnail Preview */}
         <div className="p-3 pb-0">
-          <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl border border-border/40 bg-muted/40">
+          <div className="border-border/40 bg-muted/40 relative aspect-4/3 w-full overflow-hidden rounded-xl border">
             <Image
               src={ARTICLE.image}
               alt={ARTICLE.title}
@@ -49,21 +49,21 @@ export default function TemplatePreviewCard() {
         {/* Bottom Actions & Meta */}
         <div className="flex flex-col space-y-5 p-4 pt-3.5 sm:p-5 sm:pt-4">
           <div className="space-y-3">
-            <h3 className="font-medium text-foreground text-xl tracking-tight">{ARTICLE.title}</h3>
-            <p className="line-clamp-2 text-muted-foreground text-sm leading-relaxed">
+            <h3 className="text-foreground text-xl font-medium tracking-tight">{ARTICLE.title}</h3>
+            <p className="text-muted-foreground line-clamp-2 text-sm leading-relaxed">
               {ARTICLE.description}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <Calendar className="size-3 text-muted-foreground/70" />
+            <div className="text-muted-foreground flex items-center gap-1.5 text-[11px]">
+              <Calendar className="text-muted-foreground/70 size-3" />
               <span>{ARTICLE.date}</span>
             </div>
 
             <Button
               size="sm"
-              className="inset-shadow-[#e9e8e5] inset-shadow-xs h-7 gap-1 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] px-2.5 font-medium text-[11px] text-white shadow-2xs hover:bg-[#004BD9] active:translate-y-px"
+              className="h-7 gap-1 rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] px-2.5 text-[11px] font-medium text-white shadow-2xs inset-shadow-xs inset-shadow-[#e9e8e5] hover:bg-[#004BD9] active:translate-y-px"
               onClick={() => setIsSelected(true)}>
               <span>Read Case Study</span>
               <ArrowRight className="size-3" />

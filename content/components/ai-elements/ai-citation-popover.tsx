@@ -71,7 +71,7 @@ export default function AiCitationPopover() {
         <HoverCardTrigger asChild>
           <button
             type="button"
-            className="mx-0.5 inline-flex cursor-pointer items-center justify-center rounded-md bg-muted px-1.5 py-0.5 align-baseline font-medium font-mono text-foreground text-xs transition-all duration-150 hover:scale-105 hover:bg-muted/80 active:scale-95">
+            className="bg-muted text-foreground hover:bg-muted/80 mx-0.5 inline-flex cursor-pointer items-center justify-center rounded-md px-1.5 py-0.5 align-baseline font-mono text-xs font-medium transition-all duration-150 hover:scale-105 active:scale-95">
             [{id}]
           </button>
         </HoverCardTrigger>
@@ -79,21 +79,21 @@ export default function AiCitationPopover() {
           align="start"
           side="bottom"
           sideOffset={8}
-          className="w-80 rounded-2xl bg-card p-4 shadow-none backdrop-blur-md">
+          className="bg-card w-80 rounded-2xl p-4 shadow-none backdrop-blur-md">
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-muted-foreground text-xs">
+              <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
                 <BookOpen className="size-3.5" />
                 <span>{item.domain}</span>
               </div>
-              <Badge variant="secondary" className="gap-1 text-[10px] text-foreground">
-                <CheckCircle2 className="size-3 text-foreground" />
+              <Badge variant="secondary" className="text-foreground gap-1 text-[10px]">
+                <CheckCircle2 className="text-foreground size-3" />
                 {item.score}
               </Badge>
             </div>
             <div>
-              <h4 className="font-medium text-foreground text-sm leading-snug">{item.title}</h4>
-              <p className="mt-1.5 line-clamp-3 text-muted-foreground text-xs leading-relaxed">
+              <h4 className="text-foreground text-sm leading-snug font-medium">{item.title}</h4>
+              <p className="text-muted-foreground mt-1.5 line-clamp-3 text-xs leading-relaxed">
                 &ldquo;{item.snippet}&rdquo;
               </p>
             </div>
@@ -141,14 +141,14 @@ export default function AiCitationPopover() {
         {/* Header meta */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <BookCheck className="size-4 text-foreground" />
-            <span className="font-medium text-foreground text-xs">AI Grounded Synthesis</span>
+            <BookCheck className="text-foreground size-4" />
+            <span className="text-foreground text-xs font-medium">AI Grounded Synthesis</span>
           </div>
           <span className="text-muted-foreground text-xs">Hover citations to preview</span>
         </div>
 
         {/* Real Markdown Answer Viewport */}
-        <div className="typeset typeset-chat text-foreground text-sm leading-relaxed [&>h3]:mt-4 [&>h3]:mb-2 [&>h3]:font-medium [&>h3]:text-sm [&>p]:mb-3 [&>ul]:mb-3">
+        <div className="typeset typeset-chat text-foreground text-sm leading-relaxed [&>h3]:mt-4 [&>h3]:mb-2 [&>h3]:text-sm [&>h3]:font-medium [&>p]:mb-3 [&>ul]:mb-3">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{

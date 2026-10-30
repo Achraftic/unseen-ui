@@ -35,11 +35,11 @@ export default function AuthCard01() {
   return (
     <Card className="relative z-10 w-full max-w-sm px-6 py-12 backdrop-blur-md sm:px-8">
       <div className="flex flex-col items-center gap-2 pb-5 text-center sm:pb-6">
-        <div className="inset-shadow-[#e9e8e5] inset-shadow-xs flex size-10 items-center justify-center rounded-xl border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs">
+        <div className="flex size-10 items-center justify-center rounded-xl border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs inset-shadow-xs inset-shadow-[#e9e8e5]">
           <Logo className="size-6 text-white" />
         </div>
 
-        <h2 className="mt-2 font-medium text-foreground text-xl tracking-tight sm:text-2xl">
+        <h2 className="text-foreground mt-2 text-xl font-medium tracking-tight sm:text-2xl">
           Welcome to UnseenUI
         </h2>
         <p className="text-muted-foreground text-xs">
@@ -65,17 +65,17 @@ export default function AuthCard01() {
 
         <Button
           type="submit"
-          className="inset-shadow-[#e9e8e5] inset-shadow-xs h-10 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs hover:bg-[#004BD9] active:translate-y-px">
+          className="h-10 w-full rounded-lg border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] font-medium text-white shadow-xs inset-shadow-xs inset-shadow-[#e9e8e5] hover:bg-[#004BD9] active:translate-y-px">
           Continue with Email
         </Button>
 
         <div className="my-2 flex items-center justify-center">
-          <span className="text-[11px] text-muted-foreground uppercase tracking-wider">or</span>
+          <span className="text-muted-foreground text-[11px] tracking-wider uppercase">or</span>
         </div>
 
         <Button
           variant="outline"
-          className="inset-shadow-white inset-shadow-xs h-9 w-full gap-2 rounded-lg border border-border/80 bg-background bg-linear-to-b from-background to-muted/25 font-medium text-foreground text-xs shadow-xs hover:border-border hover:bg-muted/70 hover:text-foreground active:translate-y-px dark:inset-shadow-white/10 dark:border-border/60 dark:bg-card/40 dark:from-card/60 dark:to-card/20 dark:hover:bg-card/80"
+          className="border-border/80 bg-background from-background to-muted/25 text-foreground hover:border-border hover:bg-muted/70 hover:text-foreground dark:border-border/60 dark:bg-card/40 dark:from-card/60 dark:to-card/20 dark:hover:bg-card/80 h-9 w-full gap-2 rounded-lg border bg-linear-to-b text-xs font-medium shadow-xs inset-shadow-xs inset-shadow-white active:translate-y-px dark:inset-shadow-white/10"
           type="button">
           <GoogleIcon className="size-3.5" />
           <span>Continue with Google</span>

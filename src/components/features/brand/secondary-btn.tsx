@@ -12,8 +12,8 @@ export const SecondaryButton = React.forwardRef<HTMLButtonElement, SecondaryButt
         variant={variant}
         size={size}
         className={cn(
-          "inset-shadow-sm inset-shadow-white dark:inset-shadow-foreground/15",
-          "border border-border hover:bg-secondary dark:border-border",
+          "dark:inset-shadow-foreground/15 inset-shadow-sm inset-shadow-white",
+          "border-border hover:bg-secondary dark:border-border border",
           "active:scale-[0.98]",
           className,
         )}

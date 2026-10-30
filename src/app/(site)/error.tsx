@@ -18,14 +18,14 @@ export default function SiteError({
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 px-4 text-center">
       <div className="space-y-2">
-        <h2 className="font-medium text-2xl text-foreground tracking-tight">
+        <h2 className="text-foreground text-2xl font-medium tracking-tight">
           Something went wrong
         </h2>
-        <p className="max-w-md text-muted-foreground text-sm leading-relaxed">
+        <p className="text-muted-foreground max-w-md text-sm leading-relaxed">
           We encountered an error loading this content. Try refreshing or browse other blocks.
         </p>
         {error.digest && (
-          <p className="font-mono text-muted-foreground/60 text-xs">Error ID: {error.digest}</p>
+          <p className="text-muted-foreground/60 font-mono text-xs">Error ID: {error.digest}</p>
         )}
       </div>
       <div className="flex items-center gap-3">

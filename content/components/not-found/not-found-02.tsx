@@ -15,7 +15,7 @@ function Empty({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="empty"
       className={cn(
-        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 text-balance rounded-lg p-4 text-center sm:p-12",
+        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-lg p-4 text-center text-balance sm:p-12",
         className,
       )}
       {...props}
@@ -45,7 +45,7 @@ function EmptyMedia({
       className={cn(
         "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
         variant === "icon" &&
-          "flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground [&_svg]:size-6",
+          "bg-muted text-foreground flex size-12 shrink-0 items-center justify-center rounded-xl [&_svg]:size-6",
         className,
       )}
       {...props}
@@ -57,7 +57,7 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty-title"
-      className={cn("font-medium text-foreground text-xl tracking-tight sm:text-2xl", className)}
+      className={cn("text-foreground text-xl font-medium tracking-tight sm:text-2xl", className)}
       {...props}
     />
   );
@@ -68,7 +68,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
     <div
       data-slot="empty-description"
       className={cn(
-        "text-muted-foreground text-sm/relaxed leading-relaxed [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4",
+        "text-muted-foreground [&>a:hover]:text-primary text-sm/relaxed leading-relaxed [&>a]:underline [&>a]:underline-offset-4",
         className,
       )}
       {...props}
@@ -81,7 +81,7 @@ function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="empty-content"
       className={cn(
-        "flex w-full min-w-0 max-w-sm flex-col items-center gap-4 text-balance text-sm",
+        "flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance",
         className,
       )}
       {...props}
@@ -91,14 +91,14 @@ function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
 
 export default function NotFound02() {
   return (
-    <div className="relative flex min-h-[460px] w-full flex-col items-center justify-center rounded-2xl border border-border bg-card p-4 text-center text-card-foreground shadow-xs sm:p-6">
+    <div className="border-border bg-card text-card-foreground relative flex min-h-[460px] w-full flex-col items-center justify-center rounded-2xl border p-4 text-center shadow-xs sm:p-6">
       <Empty className="h-full">
         <EmptyHeader>
           <EmptyMedia variant="icon">
-            <Search className="size-6 text-foreground" />
+            <Search className="text-foreground size-6" />
           </EmptyMedia>
           <EmptyTitle className="text-2xl sm:text-3xl">Page Not Found</EmptyTitle>
-          <EmptyDescription className="max-w-xs text-pretty text-sm sm:text-base">
+          <EmptyDescription className="max-w-xs text-sm text-pretty sm:text-base">
             The dashboard page you are looking for doesn&apos;t exist or has been moved.
           </EmptyDescription>
         </EmptyHeader>

@@ -57,59 +57,59 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export default function Footer01() {
   return (
-    <footer className="relative w-full overflow-hidden rounded-2xl text-muted-foreground">
+    <footer className="text-muted-foreground relative w-full overflow-hidden rounded-2xl">
       <div className="relative grid grid-cols-1 items-start gap-8 px-4 pt-8 pb-6 sm:px-10 md:grid-cols-3">
         {/* Left section: Brand & Bio */}
         <div className="space-y-3">
-          <h2 className="font-medium text-2xl text-foreground tracking-tight">DesignStudio</h2>
-          <p className="max-w-xs text-muted-foreground text-sm leading-relaxed">
+          <h2 className="text-foreground text-2xl font-medium tracking-tight">DesignStudio</h2>
+          <p className="text-muted-foreground max-w-xs text-sm leading-relaxed">
             Creative design studio crafting thoughtful, timeless visuals that help brands grow.
           </p>
         </div>
 
         {/* Center links */}
         <div className="flex flex-col space-y-2.5 text-sm">
-          <h3 className="font-medium text-foreground text-xs uppercase tracking-wider">Links</h3>
-          <a href="#" className="text-muted-foreground transition-colors hover:text-foreground">
+          <h3 className="text-foreground text-xs font-medium tracking-wider uppercase">Links</h3>
+          <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
             About
           </a>
-          <a href="#" className="text-muted-foreground transition-colors hover:text-foreground">
+          <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
             Services
           </a>
-          <a href="#" className="text-muted-foreground transition-colors hover:text-foreground">
+          <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
             Portfolio
           </a>
-          <a href="#" className="text-muted-foreground transition-colors hover:text-foreground">
+          <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
             Contact
           </a>
         </div>
 
         {/* Right social / CTA */}
         <div className="flex flex-col space-y-4">
-          <h3 className="font-medium text-foreground text-xs uppercase tracking-wider">Connect</h3>
+          <h3 className="text-foreground text-xs font-medium tracking-wider uppercase">Connect</h3>
           <div className="flex items-center gap-3">
             <a
               href="#"
               aria-label="Facebook"
-              className="flex size-9 items-center justify-center rounded-lg border border-border/60 bg-muted/40 text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground">
+              className="border-border/60 bg-muted/40 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground flex size-9 items-center justify-center rounded-lg border transition-colors">
               <FacebookIcon className="size-4" />
             </a>
             <a
               href="#"
               aria-label="Instagram"
-              className="flex size-9 items-center justify-center rounded-lg border border-border/60 bg-muted/40 text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground">
+              className="border-border/60 bg-muted/40 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground flex size-9 items-center justify-center rounded-lg border transition-colors">
               <InstagramIcon className="size-4" />
             </a>
             <a
               href="#"
               aria-label="LinkedIn"
-              className="flex size-9 items-center justify-center rounded-lg border border-border/60 bg-muted/40 text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground">
+              className="border-border/60 bg-muted/40 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground flex size-9 items-center justify-center rounded-lg border transition-colors">
               <LinkedinIcon className="size-4" />
             </a>
             <a
               href="#"
               aria-label="Email"
-              className="flex size-9 items-center justify-center rounded-lg border border-border/60 bg-muted/40 text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground">
+              className="border-border/60 bg-muted/40 text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground flex size-9 items-center justify-center rounded-lg border transition-colors">
               <Mail className="size-4" />
             </a>
           </div>
@@ -120,8 +120,8 @@ export default function Footer01() {
       </div>
 
       {/* Giant architectural watermark typography */}
-      <div className="mask-b-from-50% pointer-events-none relative select-none overflow-hidden pb-0">
-        <h2 className="-mb-3 text-center font-bold text-6xl text-foreground/[0.04] leading-none tracking-tighter sm:-mb-16 sm:text-8xl md:text-9xl lg:text-[12rem]">
+      <div className="pointer-events-none relative overflow-hidden mask-b-from-50% pb-0 select-none">
+        <h2 className="text-foreground/[0.04] -mb-3 text-center text-6xl leading-none font-bold tracking-tighter sm:-mb-16 sm:text-8xl md:text-9xl lg:text-[12rem]">
           DesignStudio
         </h2>
       </div>

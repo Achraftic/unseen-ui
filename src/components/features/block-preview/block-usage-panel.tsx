@@ -18,17 +18,17 @@ export function BlockUsagePanel({ block, usageHtml, className = "" }: BlockUsage
 
   return (
     <div className={cn("space-y-4 pt-1", className)}>
-      <h2 className="font-medium text-base text-foreground tracking-tight">Usage</h2>
+      <h2 className="text-foreground text-base font-medium tracking-tight">Usage</h2>
       {/* Code card: Example of calling the component */}
       <CodeSnippet code={usageCode} codeHtml={usageHtml} />
 
       {/* Props Section */}
       {props.length > 0 && (
         <div className="space-y-3 pt-1">
-          <h3 className="font-medium text-base text-foreground tracking-tight">Props</h3>
-          <div className="overflow-x-auto rounded-md border border-border bg-muted/10">
+          <h3 className="text-foreground text-base font-medium tracking-tight">Props</h3>
+          <div className="border-border bg-muted/10 overflow-x-auto rounded-md border">
             <table className="w-full text-left text-sm">
-              <thead className="border-border border-b bg-muted/30 text-muted-foreground">
+              <thead className="border-border bg-muted/30 text-muted-foreground border-b">
                 <tr>
                   <th scope="col" className="px-3.5 py-2.5 font-medium">
                     Prop
@@ -41,18 +41,18 @@ export function BlockUsagePanel({ block, usageHtml, className = "" }: BlockUsage
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border text-sm">
+              <tbody className="divide-border divide-y text-sm">
                 {props.map((p) => (
                   <tr key={p.name} className="hover:bg-muted/20">
-                    <td className="px-3.5 py-2.5 font-medium font-mono text-foreground/90">
+                    <td className="text-foreground/90 px-3.5 py-2.5 font-mono font-medium">
                       {p.name}
                     </td>
-                    <td className="px-3.5 py-2.5 font-mono text-muted-foreground">{p.type}</td>
+                    <td className="text-muted-foreground px-3.5 py-2.5 font-mono">{p.type}</td>
                     <td className="px-3.5 py-2.5">
                       {p.optional ? (
                         <span className="text-muted-foreground">No</span>
                       ) : (
-                        <span className="font-medium text-foreground">Yes</span>
+                        <span className="text-foreground font-medium">Yes</span>
                       )}
                     </td>
                   </tr>

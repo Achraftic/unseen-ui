@@ -52,9 +52,9 @@ export default function ContactForm01() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-xl rounded-2xl bg-card p-4 text-card-foreground shadow-none sm:rounded-3xl sm:p-8 md:p-12">
+    <div className="bg-card text-card-foreground mx-auto w-full max-w-xl rounded-2xl p-4 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
       <div className="mb-6 space-y-1.5 sm:mb-8 sm:space-y-2">
-        <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
+        <h3 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
           Get in Touch
         </h3>
         <p className="text-muted-foreground text-xs sm:text-sm">
@@ -71,7 +71,7 @@ export default function ContactForm01() {
               name="fullName"
               render={({ field }) => (
                 <FormItem className="space-y-1.5 sm:space-y-2">
-                  <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                  <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                     Full Name
                   </FormLabel>
                   <FormControl>
@@ -79,7 +79,7 @@ export default function ContactForm01() {
                       type="text"
                       autoComplete="name"
                       placeholder="Alex Morgan"
-                      className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                      className="bg-muted/20 h-11 rounded-xl px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                       {...field}
                     />
                   </FormControl>
@@ -93,7 +93,7 @@ export default function ContactForm01() {
               name="email"
               render={({ field }) => (
                 <FormItem className="space-y-1.5 sm:space-y-2">
-                  <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                  <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                     Email Address
                   </FormLabel>
                   <FormControl>
@@ -102,7 +102,7 @@ export default function ContactForm01() {
                       autoComplete="email"
                       spellCheck={false}
                       placeholder="alex@company.com"
-                      className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                      className="bg-muted/20 h-11 rounded-xl px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                       {...field}
                     />
                   </FormControl>
@@ -117,7 +117,7 @@ export default function ContactForm01() {
             name="subject"
             render={({ field }) => (
               <FormItem className="space-y-1.5 sm:space-y-2">
-                <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                   Subject
                 </FormLabel>
                 <FormControl>
@@ -125,7 +125,7 @@ export default function ContactForm01() {
                     type="text"
                     autoComplete="off"
                     placeholder="How can we help you?"
-                    className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                    className="bg-muted/20 h-11 rounded-xl px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                     {...field}
                   />
                 </FormControl>
@@ -139,14 +139,14 @@ export default function ContactForm01() {
             name="message"
             render={({ field }) => (
               <FormItem className="space-y-1.5 sm:space-y-2">
-                <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                   Message
                 </FormLabel>
                 <FormControl>
                   <Textarea
                     rows={4}
                     placeholder="Tell us about your project or questions..."
-                    className="min-h-[100px] resize-none rounded-xl bg-muted/20 p-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:min-h-[110px] sm:p-4 sm:text-sm"
+                    className="bg-muted/20 min-h-[100px] resize-none rounded-xl p-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:min-h-[110px] sm:p-4 sm:text-sm"
                     {...field}
                   />
                 </FormControl>
@@ -157,7 +157,7 @@ export default function ContactForm01() {
 
           <Button
             type="submit"
-            className="group h-11 w-full gap-2 rounded-xl font-medium text-sm shadow-none transition-transform active:scale-[0.97]"
+            className="group h-11 w-full gap-2 rounded-xl text-sm font-medium shadow-none transition-transform active:scale-[0.97]"
             disabled={loading}
             aria-busy={loading}>
             <span>{loading ? "Sending..." : "Send Message"}</span>

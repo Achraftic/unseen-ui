@@ -90,10 +90,10 @@ export default function TemplatesPage() {
       <div className="min-h-screen">
         <section className="site-container site-hero-section text-center">
           <div className="mx-auto max-w-5xl">
-            <h1 className="font-medium text-4xl tracking-tight sm:text-5xl">
+            <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">
               Application Templates
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground mx-auto mt-4 max-w-2xl text-lg leading-relaxed">
               Fully assembled layouts and complete application flows. Built with Next.js, Tailwind
               CSS, and shadcn/ui to help you ship modern web apps in minutes.
             </p>

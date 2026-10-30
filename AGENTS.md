@@ -19,18 +19,18 @@ UnseenUI is a modern, open-source **shadcn/ui block registry** inspired by `shad
 ## 2. Design System & Aesthetics Guidelines
 
 ### A. Modern OKLCH Color System (`src/app/styles/global.css`)
-Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). The project uses a curated modern achromatic monochrome OKLCH palette (pure neutrals, Chroma = 0, no blueish tint, soft off-whites and rich graphites):
-| Role / Token | OKLCH | Primary Semantic Usage |
-|---|---|---|
-| `--background` (light) | `oklch(0.975 0 0)` | Soft off-white canvas |
-| `--card` (light) | `oklch(0.992 0 0)` | Soft paper card surface (not blinding 1.0 white) |
-| `--foreground` (light) | `oklch(0.18 0 0)` | Light mode deep graphite typography and actions |
-| `--border` / `--input` (light) | `oklch(0.895 0 0)` | Clean subtle hairline borders and dividers |
-| `--background` (dark) | `oklch(0.15 0 0)` | Dark mode rich obsidian void canvas (not stark #000) |
-| `--card` (dark) | `oklch(0.22 0 0)` | Elevated graphite plate (+7% lift, immediately visible) |
-| `--foreground` (dark) | `oklch(0.935 0 0)` | Dark mode soft chalk foreground typography |
-| `--accent` / `--accent-strong` | Multi-tier accent tokens | Tiered interactive hover and subtle selection states |
 
+Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). The project uses a curated modern achromatic monochrome OKLCH palette (pure neutrals, Chroma = 0, no blueish tint, soft off-whites and rich graphites):
+| Role / Token                   | OKLCH                    | Primary Semantic Usage                                  |
+| ------------------------------ | ------------------------ | ------------------------------------------------------- |
+| `--background` (light)         | `oklch(0.975 0 0)`       | Soft off-white canvas                                   |
+| `--card` (light)               | `oklch(0.992 0 0)`       | Soft paper card surface (not blinding 1.0 white)        |
+| `--foreground` (light)         | `oklch(0.18 0 0)`        | Light mode deep graphite typography and actions         |
+| `--border` / `--input` (light) | `oklch(0.895 0 0)`       | Clean subtle hairline borders and dividers              |
+| `--background` (dark)          | `oklch(0.15 0 0)`        | Dark mode rich obsidian void canvas (not stark #000)    |
+| `--card` (dark)                | `oklch(0.22 0 0)`        | Elevated graphite plate (+7% lift, immediately visible) |
+| `--foreground` (dark)          | `oklch(0.935 0 0)`       | Dark mode soft chalk foreground typography              |
+| `--accent` / `--accent-strong` | Multi-tier accent tokens | Tiered interactive hover and subtle selection states    |
 - **Light Canvas**:
   - `--background: oklch(0.975 0 0)`
   - `--foreground: oklch(0.18 0 0)`
@@ -45,6 +45,7 @@ Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). Th
   - `--border: oklch(0.28 0 0)` / `--ring: oklch(0.70 0 0)`
 
 ### B. Strict Rule: Use ONLY shadcn CSS Variables
+
 **NEVER use hardcoded color utility classes** such as:
 - `neutral-*` (e.g. `bg-neutral-900`, `text-neutral-500`, `border-neutral-200`)
 - `zinc-*` (e.g. `dark:bg-zinc-950`, `dark:border-zinc-800`)
@@ -57,12 +58,14 @@ Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). Th
 - Borders: `border-border`, `border-input`, `ring-ring`
 
 ### C. Strict Rule: Use ONLY shadcn `<Button>`
+
 **NEVER author raw `<button>` HTML elements** in site chrome, pages, or components:
 - Always import `Button` from `@/components/ui/button`.
 - Use standard variants (`default`, `outline`, `ghost`, `secondary`) and sizes (`default`, `sm`, `lg`, `icon`).
 - For links styled as buttons, compose with `Button asChild` wrapping `<Link>`.
 
 ### D. Layout, Surfaces & Spacing Rules
+
 - **No Border Dividers or Outer Box Borders**: Do NOT wrap component card surfaces in explicit borders (`border`, `border-border`, etc.) or add horizontal dividing cut lines (`border-t`, `border-b`) across page headers, category lists, or component streams.
 - **Pure Borderless Surfaces**: Rely on clean modern whitespace, pure elevated card plates (`rounded-2xl bg-card` or `rounded-3xl bg-card`), and subtle contrast.
 - **Zero Drop Shadows**: Do NOT use artificial drop shadows (`shadow`, `shadow-md`, `shadow-lg`, or extra shadows). Use `shadow-none` for completely clean flat elevation.
@@ -70,10 +73,12 @@ Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). Th
 - Do **NOT** reintroduce the "Jump to:" quick jump bar in `src/app/(site)/[category]/page.tsx`.
 
 ### E. Typography
+
 - Next.js Inter font (`var(--font-sans)`).
 - Maximum font weight across site chrome is `font-medium`. Avoid `font-bold` or `font-semibold` in site chrome navigation and labels.
 
 ### F. Editorial & Copywriting Standards
+
 - **Zero Em Dashes (`—`)**: Never use em dashes anywhere in metadata titles, descriptions, page headlines, or component captions. Use pipes (`|`), commas, colons, or parentheses instead.
 - **Clarity Over Cleverness**: State benefits directly rather than using vague tech buzzwords (e.g. "Production-Ready Component Blocks for Next.js & React" instead of generic names).
 - **Action-Oriented CTAs**: Use strong verb + outcome pairings (e.g. `Explore All Blocks`, `Browse Components`, `View Documentation`) instead of weak default placeholders like `Get Started` or `Click Here`.
@@ -156,15 +161,16 @@ UnseenUI/
 
 UnseenUI strictly uses **pnpm** (`pnpm@12.x`). Never use `npm` or `yarn`. Always execute commands through pnpm:
 
-| Command | Purpose |
-|---|---|
-| `pnpm dev` | Starts Next.js Turbopack development server on port 3000. |
-| `pnpm run generate:registry` | Parses `content/components/` and writes `public/r/<name>.json`. |
-| `pnpm run generate:blocks` | Generates `src/lib/blocks-data.json` and `src/lib/block-components.tsx`. |
-| `pnpm tsc --noEmit` | Strict TypeScript verification (must exit 0 with 0 errors). |
-| `pnpm build` | Runs prebuild generation scripts and builds all static routes. |
+| Command                      | Purpose                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| `pnpm dev`                   | Starts Next.js Turbopack development server on port 3000.                |
+| `pnpm run generate:registry` | Parses `content/components/` and writes `public/r/<name>.json`.          |
+| `pnpm run generate:blocks`   | Generates `src/lib/blocks-data.json` and `src/lib/block-components.tsx`. |
+| `pnpm tsc --noEmit`          | Strict TypeScript verification (must exit 0 with 0 errors).              |
+| `pnpm build`                 | Runs prebuild generation scripts and builds all static routes.           |
 
 > **IMPORTANT**: Whenever you add, rename, or edit a block in `content/components/`, you **MUST** run:
+>
 > ```bash
 > pnpm run generate:registry && pnpm run generate:blocks
 > ```
@@ -180,12 +186,14 @@ UnseenUI strictly uses **pnpm** (`pnpm@12.x`). Never use `npm` or `yarn`. Always
    - **Zero Shadows & Zero Card Borders**: Always use borderless card surfaces (`rounded-3xl bg-card shadow-none`) with no drop shadows.
    - **Relaxed Spacing**: Give components generous padding and breathing room (`p-8 sm:p-12`, comfortable gap sizing).
 2. Run code generators:
+
    ```bash
    pnpm run generate:registry && pnpm run generate:blocks
    ```
 3. Add a matching wireframe skeleton in `src/components/skeletons/` under the appropriate domain module.
 4. Add the case entry to `src/components/skeletons/category-skeleton.tsx`.
 5. Verify build:
+
    ```bash
    pnpm tsc --noEmit && pnpm build
    ```
@@ -204,7 +212,7 @@ UnseenUI strictly uses **pnpm** (`pnpm@12.x`). Never use `npm` or `yarn`. Always
 8. **Clean Favicon Organization**: Never dump loose favicon/PWA binary files into `src/app/` or keep temporary generator folders (`favicon-for-*`). All favicon and web app manifest assets must be placed inside `public/favicon/` (with a root `public/favicon.ico` fallback) and linked in `src/app/layout.tsx`.
 9. **Conversion-Driven Copywriting**: Follow `copywriting` skill principles: use clear, benefit-driven headlines and specific action verbs in CTAs (`Explore All Blocks`, `Browse Components`, `View Documentation`) rather than vague placeholders (`Get Started`, `Click Here`).
 10. **External Block Extraction**: Strictly follow Section 7 when extracting blocks from external codebases. Always use clean HEX color values rather than verbose `oklch(...)` syntax, preserve button gradients/insets, and ensure the block never depends on host theme variables.
-11. **Clean, Chill UI and UX (No Borders, No Shadows)**: Never add drop shadows (`shadow-none` always), outer card borders, marketing banners, or unsolicited decorative icons. Maintain relaxed, airy, and premium spacing across all future components. 
+11. **Clean, Chill UI and UX (No Borders, No Shadows)**: Never add drop shadows (`shadow-none` always), outer card borders, marketing banners, or unsolicited decorative icons. Maintain relaxed, airy, and premium spacing across all future components.
 
 ---
 
@@ -213,11 +221,13 @@ UnseenUI strictly uses **pnpm** (`pnpm@12.x`). Never use `npm` or `yarn`. Always
 When migrating or extracting reusable UI blocks, buttons, or full page sections from an external/previous project (e.g., another repository or design system) into UnseenUI, follow this protocol to guarantee visual fidelity and self-containment.
 
 ### Principle 1: Visual Fidelity Over Host Theme Inheritance
+
 - **Preserve the Original Visual Design**: An extracted block must keep the exact look and feel of the original source project.
 - **Do Not Blindly Inherit Host Theme**: If the source project uses a specific color (such as an electric blue `--primary: #0055FF` or `#3171C6`), do NOT leave `bg-primary` if UnseenUI's host theme would turn it black (`#101010`).
 - **Use HEX Values (Not OKLCH)**: When hardcoding colors from an external project, always convert and use clean **HEX color notation** (e.g., `#0055FF`, `#3171C6`, `#1E293B`, `#FFFFFF`, `#F8FAFC`, `#E2E8F0`) rather than verbose `oklch(...)` syntax.
 
 ### Principle 2: Inspection & Theme Resolution
+
 1. **Inspect the Source Project**:
    - Locate the component file, all internal components it imports, and any local CSS/Tailwind utilities.
    - Inspect the source project's global theme file (e.g., `globals.css` or Tailwind config) to find the concrete color values for `:root` and `.dark`.
@@ -229,24 +239,29 @@ When migrating or extracting reusable UI blocks, buttons, or full page sections 
    - Preserve tactile Tailwind utilities (e.g. `inset-shadow-xs`, `inset-shadow-[#e9e8e5]`, `backdrop-blur`, `shadow-sm`).
 
 ### Principle 3: Button Extraction Protocol
+
 When extracting custom buttons:
 1. **Extract Exact Classes**: Extract the exact variant classes (default/primary gradient, outline, secondary, soft destructive) from the source project's `button.tsx`.
 2. **Standardize on shadcn `<Button>`**: Always render via shadcn's `<Button>` primitive (`import { Button } from "@/components/ui/button"`), applying the extracted classes to `className`.
 3. **Add to Button Collections**: Whenever a distinctive button style is extracted, add a showcased variant to [`content/components/buttons/button-collection-01.tsx`](file:///c:/Users/hp/Desktop/projet/ShadowUI/content/components/buttons/button-collection-01.tsx) so developers can easily preview and copy the classes.
 
 ### Principle 4: Self-Containment & Isolation
+
 - **No External State or Routers**: Strip out proprietary routers (`@tanstack/react-router`, custom hooks), replacing navigation triggers with standard `<Button asChild><Link href="...">` or local demo state.
 - **Icons**: Replace proprietary or external icon sets with standard `lucide-react` equivalents (not use sparkles icon ).
 - **Do NOT Alter UnseenUI's Host Theme**: Never alter `src/app/styles/global.css` or the host site's core variables just to make an extracted block look right. The block itself must encapsulate its design.
 
 ### Principle 5: Standard Verification Workflow
+
 After extracting or updating any component:
 1. Run registry and block generators:
+
    ```bash
    pnpm run generate:registry && pnpm run generate:blocks
    ```
 2. Add a matching wireframe skeleton in `src/components/skeletons/<domain>-skeletons.tsx` and register it in `category-skeleton.tsx`.
 3. Verify zero errors:
+
    ```bash
    pnpm tsc --noEmit && pnpm build
    ```

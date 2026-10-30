@@ -39,7 +39,7 @@ export function CopyPageAiButton({ block, className = "" }: CopyPageAiButtonProp
       title="Copy page markdown for AI agents (Cursor, Claude, Copilot, ChatGPT)">
       {copied ? (
         <>
-          <Check className="size-3.5 text-foreground" aria-hidden="true" />
+          <Check className="text-foreground size-3.5" aria-hidden="true" />
           <span>Copied</span>
         </>
       ) : (

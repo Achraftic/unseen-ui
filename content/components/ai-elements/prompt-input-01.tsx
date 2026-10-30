@@ -206,17 +206,17 @@ export default function PromptInput01() {
                           }>
                           {msg.role === "user" ? (
                             <>
-                              <div className="max-w-[85%] rounded-2xl bg-primary px-4 py-2.5 text-primary-foreground text-sm leading-relaxed sm:max-w-[75%]">
-                                <p className="whitespace-pre-wrap break-words">{msg.content}</p>
+                              <div className="bg-primary text-primary-foreground max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed sm:max-w-[75%]">
+                                <p className="break-words whitespace-pre-wrap">{msg.content}</p>
                               </div>
-                              <div className="flex items-center gap-1.5 px-1 text-muted-foreground/60">
+                              <div className="text-muted-foreground/60 flex items-center gap-1.5 px-1">
                                 <span className="text-[10px]">{msg.timestamp}</span>
                                 <Button
                                   type="button"
                                   variant="ghost"
                                   size="icon-xs"
                                   onClick={() => handleCopy(msg.content, msg.id)}
-                                  className="size-6 text-muted-foreground hover:text-foreground"
+                                  className="text-muted-foreground hover:text-foreground size-6"
                                   aria-label="Copy prompt">
                                   {copiedId === msg.id ? (
                                     <Check className="size-3 text-emerald-500" />
@@ -227,20 +227,20 @@ export default function PromptInput01() {
                               </div>
                             </>
                           ) : (
-                            <div className="w-fit min-w-[120px] max-w-[88%] sm:max-w-[85%]">
-                              <div className="w-full rounded-2xl bg-transparent px-1 py-1 text-foreground text-sm leading-relaxed">
-                                <div className="typeset typeset-chat max-w-none text-inherit text-sm [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+                            <div className="w-fit max-w-[88%] min-w-[120px] sm:max-w-[85%]">
+                              <div className="text-foreground w-full rounded-2xl bg-transparent px-1 py-1 text-sm leading-relaxed">
+                                <div className="typeset typeset-chat max-w-none text-sm text-inherit [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
                                   <MarkdownContent content={msg.content} />
                                 </div>
                               </div>
-                              <div className="mt-1 flex items-center justify-between px-1 text-muted-foreground/60">
+                              <div className="text-muted-foreground/60 mt-1 flex items-center justify-between px-1">
                                 <span className="text-[10px]">{msg.timestamp}</span>
                                 <Button
                                   type="button"
                                   variant="ghost"
                                   size="icon-xs"
                                   onClick={() => handleCopy(msg.content, msg.id)}
-                                  className="size-6 text-muted-foreground hover:text-foreground"
+                                  className="text-muted-foreground hover:text-foreground size-6"
                                   aria-label="Copy response">
                                   {copiedId === msg.id ? (
                                     <Check className="size-3 text-emerald-500" />
@@ -271,7 +271,7 @@ export default function PromptInput01() {
         </AnimatePresence>
 
         {/* Prompt Input Box */}
-        <div className="mt-auto w-full rounded-3xl border border-border bg-muted/40 p-3 sm:p-4">
+        <div className="border-border bg-muted/40 mt-auto w-full rounded-3xl border p-3 sm:p-4">
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
@@ -281,7 +281,7 @@ export default function PromptInput01() {
                 submitMessage(prompt);
               }
             }}
-            className="min-h-24 w-full resize-none border-0 bg-transparent p-2 text-foreground text-sm outline-none placeholder:text-muted-foreground focus:ring-0"
+            className="text-foreground placeholder:text-muted-foreground min-h-24 w-full resize-none border-0 bg-transparent p-2 text-sm outline-none focus:ring-0"
             placeholder="Type here your prompt..."
           />
 
@@ -291,14 +291,14 @@ export default function PromptInput01() {
                 type="button"
                 size="sm"
                 variant="outline"
-                className="rounded-lg bg-card font-normal text-muted-foreground text-xs hover:bg-muted hover:text-foreground">
+                className="bg-card text-muted-foreground hover:bg-muted hover:text-foreground rounded-lg text-xs font-normal">
                 Design Style
               </Button>
               <Button
                 type="button"
                 size="sm"
                 variant="outline"
-                className="rounded-lg bg-card font-normal text-muted-foreground text-xs hover:bg-muted hover:text-foreground">
+                className="bg-card text-muted-foreground hover:bg-muted hover:text-foreground rounded-lg text-xs font-normal">
                 <ArchiveIcon className="size-3.5" />
                 <span>Ideas</span>
               </Button>
@@ -308,7 +308,7 @@ export default function PromptInput01() {
                 type="button"
                 size="sm"
                 variant="outline"
-                className="rounded-lg bg-card font-normal text-muted-foreground text-xs hover:bg-muted hover:text-foreground">
+                className="bg-card text-muted-foreground hover:bg-muted hover:text-foreground rounded-lg text-xs font-normal">
                 <ZapIcon className="size-3.5" />
                 <span>Framer AI</span>
               </Button>
@@ -344,7 +344,7 @@ export default function PromptInput01() {
                 duration: shouldReduceMotion ? 0 : 0.3,
                 ease: TRANSITION_EASE,
               }}
-              className="overflow-hidden rounded-3xl bg-card/60">
+              className="bg-card/60 overflow-hidden rounded-3xl">
               <div className="flex flex-col gap-3 p-3 sm:p-4">
                 <div className="flex flex-col gap-1.5">
                   {SUGGESTIONS.map((suggestion, index) => (
@@ -361,11 +361,11 @@ export default function PromptInput01() {
                         type="button"
                         variant="ghost"
                         onClick={() => handleSuggestionClick(suggestion)}
-                        className="group h-auto w-full items-center justify-start gap-3 whitespace-normal rounded-xl p-3 text-left font-normal text-muted-foreground text-xs transition-all hover:bg-muted/80 hover:text-foreground active:scale-[0.98]">
-                        <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted/60 transition-transform group-hover:scale-105">
+                        className="group text-muted-foreground hover:bg-muted/80 hover:text-foreground h-auto w-full items-center justify-start gap-3 rounded-xl p-3 text-left text-xs font-normal whitespace-normal transition-all active:scale-[0.98]">
+                        <div className="bg-muted/60 flex size-7 shrink-0 items-center justify-center rounded-lg transition-transform group-hover:scale-105">
                           {suggestion.icon}
                         </div>
-                        <span className="flex-1 font-medium text-foreground">
+                        <span className="text-foreground flex-1 font-medium">
                           {suggestion.text}
                         </span>
                         <ArrowRight className="size-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />

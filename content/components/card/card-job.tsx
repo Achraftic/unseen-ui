@@ -14,10 +14,10 @@ import { useState } from "react";
 export default function CardJob() {
   const [save, setSave] = useState(false);
   return (
-    <div className="w-76 max-w-md overflow-hidden rounded-2xl bg-card text-card-foreground shadow-xs">
+    <div className="bg-card text-card-foreground w-76 max-w-md overflow-hidden rounded-2xl shadow-xs">
       <div className="flex flex-col gap-y-7 p-6 text-left">
         <div className="flex items-center justify-between">
-          <div className="w-max rounded-full border border-border bg-muted p-2">
+          <div className="border-border bg-muted w-max rounded-full border p-2">
             <ClaudeAI size={28} strokeWidth={1.5} />
           </div>
 
@@ -29,14 +29,14 @@ export default function CardJob() {
 
         <div className="mb-12">
           <div className="mb-2 flex items-center gap-1.5">
-            <p className="font-semibold text-[13px]">Anthropic AI</p>
-            <p className="text-[10px] text-muted-foreground/60">3 days ago</p>
+            <p className="text-[13px] font-semibold">Anthropic AI</p>
+            <p className="text-muted-foreground/60 text-[10px]">3 days ago</p>
           </div>
-          <h2 className="font-medium text-foreground text-xl leading-tight sm:text-2xl">
+          <h2 className="text-foreground text-xl leading-tight font-medium sm:text-2xl">
             Software Engineer
           </h2>
 
-          <div className="mt-2 flex items-center gap-3 text-muted-foreground text-xs">
+          <div className="text-muted-foreground mt-2 flex items-center gap-3 text-xs">
             <div className="flex items-center gap-1.5">
               <span> Remote</span>
               <span>Full-time</span>
@@ -46,8 +46,8 @@ export default function CardJob() {
 
         <div className="flex items-center justify-between">
           <div className="">
-            <span className="font-semibold text-foreground text-sm">$120k - $140k</span>
-            <div className="flex items-center gap-1.5 text-muted-foreground text-xs">
+            <span className="text-foreground text-sm font-semibold">$120k - $140k</span>
+            <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
               <span>New York, NY</span>
             </div>
           </div>

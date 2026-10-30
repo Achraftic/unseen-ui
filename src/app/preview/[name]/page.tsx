@@ -39,7 +39,7 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
   }
 
   return (
-    <main id="main-content" className="h-full min-h-screen w-full bg-background px-4 py-4">
+    <main id="main-content" className="bg-background h-full min-h-screen w-full px-4 py-4">
       <h1 className="sr-only">{block.title || block.name} Component Preview</h1>
       <PreviewClientWrapper name={block.name} />
     </main>

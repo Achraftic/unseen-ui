@@ -76,7 +76,7 @@ export function BlockViewportControls({
           asChild
           variant="ghost"
           size="icon"
-          className="size-7 rounded-sm text-muted-foreground hover:text-foreground"
+          className="text-muted-foreground hover:text-foreground size-7 rounded-sm"
           title="Open fullscreen preview">
           <Link
             href={`/preview/${blockName}`}
@@ -96,7 +96,7 @@ export function BlockViewportControls({
           disabled={isReloading}
           aria-busy={isReloading}
           aria-label="Reload component preview"
-          className="size-7 rounded-sm text-muted-foreground hover:text-foreground active:scale-95"
+          className="text-muted-foreground hover:text-foreground size-7 rounded-sm active:scale-95"
           title="Reload component">
           <RotateCw
             aria-hidden="true"

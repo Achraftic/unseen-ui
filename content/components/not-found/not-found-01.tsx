@@ -13,10 +13,10 @@ export default function NotFound01() {
   const message = "page not found";
 
   return (
-    <div className="relative flex min-h-[520px] w-full select-none flex-col items-center justify-center overflow-hidden rounded-2xl border border-border bg-background p-4 text-center lg:min-h-[620px]">
+    <div className="border-border bg-background relative flex min-h-[520px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border p-4 text-center select-none lg:min-h-[620px]">
       <Button
         asChild
-        className="group my-14 flex size-28 items-center justify-center rounded-full bg-primary p-0 text-primary-foreground shadow-lg shadow-primary/20 ring-2 ring-primary/20 transition-all hover:bg-primary/90 active:scale-95 sm:my-20 sm:size-32"
+        className="group bg-primary text-primary-foreground shadow-primary/20 ring-primary/20 hover:bg-primary/90 my-14 flex size-28 items-center justify-center rounded-full p-0 shadow-lg ring-2 transition-all active:scale-95 sm:my-20 sm:size-32"
         aria-label="Go back to homepage">
         <Link href="/">
           <ArrowUpLeft
@@ -30,7 +30,7 @@ export default function NotFound01() {
         {Array.from({ length: repeatCount }).map((_, idx) => (
           <div
             key={idx}
-            className="flex rotate-10 gap-2 font-medium text-6xl text-foreground/80 capitalize tracking-tight md:-translate-x-14 md:text-8xl lg:gap-6 lg:text-9xl xl:gap-14 xl:text-[130px] xl:leading-tight">
+            className="text-foreground/80 flex rotate-10 gap-2 text-6xl font-medium tracking-tight capitalize md:-translate-x-14 md:text-8xl lg:gap-6 lg:text-9xl xl:gap-14 xl:text-[130px] xl:leading-tight">
             {Array.from({ length: 5 }).map((_, innerIdx) => (
               <span key={innerIdx} className="text-nowrap">
                 {message}

@@ -50,7 +50,7 @@ export function CategoryGalleryHeader({
   if (shouldReduceMotion) {
     return (
       <div className={cn("flex items-center justify-between", className)}>
-        <h2 className="flex items-center gap-2 font-medium text-muted-foreground text-xs">
+        <h2 className="text-muted-foreground flex items-center gap-2 text-xs font-medium">
           <Layers className="size-4" aria-hidden="true" />
           <span>{categoriesCount} Component Groups</span>
           <span aria-hidden="true">•</span>
@@ -67,7 +67,7 @@ export function CategoryGalleryHeader({
       whileInView="visible"
       viewport={{ once: true, margin: "-20px" }}
       className={cn("flex items-center justify-between", className)}>
-      <h2 className="flex items-center gap-2 font-medium text-muted-foreground text-xs">
+      <h2 className="text-muted-foreground flex items-center gap-2 text-xs font-medium">
         <motion.div variants={itemVariants} className="flex items-center">
           <Layers className="size-4" aria-hidden="true" />
         </motion.div>

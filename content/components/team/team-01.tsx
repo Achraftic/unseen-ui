@@ -42,13 +42,13 @@ export default function Team01() {
     <section className="w-full px-2 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
-          <span className="rounded-md bg-primary/10 px-2 py-1 font-medium text-primary text-xs uppercase tracking-wider">
+          <span className="bg-primary/10 text-primary rounded-md px-2 py-1 text-xs font-medium tracking-wider uppercase">
             Our People
           </span>
-          <h2 className="mt-2 font-medium text-2xl text-foreground tracking-tight sm:text-3xl lg:text-4xl">
+          <h2 className="text-foreground mt-2 text-2xl font-medium tracking-tight sm:text-3xl lg:text-4xl">
             Meet the Builders
           </h2>
-          <p className="mx-auto mt-3 max-w-md text-muted-foreground text-sm">
+          <p className="text-muted-foreground mx-auto mt-3 max-w-md text-sm">
             A distributed team of passionate designers and engineers building the future of the web.
           </p>
         </div>
@@ -57,7 +57,7 @@ export default function Team01() {
           {TEAM.map((member) => (
             <div
               key={member.name}
-              className="group overflow-hidden rounded-2xl bg-card p-3.5 text-card-foreground transition-all duration-300 sm:p-4">
+              className="group bg-card text-card-foreground overflow-hidden rounded-2xl p-3.5 transition-all duration-300 sm:p-4">
               <div className="relative h-60 w-full overflow-hidden rounded-lg">
                 <Image
                   src={member.imageUrl}
@@ -70,9 +70,9 @@ export default function Team01() {
               </div>
 
               <div className="mt-4">
-                <h4 className="font-medium text-foreground text-lg">{member.name}</h4>
-                <p className="font-medium text-foreground/70 text-sm">{member.role}</p>
-                <p className="mt-2 text-muted-foreground text-xs leading-relaxed">{member.bio}</p>
+                <h4 className="text-foreground text-lg font-medium">{member.name}</h4>
+                <p className="text-foreground/70 text-sm font-medium">{member.role}</p>
+                <p className="text-muted-foreground mt-2 text-xs leading-relaxed">{member.bio}</p>
               </div>
             </div>
           ))}

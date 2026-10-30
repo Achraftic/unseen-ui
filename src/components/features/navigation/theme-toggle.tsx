@@ -26,11 +26,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}>
-      {isDark ? (
-        <Sun  aria-hidden="true" />
-      ) : (
-        <Moon  aria-hidden="true" />
-      )}
+      {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
     </Button>
   );
 }

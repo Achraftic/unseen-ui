@@ -50,11 +50,11 @@ export function SearchDialog({ categories, blocks }: SearchDialogProps) {
         size="sm"
         onClick={() => setOpen(true)}
         aria-label="Search blocks and categories"
-        className="hidden h-8 gap-2 px-2.5 text-muted-foreground text-xs hover:text-foreground sm:flex">
+        className="text-muted-foreground hover:text-foreground hidden h-8 gap-2 px-2.5 text-xs sm:flex">
         <Search className="size-3.5" aria-hidden="true" />
         <span className="hidden sm:inline">Search blocks...</span>
         <span className="sm:hidden">Search</span>
-        <kbd className="pointer-events-none hidden h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-medium text-[10px] opacity-100 sm:flex">
+        <kbd className="border-border bg-muted pointer-events-none hidden h-5 items-center gap-1 rounded border px-1.5 text-[10px] font-medium opacity-100 select-none sm:flex">
           <span className="text-xs">⌘</span>K
         </kbd>
       </Button>
@@ -72,7 +72,7 @@ export function SearchDialog({ categories, blocks }: SearchDialogProps) {
                 onSelect={() => handleSelect(`/${cat.name}`)}
                 className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Layers className="size-4 text-muted-foreground" aria-hidden="true" />
+                  <Layers className="text-muted-foreground size-4" aria-hidden="true" />
                   <span>{cat.title}</span>
                 </div>
                 <span className="text-muted-foreground text-xs">
@@ -92,10 +92,10 @@ export function SearchDialog({ categories, blocks }: SearchDialogProps) {
                 onSelect={() => handleSelect(`/${block.category}/${block.name}`)}
                 className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Box className="size-4 text-muted-foreground" aria-hidden="true" />
+                  <Box className="text-muted-foreground size-4" aria-hidden="true" />
                   <span>{block.title}</span>
                 </div>
-                <span className="text-[11px] text-muted-foreground/70 uppercase">
+                <span className="text-muted-foreground/70 text-[11px] uppercase">
                   {block.category}
                 </span>
               </CommandItem>

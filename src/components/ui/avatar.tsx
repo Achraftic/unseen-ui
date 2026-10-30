@@ -10,7 +10,7 @@ function Avatar({ className, ...props }: React.ComponentProps<typeof AvatarPrimi
     <AvatarPrimitive.Root
       data-slot="avatar"
       className={cn(
-        "relative flex size-9 shrink-0 overflow-hidden rounded-full border border-border/60",
+        "border-border/60 relative flex size-9 shrink-0 overflow-hidden rounded-full border",
         className,
       )}
       {...props}
@@ -36,7 +36,7 @@ function AvatarFallback({
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center rounded-full bg-muted font-medium text-muted-foreground text-xs",
+        "bg-muted text-muted-foreground flex size-full items-center justify-center rounded-full text-xs font-medium",
         className,
       )}
       {...props}

@@ -27,8 +27,8 @@ export function MainNav({ categories, items = navItems }: MainNavProps) {
     <div className="flex items-center gap-5 md:gap-2 lg:gap-7">
       <Link
         href="/"
-        className="flex items-center gap-2.5 font-medium text-foreground text-sm tracking-tight">
-        <Logo className="size-5 text-foreground" aria-hidden="true" />
+        className="text-foreground flex items-center gap-2.5 text-sm font-medium tracking-tight">
+        <Logo className="text-foreground size-5" aria-hidden="true" />
         <span>{siteConfig.name}</span>
       </Link>
 
@@ -47,7 +47,7 @@ export function MainNav({ categories, items = navItems }: MainNavProps) {
                 className={cn(
                   "relative inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm transition-colors",
                   isActive
-                    ? "font-medium text-foreground"
+                    ? "text-foreground font-medium"
                     : "text-muted-foreground hover:text-foreground",
                 )}>
                 <span>{item.name}</span>

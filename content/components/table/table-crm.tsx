@@ -408,7 +408,7 @@ export default function TableCrm() {
               variant="ghost"
               size="sm"
               onClick={() => column.toggleSorting(isSorted === "asc")}
-              className="-ml-3 h-8 font-medium text-muted-foreground text-xs hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground -ml-3 h-8 text-xs font-medium"
               aria-sort={
                 isSorted === "asc" ? "ascending" : isSorted === "desc" ? "descending" : "none"
               }>
@@ -427,8 +427,8 @@ export default function TableCrm() {
           const deal = row.original;
           return (
             <div className="flex items-center gap-3">
-              <Avatar className="size-8 rounded-full border border-border bg-muted font-medium text-foreground text-xs shadow-none">
-                <AvatarFallback className="rounded-full bg-muted font-medium text-[11px] text-foreground">
+              <Avatar className="border-border bg-muted text-foreground size-8 rounded-full border text-xs font-medium shadow-none">
+                <AvatarFallback className="bg-muted text-foreground rounded-full text-[11px] font-medium">
                   {deal.leadName
                     .split(" ")
                     .map((n) => n[0])
@@ -437,7 +437,7 @@ export default function TableCrm() {
                 </AvatarFallback>
               </Avatar>
               <div className="flex flex-col">
-                <span className="font-medium text-foreground text-sm">{deal.leadName}</span>
+                <span className="text-foreground text-sm font-medium">{deal.leadName}</span>
                 <span className="text-muted-foreground text-xs">{deal.email}</span>
               </div>
             </div>
@@ -454,7 +454,7 @@ export default function TableCrm() {
               variant="ghost"
               size="sm"
               onClick={() => column.toggleSorting(isSorted === "asc")}
-              className="-ml-3 h-8 font-medium text-muted-foreground text-xs hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground -ml-3 h-8 text-xs font-medium"
               aria-sort={
                 isSorted === "asc" ? "ascending" : isSorted === "desc" ? "descending" : "none"
               }>
@@ -471,8 +471,8 @@ export default function TableCrm() {
         },
         cell: ({ row }) => (
           <div className="flex flex-col">
-            <span className="font-medium text-foreground text-sm">{row.original.company}</span>
-            <span className="inset-shadow-foreground/10 inset-shadow-xs mt-1 w-fit rounded-md border border-border/40 bg-muted/60 px-2 py-0.5 font-normal text-[10px] text-muted-foreground">
+            <span className="text-foreground text-sm font-medium">{row.original.company}</span>
+            <span className="inset-shadow-foreground/10 border-border/40 bg-muted/60 text-muted-foreground mt-1 w-fit rounded-md border px-2 py-0.5 text-[10px] font-normal inset-shadow-xs">
               {row.original.industry}
             </span>
           </div>
@@ -488,7 +488,7 @@ export default function TableCrm() {
             <Badge
               variant="secondary"
               className={cn(
-                "h-6 gap-1.5 rounded-full px-2.5 font-medium text-[11px]",
+                "h-6 gap-1.5 rounded-full px-2.5 text-[11px] font-medium",
                 config.badgeClass,
               )}>
               <span className={cn("size-1.5 rounded-full", config.dotClass)} aria-hidden="true" />
@@ -508,7 +508,7 @@ export default function TableCrm() {
                 variant="ghost"
                 size="sm"
                 onClick={() => column.toggleSorting(isSorted === "asc")}
-                className="-mr-3 h-8 font-medium text-muted-foreground text-xs hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground -mr-3 h-8 text-xs font-medium"
                 aria-sort={
                   isSorted === "asc" ? "ascending" : isSorted === "desc" ? "descending" : "none"
                 }>
@@ -525,7 +525,7 @@ export default function TableCrm() {
           );
         },
         cell: ({ row }) => (
-          <div className="text-right font-medium text-foreground text-sm tabular-nums">
+          <div className="text-foreground text-right text-sm font-medium tabular-nums">
             {formatCurrency(row.original.value)}
           </div>
         ),
@@ -539,7 +539,7 @@ export default function TableCrm() {
           return (
             <Badge
               variant="secondary"
-              className={cn("h-5 rounded-md px-2 font-medium text-[10px]", config.badgeClass)}>
+              className={cn("h-5 rounded-md px-2 text-[10px] font-medium", config.badgeClass)}>
               {config.label}
             </Badge>
           );
@@ -552,7 +552,7 @@ export default function TableCrm() {
           const owner = row.original.owner;
           return (
             <div className="flex items-center gap-2">
-              <div className="flex size-6 items-center justify-center rounded-full bg-muted font-medium text-[10px] text-foreground">
+              <div className="bg-muted text-foreground flex size-6 items-center justify-center rounded-full text-[10px] font-medium">
                 {owner.initials}
               </div>
               <span className="text-foreground text-xs">{owner.name}</span>
@@ -582,13 +582,13 @@ export default function TableCrm() {
                     type="button"
                     variant="ghost"
                     size="icon-xs"
-                    className="size-7 rounded-lg text-muted-foreground shadow-none hover:bg-muted hover:text-foreground"
+                    className="text-muted-foreground hover:bg-muted hover:text-foreground size-7 rounded-lg shadow-none"
                     aria-label={`Actions for ${deal.leadName}`}>
                     <Ellipsis className="size-4" aria-hidden="true" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-44 rounded-xl p-1.5 shadow-none">
-                  <DropdownMenuLabel className="px-2 py-1 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
+                  <DropdownMenuLabel className="text-muted-foreground px-2 py-1 text-[11px] font-medium tracking-wider uppercase">
                     Deal Actions
                   </DropdownMenuLabel>
                   <DropdownMenuItem
@@ -609,7 +609,7 @@ export default function TableCrm() {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
                     onClick={() => handleDeleteDeal(deal.id)}
-                    className="cursor-pointer text-destructive text-xs focus:text-destructive">
+                    className="text-destructive focus:text-destructive cursor-pointer text-xs">
                     Delete Deal
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -667,11 +667,11 @@ export default function TableCrm() {
   }, []);
 
   return (
-    <div className="w-full space-y-4 rounded-2xl bg-card p-4 text-card-foreground shadow-none sm:rounded-3xl sm:p-6 md:p-8">
+    <div className="bg-card text-card-foreground w-full space-y-4 rounded-2xl p-4 shadow-none sm:rounded-3xl sm:p-6 md:p-8">
       {/* Table Header Section */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-1">
-          <h2 className="font-medium text-foreground text-lg tracking-tight sm:text-xl">
+          <h2 className="text-foreground text-lg font-medium tracking-tight sm:text-xl">
             Pipeline Deals &amp; Accounts
           </h2>
           <p className="text-muted-foreground text-xs sm:text-sm">
@@ -688,15 +688,15 @@ export default function TableCrm() {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-9 gap-1.5 rounded-xl border-border bg-background px-3 font-normal text-muted-foreground text-xs shadow-none hover:bg-muted hover:text-foreground">
+                className="border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground h-9 gap-1.5 rounded-xl px-3 text-xs font-normal shadow-none">
                 <Filter className="size-3.5" aria-hidden="true" />
                 <span>
-                  Stage: <strong className="font-medium text-foreground">{stageFilter}</strong>
+                  Stage: <strong className="text-foreground font-medium">{stageFilter}</strong>
                 </span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-44 rounded-xl p-1.5 shadow-none">
-              <DropdownMenuLabel className="px-2 py-1 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
+              <DropdownMenuLabel className="text-muted-foreground px-2 py-1 text-[11px] font-medium tracking-wider uppercase">
                 Filter Stage
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
@@ -707,7 +707,7 @@ export default function TableCrm() {
                     onClick={() => setStageFilter(stage)}
                     className="flex cursor-pointer items-center justify-between rounded-lg px-2 py-1.5 text-xs">
                     <span>{stage === "All" ? "All Stages" : stage}</span>
-                    {stageFilter === stage && <Check className="size-3.5 text-foreground" />}
+                    {stageFilter === stage && <Check className="text-foreground size-3.5" />}
                   </DropdownMenuItem>
                 ),
               )}
@@ -721,13 +721,13 @@ export default function TableCrm() {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-9 gap-1.5 rounded-xl border-border bg-background px-3 font-normal text-muted-foreground text-xs shadow-none hover:bg-muted hover:text-foreground">
+                className="border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground h-9 gap-1.5 rounded-xl px-3 text-xs font-normal shadow-none">
                 <SlidersHorizontal className="size-3.5" aria-hidden="true" />
                 <span>Columns</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-44 rounded-xl p-1.5 shadow-none">
-              <DropdownMenuLabel className="px-2 py-1 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
+              <DropdownMenuLabel className="text-muted-foreground px-2 py-1 text-[11px] font-medium tracking-wider uppercase">
                 Toggle Columns
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
@@ -754,7 +754,7 @@ export default function TableCrm() {
             variant="outline"
             size="sm"
             onClick={handleExportCsv}
-            className="h-9 gap-1.5 rounded-xl border-border bg-background px-3 font-normal text-muted-foreground text-xs shadow-none hover:bg-muted hover:text-foreground"
+            className="border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground h-9 gap-1.5 rounded-xl px-3 text-xs font-normal shadow-none"
             aria-label="Export table data as CSV">
             <Download className="size-3.5" aria-hidden="true" />
             <span>Export CSV</span>
@@ -766,14 +766,14 @@ export default function TableCrm() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full max-w-sm">
           <Search
-            className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+            className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2"
             aria-hidden="true"
           />
           <Input
             value={globalFilter}
             onChange={(e) => setGlobalFilter(e.target.value)}
             placeholder="Search customer, company, owner..."
-            className="h-9 w-full rounded-xl border-border bg-background pr-8 pl-9 text-xs shadow-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="border-border bg-background focus-visible:ring-ring h-9 w-full rounded-xl pr-8 pl-9 text-xs shadow-none focus-visible:ring-1"
             aria-label="Filter contacts"
           />
           {globalFilter && (
@@ -782,7 +782,7 @@ export default function TableCrm() {
               variant="ghost"
               size="icon-xs"
               onClick={() => setGlobalFilter("")}
-              className="absolute top-1/2 right-1.5 size-6 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground absolute top-1/2 right-1.5 size-6 -translate-y-1/2"
               aria-label="Clear search">
               <X className="size-3.5" aria-hidden="true" />
             </Button>
@@ -796,7 +796,7 @@ export default function TableCrm() {
             {globalFilter && (
               <Badge
                 variant="secondary"
-                className="inset-shadow-foreground/10 inset-shadow-xs gap-1 rounded-md border border-border/40 bg-muted px-2 py-0.5 font-normal text-foreground text-xs">
+                className="inset-shadow-foreground/10 border-border/40 bg-muted text-foreground gap-1 rounded-md border px-2 py-0.5 text-xs font-normal inset-shadow-xs">
                 Search: &ldquo;{globalFilter}&rdquo;
                 <X
                   className="size-3 cursor-pointer opacity-70 hover:opacity-100"
@@ -808,7 +808,7 @@ export default function TableCrm() {
             {stageFilter !== "All" && (
               <Badge
                 variant="secondary"
-                className="inset-shadow-foreground/10 inset-shadow-xs gap-1 rounded-md border border-border/40 bg-muted px-2 py-0.5 font-normal text-foreground text-xs">
+                className="inset-shadow-foreground/10 border-border/40 bg-muted text-foreground gap-1 rounded-md border px-2 py-0.5 text-xs font-normal inset-shadow-xs">
                 Stage: {stageFilter}
                 <X
                   className="size-3 cursor-pointer opacity-70 hover:opacity-100"
@@ -822,7 +822,7 @@ export default function TableCrm() {
               variant="link"
               size="sm"
               onClick={resetAllFilters}
-              className="h-auto p-0 font-medium text-muted-foreground text-xs hover:text-foreground">
+              className="text-muted-foreground hover:text-foreground h-auto p-0 text-xs font-medium">
               Reset all
             </Button>
           </div>
@@ -831,9 +831,9 @@ export default function TableCrm() {
 
       {/* Bulk Actions Banner */}
       {selectedCount > 0 && (
-        <div className="fade-in flex animate-in flex-wrap items-center justify-between gap-3 rounded-xl bg-muted/60 p-2.5 px-4 text-xs duration-200">
+        <div className="fade-in animate-in bg-muted/60 flex flex-wrap items-center justify-between gap-3 rounded-xl p-2.5 px-4 text-xs duration-200">
           <div className="flex items-center gap-2">
-            <span className="font-medium text-foreground">
+            <span className="text-foreground font-medium">
               {selectedCount} of {data.length} deal(s) selected
             </span>
           </div>
@@ -845,12 +845,12 @@ export default function TableCrm() {
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="h-8 gap-1 rounded-lg border-border bg-background px-2.5 font-normal text-xs shadow-none hover:bg-muted">
+                  className="border-border bg-background hover:bg-muted h-8 gap-1 rounded-lg px-2.5 text-xs font-normal shadow-none">
                   Update Stage
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-36 rounded-xl p-1.5 shadow-none">
-                <DropdownMenuLabel className="px-2 py-1 font-medium text-[11px] text-muted-foreground uppercase tracking-wider">
+                <DropdownMenuLabel className="text-muted-foreground px-2 py-1 text-[11px] font-medium tracking-wider uppercase">
                   Select Stage
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
@@ -872,7 +872,7 @@ export default function TableCrm() {
               variant="outline"
               size="sm"
               onClick={handleBulkDelete}
-              className="h-8 gap-1.5 rounded-lg border-border bg-background px-2.5 font-normal text-destructive text-xs shadow-none hover:bg-destructive/10">
+              className="border-border bg-background text-destructive hover:bg-destructive/10 h-8 gap-1.5 rounded-lg px-2.5 text-xs font-normal shadow-none">
               <Trash2 className="size-3.5" aria-hidden="true" />
               <span>Delete</span>
             </Button>
@@ -882,7 +882,7 @@ export default function TableCrm() {
               variant="ghost"
               size="sm"
               onClick={() => setRowSelection({})}
-              className="h-8 rounded-lg px-2 font-normal text-muted-foreground text-xs hover:text-foreground">
+              className="text-muted-foreground hover:text-foreground h-8 rounded-lg px-2 text-xs font-normal">
               Clear
             </Button>
           </div>
@@ -893,7 +893,7 @@ export default function TableCrm() {
       <div
         role="region"
         aria-label="CRM Deals and Accounts Datagrid"
-        className="w-full overflow-x-auto rounded-xl border border-border/40 focus:outline-none focus:ring-1 focus:ring-ring/40">
+        className="border-border/40 focus:ring-ring/40 w-full overflow-x-auto rounded-xl border focus:ring-1 focus:outline-none">
         <Table className="min-w-[840px] text-xs sm:text-sm">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -902,7 +902,7 @@ export default function TableCrm() {
                   return (
                     <TableHead
                       key={header.id}
-                      className="h-10 font-medium text-muted-foreground text-xs">
+                      className="text-muted-foreground h-10 text-xs font-medium">
                       {header.isPlaceholder
                         ? null
                         : flexRender(header.column.columnDef.header, header.getContext())}
@@ -918,7 +918,7 @@ export default function TableCrm() {
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
-                  className="transition-colors hover:bg-muted/40 data-[state=selected]:bg-muted/60">
+                  className="hover:bg-muted/40 data-[state=selected]:bg-muted/60 transition-colors">
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id} className="py-3">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -930,10 +930,10 @@ export default function TableCrm() {
               <TableRow>
                 <TableCell colSpan={columns.length} className="h-44 text-center">
                   <div className="flex flex-col items-center justify-center space-y-2.5">
-                    <div className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
+                    <div className="bg-muted text-muted-foreground flex size-10 items-center justify-center rounded-full">
                       <Filter className="size-5" aria-hidden="true" />
                     </div>
-                    <p className="font-medium text-foreground text-sm">No matching deals found</p>
+                    <p className="text-foreground text-sm font-medium">No matching deals found</p>
                     <p className="text-muted-foreground text-xs">
                       Try adjusting your keywords, stage filter, or column options.
                     </p>
@@ -942,7 +942,7 @@ export default function TableCrm() {
                       variant="outline"
                       size="sm"
                       onClick={resetAllFilters}
-                      className="mt-2 h-8 gap-1.5 rounded-xl border-border bg-background px-3 text-xs shadow-none hover:bg-muted">
+                      className="border-border bg-background hover:bg-muted mt-2 h-8 gap-1.5 rounded-xl px-3 text-xs shadow-none">
                       <RotateCcw className="size-3.5" aria-hidden="true" />
                       <span>Reset Filters</span>
                     </Button>
@@ -960,25 +960,25 @@ export default function TableCrm() {
         <div className="text-muted-foreground">
           {selectedCount > 0 ? (
             <span>
-              <strong className="font-medium text-foreground">{selectedCount}</strong> of{" "}
+              <strong className="text-foreground font-medium">{selectedCount}</strong> of{" "}
               {filteredData.length} row(s) selected
             </span>
           ) : (
             <span>
               Showing{" "}
-              <strong className="font-medium text-foreground">
+              <strong className="text-foreground font-medium">
                 {table.getState().pagination.pageIndex * table.getState().pagination.pageSize +
                   (filteredData.length > 0 ? 1 : 0)}
               </strong>{" "}
               to{" "}
-              <strong className="font-medium text-foreground">
+              <strong className="text-foreground font-medium">
                 {Math.min(
                   (table.getState().pagination.pageIndex + 1) *
                     table.getState().pagination.pageSize,
                   filteredData.length,
                 )}
               </strong>{" "}
-              of <strong className="font-medium text-foreground">{filteredData.length}</strong>{" "}
+              of <strong className="text-foreground font-medium">{filteredData.length}</strong>{" "}
               deals
             </span>
           )}
@@ -994,7 +994,7 @@ export default function TableCrm() {
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="h-8 rounded-lg border-border bg-background px-2 text-xs shadow-none hover:bg-muted">
+                  className="border-border bg-background hover:bg-muted h-8 rounded-lg px-2 text-xs shadow-none">
                   {table.getState().pagination.pageSize}
                 </Button>
               </DropdownMenuTrigger>
@@ -1024,7 +1024,7 @@ export default function TableCrm() {
                 size="icon-xs"
                 onClick={() => table.setPageIndex(0)}
                 disabled={!table.getCanPreviousPage()}
-                className="size-8 rounded-lg border-border bg-background text-muted-foreground shadow-none hover:bg-muted hover:text-foreground disabled:opacity-40"
+                className="border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground size-8 rounded-lg shadow-none disabled:opacity-40"
                 aria-label="Go to first page">
                 <ChevronsLeft className="size-4" aria-hidden="true" />
               </Button>
@@ -1034,7 +1034,7 @@ export default function TableCrm() {
                 size="icon-xs"
                 onClick={() => table.previousPage()}
                 disabled={!table.getCanPreviousPage()}
-                className="size-8 rounded-lg border-border bg-background text-muted-foreground shadow-none hover:bg-muted hover:text-foreground disabled:opacity-40"
+                className="border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground size-8 rounded-lg shadow-none disabled:opacity-40"
                 aria-label="Go to previous page">
                 <ChevronLeft className="size-4" aria-hidden="true" />
               </Button>
@@ -1044,7 +1044,7 @@ export default function TableCrm() {
                 size="icon-xs"
                 onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
-                className="size-8 rounded-lg border-border bg-background text-muted-foreground shadow-none hover:bg-muted hover:text-foreground disabled:opacity-40"
+                className="border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground size-8 rounded-lg shadow-none disabled:opacity-40"
                 aria-label="Go to next page">
                 <ChevronRight className="size-4" aria-hidden="true" />
               </Button>
@@ -1054,7 +1054,7 @@ export default function TableCrm() {
                 size="icon-xs"
                 onClick={() => table.setPageIndex(table.getPageCount() - 1)}
                 disabled={!table.getCanNextPage()}
-                className="size-8 rounded-lg border-border bg-background text-muted-foreground shadow-none hover:bg-muted hover:text-foreground disabled:opacity-40"
+                className="border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground size-8 rounded-lg shadow-none disabled:opacity-40"
                 aria-label="Go to last page">
                 <ChevronsRight className="size-4" aria-hidden="true" />
               </Button>

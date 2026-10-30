@@ -158,7 +158,7 @@ export function GlobalLoadingProvider({ children }: GlobalLoadingProviderProps) 
           aria-hidden="true"
           className="pointer-events-none fixed top-0 right-0 left-0 z-[100] h-[2px] overflow-hidden bg-transparent">
           <div
-            className="h-full bg-primary transition-all duration-200 ease-out"
+            className="bg-primary h-full transition-all duration-200 ease-out"
             style={{
               width: `${progress}%`,
               opacity: isLoading ? 1 : 0,
@@ -173,11 +173,11 @@ export function GlobalLoadingProvider({ children }: GlobalLoadingProviderProps) 
           role="status"
           aria-live="polite"
           className={cn(
-            "pointer-events-none fixed right-5 bottom-5 z-50 flex items-center gap-2.5 rounded-full border border-border bg-card/95 px-3 py-1.5 text-card-foreground backdrop-blur-md transition-all duration-200",
+            "border-border bg-card/95 text-card-foreground pointer-events-none fixed right-5 bottom-5 z-50 flex items-center gap-2.5 rounded-full border px-3 py-1.5 backdrop-blur-md transition-all duration-200",
             isLoading ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
           )}>
           <DotmSquare3 size={16} dotSize={2.5} speed={1.3} className="text-card-foreground" />
-          <span className="font-medium text-muted-foreground text-xs tracking-tight">Loading</span>
+          <span className="text-muted-foreground text-xs font-medium tracking-tight">Loading</span>
         </div>
       )}
     </GlobalLoadingContext.Provider>

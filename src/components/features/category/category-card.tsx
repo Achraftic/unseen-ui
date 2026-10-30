@@ -19,30 +19,30 @@ export function CategoryCard({ category, blockTitleMap, className }: CategoryCar
     <Link
       href={`/${category.name}/${primaryBlockName}`}
       className={cn(
-        "group preview-card flex flex-col justify-between overflow-hidden rounded-2xl bg-card text-card-foreground",
+        "group border-border/70 bg-card inset-control-shadow text-card-foreground flex flex-col justify-between overflow-hidden rounded-2xl border",
         className,
       )}>
       {/* Representative Wireframe Skeleton Preview */}
       <div className="relative flex aspect-4/3 w-full items-center justify-center transition-colors">
-        <span className="absolute top-2 right-2 rounded-md border border-border bg-muted px-2 py-0.5 font-medium text-[11px] text-muted-foreground">
+        <span className="border-border bg-muted text-muted-foreground absolute top-2 right-2 rounded-md border px-2 py-0.5 text-[11px] font-medium">
           {category.count} {category.count === 1 ? "block" : "blocks"}
         </span>
         <CategorySkeleton name={primaryBlockName} category={category.name} />
       </div>
 
       <div className="p-2">
-        <div className="flex items-end justify-between rounded-lg bg-muted p-4">
+        <div className="bg-muted flex items-end justify-between rounded-lg p-4">
           <div className="space-y-1">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-medium text-foreground text-sm underline-offset-4 group-hover:underline">
+              <h2 className="text-foreground text-sm font-medium underline-offset-4 group-hover:underline">
                 {category.title}
               </h2>
             </div>
 
-            <p className="max-w-[250px] truncate text-muted-foreground text-xs">{componentNames}</p>
+            <p className="text-muted-foreground max-w-[250px] truncate text-xs">{componentNames}</p>
           </div>
 
-          <ArrowRight className="size-4.5 -rotate-45 text-muted-foreground" aria-hidden="true" />
+          <ArrowRight className="text-muted-foreground size-4.5 -rotate-45" aria-hidden="true" />
         </div>
       </div>
     </Link>

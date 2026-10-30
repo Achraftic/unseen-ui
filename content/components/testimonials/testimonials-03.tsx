@@ -79,7 +79,7 @@ export default function Testimonials03() {
 
   return (
     <section className="w-full px-2 py-6 sm:px-6 sm:py-12">
-      <div className="relative overflow-hidden rounded-2xl bg-card p-2 text-card-foreground shadow-xs sm:p-6 md:p-8 lg:p-12">
+      <div className="bg-card text-card-foreground relative overflow-hidden rounded-2xl p-2 shadow-xs sm:p-6 md:p-8 lg:p-12">
         <Image
           src="https://images.unsplash.com/photo-1691929434931-bb3c47682e62?w=1200&auto=format&fit=crop&q=80"
           alt=""
@@ -89,7 +89,7 @@ export default function Testimonials03() {
           className="pointer-events-none absolute inset-0 z-0 object-cover"
         />
 
-        <div className="relative z-10 rounded-xl bg-card/95 p-4 backdrop-blur-xs sm:rounded-2xl sm:p-8 md:p-10">
+        <div className="bg-card/95 relative z-10 rounded-xl p-4 backdrop-blur-xs sm:rounded-2xl sm:p-8 md:p-10">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeTestimonial.id}
@@ -105,14 +105,14 @@ export default function Testimonials03() {
                     animate={{ transform: "translateY(0px)" }}
                     exit={{ transform: `translateY(${-direction * 10}px)` }}
                     transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}>
-                    <blockquote className="font-medium text-base text-foreground leading-relaxed tracking-tight sm:text-xl lg:text-2xl">
+                    <blockquote className="text-foreground text-base leading-relaxed font-medium tracking-tight sm:text-xl lg:text-2xl">
                       &ldquo;{activeTestimonial.quote}&rdquo;
                     </blockquote>
                   </motion.div>
                 </div>
 
                 {/* Portrait display: shown on all screens with appropriate responsive dimensions */}
-                <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-xl border border-border/70 sm:aspect-[4/3] sm:rounded-2xl md:aspect-[4/5] md:w-56 lg:w-72">
+                <div className="border-border/70 relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-xl border sm:aspect-[4/3] sm:rounded-2xl md:aspect-[4/5] md:w-56 lg:w-72">
                   <motion.div
                     initial={{ transform: "scale(0.97)" }}
                     animate={{ transform: "scale(1)" }}
@@ -131,10 +131,10 @@ export default function Testimonials03() {
               </div>
 
               {/* Author info & controls section */}
-              <div className="mt-6 flex flex-col items-start justify-between gap-4 border-border/40 border-t pt-6 sm:mt-8 sm:flex-row sm:items-center md:mt-10">
+              <div className="border-border/40 mt-6 flex flex-col items-start justify-between gap-4 border-t pt-6 sm:mt-8 sm:flex-row sm:items-center md:mt-10">
                 {/* Author Bio */}
                 <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-                  <div className="relative size-10 shrink-0 overflow-hidden rounded-full border border-border sm:size-12">
+                  <div className="border-border relative size-10 shrink-0 overflow-hidden rounded-full border sm:size-12">
                     <Image
                       src={activeTestimonial.avatar}
                       alt={activeTestimonial.author}
@@ -144,10 +144,10 @@ export default function Testimonials03() {
                     />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="truncate font-medium text-foreground text-sm leading-snug sm:text-base">
+                    <h3 className="text-foreground truncate text-sm leading-snug font-medium sm:text-base">
                       {activeTestimonial.author}
                     </h3>
-                    <p className="truncate text-muted-foreground text-xs sm:text-sm">
+                    <p className="text-muted-foreground truncate text-xs sm:text-sm">
                       {activeTestimonial.role} &middot;{" "}
                       <span className="text-foreground/80">{activeTestimonial.company}</span>
                     </p>
@@ -156,14 +156,14 @@ export default function Testimonials03() {
 
                 {/* Controls */}
                 <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
-                  <span className="order-first text-nowrap font-mono text-muted-foreground text-xs sm:order-none">
+                  <span className="text-muted-foreground order-first font-mono text-xs text-nowrap sm:order-none">
                     0{currentIndex + 1} / 0{TESTIMONIALS.length}
                   </span>
                   <div className="flex items-center gap-2">
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="size-8 rounded-full border border-border bg-background transition-transform duration-150 active:scale-95"
+                      className="border-border bg-background size-8 rounded-full border transition-transform duration-150 active:scale-95"
                       onClick={handlePrev}
                       aria-label="Previous testimonial">
                       <ChevronLeft className="size-4" />
@@ -171,7 +171,7 @@ export default function Testimonials03() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="size-8 rounded-full border border-border bg-background transition-transform duration-150 active:scale-95"
+                      className="border-border bg-background size-8 rounded-full border transition-transform duration-150 active:scale-95"
                       onClick={handleNext}
                       aria-label="Next testimonial">
                       <ChevronRight className="size-4" />

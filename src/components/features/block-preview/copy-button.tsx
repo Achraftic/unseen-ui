@@ -10,16 +10,16 @@ export interface CopyButtonProps {
   readonly value: string;
   readonly className?: string;
   readonly label?: string;
-  readonly variant?: "outline" | "default" | "ghost";
-  readonly size?: "sm" | "icon";
+  readonly variant?: "toolbar" | "outline" | "default" | "ghost";
+  readonly size?: "sm" | "icon" | "icon-sm" | "icon-xs";
 }
 
 export function CopyButton({
   value,
   className = "",
   label,
-  variant = "outline",
-  size = "icon",
+  variant = "toolbar",
+  size = "icon-xs",
 }: CopyButtonProps) {
   const [copied, setCopied] = React.useState(false);
 
@@ -40,14 +40,10 @@ export function CopyButton({
       variant={variant}
       size={size}
       onClick={onCopy}
-      className={cn("h-8 gap-1.5 text-muted-foreground text-xs hover:text-foreground", className)}
+      className={cn(className)}
       title="Copy to clipboard"
       aria-label={label ? undefined : copied ? "Copied to clipboard" : "Copy to clipboard"}>
-      {copied ? (
-        <Check className="size-3.5 text-success" aria-hidden="true" />
-      ) : (
-        <Copy className="size-3.5" aria-hidden="true" />
-      )}
+      {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
       {label && <span>{copied ? "Copied" : label}</span>}
     </Button>
   );

@@ -193,7 +193,7 @@ export default function ChangelogPage() {
         <article className="typeset typeset-docs space-y-16">
           {/* Header */}
           <div className="space-y-3">
-            <h1 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+            <h1 className="text-foreground text-3xl font-medium tracking-tight sm:text-4xl">
               Changelog
             </h1>
             <p className="text-muted-foreground text-sm leading-relaxed">
@@ -207,11 +207,11 @@ export default function ChangelogPage() {
               <section key={entry.version} className="space-y-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <h2 className="font-medium text-foreground text-xl tracking-tight">
+                    <h2 className="text-foreground text-xl font-medium tracking-tight">
                       {entry.version}: {entry.title}
                     </h2>
                     {entry.isLatest && (
-                      <span className="rounded-full bg-muted px-2 py-0.5 font-medium text-[10px] text-foreground uppercase tracking-wide">
+                      <span className="bg-muted text-foreground rounded-full px-2 py-0.5 text-[10px] font-medium tracking-wide uppercase">
                         Latest
                       </span>
                     )}
@@ -224,14 +224,14 @@ export default function ChangelogPage() {
                 <ul className="space-y-2.5 text-sm">
                   {entry.highlights.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2.5 leading-relaxed">
-                      <span className="select-none text-muted-foreground">•</span>
-                      <div className="flex-1 text-foreground">
-                        <span className="font-medium text-foreground">{item.category}: </span>
+                      <span className="text-muted-foreground select-none">•</span>
+                      <div className="text-foreground flex-1">
+                        <span className="text-foreground font-medium">{item.category}: </span>
                         <span>{item.text} </span>
                         {item.link && (
                           <Link
                             href={item.link.href}
-                            className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground">
+                            className="text-foreground hover:text-muted-foreground font-medium underline underline-offset-4 transition-colors">
                             {item.link.label} →
                           </Link>
                         )}

@@ -15,11 +15,11 @@ export function BlockPreviewHeader({ block, showDetailsLink = true }: BlockPrevi
       {showDetailsLink ? (
         <Link
           href={`/${block.category}/${block.name}`}
-          className="font-medium text-base text-foreground underline-offset-4 hover:underline">
+          className="text-foreground text-base font-medium underline-offset-4 hover:underline">
           {block.title}
         </Link>
       ) : (
-        <h3 className="font-medium text-foreground text-lg">{block.title}</h3>
+        <h3 className="text-foreground text-lg font-medium">{block.title}</h3>
       )}
       {block.isNew && <Badge variant="info">New</Badge>}
     </div>

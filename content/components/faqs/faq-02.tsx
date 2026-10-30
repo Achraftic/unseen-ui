@@ -45,10 +45,10 @@ export default function FAQ02() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Left Column */}
           <div className="space-y-6 lg:col-span-5">
-            <span className="font-medium text-primary text-xs uppercase tracking-wider">
+            <span className="text-primary text-xs font-medium tracking-wider uppercase">
               Answers & Guidance
             </span>
-            <h2 className="font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+            <h2 className="text-foreground text-3xl font-medium tracking-tight sm:text-4xl">
               Frequently Asked Questions
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed">
@@ -69,22 +69,22 @@ export default function FAQ02() {
               return (
                 <div
                   key={faq.id}
-                  className="rounded-2xl border border-border bg-card p-4 text-card-foreground transition-all sm:p-5">
+                  className="border-border bg-card text-card-foreground rounded-2xl border p-4 transition-all sm:p-5">
                   <Button
                     type="button"
                     variant="ghost"
                     onClick={() => setOpenItem(isOpen ? null : faq.id)}
-                    className="flex h-auto w-full items-center justify-between gap-3 whitespace-normal p-0 text-left font-medium text-foreground text-sm hover:bg-transparent sm:text-base">
+                    className="text-foreground flex h-auto w-full items-center justify-between gap-3 p-0 text-left text-sm font-medium whitespace-normal hover:bg-transparent sm:text-base">
                     <span>{faq.question}</span>
                     <ChevronDown
                       className={cn(
-                        "size-4 shrink-0 text-muted-foreground transition-transform duration-200",
-                        isOpen && "rotate-180 text-primary",
+                        "text-muted-foreground size-4 shrink-0 transition-transform duration-200",
+                        isOpen && "text-primary rotate-180",
                       )}
                     />
                   </Button>
                   {isOpen && (
-                    <p className="mt-3 text-muted-foreground text-xs leading-relaxed sm:text-sm">
+                    <p className="text-muted-foreground mt-3 text-xs leading-relaxed sm:text-sm">
                       {faq.answer}
                     </p>
                   )}

@@ -107,20 +107,20 @@ export default function JobOnboardingForm() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-xl rounded-2xl bg-card p-4 text-card-foreground shadow-none sm:rounded-3xl sm:p-8 md:p-12">
+    <div className="bg-card text-card-foreground mx-auto w-full max-w-xl rounded-2xl p-4 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
       <div className="space-y-6 sm:space-y-8">
         {/* Header & Progress Tracker */}
         <div className="space-y-3 sm:space-y-4">
-          <div className="flex items-center justify-between text-muted-foreground text-xs">
-            <span className="font-medium text-muted-foreground/80 uppercase tracking-wider">
+          <div className="text-muted-foreground flex items-center justify-between text-xs">
+            <span className="text-muted-foreground/80 font-medium tracking-wider uppercase">
               Step {step} of 3
             </span>
             <span className="font-medium">{Math.round((step / 3) * 100)}%</span>
           </div>
 
-          <div className="h-1 w-full overflow-hidden rounded-full bg-muted/60">
+          <div className="bg-muted/60 h-1 w-full overflow-hidden rounded-full">
             <motion.div
-              className="h-full bg-primary"
+              className="bg-primary h-full"
               initial={false}
               animate={{ width: `${(step / 3) * 100}%` }}
               transition={{ duration: 0.35, ease: TRANSITION_EASE }}
@@ -128,10 +128,10 @@ export default function JobOnboardingForm() {
           </div>
 
           <div className="pt-1 sm:pt-2">
-            <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
+            <h3 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
               {STEP_LABELS[step - 1]}
             </h3>
-            <p className="mt-1 text-muted-foreground text-xs sm:text-sm">
+            <p className="text-muted-foreground mt-1 text-xs sm:text-sm">
               {STEP_SUBTITLES[step - 1]}
             </p>
           </div>
@@ -153,13 +153,13 @@ export default function JobOnboardingForm() {
                     name="roleTitle"
                     render={({ field }) => (
                       <FormItem className="space-y-1.5 sm:space-y-2.5">
-                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                        <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                           Target Role
                         </FormLabel>
                         <FormControl>
                           <Input
                             placeholder="e.g. Senior Frontend Engineer"
-                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            className="bg-muted/20 h-11 rounded-xl px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                             {...field}
                           />
                         </FormControl>
@@ -173,7 +173,7 @@ export default function JobOnboardingForm() {
                     name="jobTypes"
                     render={({ field }) => (
                       <FormItem className="space-y-1.5 sm:space-y-2.5">
-                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                        <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                           Job Type
                         </FormLabel>
                         <FormControl>
@@ -186,7 +186,7 @@ export default function JobOnboardingForm() {
                                   type="button"
                                   size="sm"
                                   variant={isSelected ? "default" : "secondary"}
-                                  className="h-8.5 rounded-full px-3.5 font-medium text-xs shadow-none transition-all active:scale-[0.97] sm:h-9 sm:px-4"
+                                  className="h-8.5 rounded-full px-3.5 text-xs font-medium shadow-none transition-all active:scale-[0.97] sm:h-9 sm:px-4"
                                   onClick={() => {
                                     const current = field.value || [];
                                     const next = isSelected
@@ -210,13 +210,13 @@ export default function JobOnboardingForm() {
                     name="location"
                     render={({ field }) => (
                       <FormItem className="space-y-1.5 sm:space-y-2.5">
-                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                        <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                           Preferred Location
                         </FormLabel>
                         <FormControl>
                           <Input
                             placeholder="e.g. San Francisco, CA or Remote"
-                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            className="bg-muted/20 h-11 rounded-xl px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                             {...field}
                           />
                         </FormControl>
@@ -240,7 +240,7 @@ export default function JobOnboardingForm() {
                     name="experienceLevel"
                     render={({ field }) => (
                       <FormItem className="space-y-1.5 sm:space-y-2.5">
-                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                        <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                           Experience Level
                         </FormLabel>
                         <FormControl>
@@ -253,7 +253,7 @@ export default function JobOnboardingForm() {
                                   type="button"
                                   size="sm"
                                   variant={isSelected ? "default" : "secondary"}
-                                  className="h-8.5 rounded-full px-3.5 font-medium text-xs shadow-none transition-all active:scale-[0.97] sm:h-9 sm:px-4"
+                                  className="h-8.5 rounded-full px-3.5 text-xs font-medium shadow-none transition-all active:scale-[0.97] sm:h-9 sm:px-4"
                                   onClick={() => field.onChange(level)}>
                                   {level}
                                 </Button>
@@ -271,13 +271,13 @@ export default function JobOnboardingForm() {
                     name="skills"
                     render={({ field }) => (
                       <FormItem className="space-y-1.5 sm:space-y-2.5">
-                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                        <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                           Primary Skills
                         </FormLabel>
                         <FormControl>
                           <Input
                             placeholder="e.g. React, TypeScript, Next.js"
-                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            className="bg-muted/20 h-11 rounded-xl px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                             {...field}
                           />
                         </FormControl>
@@ -291,13 +291,13 @@ export default function JobOnboardingForm() {
                     name="expectedSalary"
                     render={({ field }) => (
                       <FormItem className="space-y-1.5 sm:space-y-2.5">
-                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                        <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                           Target Compensation
                         </FormLabel>
                         <FormControl>
                           <Input
                             placeholder="e.g. $140k - $170k / year"
-                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            className="bg-muted/20 h-11 rounded-xl px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                             {...field}
                           />
                         </FormControl>
@@ -321,13 +321,13 @@ export default function JobOnboardingForm() {
                     name="fullName"
                     render={({ field }) => (
                       <FormItem className="space-y-1.5 sm:space-y-2.5">
-                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                        <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                           Full Name
                         </FormLabel>
                         <FormControl>
                           <Input
                             placeholder="Alex Morgan"
-                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            className="bg-muted/20 h-11 rounded-xl px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                             {...field}
                           />
                         </FormControl>
@@ -341,14 +341,14 @@ export default function JobOnboardingForm() {
                     name="email"
                     render={({ field }) => (
                       <FormItem className="space-y-1.5 sm:space-y-2.5">
-                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                        <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                           Work Email
                         </FormLabel>
                         <FormControl>
                           <Input
                             type="email"
                             placeholder="alex@example.com"
-                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            className="bg-muted/20 h-11 rounded-xl px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                             {...field}
                           />
                         </FormControl>
@@ -362,13 +362,13 @@ export default function JobOnboardingForm() {
                     name="portfolioUrl"
                     render={({ field }) => (
                       <FormItem className="space-y-1.5 sm:space-y-2.5">
-                        <FormLabel className="font-medium text-foreground text-xs sm:text-sm">
+                        <FormLabel className="text-foreground text-xs font-medium sm:text-sm">
                           Portfolio or Profile Link
                         </FormLabel>
                         <FormControl>
                           <Input
                             placeholder="https://linkedin.com/in/alex"
-                            className="h-11 rounded-xl bg-muted/20 px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
+                            className="bg-muted/20 h-11 rounded-xl px-3.5 text-base shadow-none transition-colors focus-visible:bg-transparent sm:px-4 sm:text-sm"
                             {...field}
                           />
                         </FormControl>
@@ -387,7 +387,7 @@ export default function JobOnboardingForm() {
                   type="button"
                   variant="ghost"
                   onClick={handleBack}
-                  className="h-11 px-3.5 font-medium text-muted-foreground text-sm shadow-none transition-all hover:text-foreground active:scale-[0.97] sm:px-5">
+                  className="text-muted-foreground hover:text-foreground h-11 px-3.5 text-sm font-medium shadow-none transition-all active:scale-[0.97] sm:px-5">
                   Back
                 </Button>
               ) : (
@@ -398,13 +398,13 @@ export default function JobOnboardingForm() {
                 <Button
                   type="button"
                   onClick={handleNext}
-                  className="h-11 flex-1 justify-center rounded-xl px-5 font-medium text-sm shadow-none transition-transform active:scale-[0.97] sm:flex-initial sm:px-7">
+                  className="h-11 flex-1 justify-center rounded-xl px-5 text-sm font-medium shadow-none transition-transform active:scale-[0.97] sm:flex-initial sm:px-7">
                   Continue
                 </Button>
               ) : (
                 <Button
                   type="submit"
-                  className="h-11 flex-1 justify-center rounded-xl px-4 font-medium text-sm shadow-none transition-transform active:scale-[0.97] sm:flex-initial sm:px-7">
+                  className="h-11 flex-1 justify-center rounded-xl px-4 text-sm font-medium shadow-none transition-transform active:scale-[0.97] sm:flex-initial sm:px-7">
                   Complete Onboarding
                 </Button>
               )}

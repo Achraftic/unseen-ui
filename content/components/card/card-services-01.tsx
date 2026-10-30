@@ -17,14 +17,14 @@ const service = {
 
 export default function CardServices01() {
   return (
-    <Card className="flex h-full w-full max-w-md flex-col justify-between gap-4 rounded-3xl border border-border/50 bg-card/60 p-4 outline-4 outline-muted/60 sm:p-6 dark:outline-muted/90">
-      <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/50 bg-secondary/50 p-2 px-4">
-        <h3 className="font-medium text-base text-foreground">{service.title}</h3>
+    <Card className="border-border/50 bg-card/60 outline-muted/60 dark:outline-muted/90 flex h-full w-full max-w-md flex-col justify-between gap-4 rounded-3xl border p-4 outline-4 sm:p-6">
+      <div className="border-border/50 bg-secondary/50 flex items-center justify-between gap-3 rounded-2xl border p-2 px-4">
+        <h3 className="text-foreground text-base font-medium">{service.title}</h3>
         <Button
           size="icon"
           variant="default"
           aria-label={service.title}
-          className="size-9 shrink-0 cursor-default rounded-full bg-foreground text-background hover:bg-foreground">
+          className="bg-foreground text-background hover:bg-foreground size-9 shrink-0 cursor-default rounded-full">
           <service.icon className="size-4" />
         </Button>
       </div>

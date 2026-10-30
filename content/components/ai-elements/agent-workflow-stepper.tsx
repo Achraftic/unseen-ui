@@ -47,11 +47,11 @@ export default function AgentWorkflowStepper() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="font-medium text-foreground text-sm">Multi-Step Execution</h3>
+            <h3 className="text-foreground text-sm font-medium">Multi-Step Execution</h3>
             <p className="text-muted-foreground text-xs">Autonomous workflow pipeline status</p>
           </div>
-          <Badge variant="secondary" className="gap-1.5 text-foreground text-xs">
-            <span className="size-1.5 animate-pulse rounded-full bg-foreground" />
+          <Badge variant="secondary" className="text-foreground gap-1.5 text-xs">
+            <span className="bg-foreground size-1.5 animate-pulse rounded-full" />
             Active
           </Badge>
         </div>
@@ -64,17 +64,17 @@ export default function AgentWorkflowStepper() {
               <div key={step.id} className="relative flex items-start gap-3.5">
                 {/* Vertical connecting line */}
                 {!isLast && (
-                  <div className="absolute top-7 bottom-0 left-3.5 -mb-4 w-[1.5px] bg-muted" />
+                  <div className="bg-muted absolute top-7 bottom-0 left-3.5 -mb-4 w-[1.5px]" />
                 )}
 
                 {/* Status Indicator Icon */}
-                <div className="relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full bg-muted">
-                  {step.status === "complete" && <Check className="size-3.5 text-foreground" />}
+                <div className="bg-muted relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full">
+                  {step.status === "complete" && <Check className="text-foreground size-3.5" />}
                   {step.status === "running" && (
-                    <Loader2 className="size-3.5 animate-spin text-foreground" />
+                    <Loader2 className="text-foreground size-3.5 animate-spin" />
                   )}
                   {step.status === "pending" && (
-                    <Circle className="size-3 text-muted-foreground/40" />
+                    <Circle className="text-muted-foreground/40 size-3" />
                   )}
                 </div>
 
@@ -82,13 +82,13 @@ export default function AgentWorkflowStepper() {
                 <div className="space-y-0.5 pt-0.5">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`font-medium text-xs ${
+                      className={`text-xs font-medium ${
                         step.status === "pending" ? "text-muted-foreground" : "text-foreground"
                       }`}>
                       {step.label}
                     </span>
                   </div>
-                  <p className="text-[11px] text-muted-foreground leading-normal">{step.detail}</p>
+                  <p className="text-muted-foreground text-[11px] leading-normal">{step.detail}</p>
                 </div>
               </div>
             );

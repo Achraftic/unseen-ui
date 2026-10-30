@@ -204,7 +204,7 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                 ease: [0.16, 1, 0.3, 1],
               }}
               style={{ transformOrigin: "bottom right", zIndex: isOpen ? 20 : 0 }}
-              className="absolute right-0 bottom-0 overflow-hidden rounded-2xl bg-muted shadow-none">
+              className="bg-muted absolute right-0 bottom-0 overflow-hidden rounded-2xl shadow-none">
               <motion.div
                 initial={{ opacity: 1 }}
                 animate={{ opacity: 1 }}
@@ -221,10 +221,10 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                       <span className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full bg-emerald-500" />
                     </div>
                     <div>
-                      <h4 className="font-medium text-foreground text-xs leading-tight">
+                      <h4 className="text-foreground text-xs leading-tight font-medium">
                         Bea Assistant
                       </h4>
-                      <p className="text-[10px] text-muted-foreground leading-none">Online</p>
+                      <p className="text-muted-foreground text-[10px] leading-none">Online</p>
                     </div>
                   </div>
                   <Button
@@ -248,12 +248,12 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                 <div className="relative flex min-h-0 flex-1 flex-col py-2">
                   {messages.length === 0 ? (
                     <div className="flex flex-1 flex-col justify-center p-3">
-                      <h5 className="font-medium font-serif text-base text-foreground">
+                      <h5 className="text-foreground font-serif text-base font-medium">
                         How can I make
                         <br />
                         your experience easier?
                       </h5>
-                      <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
+                      <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
                         Ask about UnseenUI blocks, copy component code, or pick a starter template.
                       </p>
                     </div>
@@ -274,15 +274,15 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                                   className={cn(
                                     "max-w-[85%] text-xs shadow-none",
                                     message.sender === "user"
-                                      ? "rounded-xl rounded-tr-sm bg-primary px-3 py-1.5 text-primary-foreground"
-                                      : "rounded-xl rounded-tl-sm bg-transparent px-1 py-1 text-foreground",
+                                      ? "bg-primary text-primary-foreground rounded-xl rounded-tr-sm px-3 py-1.5"
+                                      : "text-foreground rounded-xl rounded-tl-sm bg-transparent px-1 py-1",
                                   )}>
                                   {message.sender === "user" ? (
-                                    <p className="whitespace-pre-wrap break-words leading-relaxed">
+                                    <p className="leading-relaxed break-words whitespace-pre-wrap">
                                       {message.content}
                                     </p>
                                   ) : (
-                                    <div className="typeset typeset-chat text-xs leading-relaxed [&>code]:rounded-sm [&>code]:bg-muted/70 [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-[11px] [&>ol]:mb-1.5 [&>ol]:list-decimal [&>ol]:pl-3.5 [&>p:last-child]:mb-0 [&>p]:mb-1.5 [&>pre]:my-1.5 [&>pre]:rounded-md [&>pre]:bg-muted [&>pre]:p-2 [&>ul]:mb-1.5 [&>ul]:list-disc [&>ul]:pl-3.5">
+                                    <div className="typeset typeset-chat [&>code]:bg-muted/70 [&>pre]:bg-muted text-xs leading-relaxed [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-[11px] [&>ol]:mb-1.5 [&>ol]:list-decimal [&>ol]:pl-3.5 [&>p]:mb-1.5 [&>p:last-child]:mb-0 [&>pre]:my-1.5 [&>pre]:rounded-md [&>pre]:p-2 [&>ul]:mb-1.5 [&>ul]:list-disc [&>ul]:pl-3.5">
                                       <ReactMarkdown remarkPlugins={[remarkGfm]}>
                                         {message.content}
                                       </ReactMarkdown>
@@ -316,7 +316,7 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                         variant="secondary"
                         size="xs"
                         onClick={() => handleSend(suggestion)}
-                        className="h-6 rounded-full bg-card px-2.5 text-[11px] text-muted-foreground shadow-xs hover:bg-card/80 hover:text-card-foreground">
+                        className="bg-card text-muted-foreground hover:bg-card/80 hover:text-card-foreground h-6 rounded-full px-2.5 text-[11px] shadow-xs">
                         {suggestion}
                       </Button>
                     ))}
@@ -332,7 +332,7 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
                       placeholder="Type your message..."
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
-                      className="h-10 rounded-full bg-card pr-11 text-card-foreground text-xs shadow-none"
+                      className="bg-card text-card-foreground h-10 rounded-full pr-11 text-xs shadow-none"
                       type="text"
                     />
                     <Button

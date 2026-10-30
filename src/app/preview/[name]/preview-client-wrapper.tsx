@@ -21,7 +21,7 @@ export function PreviewClientWrapper({ name }: { name: string }) {
 
   if (!Component) {
     return (
-      <div className="text-center text-muted-foreground text-sm">
+      <div className="text-muted-foreground text-center text-sm">
         Component &quot;{name}&quot; could not be loaded.
       </div>
     );
@@ -29,10 +29,10 @@ export function PreviewClientWrapper({ name }: { name: string }) {
 
   return (
     <div className="flex min-h-screen w-full flex-col gap-1">
-      <div className="flex shrink-0 justify-end">
+      <div className="flex shrink-0 justify-end gap-1">
         <Button
           type="button"
-          variant="ghost"
+          variant="toolbar"
           size="icon-sm"
           onClick={handleReload}
           disabled={isReloading}
@@ -51,7 +51,7 @@ export function PreviewClientWrapper({ name }: { name: string }) {
         <ThemeToggle />
         <Button
           type="button"
-          variant="ghost"
+          variant="toolbar"
           size="icon-sm"
           aria-label="go to home page"
           title="Home">

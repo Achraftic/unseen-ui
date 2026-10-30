@@ -32,11 +32,11 @@ export default function ForgotPassword01() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl bg-card p-8 text-card-foreground shadow-none sm:rounded-3xl md:p-12">
+    <div className="bg-card text-card-foreground mx-auto w-full max-w-md overflow-hidden rounded-2xl p-8 shadow-none sm:rounded-3xl md:p-12">
       <div>
         {/* Titles */}
         <div className="space-y-1.5 sm:space-y-2">
-          <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
+          <h3 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
             Forgot password?
           </h3>
           <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
@@ -60,7 +60,7 @@ export default function ForgotPassword01() {
                 setEmail(e.target.value);
                 if (error) setError("");
               }}
-              className="h-11 bg-muted/40 px-3.5 text-base shadow-none focus-visible:ring-1 sm:px-4 sm:text-sm"
+              className="bg-muted/40 h-11 px-3.5 text-base shadow-none focus-visible:ring-1 sm:px-4 sm:text-sm"
             />
             {error && <p className="text-destructive text-xs">{error}</p>}
           </div>

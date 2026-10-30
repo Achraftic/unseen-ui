@@ -26,21 +26,21 @@ export default function Hero01() {
 
       <div className="relative z-10 mx-auto max-w-3xl px-3 text-center sm:px-6">
         {/* Hero Title */}
-        <h1 className="flex flex-wrap items-center justify-center gap-2 font-medium text-2xl text-foreground tracking-tight sm:text-4xl">
+        <h1 className="text-foreground flex flex-wrap items-center justify-center gap-2 text-2xl font-medium tracking-tight sm:text-4xl">
           Build polished
           <img
             src="https://images.unsplash.com/photo-1635776062127-d379bfcba9f8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Z3JhZGllbnQlMjBub2lzZXxlbnwwfHwwfHx8MA%3D%3D"
             alt="Gradient badge"
-            className="size-10 rounded-lg shadow-3xl ring-2 ring-primary/12"
+            className="shadow-3xl ring-primary/12 size-10 rounded-lg ring-2"
           />{" "}
           applications
-          <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+          <span className="from-primary via-primary/80 to-primary/60 bg-gradient-to-r bg-clip-text text-transparent">
             at lightning speed
           </span>
         </h1>
 
         {/* Hero Subtitle */}
-        <p className="mx-auto mt-4 max-w-xl text-muted-foreground text-sm sm:mt-6 sm:text-base sm:leading-relaxed">
+        <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm sm:mt-6 sm:text-base sm:leading-relaxed">
           Production-ready, copy-and-paste UI blocks and templates. Fully customizable, accessible,
           and designed for seamless integration with your Next.js and Tailwind CSS projects.
         </p>
@@ -58,19 +58,19 @@ export default function Hero01() {
         </div>
 
         {/* Social Proof / Stats preview */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 pt-4 text-muted-foreground text-xs sm:mt-12 sm:gap-8">
+        <div className="text-muted-foreground mt-8 flex flex-wrap items-center justify-center gap-4 pt-4 text-xs sm:mt-12 sm:gap-8">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-foreground">20+</span>
+            <span className="text-foreground font-bold">20+</span>
             <span>Pre-built Blocks</span>
           </div>
-          <div className="hidden h-3 w-px bg-border sm:block" />
+          <div className="bg-border hidden h-3 w-px sm:block" />
           <div className="flex items-center gap-2">
-            <span className="font-bold text-foreground">100%</span>
+            <span className="text-foreground font-bold">100%</span>
             <span>Open Source & TypeScript</span>
           </div>
-          <div className="hidden h-3 w-px bg-border sm:block" />
+          <div className="bg-border hidden h-3 w-px sm:block" />
           <div className="flex items-center gap-2">
-            <span className="font-bold text-foreground">v4</span>
+            <span className="text-foreground font-bold">v4</span>
             <span>Tailwind CSS Ready</span>
           </div>
         </div>

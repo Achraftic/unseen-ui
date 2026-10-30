@@ -41,8 +41,8 @@ export default function VideoDialog01({
           <button
             type="button"
             aria-label={`Play video: ${title}`}
-            className="group relative w-full max-w-4xl cursor-pointer overflow-hidden rounded-3xl border-0 bg-card p-0 text-left text-card-foreground shadow-none outline-none transition-transform duration-300 ease-out hover:scale-[1.01] focus-visible:ring-2 focus-visible:ring-ring lg:max-w-5xl">
-            <div className="relative aspect-video w-full overflow-hidden bg-muted">
+            className="group bg-card text-card-foreground focus-visible:ring-ring relative w-full max-w-4xl cursor-pointer overflow-hidden rounded-3xl border-0 p-0 text-left shadow-none transition-transform duration-300 ease-out outline-none hover:scale-[1.01] focus-visible:ring-2 lg:max-w-5xl">
+            <div className="bg-muted relative aspect-video w-full overflow-hidden">
               <Image
                 src={thumbnailSrc}
                 alt={title}
@@ -54,7 +54,7 @@ export default function VideoDialog01({
 
               {/* Play Button Overlay */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex size-16 items-center justify-center rounded-full bg-foreground text-background shadow-none transition-transform duration-300 ease-out active:scale-95 group-hover:scale-110 sm:size-20">
+                <div className="bg-foreground text-background flex size-16 items-center justify-center rounded-full shadow-none transition-transform duration-300 ease-out group-hover:scale-110 active:scale-95 sm:size-20">
                   <Play className="ml-1 size-6 fill-current sm:size-7" aria-hidden="true" />
                 </div>
               </div>
@@ -62,10 +62,10 @@ export default function VideoDialog01({
               {/* Caption Bar */}
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 sm:p-8">
                 <div className="space-y-1">
-                  <p className="font-medium text-base text-white tracking-tight sm:text-xl">
+                  <p className="text-base font-medium tracking-tight text-white sm:text-xl">
                     {title}
                   </p>
-                  <p className="text-white/70 text-xs sm:text-sm">{duration}</p>
+                  <p className="text-xs text-white/70 sm:text-sm">{duration}</p>
                 </div>
               </div>
             </div>

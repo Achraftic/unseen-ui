@@ -115,9 +115,9 @@ export default function OtpForm() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-sm rounded-2xl bg-card p-8 text-center text-card-foreground shadow-none sm:rounded-3xl md:p-10">
+    <div className="bg-card text-card-foreground mx-auto w-full max-w-sm rounded-2xl p-8 text-center shadow-none sm:rounded-3xl md:p-10">
       <div className="mb-5 space-y-1.5 sm:mb-6">
-        <h3 className="font-medium text-foreground text-xl tracking-tight sm:text-2xl">
+        <h3 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
           Enter Verification Code
         </h3>
         <p className="text-muted-foreground text-xs sm:text-sm">
@@ -144,8 +144,8 @@ export default function OtpForm() {
                 aria-label={`Digit ${index + 1} of 4`}
                 onPaste={handlePaste}
                 className={cn(
-                  "size-10 rounded-xl bg-muted text-center font-medium text-base text-foreground shadow-none outline-none transition-all sm:size-12 sm:text-lg",
-                  "focus:bg-transparent focus:ring-2 focus:ring-ring/40",
+                  "bg-muted text-foreground size-10 rounded-xl text-center text-base font-medium shadow-none transition-all outline-none sm:size-12 sm:text-lg",
+                  "focus:ring-ring/40 focus:bg-transparent focus:ring-2",
                   otpIsCorrect === true &&
                     "bg-emerald-500/15 text-emerald-600 focus:ring-emerald-500/40 dark:text-emerald-400",
                   otpIsCorrect === false &&
@@ -169,19 +169,19 @@ export default function OtpForm() {
           <p
             role="status"
             aria-live="polite"
-            className="text-emerald-600 text-xs dark:text-emerald-400">
+            className="text-xs text-emerald-600 dark:text-emerald-400">
             Code verified successfully.
           </p>
         ) : null}
 
-        <div className="flex items-center justify-center gap-1.5 pt-1 text-muted-foreground text-xs">
+        <div className="text-muted-foreground flex items-center justify-center gap-1.5 pt-1 text-xs">
           <span>Didn&apos;t receive code?</span>
           <Button
             type="button"
             variant="link"
             size="sm"
             onClick={handleResend}
-            className="h-auto p-0 font-medium text-foreground text-xs underline-offset-4 hover:underline">
+            className="text-foreground h-auto p-0 text-xs font-medium underline-offset-4 hover:underline">
             Resend
           </Button>
         </div>

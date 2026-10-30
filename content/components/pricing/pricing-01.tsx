@@ -61,13 +61,13 @@ export default function Pricing01() {
     <section className="w-full py-12">
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 text-center">
-          <span className="font-medium text-primary text-xs uppercase tracking-wider">
+          <span className="text-primary text-xs font-medium tracking-wider uppercase">
             Plans & Pricing
           </span>
-          <h2 className="mt-2 font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+          <h2 className="text-foreground mt-2 text-3xl font-medium tracking-tight sm:text-4xl">
             Simple, Transparent Pricing
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-muted-foreground text-sm">
+          <p className="text-muted-foreground mx-auto mt-3 max-w-xl text-sm">
             No hidden fees. Scale your application seamlessly from prototype to production.
           </p>
         </div>
@@ -78,7 +78,7 @@ export default function Pricing01() {
               key={tier.name}
               className={`relative flex flex-col justify-between rounded-3xl border p-6 transition-all duration-300 sm:p-8 ${
                 tier.highlighted
-                  ? "border-primary bg-card text-card-foreground ring-1 ring-primary"
+                  ? "border-primary bg-card text-card-foreground ring-primary ring-1"
                   : "border-border bg-card/60 hover:border-border/80"
               }`}>
               {tier.badge && (
@@ -88,28 +88,28 @@ export default function Pricing01() {
               )}
 
               <div>
-                <h3 className="font-medium text-foreground text-xl">{tier.name}</h3>
-                <p className="mt-2 text-muted-foreground text-xs leading-relaxed">
+                <h3 className="text-foreground text-xl font-medium">{tier.name}</h3>
+                <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
                   {tier.description}
                 </p>
 
                 <div className="mt-6 flex items-baseline gap-1">
-                  <span className="font-medium text-4xl text-foreground tracking-tight">
+                  <span className="text-foreground text-4xl font-medium tracking-tight">
                     {tier.price}
                   </span>
                   <span className="text-muted-foreground text-xs">/{tier.period}</span>
                 </div>
 
                 <div className="mt-6 space-y-3 pt-2">
-                  <span className="font-medium text-foreground text-xs uppercase tracking-wider">
+                  <span className="text-foreground text-xs font-medium tracking-wider uppercase">
                     Included Features:
                   </span>
                   <ul className="space-y-2.5">
                     {tier.features.map((f) => (
                       <li
                         key={f}
-                        className="flex items-center gap-2.5 text-muted-foreground text-xs">
-                        <Check className="size-4 shrink-0 text-primary" />
+                        className="text-muted-foreground flex items-center gap-2.5 text-xs">
+                        <Check className="text-primary size-4 shrink-0" />
                         <span>{f}</span>
                       </li>
                     ))}

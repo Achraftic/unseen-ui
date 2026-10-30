@@ -56,12 +56,12 @@ export function ComingSoon({
       <Badge variant="info">{badge}</Badge>
 
       {/* Title */}
-      <h1 className="mt-5 font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+      <h1 className="text-foreground mt-5 text-3xl font-medium tracking-tight sm:text-4xl">
         {title}
       </h1>
 
       {/* Description */}
-      <p className="mx-auto mt-4 max-w-lg text-base text-muted-foreground leading-relaxed">
+      <p className="text-muted-foreground mx-auto mt-4 max-w-lg text-base leading-relaxed">
         {description}
       </p>
 

@@ -56,7 +56,7 @@ function MarqueeRow({ items, reverse = false }: { items: TechItem[]; reverse?: b
     <div className="group relative flex overflow-hidden py-3">
       <div
         className={cn(
-          "flex shrink-0 items-center gap-6 sm:gap-12 group-hover:[animation-play-state:paused]",
+          "flex shrink-0 items-center gap-6 group-hover:[animation-play-state:paused] sm:gap-12",
           reverse ? "animate-marquee-scroll-reverse" : "animate-marquee-scroll",
         )}>
         {duplicated.map((tech, idx) => {
@@ -65,10 +65,10 @@ function MarqueeRow({ items, reverse = false }: { items: TechItem[]; reverse?: b
             <div
               key={`${tech.name}-${idx}`}
               className="group/item relative flex flex-col items-center justify-center gap-2">
-              <div className="flex size-14 items-center justify-center rounded-2xl border border-border/80 bg-card p-3 text-card-foreground shadow-xs transition-all duration-300 hover:scale-110 hover:border-foreground/30 hover:shadow-sm">
+              <div className="border-border/80 bg-card text-card-foreground hover:border-foreground/30 flex size-14 items-center justify-center rounded-2xl border p-3 shadow-xs transition-all duration-300 hover:scale-110 hover:shadow-sm">
                 <Icon className="size-8 transition-transform duration-300" />
               </div>
-              <span className="pointer-events-none absolute -bottom-6 z-20 whitespace-nowrap rounded-md bg-foreground px-2.5 py-0.5 font-medium text-background text-xs opacity-0 shadow-md transition-all duration-200 group-hover/item:opacity-100">
+              <span className="bg-foreground text-background pointer-events-none absolute -bottom-6 z-20 rounded-md px-2.5 py-0.5 text-xs font-medium whitespace-nowrap opacity-0 shadow-md transition-all duration-200 group-hover/item:opacity-100">
                 {tech.name}
               </span>
             </div>
@@ -81,13 +81,13 @@ function MarqueeRow({ items, reverse = false }: { items: TechItem[]; reverse?: b
 
 export default function TechMarquee01() {
   return (
-    <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-background p-3 sm:p-8 md:p-10">
+    <div className="border-border bg-background relative w-full max-w-4xl overflow-hidden rounded-2xl border p-3 sm:p-8 md:p-10">
       {/* Header */}
       <div className="mb-8 text-center">
-        <h3 className="font-medium text-2xl text-foreground tracking-tight sm:text-3xl">
+        <h3 className="text-foreground text-2xl font-medium tracking-tight sm:text-3xl">
           Engineered with Modern Stacks
         </h3>
-        <p className="mx-auto mt-2 max-w-md text-muted-foreground text-xs leading-relaxed sm:text-sm">
+        <p className="text-muted-foreground mx-auto mt-2 max-w-md text-xs leading-relaxed sm:text-sm">
           Seamlessly integrated with battle-tested frameworks, tools, and developer primitives.
         </p>
       </div>
@@ -95,10 +95,10 @@ export default function TechMarquee01() {
       {/* Marquee Container with Gradient Side Masks */}
       <div className="relative space-y-6 overflow-hidden py-4">
         {/* Left Gradient Edge Fade */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-background to-transparent sm:w-24 md:w-32" />
+        <div className="from-background pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r to-transparent sm:w-24 md:w-32" />
 
         {/* Right Gradient Edge Fade */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-background to-transparent sm:w-24 md:w-32" />
+        <div className="from-background pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l to-transparent sm:w-24 md:w-32" />
 
         {/* First Row: Leftward Continuous Flow */}
         <MarqueeRow items={ROW_ONE} reverse={false} />

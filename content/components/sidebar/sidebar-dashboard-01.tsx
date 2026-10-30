@@ -133,7 +133,7 @@ function NavUser() {
         <DropdownMenu>
           <DropdownMenuTrigger
             asChild
-            className="inset-shadow-sm bg-sidebar-accent dark:inset-shadow-white/5">
+            className="bg-sidebar-accent inset-shadow-sm dark:inset-shadow-white/5">
             <SidebarMenuButton
               size="lg"
               className={cn(
@@ -150,17 +150,17 @@ function NavUser() {
                   "grid flex-1 text-left text-sm leading-tight",
                   state === "collapsed" && "hidden",
                 )}>
-                <span className="truncate font-medium text-sidebar-foreground text-xs">
+                <span className="text-sidebar-foreground truncate text-xs font-medium">
                   Achraf Tichirra
                 </span>
-                <span className="truncate text-[10px] text-muted-foreground">
+                <span className="text-muted-foreground truncate text-[10px]">
                   achraftichirra3@gmail.com
                 </span>
               </div>
 
               <MoreVertical
                 className={cn(
-                  "ml-auto size-4 text-muted-foreground",
+                  "text-muted-foreground ml-auto size-4",
                   state === "collapsed" && "hidden",
                 )}
               />
@@ -180,10 +180,10 @@ function NavUser() {
                 </Avatar>
 
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium text-sidebar-foreground text-xs">
+                  <span className="text-sidebar-foreground truncate text-xs font-medium">
                     Achraf Tichirra
                   </span>
-                  <span className="truncate text-[10px] text-muted-foreground">
+                  <span className="text-muted-foreground truncate text-[10px]">
                     achraftichirra3@gmail.com
                   </span>
                 </div>
@@ -234,7 +234,7 @@ function AppSidebar({
 
   return (
     <Sidebar collapsible="icon" className="relative h-full border-none">
-      <SidebarContent className="border-none bg-sidebar py-4 shadow-none">
+      <SidebarContent className="bg-sidebar border-none py-4 shadow-none">
         <SidebarGroup>
           <div
             className={cn(
@@ -266,7 +266,7 @@ function AppSidebar({
               </svg>
             </span>
             <div className={cn("text-center text-lg", state === "collapsed" && "hidden")}>
-              <h2 className="font-normal text-sidebar-foreground">Admin Panel</h2>
+              <h2 className="text-sidebar-foreground font-normal">Admin Panel</h2>
             </div>
           </div>
 
@@ -279,9 +279,9 @@ function AppSidebar({
                   placeholder="Search the docs..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-9 border-none bg-background pl-8 text-foreground text-xs shadow-none"
+                  className="bg-background text-foreground h-9 border-none pl-8 text-xs shadow-none"
                 />
-                <Search className="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 select-none text-muted-foreground/60" />
+                <Search className="text-muted-foreground/60 pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 select-none" />
               </SidebarGroupContent>
             </SidebarGroup>
           </div>
@@ -318,7 +318,7 @@ function AppSidebar({
 
 function Header() {
   return (
-    <div className="flex items-center justify-between bg-sidebar px-3 py-3 sm:px-5.5 sm:py-4">
+    <div className="bg-sidebar flex items-center justify-between px-3 py-3 sm:px-5.5 sm:py-4">
       <SidebarTrigger />
       <div className="flex items-center gap-2">
         <Button size="sm" variant="outline" className="px-2.5 sm:px-3">
@@ -360,24 +360,24 @@ export default function SidebarDashboard01() {
   const [activeTab, setActiveTab] = React.useState("Home");
 
   return (
-    <div className="relative w-full max-w-full overflow-hidden rounded-3xl bg-sidebar text-sidebar-foreground">
+    <div className="bg-sidebar text-sidebar-foreground relative w-full max-w-full overflow-hidden rounded-3xl">
       <SidebarProvider defaultOpen={true} className="min-h-[600px] sm:min-h-[880px]">
         <AppSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
-        <main className="w-full flex-1 overflow-hidden bg-sidebar">
+        <main className="bg-sidebar w-full flex-1 overflow-hidden">
           <Header />
 
           {/* Dashboard Container with Inset Shadow White */}
           <div className="mt-2 px-2 pb-4 sm:px-4">
-            <div className="@container inset-shadow-sm inset-shadow-white min-h-[500px] rounded-3xl bg-background px-3.5 py-6 sm:min-h-screen sm:rounded-4xl sm:px-6 md:px-10 dark:inset-shadow-white/20">
+            <div className="bg-background @container min-h-[500px] rounded-3xl px-3.5 py-6 inset-shadow-sm inset-shadow-white sm:min-h-screen sm:rounded-4xl sm:px-6 md:px-10 dark:inset-shadow-white/20">
               <div className="space-y-4">
                 {/* Welcome Section */}
                 <div className="space-y-6">
                   <div className="flex flex-col gap-2 py-3 sm:py-4">
-                    <h2 className="font-medium text-foreground text-xl capitalize sm:text-2xl md:text-3xl">
+                    <h2 className="text-foreground text-xl font-medium capitalize sm:text-2xl md:text-3xl">
                       Welcome back, Achraf 👋
                     </h2>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="max-w-xl text-foreground/60 text-sm sm:text-base md:text-lg">
+                      <p className="text-foreground/60 max-w-xl text-sm sm:text-base md:text-lg">
                         Here&apos;s what&apos;s happening with your portfolio today. You have 3
                         tasks due and 2 projects in progress.
                       </p>
@@ -388,7 +388,7 @@ export default function SidebarDashboard01() {
                         </Button>
                         <Button
                           size="sm"
-                          className="inset-shadow-sm inset-shadow-white h-8 bg-[#FB4623] font-medium text-white shadow-[#FB4623]/30 hover:bg-[#FB4623]/90">
+                          className="h-8 bg-[#FB4623] font-medium text-white inset-shadow-sm shadow-[#FB4623]/30 inset-shadow-white hover:bg-[#FB4623]/90">
                           <Plus className="mr-2 size-4" />
                           <span>New Project</span>
                         </Button>
@@ -404,7 +404,7 @@ export default function SidebarDashboard01() {
                     return (
                       <Card
                         key={stat.label}
-                        className="relative overflow-hidden rounded-xl bg-card text-card-foreground">
+                        className="bg-card text-card-foreground relative overflow-hidden rounded-xl">
                         <CardContent className="p-4 sm:p-6">
                           <div className="flex flex-col gap-3">
                             <div className="flex items-center justify-between">
@@ -421,8 +421,8 @@ export default function SidebarDashboard01() {
                                 </span>
                               </div>
                             </div>
-                            <p className="text-base text-muted-foreground">{stat.label}</p>
-                            <p className="font-medium text-2xl text-foreground">{stat.value}</p>
+                            <p className="text-muted-foreground text-base">{stat.label}</p>
+                            <p className="text-foreground text-2xl font-medium">{stat.value}</p>
                           </div>
                         </CardContent>
                       </Card>

@@ -37,9 +37,9 @@ export function CategoryDropdown({ categories }: CategoryDropdownProps) {
           variant="ghost"
           size="sm"
           className={cn(
-            "h-auto cursor-pointer py-1 font-normal text-sm transition-colors hover:bg-transparent",
+            "h-auto cursor-pointer py-1 text-sm font-normal transition-colors hover:bg-transparent",
             isCategoryActive
-              ? "font-medium text-foreground"
+              ? "text-foreground font-medium"
               : "text-muted-foreground hover:text-foreground",
           )}>
           <span>Categories</span>
@@ -52,9 +52,9 @@ export function CategoryDropdown({ categories }: CategoryDropdownProps) {
             <DropdownMenuItem key={cat.name} asChild className="cursor-pointer">
               <Link
                 href={`/${cat.name}`}
-                className="flex items-center justify-between rounded-md px-2 py-1.5 text-foreground text-xs hover:bg-accent hover:text-accent-foreground">
+                className="text-foreground hover:bg-accent hover:text-accent-foreground flex items-center justify-between rounded-md px-2 py-1.5 text-xs">
                 <span className="truncate">{cat.title}</span>
-                <span className="text-[10px] text-muted-foreground">{cat.count}</span>
+                <span className="text-muted-foreground text-[10px]">{cat.count}</span>
               </Link>
             </DropdownMenuItem>
           ))}

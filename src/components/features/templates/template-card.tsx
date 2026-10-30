@@ -37,13 +37,13 @@ export function TemplateCard({ template, className }: TemplateCardProps) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xs",
+        "border-border bg-card text-card-foreground overflow-hidden rounded-2xl border shadow-2xs",
         className,
       )}>
       <div className="grid gap-6 p-6 md:grid-cols-2 md:gap-8 md:p-8">
         {/* Details & Actions */}
         <div className="flex flex-col justify-center space-y-4">
-          <h2 className="font-medium text-2xl tracking-tight md:text-3xl">{title}</h2>
+          <h2 className="text-2xl font-medium tracking-tight md:text-3xl">{title}</h2>
           <p className="text-muted-foreground leading-relaxed">{description}</p>
 
           {/* Tech Stack */}
@@ -54,7 +54,7 @@ export function TemplateCard({ template, className }: TemplateCardProps) {
               return (
                 <div
                   key={tech}
-                  className="flex items-center gap-1.5 rounded-md border border-border bg-muted/50 px-2.5 py-1 font-medium text-foreground text-xs">
+                  className="border-border bg-muted/50 text-foreground flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium">
                   {IconComponent && (
                     <IconComponent
                       aria-hidden="true"
@@ -99,7 +99,7 @@ export function TemplateCard({ template, className }: TemplateCardProps) {
         </div>
 
         {/* Static Clean Image (No hover jitter) */}
-        <div className="relative h-72 w-full overflow-hidden rounded-xl border border-border bg-muted sm:h-96 md:h-full md:min-h-[380px] lg:min-h-[440px]">
+        <div className="border-border bg-muted relative h-72 w-full overflow-hidden rounded-xl border sm:h-96 md:h-full md:min-h-[380px] lg:min-h-[440px]">
           <Image
             src={image}
             alt={title}

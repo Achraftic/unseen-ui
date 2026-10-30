@@ -108,7 +108,7 @@ export function DotmatesHeroSection() {
 
       <motion.p
         variants={itemVariants}
-        className="mx-auto mt-4 max-w-xl text-muted-foreground text-sm leading-relaxed md:text-base">
+        className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-relaxed md:text-base">
         10 charming, customizable SVG characters built for React 19 and Next.js. Parametric
         geometry, playful facial expressions, and zero external dependencies.
       </motion.p>

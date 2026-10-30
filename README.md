@@ -1,17 +1,17 @@
 <div align="center">
   <img src="public/favicon/apple-icon.png" width="76" height="76" alt="UnseenUI Logo" />
 
-  # UnseenUI
+# UnseenUI
 
-  **Production-ready, accessible shadcn/ui block registry engineered for Next.js 16 (App Router) and React 19.**
+**Production-ready, accessible shadcn/ui block registry engineered for Next.js 16 (App Router) and React 19.**
 
-  [![Next.js](https://img.shields.io/badge/Next.js-16.3-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-  [![React](https://img.shields.io/badge/React-19.3-149eca?style=flat-square&logo=react)](https://react.dev/)
-  [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.3-38bdf8?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
-  [![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Registry-black?style=flat-square&logo=shadcnui)](https://ui.shadcn.com/)
-  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16.3-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3-149eca?style=flat-square&logo=react)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.3-38bdf8?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
+[![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Registry-black?style=flat-square&logo=shadcnui)](https://ui.shadcn.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
-  [Explore Live Blocks](https://unseen-ui.vercel.app) • [Quick Start](#quick-start) • [DotMates Avatars](#dotmates--expressive-vector-avatars) • [Registry Configuration](#registry-configuration) • [Component Catalog](#component-catalog) • [Local Development](#local-development) • [Pipeline & Scripts](#pipeline-and-build-scripts)
+[Explore Live Blocks](https://unseen-ui.vercel.app) • [Quick Start](#quick-start) • [DotMates Avatars](#dotmates--expressive-vector-avatars) • [Registry Configuration](#registry-configuration) • [Component Catalog](#component-catalog) • [Local Development](#local-development) • [Pipeline & Scripts](#pipeline-and-build-scripts)
 
 </div>
 
@@ -91,26 +91,26 @@ pnpm dlx shadcn@latest add @unseen-ui/dotmates-collection
 
 UnseenUI includes **66 production-ready component blocks across 18 categories**:
 
-| Category | Blocks | Description |
-|---|:---:|---|
-| **AI Elements** | 5 | Model selectors, floating chat triggers, prompt inputs, reasoning shells |
-| **Auth** | 4 | Glassmorphic authentication cards, email magic links, gradient backdrops |
-| **Buttons** | 1 | Tactile button collection with aurora refractions, elevated insets, wrap pills |
-| **Card** | 10 | Spotlight cursor cards, inverted cards, stat metrics, hover cards, social cards |
-| **Dialog** | 1 | Video lightbox modal with fluid triggers |
-| **DotMates** | 11 | Expressive SVG character avatars, expression studio playground, individual avatar blocks |
-| **FAQs** | 3 | Smooth collapsible accordion question sections |
-| **Features** | 4 | Interactive feature grids, timelines, technology marquee carousels |
-| **Footer** | 2 | Minimalist and multi-column clean footer layouts |
-| **Forms** | 5 | Validated contact forms, dropzones, onboarding flows, multi-select primitives |
-| **Header** | 4 | Floating dual-pill navbars, responsive headers, notification popovers |
-| **Hero** | 1 | Typography hero banners with callout badges |
-| **Not Found** | 4 | Minimal and interactive 404 error layouts with return navigation |
-| **Pricing** | 4 | Tiered subscription pricing cards, annual billing toggles |
-| **Sidebar** | 2 | Collapsible dashboard shell navigation and compact sidebars |
-| **Table** | 1 | Data tables with sortable columns and pagination |
-| **Team** | 1 | Member profile grid showcases |
-| **Testimonials** | 3 | Social proof cards and testimonial review grids |
+| Category         | Blocks | Description                                                                              |
+| ---------------- | :----: | ---------------------------------------------------------------------------------------- |
+| **AI Elements**  |   5    | Model selectors, floating chat triggers, prompt inputs, reasoning shells                 |
+| **Auth**         |   4    | Glassmorphic authentication cards, email magic links, gradient backdrops                 |
+| **Buttons**      |   1    | Tactile button collection with aurora refractions, elevated insets, wrap pills           |
+| **Card**         |   10   | Spotlight cursor cards, inverted cards, stat metrics, hover cards, social cards          |
+| **Dialog**       |   1    | Video lightbox modal with fluid triggers                                                 |
+| **DotMates**     |   11   | Expressive SVG character avatars, expression studio playground, individual avatar blocks |
+| **FAQs**         |   3    | Smooth collapsible accordion question sections                                           |
+| **Features**     |   4    | Interactive feature grids, timelines, technology marquee carousels                       |
+| **Footer**       |   2    | Minimalist and multi-column clean footer layouts                                         |
+| **Forms**        |   5    | Validated contact forms, dropzones, onboarding flows, multi-select primitives            |
+| **Header**       |   4    | Floating dual-pill navbars, responsive headers, notification popovers                    |
+| **Hero**         |   1    | Typography hero banners with callout badges                                              |
+| **Not Found**    |   4    | Minimal and interactive 404 error layouts with return navigation                         |
+| **Pricing**      |   4    | Tiered subscription pricing cards, annual billing toggles                                |
+| **Sidebar**      |   2    | Collapsible dashboard shell navigation and compact sidebars                              |
+| **Table**        |   1    | Data tables with sortable columns and pagination                                         |
+| **Team**         |   1    | Member profile grid showcases                                                            |
+| **Testimonials** |   3    | Social proof cards and testimonial review grids                                          |
 
 ## Local Development
 

@@ -52,7 +52,7 @@ export default function FeatureGrid01() {
           return (
             <div
               key={feature.title}
-              className="group/card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/70 bg-card p-4 text-card-foreground shadow-xs transition-all duration-300 hover:border-[#0055FF]/40 hover:shadow-[#0055FF]/10 hover:shadow-sm sm:p-6">
+              className="group/card border-border/70 bg-card text-card-foreground relative flex flex-col justify-between overflow-hidden rounded-2xl border p-4 shadow-xs transition-all duration-300 hover:border-[#0055FF]/40 hover:shadow-sm hover:shadow-[#0055FF]/10 sm:p-6">
               {/* Corner Ambient Glow on hover */}
               <div
                 className={cn(
@@ -63,19 +63,19 @@ export default function FeatureGrid01() {
 
               <div className="relative z-10 flex h-full flex-col">
                 {/* Tactile Inset Shadow Icon Badge from Resume Builder */}
-                <div className="inset-shadow-[#e9e8e5] inset-shadow-xs mb-4 flex size-10 items-center justify-center rounded-xl border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs">
+                <div className="mb-4 flex size-10 items-center justify-center rounded-xl border border-[#0055FF] bg-[#0055FF] bg-gradient-to-b from-[#0055FF] to-[#0048D9] text-white shadow-xs inset-shadow-xs inset-shadow-[#e9e8e5]">
                   <Icon className="size-5" />
                 </div>
 
-                <h3 className="mb-2 font-medium text-foreground text-lg tracking-tight">
+                <h3 className="text-foreground mb-2 text-lg font-medium tracking-tight">
                   {feature.title}
                 </h3>
 
-                <p className="flex-1 text-muted-foreground text-xs leading-relaxed sm:text-sm">
+                <p className="text-muted-foreground flex-1 text-xs leading-relaxed sm:text-sm">
                   {feature.description}
                 </p>
 
-                <div className="mt-6 flex cursor-pointer items-center gap-1 font-medium text-foreground text-xs transition-colors group-hover/card:text-[#0055FF]">
+                <div className="text-foreground mt-6 flex cursor-pointer items-center gap-1 text-xs font-medium transition-colors group-hover/card:text-[#0055FF]">
                   <span>{feature.linkText}</span>
                   <ChevronRight className="size-3.5 transition-transform group-hover/card:translate-x-1" />
                 </div>

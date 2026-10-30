@@ -29,13 +29,13 @@ export function ErrorState({
     <div
       className={cn(
         "flex flex-col items-center justify-center gap-6 px-4 text-center",
-        fullScreen ? "min-h-screen bg-background" : "mx-auto min-h-[60vh] max-w-7xl sm:px-6",
+        fullScreen ? "bg-background min-h-screen" : "mx-auto min-h-[60vh] max-w-7xl sm:px-6",
         className,
       )}>
       <div className="space-y-2">
-        <h2 className="font-medium text-2xl text-foreground tracking-tight">{title}</h2>
-        <p className="max-w-md text-muted-foreground text-sm leading-relaxed">{description}</p>
-        {digest && <p className="font-mono text-muted-foreground/60 text-xs">Error ID: {digest}</p>}
+        <h2 className="text-foreground text-2xl font-medium tracking-tight">{title}</h2>
+        <p className="text-muted-foreground max-w-md text-sm leading-relaxed">{description}</p>
+        {digest && <p className="text-muted-foreground/60 font-mono text-xs">Error ID: {digest}</p>}
       </div>
       <div className="flex items-center gap-3">
         {onRetry && (

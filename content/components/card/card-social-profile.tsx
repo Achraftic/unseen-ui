@@ -140,7 +140,7 @@ export default function CardSocialProfile() {
 
   return (
     <div className="flex w-full items-center justify-center p-2 sm:p-8">
-      <div className="w-full max-w-md overflow-hidden rounded-4xl bg-card text-card-foreground shadow-none">
+      <div className="bg-card text-card-foreground w-full max-w-md overflow-hidden rounded-4xl shadow-none">
         {/* Cover Banner */}
         <div className="relative h-32 w-full overflow-hidden sm:h-36">
           <Image
@@ -172,7 +172,7 @@ export default function CardSocialProfile() {
           {/* Avatar with Story Ring */}
           <div className="-mt-12 flex flex-wrap items-end justify-between gap-3 sm:-mt-14 sm:flex-nowrap">
             <div className="group relative">
-              <div className="relative size-20 overflow-hidden rounded-full bg-muted ring-4 ring-card sm:size-24">
+              <div className="bg-muted ring-card relative size-20 overflow-hidden rounded-full ring-4 sm:size-24">
                 <Image
                   src="https://images.unsplash.com/photo-1740252117012-bb53ad05e370?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D0"
                   alt="Elena Rostova"
@@ -181,7 +181,7 @@ export default function CardSocialProfile() {
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
-              <div className="absolute right-1 bottom-1 flex size-5 items-center justify-center rounded-full bg-foreground text-background shadow-xs">
+              <div className="bg-foreground text-background absolute right-1 bottom-1 flex size-5 items-center justify-center rounded-full shadow-xs">
                 <Check className="size-3 stroke-[3]" />
               </div>
             </div>
@@ -192,7 +192,7 @@ export default function CardSocialProfile() {
                 type="button"
                 variant={isFollowing ? "secondary" : "default"}
                 onClick={toggleFollow}
-                className="h-8 px-3.5 font-medium text-xs shadow-none transition-all active:scale-95 sm:h-9 sm:px-5">
+                className="h-8 px-3.5 text-xs font-medium shadow-none transition-all active:scale-95 sm:h-9 sm:px-5">
                 {isFollowing ? (
                   <>
                     <Check className="mr-1.5 size-3.5" />
@@ -206,7 +206,7 @@ export default function CardSocialProfile() {
               <Button
                 type="button"
                 variant="secondary"
-                className="h-8 px-3 font-medium text-xs shadow-none active:scale-95 sm:h-9 sm:px-4">
+                className="h-8 px-3 text-xs font-medium shadow-none active:scale-95 sm:h-9 sm:px-4">
                 Message
               </Button>
 
@@ -224,12 +224,12 @@ export default function CardSocialProfile() {
           {/* User Details */}
           <div className="mt-4 space-y-1.5 text-left">
             <div className="flex items-center gap-2">
-              <h3 className="font-medium text-foreground text-lg tracking-tight sm:text-xl">
+              <h3 className="text-foreground text-lg font-medium tracking-tight sm:text-xl">
                 Elena Rostova
               </h3>
               <Badge
                 variant="secondary"
-                className="rounded-md px-1.5 py-0.5 font-normal text-[10px]">
+                className="rounded-md px-1.5 py-0.5 text-[10px] font-normal">
                 Designer
               </Badge>
             </div>
@@ -237,8 +237,8 @@ export default function CardSocialProfile() {
               Product Designer & Spatial Interface Architect. Crafting clean monochrome UI systems
               and mobile experiences.
             </p>
-            <div className="flex items-center gap-1.5 pt-1 font-medium text-foreground text-xs">
-              <Link2 className="size-3.5 text-muted-foreground" />
+            <div className="text-foreground flex items-center gap-1.5 pt-1 text-xs font-medium">
+              <Link2 className="text-muted-foreground size-3.5" />
               <a href="#profile" className="underline-offset-4 hover:underline">
                 elenarostova.design
               </a>
@@ -246,30 +246,30 @@ export default function CardSocialProfile() {
           </div>
 
           {/* Metrics Stats Bar */}
-          <div className="mt-6 grid grid-cols-3 rounded-2xl bg-muted/40 p-3 text-center">
+          <div className="bg-muted/40 mt-6 grid grid-cols-3 rounded-2xl p-3 text-center">
             <div className="space-y-0.5">
-              <p className="font-medium text-foreground text-sm sm:text-base">142</p>
-              <p className="text-[11px] text-muted-foreground">Posts</p>
+              <p className="text-foreground text-sm font-medium sm:text-base">142</p>
+              <p className="text-muted-foreground text-[11px]">Posts</p>
             </div>
             <div className="space-y-0.5">
-              <p className="font-medium text-foreground text-sm sm:text-base">
+              <p className="text-foreground text-sm font-medium sm:text-base">
                 {formatNumber(followerCount)}
               </p>
-              <p className="text-[11px] text-muted-foreground">Followers</p>
+              <p className="text-muted-foreground text-[11px]">Followers</p>
             </div>
             <div className="space-y-0.5">
-              <p className="font-medium text-foreground text-sm sm:text-base">486</p>
-              <p className="text-[11px] text-muted-foreground">Following</p>
+              <p className="text-foreground text-sm font-medium sm:text-base">486</p>
+              <p className="text-muted-foreground text-[11px]">Following</p>
             </div>
           </div>
 
           {/* Tabs Navigation */}
-          <div className="mt-6 flex items-center justify-around gap-1 border-border/40 border-t pt-3">
+          <div className="border-border/40 mt-6 flex items-center justify-around gap-1 border-t pt-3">
             <Button
               type="button"
               variant="ghost"
               onClick={() => setActiveTab("posts")}
-              className={`flex-1 rounded-xl py-2 font-medium text-xs shadow-none ${
+              className={`flex-1 rounded-xl py-2 text-xs font-medium shadow-none ${
                 activeTab === "posts"
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -281,7 +281,7 @@ export default function CardSocialProfile() {
               type="button"
               variant="ghost"
               onClick={() => setActiveTab("reels")}
-              className={`flex-1 rounded-xl py-2 font-medium text-xs shadow-none ${
+              className={`flex-1 rounded-xl py-2 text-xs font-medium shadow-none ${
                 activeTab === "reels"
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -293,7 +293,7 @@ export default function CardSocialProfile() {
               type="button"
               variant="ghost"
               onClick={() => setActiveTab("saved")}
-              className={`flex-1 rounded-xl py-2 font-medium text-xs shadow-none ${
+              className={`flex-1 rounded-xl py-2 text-xs font-medium shadow-none ${
                 activeTab === "saved"
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -309,7 +309,7 @@ export default function CardSocialProfile() {
               <div
                 key={post.id}
                 onClick={(e) => toggleLike(post.id, e)}
-                className="group relative aspect-square cursor-pointer overflow-hidden bg-muted">
+                className="group bg-muted relative aspect-square cursor-pointer overflow-hidden">
                 <Image
                   src={post.image}
                   alt={`Post by Elena Rostova`}
@@ -320,7 +320,7 @@ export default function CardSocialProfile() {
 
                 {/* Hover Like Overlay */}
                 <div className="absolute inset-0 flex items-center justify-center gap-3 bg-black/50 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  <div className="flex items-center gap-1 font-medium text-xs">
+                  <div className="flex items-center gap-1 text-xs font-medium">
                     <Heart
                       className={`size-3.5 ${
                         post.isLiked ? "fill-white text-white" : "text-white"
@@ -328,7 +328,7 @@ export default function CardSocialProfile() {
                     />
                     <span>{post.likes}</span>
                   </div>
-                  <div className="flex items-center gap-1 font-medium text-xs">
+                  <div className="flex items-center gap-1 text-xs font-medium">
                     <MessageCircle className="size-3.5 fill-white text-white" />
                     <span>{post.comments}</span>
                   </div>

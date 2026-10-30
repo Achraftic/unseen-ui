@@ -64,15 +64,15 @@ export default function Pricing04() {
     <div className="w-full max-w-6xl px-1 py-8 sm:px-6">
       {/* Header */}
       <div className="mx-auto mb-10 max-w-2xl text-center">
-        <h2 className="font-semibold text-3xl text-foreground tracking-tight sm:text-4xl">
+        <h2 className="text-foreground text-3xl font-semibold tracking-tight sm:text-4xl">
           Predictable Plan
         </h2>
-        <p className="mt-1 text-muted-foreground text-sm sm:text-base">
+        <p className="text-muted-foreground mt-1 text-sm sm:text-base">
           Choose the right plan for you needs.
         </p>
 
         {/* Billing switcher */}
-        <div className="mt-6 inline-flex items-center rounded-full border border-border bg-card p-1 text-card-foreground">
+        <div className="border-border bg-card text-card-foreground mt-6 inline-flex items-center rounded-full border p-1">
           <Button
             type="button"
             size="sm"
@@ -90,7 +90,7 @@ export default function Pricing04() {
             <span>Annual</span>
             <span
               className={cn(
-                "rounded-full px-1.5 py-0.5 font-semibold text-[10px]",
+                "rounded-full px-1.5 py-0.5 text-[10px] font-semibold",
                 billingCycle === "annually"
                   ? "bg-primary-foreground/20 text-primary-foreground"
                   : "bg-primary/10 text-primary",
@@ -110,19 +110,19 @@ export default function Pricing04() {
             <div
               key={plan.name}
               className={cn(
-                "relative flex flex-col justify-between rounded-3xl border bg-card p-4 text-card-foreground shadow-xs transition-all duration-300",
+                "bg-card text-card-foreground relative flex flex-col justify-between rounded-3xl border p-4 shadow-xs transition-all duration-300",
               )}>
               <div>
                 <div
                   className={cn(
-                    "rounded-3xl p-6 shadow shadow-foreground/20",
+                    "shadow-foreground/20 rounded-3xl p-6 shadow",
                     plan.popular
                       ? "bg-linear-to-r from-indigo-50 to-indigo-200"
                       : "bg-linear-to-b from-zinc-100 to-zinc-200/80 dark:from-zinc-700 dark:to-zinc-800",
                   )}>
                   <h3
                     className={cn(
-                      "font-medium text-xl",
+                      "text-xl font-medium",
                       plan.popular ? "text-black" : "text-foreground",
                     )}>
                     {plan.name}
@@ -138,7 +138,7 @@ export default function Pricing04() {
                   <div className="mt-6 flex items-baseline gap-1.5">
                     <span
                       className={cn(
-                        "font-semibold text-4xl tracking-tight",
+                        "text-4xl font-semibold tracking-tight",
                         plan.popular ? "text-black" : "text-foreground",
                       )}>
                       ${price}
@@ -171,8 +171,8 @@ export default function Pricing04() {
                     {plan.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-center gap-2.5 font-bold text-foreground text-xs">
-                        <div className="flex size-4 shrink-0 items-center justify-center text-foreground">
+                        className="text-foreground flex items-center gap-2.5 text-xs font-bold">
+                        <div className="text-foreground flex size-4 shrink-0 items-center justify-center">
                           <Check className="size-2.5 stroke-[2.5]" />
                         </div>
                         <span>{feature}</span>

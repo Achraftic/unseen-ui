@@ -34,13 +34,13 @@ export default function Features01() {
     <section className="w-full py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-12 text-center sm:mb-16">
-          <span className="font-medium text-muted-foreground text-xs uppercase tracking-wider">
+          <span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
             Capabilities
           </span>
-          <h2 className="mt-3 font-medium text-3xl text-foreground tracking-tight sm:text-4xl">
+          <h2 className="text-foreground mt-3 text-3xl font-medium tracking-tight sm:text-4xl">
             Everything You Need To Scale
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-muted-foreground text-sm sm:text-base">
+          <p className="text-muted-foreground mx-auto mt-3 max-w-2xl text-sm sm:text-base">
             Architected for speed, modularity, and high-conversion user experiences.
           </p>
         </div>
@@ -49,13 +49,13 @@ export default function Features01() {
           {features.map((f) => (
             <div
               key={f.title}
-              className="flex flex-col justify-between rounded-3xl bg-card p-6 text-card-foreground shadow-none transition-transform duration-200 ease-out sm:p-8">
+              className="bg-card text-card-foreground flex flex-col justify-between rounded-3xl p-6 shadow-none transition-transform duration-200 ease-out sm:p-8">
               <div>
-                <div className="mb-6 flex size-12 items-center justify-center rounded-md bg-muted text-foreground">
+                <div className="bg-muted text-foreground mb-6 flex size-12 items-center justify-center rounded-md">
                   <f.icon className="size-6" />
                 </div>
-                <h3 className="font-medium text-foreground text-xl tracking-tight">{f.title}</h3>
-                <p className="mt-3 text-muted-foreground text-sm leading-relaxed">{f.desc}</p>
+                <h3 className="text-foreground text-xl font-medium tracking-tight">{f.title}</h3>
+                <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{f.desc}</p>
               </div>
             </div>
           ))}

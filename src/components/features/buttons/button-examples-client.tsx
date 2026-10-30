@@ -120,8 +120,8 @@ export function ButtonExamplesClient({
   return (
     <div className="mt-16 space-y-12">
       {/* Examples Header */}
-      <div className="space-y-1 border-border/60 border-b pb-3">
-        <h2 className="font-medium text-foreground text-xl tracking-tight">Examples</h2>
+      <div className="border-border/60 space-y-1 border-b pb-3">
+        <h2 className="text-foreground text-xl font-medium tracking-tight">Examples</h2>
         <p className="text-muted-foreground text-sm">
           {isSocialAuth
             ? "Explore solid contrast and compact icon variations with copy-ready code snippets."
@@ -133,7 +133,7 @@ export function ButtonExamplesClient({
       {SizesComp && (
         <div className="space-y-4">
           <div className="space-y-1">
-            <h3 className="font-medium text-base text-foreground tracking-tight">
+            <h3 className="text-foreground text-base font-medium tracking-tight">
               {isSocialAuth ? "Solid Contrast" : "Sizes"}
             </h3>
             <p className="text-muted-foreground text-xs leading-relaxed">
@@ -142,19 +142,19 @@ export function ButtonExamplesClient({
               ) : (
                 <>
                   Available in 4 engineered scale options:{" "}
-                  <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                  <code className="bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-[11px]">
                     xs
                   </code>
                   ,{" "}
-                  <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                  <code className="bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-[11px]">
                     sm
                   </code>
                   ,{" "}
-                  <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                  <code className="bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-[11px]">
                     default
                   </code>
                   , and{" "}
-                  <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                  <code className="bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-[11px]">
                     lg
                   </code>
                   .
@@ -164,7 +164,7 @@ export function ButtonExamplesClient({
           </div>
 
           <Tabs defaultValue="preview" className="w-full">
-            <div className="flex items-center justify-between border-border/80 border-b pb-2">
+            <div className="border-border/80 flex items-center justify-between border-b pb-2">
               <TabsList variant="default">
                 <TabsTrigger value="preview">Preview</TabsTrigger>
                 <TabsTrigger value="code">Code</TabsTrigger>
@@ -173,7 +173,7 @@ export function ButtonExamplesClient({
             </div>
 
             <TabsContent value="preview" className="mt-3">
-              <div className="flex min-h-[160px] w-full items-center justify-center rounded-2xl border border-border/80 bg-card/60 p-6 transition-colors sm:p-10">
+              <div className="border-border/80 bg-card/60 flex min-h-[160px] w-full items-center justify-center rounded-2xl border p-6 transition-colors sm:p-10">
                 <SizesComp />
               </div>
             </TabsContent>
@@ -189,7 +189,7 @@ export function ButtonExamplesClient({
       {IconComp && (
         <div className="space-y-4">
           <div className="space-y-1">
-            <h3 className="font-medium text-base text-foreground tracking-tight">
+            <h3 className="text-foreground text-base font-medium tracking-tight">
               {isSocialAuth ? "Compact Icon" : "With Icon"}
             </h3>
             <p className="text-muted-foreground text-xs leading-relaxed">
@@ -200,7 +200,7 @@ export function ButtonExamplesClient({
           </div>
 
           <Tabs defaultValue="preview" className="w-full">
-            <div className="flex items-center justify-between border-border/80 border-b pb-2">
+            <div className="border-border/80 flex items-center justify-between border-b pb-2">
               <TabsList variant="default">
                 <TabsTrigger value="preview">Preview</TabsTrigger>
                 <TabsTrigger value="code">Code</TabsTrigger>
@@ -209,7 +209,7 @@ export function ButtonExamplesClient({
             </div>
 
             <TabsContent value="preview" className="mt-3">
-              <div className="flex min-h-[160px] w-full items-center justify-center rounded-2xl border border-border/80 bg-card/60 p-6 transition-colors sm:p-10">
+              <div className="border-border/80 bg-card/60 flex min-h-[160px] w-full items-center justify-center rounded-2xl border p-6 transition-colors sm:p-10">
                 <IconComp />
               </div>
             </TabsContent>

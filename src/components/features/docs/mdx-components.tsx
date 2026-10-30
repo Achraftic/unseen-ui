@@ -80,7 +80,7 @@ async function MdxPre({ children, className, ...props }: React.ComponentProps<"p
   return (
     <CodeSnippet code={textContent} codeHtml={codeHtml} className="my-5" maxHeight="max-h-[550px]">
       {!codeHtml && (
-        <pre className="overflow-x-auto font-mono text-foreground text-xs" {...props}>
+        <pre className="text-foreground overflow-x-auto font-mono text-xs" {...props}>
           {children}
         </pre>
       )}
@@ -91,36 +91,36 @@ async function MdxPre({ children, className, ...props }: React.ComponentProps<"p
 export const mdxComponents = {
   h1: (props: React.ComponentProps<"h1">) => (
     <h1
-      className="mb-3 font-medium text-2xl text-foreground tracking-tight sm:text-3xl"
+      className="text-foreground mb-3 text-2xl font-medium tracking-tight sm:text-3xl"
       {...props}
     />
   ),
   h2: (props: React.ComponentProps<"h2">) => (
     <h2
-      className="mt-8 mb-3 scroll-mt-20 font-medium text-foreground text-lg tracking-tight sm:text-xl"
+      className="text-foreground mt-8 mb-3 scroll-mt-20 text-lg font-medium tracking-tight sm:text-xl"
       {...props}
     />
   ),
   h3: (props: React.ComponentProps<"h3">) => (
     <h3
-      className="mt-5 mb-2 scroll-mt-20 font-medium text-foreground text-sm sm:text-base"
+      className="text-foreground mt-5 mb-2 scroll-mt-20 text-sm font-medium sm:text-base"
       {...props}
     />
   ),
   p: (props: React.ComponentProps<"p">) => (
-    <p className="mb-3 text-muted-foreground text-sm leading-relaxed" {...props} />
+    <p className="text-muted-foreground mb-3 text-sm leading-relaxed" {...props} />
   ),
   ul: (props: React.ComponentProps<"ul">) => (
-    <ul className="mb-3 list-disc space-y-1 pl-5 text-muted-foreground text-sm" {...props} />
+    <ul className="text-muted-foreground mb-3 list-disc space-y-1 pl-5 text-sm" {...props} />
   ),
   ol: (props: React.ComponentProps<"ol">) => (
-    <ol className="mb-3 list-decimal space-y-1 pl-5 text-muted-foreground text-sm" {...props} />
+    <ol className="text-muted-foreground mb-3 list-decimal space-y-1 pl-5 text-sm" {...props} />
   ),
   li: (props: React.ComponentProps<"li">) => <li className="leading-relaxed" {...props} />,
   a: ({ href = "#", ...props }: React.ComponentProps<"a">) => (
     <Link
       href={href}
-      className="border-foreground/60 border-b font-medium text-foreground transition-colors hover:border-foreground hover:text-muted-foreground"
+      className="border-foreground/60 text-foreground hover:border-foreground hover:text-muted-foreground border-b font-medium transition-colors"
       {...props}
     />
   ),
@@ -133,7 +133,7 @@ export const mdxComponents = {
     return (
       <code
         className={cn(
-          "rounded-md border border-border/70 bg-muted/60 px-1.5 py-0.5 font-mono text-[12.5px] text-foreground",
+          "border-border/70 bg-muted/60 text-foreground rounded-md border px-1.5 py-0.5 font-mono text-[12.5px]",
           className,
         )}
         {...props}
@@ -141,24 +141,24 @@ export const mdxComponents = {
     );
   },
   table: (props: React.ComponentProps<"table">) => (
-    <div className="my-4 overflow-hidden rounded-xl border border-border bg-card text-card-foreground">
+    <div className="border-border bg-card text-card-foreground my-4 overflow-hidden rounded-xl border">
       <Table {...props} />
     </div>
   ),
   thead: (props: React.ComponentProps<"thead">) => (
-    <TableHeader className="bg-muted/40 font-medium text-foreground" {...props} />
+    <TableHeader className="bg-muted/40 text-foreground font-medium" {...props} />
   ),
   tbody: (props: React.ComponentProps<"tbody">) => <TableBody {...props} />,
   tr: (props: React.ComponentProps<"tr">) => <TableRow {...props} />,
   th: (props: React.ComponentProps<"th">) => (
     <TableHead
-      className="h-9 px-3.5 py-2 font-medium text-foreground text-xs uppercase tracking-wider"
+      className="text-foreground h-9 px-3.5 py-2 text-xs font-medium tracking-wider uppercase"
       {...props}
     />
   ),
   td: (props: React.ComponentProps<"td">) => (
     <TableCell
-      className="whitespace-normal px-3.5 py-2.5 align-top text-muted-foreground text-xs leading-relaxed sm:text-sm"
+      className="text-muted-foreground px-3.5 py-2.5 align-top text-xs leading-relaxed whitespace-normal sm:text-sm"
       {...props}
     />
   ),
@@ -168,7 +168,7 @@ export const mdxComponents = {
   TabsList: (props: React.ComponentProps<typeof TabsList>) => (
     <TabsList
       className={cn(
-        "inline-flex h-8 items-center justify-start rounded-lg bg-muted p-0.5 text-muted-foreground",
+        "bg-muted text-muted-foreground inline-flex h-8 items-center justify-start rounded-lg p-0.5",
         props.className,
       )}
       {...props}
@@ -177,7 +177,7 @@ export const mdxComponents = {
   TabsTrigger: (props: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
       className={cn(
-        "rounded-md px-2.5 py-1 font-medium text-xs transition-all data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-xs dark:data-[state=active]:bg-card dark:data-[state=active]:text-card-foreground",
+        "data-[state=active]:bg-background data-[state=active]:text-foreground dark:data-[state=active]:bg-card dark:data-[state=active]:text-card-foreground rounded-md px-2.5 py-1 text-xs font-medium transition-all data-[state=active]:shadow-xs",
         props.className,
       )}
       {...props}

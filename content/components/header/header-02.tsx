@@ -20,11 +20,11 @@ export default function Header02() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-background/80 backdrop-blur-md">
+    <header className="bg-background/80 sticky top-0 z-40 w-full backdrop-blur-md">
       <div className="mx-auto flex h-19 max-w-7xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-8">
-          <Link href="/" className="flex items-center gap-2 font-medium text-foreground text-lg">
-            <span className="flex size-7 items-center justify-center rounded-lg bg-primary font-medium text-primary-foreground text-xs">
+          <Link href="/" className="text-foreground flex items-center gap-2 text-lg font-medium">
+            <span className="bg-primary text-primary-foreground flex size-7 items-center justify-center rounded-lg text-xs font-medium">
               U
             </span>
             <span>UnseenUI</span>
@@ -35,7 +35,7 @@ export default function Header02() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="font-medium text-muted-foreground text-sm transition-colors hover:text-foreground">
+                className="text-muted-foreground hover:text-foreground text-sm font-medium transition-colors">
                 {link.label}
               </Link>
             ))}
@@ -44,11 +44,11 @@ export default function Header02() {
 
         <div className="hidden items-center gap-3 md:flex">
           <div className="relative flex items-center">
-            <Search className="absolute left-3 size-4 text-muted-foreground" />
+            <Search className="text-muted-foreground absolute left-3 size-4" />
             <input
               type="text"
               placeholder="Search components..."
-              className="h-9 w-56 rounded-full border border-border bg-muted/50 pr-4 pl-9 text-foreground text-xs placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
+              className="border-border bg-muted/50 text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-ring h-9 w-56 rounded-full border pr-4 pl-9 text-xs focus:ring-1 focus:outline-none"
             />
           </div>
 
@@ -63,7 +63,7 @@ export default function Header02() {
           variant="ghost"
           size="icon"
           onClick={() => setIsOpen(!isOpen)}
-          className="size-8 text-muted-foreground hover:text-foreground md:hidden"
+          className="text-muted-foreground hover:text-foreground size-8 md:hidden"
           aria-label="Toggle navigation">
           {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </Button>
@@ -72,11 +72,11 @@ export default function Header02() {
       {isOpen && (
         <div className="bg-background p-4 shadow-lg md:hidden">
           <div className="relative mb-3 flex items-center">
-            <Search className="absolute left-3 size-4 text-muted-foreground" />
+            <Search className="text-muted-foreground absolute left-3 size-4" />
             <input
               type="text"
               placeholder="Search components..."
-              className="h-9 w-full rounded-full border border-border bg-muted/50 pr-4 pl-9 text-foreground text-xs placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
+              className="border-border bg-muted/50 text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-ring h-9 w-full rounded-full border pr-4 pl-9 text-xs focus:ring-1 focus:outline-none"
             />
           </div>
           <nav className="flex flex-col space-y-3">
@@ -85,7 +85,7 @@ export default function Header02() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="font-medium text-muted-foreground text-sm hover:text-foreground">
+                className="text-muted-foreground hover:text-foreground text-sm font-medium">
                 {link.label}
               </Link>
             ))}

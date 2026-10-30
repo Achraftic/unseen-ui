@@ -25,7 +25,7 @@ export function DotmatesUsageExamples({ highlightedCodeMap = {} }: DotmatesUsage
       {/* Minimalist Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-0.5">
-          <h2 className="font-medium text-foreground text-xl tracking-tight">Usage</h2>
+          <h2 className="text-foreground text-xl font-medium tracking-tight">Usage</h2>
           <p className="text-muted-foreground text-xs">Preview and code examples.</p>
         </div>
 
@@ -42,7 +42,7 @@ export function DotmatesUsageExamples({ highlightedCodeMap = {} }: DotmatesUsage
       </div>
 
       {/* Main Minimalist Split Card: Preview & Real IDE Code */}
-      <div className="grid grid-cols-1 items-stretch gap-4 rounded-3xl bg-card p-4 shadow-none sm:p-6 lg:grid-cols-12">
+      <div className="bg-card grid grid-cols-1 items-stretch gap-4 rounded-3xl p-4 shadow-none sm:p-6 lg:grid-cols-12">
         <DotmatesUsagePreview activeTab={activeTab} />
         <DotmatesUsageCodeViewer example={activeExample} codeHtml={codeHtml} />
       </div>

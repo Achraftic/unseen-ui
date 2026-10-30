@@ -35,10 +35,10 @@ export default function AiFeedbackModal() {
     <div className="w-full max-w-xl p-2 sm:p-4">
       {submitted ? (
         <div className="flex flex-col items-center justify-center space-y-2 py-6 text-center">
-          <div className="flex size-10 items-center justify-center rounded-full bg-muted text-foreground">
+          <div className="bg-muted text-foreground flex size-10 items-center justify-center rounded-full">
             <Check className="size-5" />
           </div>
-          <h4 className="font-medium text-foreground text-sm">Feedback Submitted</h4>
+          <h4 className="text-foreground text-sm font-medium">Feedback Submitted</h4>
           <p className="text-muted-foreground text-xs">
             Thank you for helping improve model response quality.
           </p>
@@ -47,11 +47,11 @@ export default function AiFeedbackModal() {
         <div className="space-y-5">
           {/* Header */}
           <div className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-xl bg-muted text-foreground">
+            <div className="bg-muted text-foreground flex size-8 items-center justify-center rounded-xl">
               <ThumbsDown className="size-4" />
             </div>
             <div>
-              <h3 className="font-medium text-foreground text-sm">Provide Output Feedback</h3>
+              <h3 className="text-foreground text-sm font-medium">Provide Output Feedback</h3>
               <p className="text-muted-foreground text-xs">What went wrong with this generation?</p>
             </div>
           </div>
@@ -67,7 +67,7 @@ export default function AiFeedbackModal() {
                   onClick={() => toggleCategory(cat)}
                   className={`rounded-full px-3 py-1 text-xs transition-colors ${
                     isPicked
-                      ? "bg-foreground font-medium text-background"
+                      ? "bg-foreground text-background font-medium"
                       : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
                   }`}>
                   {cat}
@@ -77,13 +77,13 @@ export default function AiFeedbackModal() {
           </div>
 
           {/* Optional comment */}
-          <div className="rounded-2xl bg-muted/30 p-3">
+          <div className="bg-muted/30 rounded-2xl p-3">
             <textarea
               rows={2}
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="What could be improved? (optional)"
-              className="w-full resize-none bg-transparent text-foreground text-xs placeholder:text-muted-foreground focus:outline-none"
+              className="text-foreground placeholder:text-muted-foreground w-full resize-none bg-transparent text-xs focus:outline-none"
             />
           </div>
 
