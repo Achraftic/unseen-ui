@@ -41,6 +41,7 @@ export function BlockViewportControls({
           value="100"
           onClick={() => onResizePreset(100)}
           aria-label="Desktop viewport (100%)"
+          className="max-sm:hidden"
           title="Desktop (100%)">
           <Monitor className="size-3.5" aria-hidden="true" />
           <span className="sr-only">Desktop (100%)</span>
@@ -51,6 +52,7 @@ export function BlockViewportControls({
           value="65"
           onClick={() => onResizePreset(65)}
           aria-label="Tablet viewport (65%)"
+           className="max-sm:hidden"
           title="Tablet (65%)">
           <Tablet className="size-3.5" aria-hidden="true" />
           <span className="sr-only">Tablet (65%)</span>
@@ -61,12 +63,14 @@ export function BlockViewportControls({
           value="35"
           onClick={() => onResizePreset(35)}
           aria-label="Mobile viewport (35%)"
+           className="max-sm:hidden"
           title="Mobile (35%)">
           <Smartphone className="size-3.5" aria-hidden="true" />
           <span className="sr-only">Mobile (35%)</span>
         </TabsTrigger>
 
         <Separator
+        
           orientation="vertical"
           className="mx-1 data-[orientation=vertical]:h-4 max-sm:hidden"
         />

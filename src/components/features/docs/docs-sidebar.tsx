@@ -206,7 +206,7 @@ export function DocsSidebar({
       <div className="relative shrink-0">
         <Search
           aria-hidden="true"
-          className="text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-1/2"
+          className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2"
         />
         <SidebarInput
           type="search"
@@ -214,7 +214,7 @@ export function DocsSidebar({
           aria-label="Filter documentation and component blocks"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="border-border bg-card focus:border-foreground/60! rounded-sm pl-8 text-xs transition-colors ease-in-out focus:ring-0!"
+          className=" bg-card  rounded-sm pl-8 text-xs! transition-colors ease-in-out focus:ring-0!  inset-control-shadow border-0 focus:outline-foregorund!    "
         />
       </div>
 
