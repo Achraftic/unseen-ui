@@ -102,9 +102,10 @@ export function DotmatesHeroSection() {
       className="mx-auto max-w-4xl text-center">
       <motion.h1
         variants={itemVariants}
-        className="mt-2 text-4xl tracking-tight sm:text-5xl md:text-6xl">
+       className="lea from-foreground via-foreground/90 to-foreground/70 max-w-md bg-linear-to-b bg-clip-text  text-4xl text-center font-light tracking-tight text-transparent sm:max-w-xl sm:text-6xl sm:leading-tight mx-auto">
         Meet the DotMates
       </motion.h1>
+      
 
       <motion.p
         variants={itemVariants}

@@ -87,7 +87,7 @@ export function CliCommand({
   return (
     <div
       className={cn(
-        "bg-accent inset-control-shadow inline-flex items-center rounded-md p-0.5 transition-colors",
+        "bg-accent inset-control-shadow inline-flex items-center rounded-md p-0.5 transition-colors h-9 outline-none! ",
         className,
       )}>
       {/* Segmented Package Manager Switcher */}
@@ -96,7 +96,7 @@ export function CliCommand({
           <Button
             variant="toolbar"
             aria-label={`Select package manager, currently ${packageManager}`}
-            className="hover:bg-background h-8 gap-1.5 rounded-sm border-none px-2 text-xs font-semibold transition-colors">
+            className="hover:bg-background  gap-1.5 rounded-sm border-none w-15.5 h-7 ml-0.5 text-xs font-semibold transition-colors">
             <PackageManagerIcon pm={packageManager} className="size-3" aria-hidden="true" />
             <span>{packageManager}</span>
           </Button>
@@ -157,9 +157,9 @@ export function CliCommand({
         className="text-muted-foreground hover:text-foreground size-7 shrink-0"
         title={`Copy ${packageManager} command: ${activeCommand}`}>
         {copied ? (
-          <Check className="text-success size-3.5" aria-hidden="true" />
+          <Check  aria-hidden="true" />
         ) : (
-          <Copy className="size-3.5" aria-hidden="true" />
+          <Copy  aria-hidden="true" />
         )}
         <span className="sr-only">Copy command</span>
       </Button>
