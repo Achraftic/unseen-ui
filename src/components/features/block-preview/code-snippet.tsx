@@ -44,12 +44,12 @@ export function CodeSnippet({
   return (
     <div
       className={cn(
-        "group inset-control-shadow bg-muted/40 text-card-foreground relative overflow-hidden rounded-md transition-colors p-2  ",
+        "group inset-control-shadow bg-muted/40 text-card-foreground relative overflow-hidden rounded-md p-2 transition-colors",
         className,
       )}>
       {/* Top Header Bar (if title, left controls, or right controls are provided) */}
       {hasHeader ? (
-        <div className="  flex items-center justify-between gap-3 px-3.5 py-2 inset-control-shadow rounded-md bg-background dark:bg-muted text-xs">
+        <div className="inset-control-shadow bg-background dark:bg-muted flex items-center justify-between gap-3 rounded-md px-3.5 py-2 text-xs">
           <div className="flex min-w-0 items-center gap-2">
             {headerLeft}
             {title && (
@@ -62,7 +62,14 @@ export function CodeSnippet({
           <div className="flex items-center gap-2">
             {headerRight}
             {!hideCopy && code && (
-              <CopyButton value={code} variant="ghost" size="icon-xs" className={cn("outline bg-card inset-control-shadow text-foreground hover:bg-background hover size-7 rounded-sm")}/>
+              <CopyButton
+                value={code}
+                variant="ghost"
+                size="icon-xs"
+                className={cn(
+                  "bg-card inset-control-shadow text-foreground hover:bg-background hover size-7 rounded-sm outline",
+                )}
+              />
             )}
           </div>
         </div>
@@ -75,7 +82,9 @@ export function CodeSnippet({
               value={code}
               variant="ghost"
               size="icon-xs"
-              className={cn("outline bg-background inset-control-shadow text-foreground hover:bg-background hover sm:size-7 size-6.5 rounded-sm")}
+              className={cn(
+                "bg-background inset-control-shadow text-foreground hover:bg-background hover size-6.5 rounded-sm outline sm:size-7",
+              )}
             />
           </div>
         )
@@ -88,9 +97,9 @@ export function CodeSnippet({
             className={cn(
               "not-typeset p-4 font-mono text-xs leading-relaxed",
               !hasHeader && !hideCopy && code ? "pr-12" : "",
-              "[&_.shiki]:m-0! [&_.shiki]:outline-none! [&_.shiki]:bg-transparent! [&_.shiki]:p-0!",
-              "[&_pre]:m-0! [&_pre]:overflow-visible! [&_pre]:rounded-none! [&_pre]:outline-none! [&_pre]:bg-transparent! [&_pre]:p-0!",
-              "[&_code]:outline-none! [&_code]:bg-transparent! [&_code]:p-0! [&_code]:font-mono! [&_code]:text-xs!",
+              "[&_.shiki]:m-0! [&_.shiki]:bg-transparent! [&_.shiki]:p-0! [&_.shiki]:outline-none!",
+              "[&_pre]:m-0! [&_pre]:overflow-visible! [&_pre]:rounded-none! [&_pre]:bg-transparent! [&_pre]:p-0! [&_pre]:outline-none!",
+              "[&_code]:bg-transparent! [&_code]:p-0! [&_code]:font-mono! [&_code]:text-xs! [&_code]:outline-none!",
             )}
             dangerouslySetInnerHTML={{ __html: codeHtml }}
           />
@@ -99,7 +108,7 @@ export function CodeSnippet({
             className={cn(
               "not-typeset text-foreground p-4 font-mono text-xs leading-relaxed",
               !hasHeader && !hideCopy && code ? "pr-12" : "",
-              "[&_pre]:m-0! [&_pre]:rounded-none! [&_pre]:outline-none! [&_pre]:bg-transparent! [&_pre]:p-0!",
+              "[&_pre]:m-0! [&_pre]:rounded-none! [&_pre]:bg-transparent! [&_pre]:p-0! [&_pre]:outline-none!",
               "[&_code]:bg-transparent! [&_code]:p-0! [&_code]:font-mono! [&_code]:text-xs!",
             )}>
             {children}
@@ -107,7 +116,7 @@ export function CodeSnippet({
         ) : (
           <pre
             className={cn(
-              "not-typeset text-foreground m-0! overflow-x-auto outline-none! bg-transparent! p-4 font-mono text-xs leading-relaxed",
+              "not-typeset text-foreground m-0! overflow-x-auto bg-transparent! p-4 font-mono text-xs leading-relaxed outline-none!",
               !hasHeader && !hideCopy && code ? "pr-12" : "",
             )}>
             {prefix && <span className="text-muted-foreground/60 mr-2 select-none">{prefix}</span>}

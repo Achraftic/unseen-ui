@@ -6,7 +6,7 @@ export interface DotmatesUsagePreviewProps {
 
 export function DotmatesUsagePreview({ activeTab }: DotmatesUsagePreviewProps) {
   return (
-    <div className=" flex min-h-[220px] flex-col items-center justify-center rounded-2xl p-6 lg:col-span-5  ">
+    <div className="flex min-h-[220px] flex-col items-center justify-center rounded-2xl p-6 lg:col-span-5">
       {activeTab === "basic" && (
         <div className="flex items-center gap-3.5">
           <div className="transition-transform duration-200 hover:scale-105">

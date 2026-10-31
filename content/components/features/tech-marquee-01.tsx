@@ -65,8 +65,8 @@ function MarqueeRow({ items, reverse = false }: { items: TechItem[]; reverse?: b
             <div
               key={`${tech.name}-${idx}`}
               className="group/item relative flex flex-col items-center justify-center gap-2">
-              <div className="border-border/80 bg-card text-card-foreground hover:border-foreground/30 flex size-14 items-center justify-center rounded-2xl border p-3 shadow-xs transition-all duration-300 hover:scale-110 hover:shadow-sm">
-                <Icon className="size-8 transition-transform duration-300" />
+              <div className="border-border/80 bg-card text-card-foreground hover:border-foreground/30 flex size-20 items-center justify-center rounded-md border p-3 shadow-xs transition-all duration-300 hover:scale-110 hover:shadow-sm">
+                <Icon className="size-10 transition-transform duration-300" />
               </div>
               <span className="bg-foreground text-background pointer-events-none absolute -bottom-6 z-20 rounded-md px-2.5 py-0.5 text-xs font-medium whitespace-nowrap opacity-0 shadow-md transition-all duration-200 group-hover/item:opacity-100">
                 {tech.name}
@@ -81,7 +81,7 @@ function MarqueeRow({ items, reverse = false }: { items: TechItem[]; reverse?: b
 
 export default function TechMarquee01() {
   return (
-    <div className="border-border bg-background relative w-full max-w-4xl overflow-hidden rounded-2xl border p-3 sm:p-8 md:p-10">
+    <div className="relative w-full overflow-hidden p-3 sm:p-8 md:p-10">
       {/* Header */}
       <div className="mb-8 text-center">
         <h3 className="text-foreground text-2xl font-medium tracking-tight sm:text-3xl">

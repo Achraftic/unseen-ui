@@ -102,22 +102,21 @@ export function DotmatesHeroSection() {
       className="mx-auto max-w-4xl text-center">
       <motion.h1
         variants={itemVariants}
-       className="lea from-foreground via-foreground/90 to-foreground/70 max-w-md bg-linear-to-b bg-clip-text  text-4xl text-center font-light tracking-tight text-transparent sm:max-w-xl sm:text-6xl sm:leading-tight mx-auto">
+        className="from-foreground via-foreground/90 to-foreground/70 mx-auto max-w-sm bg-linear-to-b bg-clip-text text-center text-3xl leading-tight font-light tracking-tight text-transparent sm:max-w-xl sm:text-5xl md:text-6xl">
         Meet the DotMates
       </motion.h1>
-      
 
       <motion.p
         variants={itemVariants}
-        className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-relaxed md:text-base">
-        10 charming, customizable SVG characters built for React 19 and Next.js. Parametric
-        geometry, playful facial expressions, and zero external dependencies.
+        className="text-muted-foreground mx-auto mt-3 line-clamp-2 max-w-xs text-xs leading-relaxed sm:mt-4 sm:text-sm md:max-w-xl md:text-base">
+        Playful, customizable SVG characters for React 19 and Next.js, with expressive faces and
+        smooth animations.
       </motion.p>
 
       {/* Aligned Row of DotMates */}
       <motion.div
         variants={avatarsContainerVariants}
-        className="mt-8 flex items-center justify-center gap-1.5 sm:gap-3 md:gap-5">
+        className="mt-8 flex items-center justify-center gap-1.5 sm:mt-12 sm:gap-3 md:gap-5">
         {FLOATING_DOTMATES.map(({ Component, className }, index) => (
           <motion.div
             key={index}

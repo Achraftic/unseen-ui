@@ -32,7 +32,7 @@ export function DocsShell({ categories, children }: DocsShellProps) {
         </aside>
 
         {/* Fluid Main Content Container (No Max Width Restriction) */}
-        <div className="bg-muted/20 dark:inset-shadow-accent mt-4 w-full min-w-0 flex-1 rounded-3xl px-6 py-6 inset-shadow-sm inset-shadow-white sm:px-8 sm:py-8 lg:px-12 dark:inset-shadow-xs">
+        <div className="bg-muted/20 dark:inset-shadow-accent mt-4 w-full min-w-0 flex-1 rounded-2xl px-5 py-5 inset-shadow-sm inset-shadow-white sm:rounded-3xl sm:px-8 sm:py-8 lg:px-12 dark:inset-shadow-xs">
           {children}
         </div>
       </div>

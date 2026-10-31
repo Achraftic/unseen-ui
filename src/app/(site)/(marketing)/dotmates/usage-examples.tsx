@@ -42,7 +42,7 @@ export function DotmatesUsageExamples({ highlightedCodeMap = {} }: DotmatesUsage
       </div>
 
       {/* Main Minimalist Split Card: Preview & Real IDE Code */}
-      <div className="bg-card grid grid-cols-1 items-stretch gap-4 rounded-3xl p-4 shadow-none sm:p-6 lg:grid-cols-12 inset-control-shadow">
+      <div className="bg-card inset-control-shadow grid grid-cols-1 items-stretch gap-4 rounded-3xl p-4 shadow-none sm:p-6 lg:grid-cols-12">
         <DotmatesUsagePreview activeTab={activeTab} />
         <DotmatesUsageCodeViewer example={activeExample} codeHtml={codeHtml} />
       </div>

@@ -436,7 +436,7 @@ body,
 
 /* Reusable UI Block Patterns */
 @utility inset-control-shadow {
-  @apply inset-shadow-2xs  inset-shadow-white/90 outline outline-white/70 dark:outline-0 dark:inset-shadow-xs dark:inset-shadow-foreground/11;
+  @apply inset-shadow-2xs inset-shadow-white/90 outline outline-white/70 dark:outline-0 dark:inset-shadow-xs dark:inset-shadow-foreground/11;
 }
 
 @utility preview-card {
@@ -543,4 +543,9 @@ body,
   to {
     height: 0;
   }
+}
+
+button svg,
+button img {
+  pointer-events: none;
 }

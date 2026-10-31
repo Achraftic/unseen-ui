@@ -33,7 +33,10 @@ export function BlockPreviewCanvas({
   return (
     <ResizablePanelGroup
       orientation="horizontal"
-      className={cn("inset-control-shadow outline! outline-white dark:outline-border relative min-h-[400px] w-full rounded-md", className)}>
+      className={cn(
+        "inset-control-shadow dark:outline-border relative min-h-[400px] w-full rounded-md outline! outline-white",
+        className,
+      )}>
       <ResizablePanel
         id="preview-panel"
         panelRef={panelRef}

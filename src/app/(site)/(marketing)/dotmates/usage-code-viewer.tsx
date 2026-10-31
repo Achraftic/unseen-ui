@@ -9,12 +9,12 @@ export interface DotmatesUsageCodeViewerProps {
 
 export function DotmatesUsageCodeViewer({ example, codeHtml }: DotmatesUsageCodeViewerProps) {
   return (
-    <div className="    lg:col-span-7">
+    <div className="lg:col-span-7">
       <CodeSnippet
         code={example.code}
         codeHtml={codeHtml}
         title={example.filename}
-        className=" rounded-2xl py-4 px-4 "
+        className="rounded-2xl px-4 py-4"
         maxHeight="max-h-[350px]"
       />
     </div>
