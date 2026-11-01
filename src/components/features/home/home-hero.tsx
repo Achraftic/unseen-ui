@@ -88,8 +88,8 @@ export function HeroSection({ className }: HeroSectionProps) {
         <motion.div
           variants={itemVariants}
           className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7">
-          <PrimaryButton size="sm" asChild>
-            <Link href="/docs/quick-start">Explore All Blocks</Link>
+          <PrimaryButton size="default" asChild>
+            <Link href="/docs/quick-start" className=" text-shadow-xs ">Explore All Blocks</Link>
           </PrimaryButton>
           <div className="relative">
             <div

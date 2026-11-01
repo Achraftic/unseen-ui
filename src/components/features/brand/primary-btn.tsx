@@ -12,9 +12,7 @@ export const PrimaryButton = React.forwardRef<HTMLButtonElement, PrimaryButtonPr
         variant={variant}
         size={size}
         className={cn(
-          "inset-shadow-primary-foreground/80 dark:inset-shadow-primary-foreground/30 rounded-md inset-shadow-xs",
-          "ring-primary ring-1",
-
+          " from-muted/20 to-muted/35 text-background gap-2 rounded-md border border-foreground bg-linear-to-b font-medium shadow-xs inset-shadow-xs inset-shadow-foreground dark:inset-shadow-white",
           className,
         )}
         {...props}

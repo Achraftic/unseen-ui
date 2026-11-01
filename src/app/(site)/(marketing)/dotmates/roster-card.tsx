@@ -33,7 +33,7 @@ export function DotmateRosterCard({ meta, isAnimated = true }: DotmateRosterCard
   const isJsxCopied = copiedAction === "jsx";
 
   return (
-    <div className="group bg-card inset-control-shadow flex flex-col justify-between rounded-3xl p-6  transition-all  hover:ring-1 hover:ring-ring/40 shadow-xs">
+    <div className="group bg-card inset-control-shadow hover:ring-ring/40 flex flex-col justify-between rounded-3xl p-6 shadow-xs transition-all hover:ring-1">
       {/* Avatar Preview */}
       <div className="bg-muted/30 flex min-h-[140px] items-center justify-center rounded-2xl p-6">
         <div className="transition-transform duration-300 group-hover:scale-110">
