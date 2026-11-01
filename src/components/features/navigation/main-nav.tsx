@@ -3,14 +3,13 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Logo from "@/components/features/brand/logo";
 import { CategoryDropdown } from "./category-dropdown";
-import { siteConfig } from "@/lib/site";
 import type { SearchCategoryItem } from "@/lib/registry";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 
 import { type NavItem, navItems } from "@/lib/nav";
+import { BrandLogo } from "@/components/core/brand-logo";
 
 export type { NavItem };
 export { navItems };
@@ -25,12 +24,7 @@ export function MainNav({ categories, items = navItems }: MainNavProps) {
 
   return (
     <div className="flex items-center gap-5 md:gap-2 lg:gap-7">
-      <Link
-        href="/"
-        className="text-foreground flex items-center gap-2.5 text-sm font-medium tracking-tight">
-        <Logo className="text-foreground size-5" aria-hidden="true" />
-        <span>{siteConfig.name}</span>
-      </Link>
+      <BrandLogo />
 
       <nav
         aria-label="Main Navigation"

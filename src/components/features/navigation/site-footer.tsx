@@ -2,6 +2,7 @@ import Link from "next/link";
 import Logo from "@/components/features/brand/logo";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/core/brand-logo";
 
 export interface SiteFooterProps {
   readonly className?: string;
@@ -58,12 +59,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-6">
           {/* Brand & Bio */}
           <div className="space-y-4 md:col-span-3">
-            <Link
-              href="/"
-              className="text-foreground inline-flex items-center gap-2.5 text-base font-medium tracking-tight">
-              <Logo className="text-foreground size-5" aria-hidden="true" />
-              <span>{siteConfig.name}</span>
-            </Link>
+            <BrandLogo />
 
             <p className="text-muted-foreground max-w-xs text-xs leading-relaxed sm:text-sm">
               Modern UI blocks for React & Next.js. Free to use, easy to customize.

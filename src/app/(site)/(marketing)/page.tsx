@@ -23,12 +23,7 @@ export default function HomePage() {
       <JsonLd data={homeStructuredData} />
       <div className="relative min-h-screen overflow-hidden">
         {/* Architectural interactive DotGrid background */}
-        <DotGrid
-          gap={26}
-          dotSize={2}
-          proximity={130}
-          className="absolute inset-x-0 -top-14 h-full w-full"
-        />
+        <DotGrid gap={26} dotSize={2} proximity={130} className="absolute" />
 
         <div className="site-container relative mx-auto flex max-w-7xl flex-col gap-[var(--section-gap-relaxed)]">
           <HeroSection />
