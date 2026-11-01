@@ -28,6 +28,7 @@ const merriweather = Merriweather({
   style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
+  preload: false,
 });
 
 const laBelleAurore = La_Belle_Aurore({
@@ -35,6 +36,7 @@ const laBelleAurore = La_Belle_Aurore({
   weight: "400",
   variable: "--font-handwriting",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

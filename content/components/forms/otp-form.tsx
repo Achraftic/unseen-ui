@@ -117,9 +117,9 @@ export default function OtpForm() {
   return (
     <div className="bg-card text-card-foreground mx-auto w-full max-w-sm rounded-2xl p-8 text-center shadow-none sm:rounded-3xl md:p-10">
       <div className="mb-5 space-y-1.5 sm:mb-6">
-        <h3 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
+        <h2 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
           Enter Verification Code
-        </h3>
+        </h2>
         <p className="text-muted-foreground text-xs sm:text-sm">
           We sent a 4-digit code to your email
         </p>

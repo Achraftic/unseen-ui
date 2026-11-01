@@ -439,6 +439,20 @@ body,
   @apply inset-shadow-2xs inset-shadow-white/90 outline outline-white/70 dark:outline-0 dark:inset-shadow-xs dark:inset-shadow-foreground/11;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+}
+
 @utility preview-card {
   @apply inset-shadow-[0_0_0_2px_color-mix(in_srgb,var(--foreground)_4%,transparent)];
   @apply dark:inset-shadow-[0_0_0_1px_color-mix(in_srgb,var(--foreground)_11%,transparent)];

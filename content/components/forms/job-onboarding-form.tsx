@@ -128,9 +128,9 @@ export default function JobOnboardingForm() {
           </div>
 
           <div className="pt-1 sm:pt-2">
-            <h3 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
+            <h2 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
               {STEP_LABELS[step - 1]}
-            </h3>
+            </h2>
             <p className="text-muted-foreground mt-1 text-xs sm:text-sm">
               {STEP_SUBTITLES[step - 1]}
             </p>

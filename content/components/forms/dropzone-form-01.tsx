@@ -245,9 +245,9 @@ export default function DropzoneForm01() {
     <div className="bg-card text-card-foreground mx-auto w-full max-w-2xl rounded-2xl p-4 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
       {/* Header */}
       <div className="space-y-1.5 sm:space-y-2">
-        <h3 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
+        <h2 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
           Project Brief & Asset Upload
-        </h3>
+        </h2>
         <p className="text-muted-foreground text-xs sm:text-sm">
           Select your required deliverables, describe your product objectives, and drag and drop
           reference assets or design specifications.

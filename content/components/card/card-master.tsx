@@ -34,14 +34,14 @@ export default function CardMaster() {
               <div className="size-4 rounded-full bg-neutral-700 inset-shadow-xs inset-shadow-neutral-800" />
             </div>
             <div className="relative flex h-full flex-col justify-end">
-              <h3 className="my-1.5 text-base font-medium text-neutral-400 sm:my-2 sm:text-lg">
+              <h3 className="my-1.5 text-base font-medium text-neutral-300 sm:my-2 sm:text-lg">
                 Limit Card
               </h3>
               <div className="flex items-center gap-2 sm:gap-3">
                 <span className="text-lg font-light text-neutral-300">$</span>
-                <h1 className="text-xl font-medium text-neutral-200 sm:text-3xl">
+                <p className="text-xl font-medium text-neutral-200 sm:text-3xl">
                   {showBalance ? "43,093.00" : "•••••••"}
-                </h1>
+                </p>
                 <Button
                   type="button"
                   variant="ghost"

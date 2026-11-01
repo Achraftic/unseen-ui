@@ -54,9 +54,9 @@ export default function ContactForm01() {
   return (
     <div className="bg-card text-card-foreground mx-auto w-full max-w-xl rounded-2xl p-4 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
       <div className="mb-6 space-y-1.5 sm:mb-8 sm:space-y-2">
-        <h3 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
+        <h2 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
           Get in Touch
-        </h3>
+        </h2>
         <p className="text-muted-foreground text-xs sm:text-sm">
           Have questions or want to collaborate? Send us a message and we will respond within 24
           hours.

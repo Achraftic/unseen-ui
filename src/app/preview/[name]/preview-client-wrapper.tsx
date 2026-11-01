@@ -5,7 +5,7 @@ import { Home, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getBlockComponent } from "@/lib/block-components";
-import { ThemeToggle } from "@/components/site";
+import { ThemeToggle } from "@/components/features/navigation/theme-toggle";
 import Link from "next/link";
 
 export function PreviewClientWrapper({ name }: { name: string }) {
@@ -49,14 +49,9 @@ export function PreviewClientWrapper({ name }: { name: string }) {
           <span className="sr-only">Reload component</span>
         </Button>
         <ThemeToggle />
-        <Button
-          type="button"
-          variant="toolbar"
-          size="icon-sm"
-          aria-label="go to home page"
-          title="Home">
-          <Link href="/">
-            <Home />
+        <Button asChild variant="toolbar" size="icon-sm">
+          <Link href="/" aria-label="Go to home page" title="Home">
+            <Home aria-hidden="true" />
           </Link>
         </Button>
       </div>

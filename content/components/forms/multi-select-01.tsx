@@ -158,9 +158,9 @@ export default function MultiSelect01() {
     <div className="bg-card text-card-foreground mx-auto w-full max-w-2xl rounded-2xl p-4 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
       {/* Header */}
       <div className="space-y-1.5 sm:space-y-2">
-        <h3 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
+        <h2 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
           Developer Profile & Stack Setup
-        </h3>
+        </h2>
         <p className="text-muted-foreground text-xs sm:text-sm">
           Configure your engineering role, experience level, and select the core technologies you
           work with.
