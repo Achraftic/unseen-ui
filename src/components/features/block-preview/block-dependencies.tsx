@@ -20,21 +20,14 @@ export function BlockDependencies({
     return Array.from(new Set(dependencies));
   }, [dependencies]);
 
-  if (uniqueDeps.length === 0 && registryDependencies.length === 0) {
+  if (uniqueDeps.length <= 0) {
     return null;
   }
 
   return (
-    <div className={cn("space-y-3", className)}>
+    <div className={cn("space-y-3 border", className)}>
       <h3 className="text-foreground text-base font-medium tracking-tight">Dependencies</h3>
-      {uniqueDeps.length > 0 ? (
-        <CliCommand
-          packages={uniqueDeps}
-          classNameCmdText="max-w-full sm:max-w-full md:max-w-full"
-        />
-      ) : (
-        <p className="text-muted-foreground text-xs">No external package dependencies required.</p>
-      )}
+      <CliCommand packages={uniqueDeps} className="max-md:w-full" />
     </div>
   );
 }

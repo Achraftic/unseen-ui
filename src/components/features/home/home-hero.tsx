@@ -89,7 +89,9 @@ export function HeroSection({ className }: HeroSectionProps) {
           variants={itemVariants}
           className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7">
           <PrimaryButton size="default" asChild>
-            <Link href="/docs/quick-start" className=" text-shadow-xs ">Explore All Blocks</Link>
+            <Link href="/docs/quick-start" className="text-shadow-xs">
+              Explore All Blocks
+            </Link>
           </PrimaryButton>
           <div className="relative">
             <div
