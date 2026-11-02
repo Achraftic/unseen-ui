@@ -48,8 +48,6 @@ export function ComingSoon({
   badge = "In Development",
   backHref = "/",
   backLabel = "Browse Components",
-  showSecondaryAction = true,
-  secondaryAction,
   showDotPattern = true,
   children,
   className,
@@ -84,7 +82,7 @@ export function ComingSoon({
     <div
       className={cn(
         "relative mx-auto flex min-h-[50vh] w-full max-w-6xl flex-col items-center justify-center px-4 py-16 text-center sm:py-24",
-        className,
+
       )}>
       {showDotPattern && (
         <DotGrid gap={26} dotSize={2} proximity={130} className="absolute inset-0 h-full w-full" />
@@ -94,7 +92,7 @@ export function ComingSoon({
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-10 flex w-full flex-col items-center">
+        className={cn("relative z-10 flex  flex-col items-center  w-max p-10", className)}>
         {/* Status badge */}
         <motion.div variants={itemVariants}>
           <Badge variant="info">{badge}</Badge>
@@ -103,14 +101,14 @@ export function ComingSoon({
         {/* Title */}
         <motion.h1
           variants={itemVariants}
-          className="from-foreground via-foreground/90 to-foreground/70 mx-auto mt-5 max-w-sm bg-linear-to-b bg-clip-text text-center text-3xl leading-tight font-light tracking-tight text-transparent sm:max-w-3xl sm:text-4xl md:text-5xl">
+          className="from-foreground via-foreground/90 to-foreground/70 mx-auto mt-5 max-w-sm bg-linear-to-b bg-clip-text text-center text-4xl leading-tight font-light tracking-tight text-transparent sm:max-w-3xl sm:text-4xl md:text-5xl">
           {title}
         </motion.h1>
 
         {/* Description */}
         <motion.p
           variants={itemVariants}
-          className="text-muted-foreground mx-auto mt-4 max-w-lg text-base leading-relaxed">
+          className="text-muted-foreground mx-auto mt-4 sm:max-w-lg max-w-md sm:text-base text-sm leading-relaxed">
           {description}
         </motion.p>
 

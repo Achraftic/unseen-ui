@@ -17,7 +17,7 @@ const config = {
       },
       {
         protocol: "https",
-        hostname: "cdn.scenesku.com",
+        hostname: "pyr1afi6kl.ufs.sh",
       },
     ],
   },

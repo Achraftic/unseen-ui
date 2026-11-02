@@ -4,6 +4,7 @@ import { ComingSoon } from "@/components/features/feedback";
 import { JsonLd, getBreadcrumbSchema } from "@/components/features/seo";
 import { isRouteSoon } from "@/lib/nav";
 import { siteConfig } from "@/lib/site";
+import GridTemplateShowcase from "@/components/features/templates/template-showcase";
 
 const isTemplatesSoon = isRouteSoon("/templates");
 
@@ -69,18 +70,20 @@ export default function TemplatesPage() {
 
   if (isTemplatesSoon) {
     return (
-      <>
+      <div className="site-container">
         <JsonLd data={templatesStructuredData} />
-        <div className="flex min-h-[calc(100vh-14rem)] items-center justify-center">
+        <div className="relative  flex min-h-[calc(100vh-10rem)] mt-6 items-center justify-center rounded-2xl overflow-hidden">
+          <GridTemplateShowcase />
           <ComingSoon
             title="Application Templates"
             badge="Coming Soon"
             description="Curated application templates and ready-to-deploy starter layouts built with Next.js, Tailwind CSS, and shadcn/ui are currently in active development."
             backHref="/"
             backLabel="Browse Blocks"
+            className="bg-muted backdrop-blur-lg  rounded-2xl"
           />
         </div>
-      </>
+      </div>
     );
   }
 
