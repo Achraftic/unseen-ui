@@ -100,7 +100,7 @@ export function ComingSoon({
         {/* Title */}
         <motion.h1
           variants={itemVariants}
-          className="from-foreground via-foreground/90 to-foreground/70 mx-auto mt-5 max-w-sm bg-linear-to-b bg-clip-text text-center text-4xl leading-tight font-light tracking-tight text-transparent sm:max-w-3xl sm:text-4xl md:text-5xl">
+          className="from-foreground via-foreground/90 to-foreground/70 mx-auto mt-5 max-w-sm bg-linear-to-b bg-clip-text text-center text-4xl leading-tight font-light tracking-tight text-transparent text-shadow-2xs sm:max-w-3xl sm:text-4xl md:text-5xl">
           {title}
         </motion.h1>
 

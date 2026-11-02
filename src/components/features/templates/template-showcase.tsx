@@ -23,7 +23,7 @@ export default function GridTemplateShowcase() {
         direction="alternate"
         parallax={0}
         spotlight={0.4}
-        dim={0.3}
+        dim={0.1}
         fade={0}
         grayscale={false}
       />

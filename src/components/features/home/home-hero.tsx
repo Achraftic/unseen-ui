@@ -71,7 +71,7 @@ export function HeroSection({ className }: HeroSectionProps) {
         <motion.h1
           id="hero-heading"
           variants={itemVariants}
-          className="lea from-foreground via-foreground/90 to-foreground/70 max-w-md bg-linear-to-b bg-clip-text text-2xl text-4xl font-light tracking-tight text-transparent sm:max-w-xl sm:text-5xl sm:leading-tight">
+          className="from-foreground via-foreground/90 to-foreground/70 max-w-md bg-linear-to-b bg-clip-text text-4xl font-light tracking-tight text-transparent text-shadow-2xs sm:max-w-xl sm:text-5xl sm:leading-tight">
           Things I designed when standard UI felt flat
         </motion.h1>
 

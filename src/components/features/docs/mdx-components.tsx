@@ -2,6 +2,7 @@ import * as React from "react";
 import Link from "next/link";
 import { codeToHtml } from "shiki";
 import { CodeSnippet } from "@/components/features/block-preview/code-snippet";
+import { DocsH1 } from "@/components/features/docs/docs-h1";
 import {
   Table,
   TableBody,
@@ -89,12 +90,7 @@ async function MdxPre({ children, className, ...props }: React.ComponentProps<"p
 }
 
 export const mdxComponents = {
-  h1: (props: React.ComponentProps<"h1">) => (
-    <h1
-      className="text-foreground mb-3 text-2xl font-medium tracking-tight sm:text-3xl"
-      {...props}
-    />
-  ),
+  h1: (props: React.ComponentProps<"h1">) => <DocsH1 className="mb-3" {...props} />,
   h2: (props: React.ComponentProps<"h2">) => (
     <h2
       className="text-foreground mt-8 mb-3 scroll-mt-20 text-lg font-medium tracking-tight sm:text-xl"

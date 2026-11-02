@@ -10,7 +10,7 @@ import {
   REDIRECT_MAP,
 } from "@/lib/docs";
 import { JsonLd } from "@/components/features/seo";
-import { mdxComponents } from "@/components/features/docs";
+import { DocsH1, mdxComponents } from "@/components/features/docs";
 
 interface DocsPageProps {
   params: Promise<{
@@ -48,9 +48,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
       <JsonLd data={structuredData} />
       <article className="w-full">
         <header className="mb-8 space-y-2 border-none py-0">
-          <h1 className="text-foreground text-3xl font-medium tracking-tight sm:text-4xl">
-            {doc.title}
-          </h1>
+          <DocsH1>{doc.title}</DocsH1>
           {doc.description && (
             <p className="text-muted-foreground max-w-3xl text-sm leading-relaxed sm:text-base">
               {doc.description}

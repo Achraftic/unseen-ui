@@ -15,6 +15,7 @@ import { generateBasicUsageCode } from "@/lib/block-usage";
 import { getButtonExampleCode } from "@/lib/button-examples-code";
 import { siteConfig } from "@/lib/site";
 import MyBadge from "@/components/shared/my-badge";
+import { DocsH1 } from "@/components/features/docs/docs-h1";
 
 interface BlockPageProps {
   params: Promise<{
@@ -158,9 +159,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
         <div className="mb-10 space-y-3.5">
           <div className="flex flex-wrap-reverse items-center justify-between gap-4">
             <div className="relative inline-flex items-center">
-              <h1 className="text-foreground text-2xl tracking-tight sm:text-4xl md:text-3xl">
-                {block.title}
-              </h1>
+              <DocsH1>{block.title}</DocsH1>
               {block.isNew && (
                 <MyBadge className="absolute -top-4 -right-5 sm:-right-10" variant="info">
                   New
