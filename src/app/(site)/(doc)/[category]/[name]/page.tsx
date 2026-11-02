@@ -14,7 +14,7 @@ import { JsonLd, getBreadcrumbSchema, getComponentBlockSchema } from "@/componen
 import { generateBasicUsageCode } from "@/lib/block-usage";
 import { getButtonExampleCode } from "@/lib/button-examples-code";
 import { siteConfig } from "@/lib/site";
-import { Badge } from "@/components/ui/badge";
+import MyBadge from "@/components/shared/my-badge";
 
 interface BlockPageProps {
   params: Promise<{
@@ -162,9 +162,9 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
                 {block.title}
               </h1>
               {block.isNew && (
-                <Badge className="absolute -top-4 -right-5 sm:-right-10" variant="info">
+                <MyBadge className="absolute -top-4 -right-5 sm:-right-10" variant="info">
                   New
-                </Badge>
+                </MyBadge>
               )}
             </div>
 

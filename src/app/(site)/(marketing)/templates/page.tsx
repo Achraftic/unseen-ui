@@ -72,7 +72,7 @@ export default function TemplatesPage() {
     return (
       <div className="site-container">
         <JsonLd data={templatesStructuredData} />
-        <div className="relative  flex min-h-[calc(100vh-10rem)] mt-6 items-center justify-center rounded-2xl overflow-hidden">
+        <div className="relative mt-6 flex min-h-[calc(100vh-10rem)] items-center justify-center overflow-hidden rounded-2xl">
           <GridTemplateShowcase />
           <ComingSoon
             title="Application Templates"
@@ -80,7 +80,7 @@ export default function TemplatesPage() {
             description="Curated application templates and ready-to-deploy starter layouts built with Next.js, Tailwind CSS, and shadcn/ui are currently in active development."
             backHref="/"
             backLabel="Browse Blocks"
-            className="bg-muted backdrop-blur-lg  rounded-2xl"
+            className="bg-muted rounded-2xl backdrop-blur-lg"
           />
         </div>
       </div>

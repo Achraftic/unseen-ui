@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import type { BlockData } from "@/lib/registry";
+import MyBadge from "@/components/shared/my-badge";
 
 export interface BlockPreviewHeaderProps {
   readonly block: BlockData;
@@ -21,7 +21,7 @@ export function BlockPreviewHeader({ block, showDetailsLink = true }: BlockPrevi
       ) : (
         <h3 className="text-foreground text-lg font-medium">{block.title}</h3>
       )}
-      {block.isNew && <Badge variant="info">New</Badge>}
+      {block.isNew && <MyBadge variant="info">New</MyBadge>}
     </div>
   );
 }

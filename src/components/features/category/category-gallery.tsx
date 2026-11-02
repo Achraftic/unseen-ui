@@ -24,7 +24,7 @@ export function CategoryGallery({ categories, blocks, className }: CategoryGalle
   return (
     <section
       aria-label="Component Categories"
-      className={cn("section-flow pb-[var(--section-py)] ", className)}>
+      className={cn("section-flow pb-[var(--section-py)]", className)}>
       <CategoryGalleryHeader categoriesCount={categories.length} blocksCount={blocks.length} />
 
       {/* Grid of Main Component Groups */}

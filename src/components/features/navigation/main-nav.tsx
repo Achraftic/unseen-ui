@@ -6,10 +6,10 @@ import { usePathname } from "next/navigation";
 import { CategoryDropdown } from "./category-dropdown";
 import type { SearchCategoryItem } from "@/lib/registry";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 
 import { type NavItem, navItems } from "@/lib/nav";
 import { BrandLogo } from "@/components/core/brand-logo";
+import MyBadge from "@/components/shared/my-badge";
 
 export type { NavItem };
 export { navItems };
@@ -47,9 +47,9 @@ export function MainNav({ categories, items = navItems }: MainNavProps) {
                 <span>{item.name}</span>
                 {item.external && <span className="sr-only"> (opens in a new tab)</span>}
                 {item.status && (
-                  <Badge variant="info" className="absolute -top-3 -right-2">
+                  <MyBadge variant="info" className="absolute -top-3 -right-2">
                     {item.status}
-                  </Badge>
+                  </MyBadge>
                 )}
               </Link>
 

@@ -82,7 +82,6 @@ export function ComingSoon({
     <div
       className={cn(
         "relative mx-auto flex min-h-[50vh] w-full max-w-6xl flex-col items-center justify-center px-4 py-16 text-center sm:py-24",
-
       )}>
       {showDotPattern && (
         <DotGrid gap={26} dotSize={2} proximity={130} className="absolute inset-0 h-full w-full" />
@@ -92,7 +91,7 @@ export function ComingSoon({
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className={cn("relative z-10 flex  flex-col items-center  w-max p-10", className)}>
+        className={cn("relative z-10 flex w-max flex-col items-center p-10", className)}>
         {/* Status badge */}
         <motion.div variants={itemVariants}>
           <Badge variant="info">{badge}</Badge>
@@ -108,7 +107,7 @@ export function ComingSoon({
         {/* Description */}
         <motion.p
           variants={itemVariants}
-          className="text-muted-foreground mx-auto mt-4 sm:max-w-lg max-w-md sm:text-base text-sm leading-relaxed">
+          className="text-muted-foreground mx-auto mt-4 max-w-md text-sm leading-relaxed sm:max-w-lg sm:text-base">
           {description}
         </motion.p>
 
