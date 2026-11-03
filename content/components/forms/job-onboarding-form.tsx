@@ -97,6 +97,13 @@ export default function JobOnboardingForm() {
     }
   };
 
+  const handleEnterKey = (event: React.KeyboardEvent<HTMLFormElement>) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      handleNext();
+    }
+  };
+
   const handleBack = () => {
     setDirection(-1);
     setStep((prev) => Math.max(prev - 1, 1));
@@ -104,6 +111,9 @@ export default function JobOnboardingForm() {
 
   const onSubmit = (data: FormValues) => {
     alert(`Form Data (before sending to server):\n\n${JSON.stringify(data, null, 2)}`);
+    form.reset();
+    setStep(1);
+    setDirection(1);
   };
 
   return (
@@ -138,7 +148,10 @@ export default function JobOnboardingForm() {
         </div>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 sm:space-y-8">
+          <form
+            onSubmit={form.handleSubmit(onSubmit)}
+            onKeyDown={handleEnterKey}
+            className="space-y-6 sm:space-y-8">
             <AnimatePresence mode="wait" initial={false}>
               {step === 1 ? (
                 <motion.div
@@ -384,6 +397,7 @@ export default function JobOnboardingForm() {
             <div className="flex items-center justify-between gap-2.5 pt-2 sm:gap-3 sm:pt-4">
               {step > 1 ? (
                 <Button
+                  key="back-button"
                   type="button"
                   variant="ghost"
                   onClick={handleBack}
@@ -396,6 +410,7 @@ export default function JobOnboardingForm() {
 
               {step < 3 ? (
                 <Button
+                  key="next-button"
                   type="button"
                   onClick={handleNext}
                   className="h-11 flex-1 justify-center rounded-xl px-5 text-sm font-medium shadow-none transition-transform active:scale-[0.97] sm:flex-initial sm:px-7">
@@ -403,6 +418,7 @@ export default function JobOnboardingForm() {
                 </Button>
               ) : (
                 <Button
+                  key="submit-button"
                   type="submit"
                   className="h-11 flex-1 justify-center rounded-xl px-4 text-sm font-medium shadow-none transition-transform active:scale-[0.97] sm:flex-initial sm:px-7">
                   Complete Onboarding
