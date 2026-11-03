@@ -5,7 +5,9 @@
   "title": "Frosted Glass Button",
   "description": "Modern glassmorphic button with subtle inner sheen, gradient backdrop blur, and 4 engineered sizes.",
   "registryDependencies": [],
-  "dependencies": ["class-variance-authority"],
+  "dependencies": [
+    "class-variance-authority"
+  ],
   "files": [
     {
       "path": "content/components/buttons/button-frosted-glass.tsx",
@@ -14,5 +16,7 @@
       "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\n\nexport const frostedGlassVariants = cva(\n  \"inset-shadow-muted-foreground/35 border-border/40 from-muted/50 to-background text-foreground hover:from-muted/70 hover:to-background focus-visible:ring-ring inline-flex shrink-0 cursor-pointer items-center justify-center border bg-gradient-to-l font-medium shadow-md inset-shadow-sm backdrop-blur transition-all duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform\",\n  {\n    variants: {\n      size: {\n        xs: \"h-7 gap-1.5 rounded-full px-3 text-xs has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        sm: \"h-8 gap-1.5 rounded-full px-3.5 text-xs has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-3.5\",\n        default:\n          \"h-10 gap-2 rounded-full px-5 text-sm has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-4\",\n        lg: \"h-12 gap-2.5 rounded-full px-7 text-base has-[>svg]:px-5.5 [&_svg:not([class*='size-'])]:size-5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface FrostedGlassButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof frostedGlassVariants> {}\n\nexport function FrostedGlassButton({\n  className,\n  size,\n  children = \"View Details\",\n  disabled,\n  ...props\n}: FrostedGlassButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(frostedGlassVariants({ size, className }))}\n      {...props}>\n      {children}\n    </button>\n  );\n}\n\nexport default FrostedGlassButton;"
     }
   ],
-  "categories": ["buttons"]
+  "categories": [
+    "buttons"
+  ]
 }

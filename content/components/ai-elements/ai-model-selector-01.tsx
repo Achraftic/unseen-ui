@@ -172,7 +172,7 @@ export function AiModelSelector({
               <ChevronRight className="text-muted-foreground size-3.5" />
             </div>
           </DropdownMenuTrigger>
-          <DropdownMenuContent side="right" align="start" className="w-48 p-1 shadow-lg">
+          <DropdownMenuContent side="bottom" align="end" className="w-48 p-1 shadow-lg">
             <DropdownMenuGroup>
               {EFFORT_LEVELS.map((level) => {
                 const isSelected = effort === level.value;
