@@ -1,15 +1,24 @@
-/**
- * @title "AI App Connector Matrix"
- * @description "AI integration hub opened via a Connect button dialog featuring split-pane browsing with interactive detail view and tool capabilities on the right."
- */
 "use client";
 
 import * as React from "react";
-import { Check, Plus, ShieldCheck, ChevronRight, ExternalLink, Link2 } from "lucide-react";
+import {
+  Check,
+  Plus,
+  ShieldCheck,
+  ChevronRight,
+  ExternalLink,
+  Link2,
+  PanelLeftDashed,
+} from "lucide-react";
 import { Google, Figma, Github, Notion, Vercel, Zapier } from "@lobehub/icons";
+
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+
+// -----------------------------------------------------------------------------
+// Types
+// -----------------------------------------------------------------------------
 
 interface ToolCapability {
   name: string;
@@ -22,12 +31,19 @@ interface ConnectorApp {
   name: string;
   category: string;
   description: string;
-  icon: React.ComponentType<{ size?: string | number; className?: string }>;
+  icon: React.ComponentType<{
+    size?: string | number;
+    className?: string;
+  }>;
   connected: boolean;
   permissions: string;
   detailedScopes: string[];
   tools: ToolCapability[];
 }
+
+// -----------------------------------------------------------------------------
+// Connector Data
+// -----------------------------------------------------------------------------
 
 const INITIAL_CONNECTORS: ConnectorApp[] = [
   {
@@ -189,27 +205,45 @@ const INITIAL_CONNECTORS: ConnectorApp[] = [
   },
 ];
 
+// -----------------------------------------------------------------------------
+// Component
+// -----------------------------------------------------------------------------
+
 export default function AiConnectorMatrix() {
   const [connectors, setConnectors] = React.useState(INITIAL_CONNECTORS);
-  const [selectedId, setSelectedId] = React.useState("google");
-  const [open, setOpen] = React.useState(false);
 
-  const selectedApp = connectors.find((c) => c.id === selectedId) || connectors[0];
+  const [selectedId, setSelectedId] = React.useState("google");
+
+  const [open, setOpen] = React.useState(false);
+  const [isSidePanelOpen, setIsSidePanelOpen] = React.useState(
+    () => !window.matchMedia("(max-width: 767px)").matches,
+  );
+
+  const selectedApp = connectors.find((connector) => connector.id === selectedId) ?? connectors[0];
+
   const ActiveIcon = selectedApp.icon;
 
-  const toggleConnection = (id: string, e?: React.MouseEvent) => {
-    e?.stopPropagation();
+  const toggleConnection = (id: string) => {
     setConnectors((prev) =>
       prev.map((app) => (app.id === id ? { ...app, connected: !app.connected } : app)),
     );
   };
+  React.useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
 
-  const _connectedCount = connectors.filter((c) => c.connected).length;
+    const handleChange = (e: MediaQueryListEvent) => {
+      setIsSidePanelOpen(!e.matches);
+    };
+
+    media.addEventListener("change", handleChange);
+
+    return () => media.removeEventListener("change", handleChange);
+  }, []);
 
   return (
     <div className="flex w-full items-center justify-center p-4">
-      {/* Trigger Button that opens the Dialog */}
       <Dialog open={open} onOpenChange={setOpen}>
+        {/* Trigger */}
         <DialogTrigger asChild>
           <Button variant="default" className="h-9 gap-2 rounded-xl px-4 text-xs">
             <Link2 className="size-3.5" />
@@ -217,45 +251,70 @@ export default function AiConnectorMatrix() {
           </Button>
         </DialogTrigger>
 
-        {/* Full Split-Pane Connector Dialog */}
-        <DialogContent className="w-[95vw] max-w-7xl overflow-hidden rounded-xl p-0 shadow-none sm:max-w-7xl">
-          <div className="flex h-[620px] w-full flex-col md:flex-row">
-            {/* Left Pane: List of Connectors */}
-            <div className="border-border/50 bg-muted/20 flex w-full shrink-0 flex-col border-r md:w-80 lg:w-96">
-              <div className="border-border/40 border-b p-5">
+        {/* Responsive Dialog */}
+        <DialogContent
+          className={cn(
+            "flex flex-col gap-0 overflow-hidden p-0 shadow-none",
+            "w-[calc(100%-1rem)] sm:max-w-7xl",
+            "h-[calc(100dvh-1rem)] max-h-[760px]",
+            "rounded-xl",
+            "sm:w-[calc(100%-2rem)]",
+          )}>
+          <div className="flex min-h-0 flex-1 flex-row">
+            {/* -------------------------------------------------- */}
+            {/* Left Pane: Connector List */}
+            {/* -------------------------------------------------- */}
+
+            <aside
+              className={cn(
+                "flex shrink-0 flex-col",
+                "bg-muted",
+                "max-w-72 md:border-r md:border-b-0",
+                "transition-all duration-400 md:min-h-0",
+                isSidePanelOpen ? "w-full" : "w-0",
+              )}>
+              {/* Sidebar Header */}
+              <div className="border-border shrink-0 border-b p-4 md:p-5">
                 <DialogTitle className="text-foreground text-sm font-medium">
                   AI App Connectors
                 </DialogTitle>
-                <p className="text-muted-foreground mt-1 text-xs">
+
+                <p className="text-muted-foreground mt-1 w-full max-w-56 text-xs leading-relaxed">
                   Select an integration to inspect tool schemas and permissions
                 </p>
               </div>
 
-              {/* Scrollable Connector List */}
-              <div className="flex-1 space-y-1.5 overflow-y-auto p-3">
+              {/* Connector List */}
+              <div className="min-h-0 space-y-1 overflow-y-auto p-2.5 md:p-3">
                 {connectors.map((app) => {
                   const Icon = app.icon;
                   const isSelected = selectedId === app.id;
+
                   return (
-                    <div
+                    <button
                       key={app.id}
+                      type="button"
                       onClick={() => setSelectedId(app.id)}
+                      aria-pressed={isSelected}
                       className={cn(
-                        "group flex cursor-pointer items-center justify-between rounded-lg p-2.5 transition-colors",
+                        "group flex w-full cursor-pointer",
+                        "items-center justify-between gap-2",
+                        "rounded-lg p-2.5 text-left",
+                        "transition-colors",
                         isSelected
-                          ? "bg-card text-foreground ring-border/60 shadow-xs ring-1"
+                          ? "bg-card text-foreground ring-border ring-1"
                           : "text-muted-foreground hover:bg-muted/40",
                       )}>
                       <div className="flex min-w-0 items-center gap-3">
                         <div className="bg-muted/60 flex size-9 shrink-0 items-center justify-center rounded-xl p-1.5">
                           <Icon size={18} />
                         </div>
+
                         <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-foreground truncate text-xs font-medium">
-                              {app.name}
-                            </span>
-                          </div>
+                          <span className="text-foreground block truncate text-xs font-medium">
+                            {app.name}
+                          </span>
+
                           <span className="text-muted-foreground block truncate text-[11px]">
                             {app.category}
                           </span>
@@ -268,6 +327,7 @@ export default function AiConnectorMatrix() {
                         ) : (
                           <span className="text-muted-foreground/60 text-[10px]">Off</span>
                         )}
+
                         <ChevronRight
                           className={cn(
                             "size-3.5 transition-transform",
@@ -277,25 +337,38 @@ export default function AiConnectorMatrix() {
                           )}
                         />
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
-            </div>
+            </aside>
 
-            {/* Right Pane: Detailed View for the Selected Connector */}
-            <div className="bg-card flex min-w-0 flex-1 flex-col justify-between overflow-y-auto p-6 md:p-8">
-              <div className="space-y-6">
-                {/* Header */}
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3.5">
-                    <div className="bg-muted flex size-12 items-center justify-center rounded-2xl p-2.5">
-                      <ActiveIcon size={28} />
+            {/* -------------------------------------------------- */}
+            {/* Right Pane: Connector Details */}
+            {/* -------------------------------------------------- */}
+
+            <main className="bg-card flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto">
+              <div className="flex-1 space-y-4 p-4 sm:p-5 md:space-y-6 md:p-8">
+                <PanelLeftDashed
+                  size={16}
+                  className={cn(
+                    "text-muted-foreground hover:text-foreground cursor-pointer transition-colors md:hidden",
+                  )}
+                  onClick={() => setIsSidePanelOpen((prev) => !prev)}
+                />
+
+                {/* Connector Header */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="bg-muted flex size-11 shrink-0 items-center justify-center rounded-xl p-2.5 sm:size-12 sm:rounded-2xl">
+                      <ActiveIcon size={26} />
                     </div>
-                    <div>
-                      <h3 className="text-foreground font-serif text-lg font-medium">
+
+                    <div className="min-w-0">
+                      <h3 className="text-foreground truncate font-serif text-base font-medium md:text-lg">
                         {selectedApp.name}
                       </h3>
+
                       <p className="text-muted-foreground text-xs">{selectedApp.category}</p>
                     </div>
                   </div>
@@ -303,8 +376,8 @@ export default function AiConnectorMatrix() {
                   <Button
                     variant={selectedApp.connected ? "outline" : "default"}
                     size="sm"
-                    onClick={(e) => toggleConnection(selectedApp.id, e)}
-                    className="h-8 gap-1.5 text-xs">
+                    onClick={() => toggleConnection(selectedApp.id)}
+                    className="h-8 shrink-0 gap-1.5 text-xs">
                     {selectedApp.connected ? (
                       <>
                         <Check className="text-foreground size-3.5" />
@@ -324,54 +397,64 @@ export default function AiConnectorMatrix() {
                   {selectedApp.description}
                 </p>
 
-                {/* Exposing AI Function Tools */}
-                <div className="space-y-2.5">
-                  <h2 className="text-xl font-medium">Tools </h2>
+                {/* Tools */}
+                <section className="space-y-2.5">
+                  <h2 className="text-xl font-medium">Tools</h2>
 
                   <div className="space-y-2">
-                    {selectedApp.tools.map((tool, idx) => (
-                      <div key={idx} className="bg-muted/30 space-y-1 rounded-md p-3 font-mono">
-                        <div className="flex items-center justify-between">
-                          <span className="text-foreground text-xs font-medium">{tool.name}</span>
-                          <span className="text-muted-foreground font-sans text-[10px]">
+                    {selectedApp.tools.map((tool) => (
+                      <div key={tool.name} className="bg-muted/30 min-w-0 space-y-1 rounded-md p-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-foreground min-w-0 font-mono text-xs font-medium break-all">
+                            {tool.name}
+                          </span>
+
+                          <span className="text-muted-foreground shrink-0 text-[10px]">
                             Callable
                           </span>
                         </div>
-                        <p className="text-muted-foreground truncate text-[11px]">
+
+                        <p className="text-muted-foreground font-mono text-[11px] leading-relaxed break-all">
                           {tool.signature}
                         </p>
-                        <p className="text-muted-foreground/80 pt-0.5 font-sans text-[11px]">
+
+                        <p className="text-muted-foreground/80 pt-0.5 text-[11px] leading-relaxed">
                           {tool.description}
                         </p>
                       </div>
                     ))}
                   </div>
-                </div>
+                </section>
 
-                {/* Scopes & Permissions */}
-                <div className="bg-muted/20 space-y-2 rounded-md p-4 text-xs">
+                {/* Authorized Scopes */}
+                <section className="bg-muted/20 space-y-2 rounded-md p-4 text-xs">
                   <div className="text-foreground flex items-center gap-1.5 font-medium">
-                    <ShieldCheck className="text-foreground size-3.5" />
+                    <ShieldCheck className="size-3.5" />
                     <span>Authorized Scopes</span>
                   </div>
-                  <ul className="text-muted-foreground space-y-1.5 pt-1 pl-1 text-[11px]">
+
+                  <ul className="text-muted-foreground space-y-2 pt-1 pl-1 text-[11px]">
                     {selectedApp.detailedScopes.map((scope, idx) => (
                       <li key={idx} className="flex items-start gap-2">
                         <span className="bg-foreground mt-1.5 size-1 shrink-0 rounded-full" />
-                        <span>{scope}</span>
+
+                        <span className="min-w-0 leading-relaxed">{scope}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
+                </section>
               </div>
 
-              {/* Right Pane Footer Status */}
-              <div className="border-border/40 text-muted-foreground flex items-center justify-end border-t pt-4 text-[11px]">
-                <span className="hover:text-foreground flex cursor-pointer items-center gap-1">
-                  API Docs <ExternalLink className="size-3" />
-                </span>
-              </div>
-            </div>
+              {/* Footer */}
+              <footer className="border-border/40 text-muted-foreground flex shrink-0 items-center justify-end border-t px-4 py-3 text-[11px] sm:px-5 md:px-8">
+                <a
+                  href="#"
+                  className="hover:text-foreground flex items-center gap-1 transition-colors">
+                  API Docs
+                  <ExternalLink className="size-3" />
+                </a>
+              </footer>
+            </main>
           </div>
         </DialogContent>
       </Dialog>

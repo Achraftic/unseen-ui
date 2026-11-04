@@ -42,9 +42,9 @@ Total Blocks Available: 86
 - Registry Dependencies: button, badge, hover-card
 - Dependencies: react-markdown, remark-gfm
 
-### AI App Connector Matrix (`ai-connector-matrix`)
+### Ai Connector Matrix (`ai-connector-matrix`)
 - Category: ai-elements
-- Description: AI integration hub opened via a Connect button dialog featuring split-pane browsing with interactive detail view and tool capabilities on the right.
+- Description: A pre-built Ai Connector Matrix Ai-elements block.
 - Install Command: `npx shadcn@latest add @unseen-ui/ai-connector-matrix`
 - URL: https://unseen-ui.vercel.app/ai-elements/ai-connector-matrix
 - Registry Dependencies: button, dialog
