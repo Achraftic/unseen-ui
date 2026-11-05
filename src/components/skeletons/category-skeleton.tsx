@@ -41,6 +41,7 @@ import {
   OtpFormSkeleton,
   JobOnboardingFormSkeleton,
   DropzoneForm01Skeleton,
+  PasswordStrengthSkeleton,
 } from "./form-skeletons";
 import {
   VideoDialog01Skeleton,
@@ -156,6 +157,8 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <JobOnboardingFormSkeleton className={className} />;
     case "dropzone-form-01":
       return <DropzoneForm01Skeleton className={className} />;
+    case "password-strength":
+      return <PasswordStrengthSkeleton className={className} />;
 
     // ---------------- BUTTONS CATEGORY ----------------
     case "button-collection-01":

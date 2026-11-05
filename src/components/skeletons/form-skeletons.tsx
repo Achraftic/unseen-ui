@@ -123,3 +123,29 @@ export function DropzoneForm01Skeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
+
+export function PasswordStrengthSkeleton({ className }: BaseSkeletonProps) {
+  return (
+    <SkeletonLayout className={className} maxWidth="max-w-[220px]" withCard={false}>
+      <div className="bg-card flex w-full flex-col gap-3 rounded-2xl p-4 shadow-none">
+        <div className="flex flex-col gap-1">
+          <div className="bg-foreground h-2.5 w-24 rounded-xs" />
+          <div className="bg-muted-foreground/40 h-1.5 w-32 rounded-xs" />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <div className="bg-muted-foreground/60 h-1.5 w-10 rounded-xs" />
+          <div className="bg-muted/30 h-6 w-full rounded-md" />
+        </div>
+        <div className="bg-muted h-1 w-full rounded-full">
+          <div className="bg-foreground h-full w-2/4 rounded-full" />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <div className="bg-muted-foreground/40 h-1.5 w-24 rounded-xs" />
+          <div className="bg-muted-foreground/40 h-1.5 w-28 rounded-xs" />
+          <div className="bg-muted-foreground/40 h-1.5 w-20 rounded-xs" />
+          <div className="bg-muted-foreground/40 h-1.5 w-24 rounded-xs" />
+        </div>
+      </div>
+    </SkeletonLayout>
+  );
+}
