@@ -5,9 +5,7 @@
   "title": "Aurora Beam Button",
   "description": "Vibrant violet button featuring a luminous refracting light beam, smooth ring glow, and 4 engineered sizes.",
   "registryDependencies": [],
-  "dependencies": [
-    "class-variance-authority"
-  ],
+  "dependencies": ["class-variance-authority"],
   "files": [
     {
       "path": "content/components/buttons/button-aurora.tsx",
@@ -16,7 +14,5 @@
       "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\n\nexport const auroraButtonVariants = cva(\n  \"relative inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-0 bg-[#8347E9] font-medium text-white shadow-lg ring-2 inset-shadow-sm shadow-[#8347E9]/50 ring-[#8347E9] inset-shadow-white/40 transition-all duration-150 hover:bg-[#7335DB] focus-visible:ring-2 focus-visible:ring-[#8347E9] focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform\",\n  {\n    variants: {\n      size: {\n        xs: \"h-7 gap-1.5 px-3 text-xs has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5\",\n        sm: \"h-8 gap-1.5 px-4 text-xs has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-3.5\",\n        default: \"h-10 gap-2 px-6 text-sm has-[>svg]:px-4.5 [&_svg:not([class*='size-'])]:size-4\",\n        lg: \"h-12 gap-2.5 px-8 text-base has-[>svg]:px-6 [&_svg:not([class*='size-'])]:size-5\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n    },\n  },\n);\n\nexport interface AuroraButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof auroraButtonVariants> {}\n\nexport function AuroraButton({\n  className,\n  size,\n  children = \"Get Started Free\",\n  disabled,\n  ...props\n}: AuroraButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      className={cn(auroraButtonVariants({ size, className }))}\n      {...props}>\n      <span\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute bottom-0 h-2 w-full rotate-8 bg-white blur-[7px]\"\n      />\n      {children}\n    </button>\n  );\n}\n\nexport default AuroraButton;"
     }
   ],
-  "categories": [
-    "buttons"
-  ]
+  "categories": ["buttons"]
 }
