@@ -1,6 +1,6 @@
 /**
  * @title "Editorial Pill Button"
- * @description "Sophisticated editorial button with serif italic typography, separate arrow medallion badge, and 4 engineered sizes."
+ * @description "Editorial pill button with serif typography, an arrow medallion, and shadcn-style size variants."
  */
 "use client";
 
@@ -64,6 +64,7 @@ export interface EditorialPillButtonProps
   extends React.ComponentProps<"button">,
     VariantProps<typeof editorialPillVariants> {
   icon?: React.ReactNode;
+  iconOnly?: boolean;
 }
 
 export function EditorialPillButton({
@@ -71,6 +72,7 @@ export function EditorialPillButton({
   size = "default",
   children = "Explore All",
   icon,
+  iconOnly = false,
   disabled,
   ...props
 }: EditorialPillButtonProps) {

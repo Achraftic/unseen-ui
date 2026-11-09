@@ -1,6 +1,6 @@
 /**
  * @title "Tactile Wrap Pill Button"
- * @description "Layered pill button featuring an inner contrast badge, frosted outer container, rotating arrow icon, and 4 engineered sizes."
+ * @description "Layered pill button with a contrast badge, frosted container, rotating arrow, and shadcn-style size variants."
  */
 "use client";
 
@@ -64,6 +64,7 @@ export interface TactileWrapPillButtonProps
   extends React.ComponentProps<"button">,
     VariantProps<typeof wrapPillVariants> {
   icon?: React.ReactNode;
+  iconOnly?: boolean;
 }
 
 export function TactileWrapPillButton({
@@ -71,6 +72,7 @@ export function TactileWrapPillButton({
   size = "default",
   children = "Primary Action",
   icon,
+  iconOnly = false,
   disabled,
   ...props
 }: TactileWrapPillButtonProps) {

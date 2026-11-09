@@ -158,10 +158,10 @@ export const SocialAuthButton = React.forwardRef<HTMLButtonElement, SocialAuthBu
     const buttonText = children ?? config.defaultText;
 
     const baseOutlineClass =
-      "relative inline-flex items-center justify-center gap-2.5 rounded-xl border border-border/80 bg-background/80 font-medium text-foreground text-sm backdrop-blur-xs transition-all duration-150 hover:border-border hover:bg-accent hover:text-foreground active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50";
+      "relative inline-flex items-center justify-center gap-2.5 rounded-md border border-border/80 bg-background/80 font-medium text-foreground text-sm backdrop-blur-xs transition-all duration-150 hover:border-border hover:bg-accent hover:text-foreground active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50";
 
     const baseSolidClass = cn(
-      "relative inline-flex items-center justify-center gap-2.5 rounded-xl text-sm font-medium transition-all duration-150 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50",
+      "relative inline-flex items-center justify-center gap-2.5 rounded-md text-sm font-medium transition-all duration-150 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50",
       config.solidClass,
     );
 
@@ -172,7 +172,7 @@ export const SocialAuthButton = React.forwardRef<HTMLButtonElement, SocialAuthBu
         size={iconOnly ? "icon" : size}
         className={cn(
           variant === "outline" ? baseOutlineClass : baseSolidClass,
-          iconOnly && "size-10 rounded-xl p-0",
+          iconOnly && "size-10 rounded-md p-0",
           className,
         )}
         {...props}>

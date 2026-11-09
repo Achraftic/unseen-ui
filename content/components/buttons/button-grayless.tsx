@@ -1,6 +1,6 @@
 /**
  * @title "Grayless Button"
- * @description "Refined neutral button featuring an upper crescent ambient light reflection, subtle ring glow, and 4 engineered sizes."
+ * @description "Refined neutral button featuring an upper crescent ambient light reflection, subtle ring glow, and shadcn-style size variants."
  */
 "use client";
 
@@ -13,10 +13,15 @@ export const graylessButtonVariants = cva(
   {
     variants: {
       size: {
-        xs: "h-7 gap-1.5 px-3 text-xs has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5",
-        sm: "h-8 gap-1.5 px-4 text-xs has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-3.5",
-        default: "h-10 gap-2 px-6 text-sm has-[>svg]:px-4.5 [&_svg:not([class*='size-'])]:size-4",
-        lg: "h-12 gap-2.5 px-8 text-base has-[>svg]:px-6 [&_svg:not([class*='size-'])]:size-5",
+        default:
+          "h-9 gap-2 rounded-md px-4 py-2 text-sm has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-4",
+        xs: "h-6 gap-1 rounded-sm px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-8 gap-1.5 rounded-sm px-3 has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-4",
+        lg: "h-10 rounded-lg px-6 has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-4",
+        icon: "size-9",
+        "icon-xs": "size-6 rounded-sm [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm": "size-8 rounded-sm",
+        "icon-lg": "size-10 rounded-lg",
       },
     },
     defaultVariants: {

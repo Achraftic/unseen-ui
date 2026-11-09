@@ -148,21 +148,21 @@ Total Blocks Available: 88
 
 ### Ambient Radiant Button (`button-ambient-radiant`)
 - Category: buttons
-- Description: Radiant trichrome gradient button with violet glow ring, subtle luster, and 4 engineered sizes.
+- Description: Radiant trichrome gradient button with violet glow ring, subtle luster, and shadcn-style size variants.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-ambient-radiant`
 - URL: https://unseen-ui.vercel.app/buttons/button-ambient-radiant
 - Dependencies: class-variance-authority
 
 ### Aurora Beam Button (`button-aurora`)
 - Category: buttons
-- Description: Vibrant violet button featuring a luminous refracting light beam, smooth ring glow, and 4 engineered sizes.
+- Description: Vibrant violet button featuring a luminous refracting light beam, smooth ring glow, and shadcn-style size variants.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-aurora`
 - URL: https://unseen-ui.vercel.app/buttons/button-aurora
 - Dependencies: class-variance-authority
 
 ### Blurred Triangles Button (`button-blurred-triangles`)
 - Category: buttons
-- Description: Modern emerald button featuring three concentric nested triangles in shifting tonal shades with ambient optical blur and micro-motion depth.
+- Description: Emerald button with layered triangle artwork, ambient blur, micro-motion, and shadcn-style size variants.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-blurred-triangles`
 - URL: https://unseen-ui.vercel.app/buttons/button-blurred-triangles
 - Dependencies: class-variance-authority
@@ -175,21 +175,21 @@ Total Blocks Available: 88
 
 ### Editorial Pill Button (`button-editorial-pill`)
 - Category: buttons
-- Description: Sophisticated editorial button with serif italic typography, separate arrow medallion badge, and 4 engineered sizes.
+- Description: Editorial pill button with serif typography, an arrow medallion, and shadcn-style size variants.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-editorial-pill`
 - URL: https://unseen-ui.vercel.app/buttons/button-editorial-pill
 - Dependencies: class-variance-authority
 
 ### Frosted Glass Button (`button-frosted-glass`)
 - Category: buttons
-- Description: Modern glassmorphic button with subtle inner sheen, gradient backdrop blur, and 4 engineered sizes.
+- Description: Modern glassmorphic button with subtle inner sheen, gradient backdrop blur, and shadcn-style size variants.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-frosted-glass`
 - URL: https://unseen-ui.vercel.app/buttons/button-frosted-glass
 - Dependencies: class-variance-authority
 
 ### Grayless Button (`button-grayless`)
 - Category: buttons
-- Description: Refined neutral button featuring an upper crescent ambient light reflection, subtle ring glow, and 4 engineered sizes.
+- Description: Refined neutral button featuring an upper crescent ambient light reflection, subtle ring glow, and shadcn-style size variants.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-grayless`
 - URL: https://unseen-ui.vercel.app/buttons/button-grayless
 - Dependencies: class-variance-authority
@@ -204,28 +204,28 @@ Total Blocks Available: 88
 
 ### Soft Destructive Button (`button-soft-destructive`)
 - Category: buttons
-- Description: Refined danger action button with soft tinted red background, tactile inset shadow, and 4 engineered sizes.
+- Description: Refined danger action button with a soft tinted background, tactile inset shadow, and shadcn-style size variants.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-soft-destructive`
 - URL: https://unseen-ui.vercel.app/buttons/button-soft-destructive
 - Dependencies: class-variance-authority
 
 ### Solar Beam Button (`button-solar-beam`)
 - Category: buttons
-- Description: Vibrant solar orange button with luminous lower ambient light reflection, ring glow, and 4 engineered sizes.
+- Description: Vibrant solar orange button with a luminous lower reflection, ring glow, and shadcn-style size variants.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-solar-beam`
 - URL: https://unseen-ui.vercel.app/buttons/button-solar-beam
 - Dependencies: class-variance-authority
 
 ### Tactile Gradient Button (`button-tactile-gradient`)
 - Category: buttons
-- Description: Deep electric blue button with tactile top inset highlight, downward gradient, and 4 engineered sizes.
+- Description: Deep electric blue button with a tactile inset highlight, downward gradient, and shadcn-style size variants.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-tactile-gradient`
 - URL: https://unseen-ui.vercel.app/buttons/button-tactile-gradient
 - Dependencies: class-variance-authority
 
 ### Tactile Wrap Pill Button (`button-tactile-wrap-pill`)
 - Category: buttons
-- Description: Layered pill button featuring an inner contrast badge, frosted outer container, rotating arrow icon, and 4 engineered sizes.
+- Description: Layered pill button with a contrast badge, frosted container, rotating arrow, and shadcn-style size variants.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-tactile-wrap-pill`
 - URL: https://unseen-ui.vercel.app/buttons/button-tactile-wrap-pill
 - Dependencies: class-variance-authority

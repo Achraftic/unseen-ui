@@ -106,31 +106,7 @@ export default function ButtonCollection01() {
         {/* Social Auth - Google */}
         <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
           <span className="text-muted-foreground text-xs">Google Auth</span>
-          <GoogleAuthButton className="w-full max-w-[210px]" />
-        </div>
-
-        {/* Social Auth - GitHub */}
-        <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
-          <span className="text-muted-foreground text-xs">GitHub Auth</span>
-          <GithubAuthButton className="w-full max-w-[210px]" />
-        </div>
-
-        {/* Social Auth - Apple */}
-        <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
-          <span className="text-muted-foreground text-xs">Apple Auth</span>
-          <AppleAuthButton className="w-full max-w-[210px]" />
-        </div>
-
-        {/* Social Auth - Microsoft */}
-        <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
-          <span className="text-muted-foreground text-xs">Microsoft Auth</span>
-          <MicrosoftAuthButton className="w-full max-w-[210px]" />
-        </div>
-
-        {/* Social Auth - X */}
-        <div className="flex flex-col items-center justify-center gap-3 p-4 text-center sm:p-6">
-          <span className="text-muted-foreground text-xs">X Auth</span>
-          <XAuthButton className="w-full max-w-[210px]" />
+          <GoogleAuthButton size="lg" className="w-full" />
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 /**
  * @title "Tactile Gradient Button"
- * @description "Deep electric blue button with tactile top inset highlight, downward gradient, and 4 engineered sizes."
+ * @description "Deep electric blue button with a tactile inset highlight, downward gradient, and shadcn-style size variants."
  */
 "use client";
 
@@ -13,8 +13,6 @@ export const tactileGradientVariants = cva(
   {
     variants: {
       size: {
-        xs: "h-7 gap-1.5 rounded-md px-2.5 text-xs has-[>svg]:px-2 [&_svg:not([class*='size-'])]:size-3.5",
-        sm: "h-8 gap-1.5 rounded-md px-3 text-xs has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-3.5",
         default:
           "h-9 gap-2 rounded-lg px-4 text-sm has-[>svg]:px-3.5 [&_svg:not([class*='size-'])]:size-4",
         lg: "h-11 gap-2.5 rounded-lg px-6 text-base has-[>svg]:px-5 [&_svg:not([class*='size-'])]:size-5",
