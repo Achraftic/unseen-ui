@@ -26,7 +26,8 @@
         "useValidAnchor": "off",
         "noStaticElementInteractions": "off",
         "useKeyWithClickEvents": "off",
-        "useSemanticElements": "off"
+        "useSemanticElements": "off",
+        "noNoninteractiveTabindex": "off"
       },
       "nursery": {
         "useTailwindSortedClasses": {

@@ -15,7 +15,7 @@ To use blocks from this registry, configure your components.json file with the r
 }
 ```
 
-Total Blocks Available: 86
+Total Blocks Available: 88
 
 ## All Component Blocks
 
@@ -483,6 +483,13 @@ Total Blocks Available: 86
 - Registry Dependencies: button
 - Dependencies: motion, zod
 
+### Password Strength Input (`password-strength`)
+- Category: forms
+- Description: Password input with live strength feedback and a checklist of password requirements.
+- Install Command: `npx shadcn@latest add @unseen-ui/password-strength`
+- URL: https://unseen-ui.vercel.app/forms/password-strength
+- Registry Dependencies: input, label, button
+
 ### Floating Pill Header (`header-01`)
 - Category: header
 - Description: Modern floating dual-pill navigation header with responsive mobile collapse menu and CTA button.
@@ -504,6 +511,13 @@ Total Blocks Available: 86
 - URL: https://unseen-ui.vercel.app/header/header-03
 - Registry Dependencies: button
 - Dependencies: next-themes
+
+### Floating Pill Navigation Header (`header-04`)
+- Category: header
+- Description: A floating pill-style navigation header with smooth, animated dropdown menus for key site sections.
+- Install Command: `npx shadcn@latest add @unseen-ui/header-04`
+- URL: https://unseen-ui.vercel.app/header/header-04
+- Dependencies: motion
 
 ### Interactive Notification Center (`header-notifications-01`)
 - Category: header

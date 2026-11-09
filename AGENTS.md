@@ -21,6 +21,7 @@ UnseenUI is a modern, open-source **shadcn/ui block registry** inspired by `shad
 ### A. Modern OKLCH Color System (`src/app/styles/global.css`)
 
 Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). The project uses a curated modern achromatic monochrome OKLCH palette (pure neutrals, Chroma = 0, no blueish tint, soft off-whites and rich graphites):
+
 | Role / Token                   | OKLCH                    | Primary Semantic Usage                                  |
 | ------------------------------ | ------------------------ | ------------------------------------------------------- |
 | `--background` (light)         | `oklch(0.975 0 0)`       | Soft off-white canvas                                   |
@@ -47,12 +48,14 @@ Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). Th
 ### B. Strict Rule: Use ONLY shadcn CSS Variables
 
 **NEVER use hardcoded color utility classes** such as:
+
 - `neutral-*` (e.g. `bg-neutral-900`, `text-neutral-500`, `border-neutral-200`)
 - `zinc-*` (e.g. `dark:bg-zinc-950`, `dark:border-zinc-800`)
 - `slate-*`, `stone-*`, or `gray-*`
 - Hardcoded `bg-white dark:bg-black`
 
 **ALWAYS use shadcn semantic variables:**
+
 - Surfaces: `bg-background`, `bg-card`, `bg-muted`, `bg-accent`, `bg-primary`, `bg-secondary`
 - Text: `text-foreground`, `text-card-foreground`, `text-muted-foreground`, `text-primary-foreground`
 - Borders: `border-border`, `border-input`, `ring-ring`
@@ -60,6 +63,7 @@ Never use harsh, classic pure blacks (`#000000`) or stark whites (`#ffffff`). Th
 ### C. Strict Rule: Use ONLY shadcn `<Button>`
 
 **NEVER author raw `<button>` HTML elements** in site chrome, pages, or components:
+
 - Always import `Button` from `@/components/ui/button`.
 - Use standard variants (`default`, `outline`, `ghost`, `secondary`) and sizes (`default`, `sm`, `lg`, `icon`).
 - For links styled as buttons, compose with `Button asChild` wrapping `<Link>`.
@@ -241,6 +245,7 @@ When migrating or extracting reusable UI blocks, buttons, or full page sections 
 ### Principle 3: Button Extraction Protocol
 
 When extracting custom buttons:
+
 1. **Extract Exact Classes**: Extract the exact variant classes (default/primary gradient, outline, secondary, soft destructive) from the source project's `button.tsx`.
 2. **Standardize on shadcn `<Button>`**: Always render via shadcn's `<Button>` primitive (`import { Button } from "@/components/ui/button"`), applying the extracted classes to `className`.
 3. **Add to Button Collections**: Whenever a distinctive button style is extracted, add a showcased variant to [`content/components/buttons/button-collection-01.tsx`](file:///c:/Users/hp/Desktop/projet/ShadowUI/content/components/buttons/button-collection-01.tsx) so developers can easily preview and copy the classes.
@@ -254,6 +259,7 @@ When extracting custom buttons:
 ### Principle 5: Standard Verification Workflow
 
 After extracting or updating any component:
+
 1. Run registry and block generators:
 
    ```bash
@@ -266,7 +272,6 @@ After extracting or updating any component:
    pnpm tsc --noEmit && pnpm build
    ```
 4. Confirm with the user before performing any remote git operations (`git push`).
-
 
 <!-- BEGIN:nextjs-agent-rules -->
 

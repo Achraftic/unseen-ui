@@ -189,6 +189,7 @@ export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
   "header-01": dynamic(() => import("@content/components/header/header-01"), { ssr: false }),
   "header-02": dynamic(() => import("@content/components/header/header-02"), { ssr: false }),
   "header-03": dynamic(() => import("@content/components/header/header-03"), { ssr: false }),
+  "header-04": dynamic(() => import("@content/components/header/header-04"), { ssr: false }),
   "header-notifications-01": dynamic(
     () => import("@content/components/header/header-notifications-01"),
     { ssr: false },
