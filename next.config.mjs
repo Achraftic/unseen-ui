@@ -19,6 +19,10 @@ const config = {
         protocol: "https",
         hostname: "pyr1afi6kl.ufs.sh",
       },
+      {
+        protocol: "https",
+        hostname: "*",
+      },
     ],
   },
   async headers() {

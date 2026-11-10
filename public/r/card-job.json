@@ -4,12 +4,8 @@
   "type": "registry:block",
   "title": "Job Card",
   "description": "Card that shows job position, remote working options, company name, and action button.",
-  "registryDependencies": [
-    "button"
-  ],
-  "dependencies": [
-    "developer-icons"
-  ],
+  "registryDependencies": ["button"],
+  "dependencies": ["developer-icons"],
   "files": [
     {
       "path": "content/components/card/card-job.tsx",
@@ -18,7 +14,5 @@
       "content": "\"use client\";\n\nimport { Button } from \"@/components/ui/button\";\nimport { cn } from \"@/lib/utils\";\nimport { ClaudeAI } from \"developer-icons\";\nimport { Bookmark } from \"lucide-react\";\nimport { useState } from \"react\";\n\nexport default function CardJob() {\n  const [save, setSave] = useState(false);\n  return (\n    <div className=\"bg-card text-card-foreground w-76 max-w-md overflow-hidden rounded-2xl shadow-xs\">\n      <div className=\"flex flex-col gap-y-7 p-6 text-left\">\n        <div className=\"flex items-center justify-between\">\n          <div className=\"border-border bg-muted w-max rounded-full border p-2\">\n            <ClaudeAI size={28} strokeWidth={1.5} />\n          </div>\n\n          <Button size=\"sm\" onClick={() => setSave((prev) => !prev)} variant=\"secondary\">\n            Save\n            <Bookmark className={cn(\"transition-all duration-200\", save && \"fill-current\")} />\n          </Button>\n        </div>\n\n        <div className=\"mb-12\">\n          <div className=\"mb-2 flex items-center gap-1.5\">\n            <p className=\"text-[13px] font-semibold\">Anthropic AI</p>\n            <p className=\"text-muted-foreground/60 text-[10px]\">3 days ago</p>\n          </div>\n          <h2 className=\"text-foreground text-xl leading-tight font-medium sm:text-2xl\">\n            Software Engineer\n          </h2>\n\n          <div className=\"text-muted-foreground mt-2 flex items-center gap-3 text-xs\">\n            <div className=\"flex items-center gap-1.5\">\n              <span> Remote</span>\n              <span>Full-time</span>\n            </div>\n          </div>\n        </div>\n\n        <div className=\"flex items-center justify-between\">\n          <div className=\"\">\n            <span className=\"text-foreground text-sm font-semibold\">$120k - $140k</span>\n            <div className=\"text-muted-foreground flex items-center gap-1.5 text-xs\">\n              <span>New York, NY</span>\n            </div>\n          </div>\n          <Button variant=\"default\">Apply now</Button>\n        </div>\n      </div>\n      {/* Glow ambient lighting */}\n      <div className=\"pointer-events-none absolute top-32 right-0 size-24 rounded-full bg-gradient-to-tl from-[#6366F1]/20 via-[#3171C6]/20 to-transparent blur-2xl\" />\n    </div>\n  );\n}"
     }
   ],
-  "categories": [
-    "card"
-  ]
+  "categories": ["card"]
 }
