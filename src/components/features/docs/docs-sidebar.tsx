@@ -307,7 +307,7 @@ export function DocsSidebar({
                   return (
                     <SidebarMenuItem key={cat.name}>
                       <Collapsible
-                        open={isOpen}
+                        open={!!isOpen}
                         onOpenChange={() => toggleCategory(cat.name)}
                         className="group/collapsible w-full">
                         <CollapsibleTrigger asChild>
