@@ -5,7 +5,17 @@
 "use client";
 
 import * as React from "react";
-import { Bell, CheckCheck, CircleAlert, Info, MessageSquare, Sparkles, Trash2 } from "lucide-react";
+import {
+  Bell,
+  CheckCheck,
+  CircleAlert,
+  Info,
+  MessageSquare,
+  PencilRuler,
+  Sparkles,
+  Trash2,
+  X,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -27,7 +37,7 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
     description: "Sarah Jenkins submitted a prospective project inquiry via contact form.",
     timestamp: "10m ago",
     type: "message",
-    unread: true,
+    unread: false,
   },
   {
     id: "notif-2",
@@ -35,7 +45,7 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
     description: "Prospect enrichment webhook queue spiked above 85% normal capacity.",
     timestamp: "1h ago",
     type: "alert",
-    unread: true,
+    unread: false,
   },
   {
     id: "notif-3",
@@ -82,11 +92,11 @@ export default function HeaderNotifications01() {
   const getIcon = (type: NotificationItem["type"]) => {
     switch (type) {
       case "message":
-        return <MessageSquare className="size-4 text-[#0055FF]" />;
+        return <MessageSquare className="size-4" />;
       case "alert":
-        return <CircleAlert className="size-4 text-amber-500" />;
+        return <CircleAlert className="size-4" />;
       case "update":
-        return <Sparkles className="size-4 text-emerald-500" />;
+        return <PencilRuler className="size-4" />;
       case "system":
         return <Info className="text-muted-foreground size-4" />;
     }
@@ -100,11 +110,11 @@ export default function HeaderNotifications01() {
             type="button"
             variant="outline"
             size="icon"
-            className="border-border bg-card text-card-foreground hover:bg-muted relative size-10 rounded-full shadow-xs transition-colors"
+            className="bg-card text-card-foreground hover:bg-muted relative size-10 rounded-full shadow-none transition-colors duration-300 ease-in-out"
             aria-label="Open notifications">
             <Bell className="text-foreground size-4" />
             {unreadCount > 0 && (
-              <span className="ring-background absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-[#0055FF] text-[10px] font-bold text-white ring-2">
+              <span className="ring-background bg-primary text-primary-foreground absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full text-[10px] font-bold ring-2">
                 {unreadCount}
               </span>
             )}
@@ -112,22 +122,41 @@ export default function HeaderNotifications01() {
         </PopoverTrigger>
 
         <PopoverContent
-          className="border-border bg-card text-card-foreground w-[calc(100vw-2rem)] max-w-sm border p-0 shadow-xl sm:w-96"
+          className="bg-card text-card-foreground w-[calc(100vw-2rem)] max-w-sm p-0 ring-0 sm:w-96"
           align="end"
           sideOffset={8}>
           {/* Header */}
           <div className="flex items-center justify-between p-4 pb-2">
             <div className="flex items-center gap-2">
               <h3 className="text-foreground text-sm font-medium">Notifications</h3>
-              {unreadCount > 0 && (
-                <Badge
-                  variant="secondary"
-                  className="py-0.2 rounded-full bg-[#0055FF]/15 px-2 text-[11px] text-[#0055FF] dark:bg-[#0055FF]/25">
-                  {unreadCount} new
-                </Badge>
-              )}
+              {unreadCount > 0 && <Badge variant="default">{unreadCount} new</Badge>}
             </div>
 
+            <Button type="button" variant="ghost" size="icon-xs" onClick={() => setOpen(false)}>
+              <X />
+            </Button>
+          </div>
+
+          {/* Filter Pills */}
+          <div className="flex items-center justify-between gap-1 px-4 py-2">
+            <div className="flex items-center gap-1">
+              <Button
+                type="button"
+                variant={filter === "all" ? "secondary" : "ghost"}
+                size="sm"
+                onClick={() => setFilter("all")}
+                className="h-7 rounded-full px-3 text-xs">
+                All ({notifications.length})
+              </Button>
+              <Button
+                type="button"
+                variant={filter === "unread" ? "secondary" : "ghost"}
+                size="sm"
+                onClick={() => setFilter("unread")}
+                className="h-7 rounded-full px-3 text-xs">
+                Unread ({unreadCount})
+              </Button>
+            </div>
             <div className="flex items-center gap-1">
               {unreadCount > 0 && (
                 <Button
@@ -141,38 +170,7 @@ export default function HeaderNotifications01() {
                   <span className="hidden sm:inline">Mark read</span>
                 </Button>
               )}
-              {notifications.length > 0 && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  onClick={clearAll}
-                  className="text-muted-foreground hover:text-destructive size-7"
-                  title="Clear all">
-                  <Trash2 className="size-3.5" />
-                </Button>
-              )}
             </div>
-          </div>
-
-          {/* Filter Pills */}
-          <div className="flex items-center gap-1 px-4 pt-3">
-            <Button
-              type="button"
-              variant={filter === "all" ? "secondary" : "ghost"}
-              size="sm"
-              onClick={() => setFilter("all")}
-              className="h-7 rounded-full px-3 text-xs">
-              All ({notifications.length})
-            </Button>
-            <Button
-              type="button"
-              variant={filter === "unread" ? "secondary" : "ghost"}
-              size="sm"
-              onClick={() => setFilter("unread")}
-              className="h-7 rounded-full px-3 text-xs">
-              Unread ({unreadCount})
-            </Button>
           </div>
 
           {/* Notifications List */}
@@ -196,7 +194,7 @@ export default function HeaderNotifications01() {
                     "group hover:bg-muted/60 relative flex cursor-pointer items-start gap-3 rounded-xl p-2.5 transition-colors",
                     notif.unread && "bg-muted/30",
                   )}>
-                  <div className="border-border/60 bg-card text-card-foreground mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border shadow-2xs">
+                  <div className="text-card-foreground mt-0.5 flex size-8 shrink-0 items-center justify-center">
                     {getIcon(notif.type)}
                   </div>
 
@@ -227,17 +225,18 @@ export default function HeaderNotifications01() {
             )}
           </div>
 
-          {/* Footer */}
-          <div className="p-2.5 text-center">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => setOpen(false)}
-              className="text-muted-foreground hover:text-foreground h-7 w-full text-xs font-medium">
-              Close notifications
-            </Button>
-          </div>
+          {notifications.length > 0 && (
+            <div className="p-2.5 text-center">
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={clearAll}
+                className="text-muted-foreground hover:text-foreground w-full text-xs font-medium">
+                <Trash2 className="size-3.5" />
+                Clear All
+              </Button>
+            </div>
+          )}
         </PopoverContent>
       </Popover>
     </div>

@@ -64,7 +64,7 @@ export default function Pricing04() {
     <div className="w-full max-w-6xl px-1 py-8 sm:px-6">
       {/* Header */}
       <div className="mx-auto mb-10 max-w-2xl text-center">
-        <h2 className="text-foreground text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h2 className="text-foreground text-3xl font-medium tracking-tight sm:text-4xl">
           Predictable Plan
         </h2>
         <p className="text-muted-foreground mt-1 text-sm sm:text-base">
@@ -159,7 +159,7 @@ export default function Pricing04() {
                       "group mt-8 w-full rounded-full transition-colors",
                       plan.popular
                         ? "bg-neutral-950 text-white shadow-sm hover:bg-neutral-900 dark:bg-neutral-950 dark:text-white dark:hover:bg-neutral-900"
-                        : "border border-neutral-300/80 bg-white text-neutral-900 shadow-xs hover:bg-neutral-50 dark:border-neutral-600/80 dark:bg-neutral-950 dark:text-white dark:hover:bg-neutral-900",
+                        : "border-none border-neutral-300/80 bg-white text-neutral-900 shadow-xs hover:bg-neutral-50 dark:border-neutral-600/80 dark:bg-neutral-950 dark:text-white dark:hover:bg-neutral-900",
                     )}>
                     <span>{plan.cta}</span>
                     <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
