@@ -15,7 +15,7 @@ To use blocks from this registry, configure your components.json file with the r
 }
 ```
 
-Total Blocks Available: 88
+Total Blocks Available: 87
 
 ## All Component Blocks
 
@@ -618,12 +618,6 @@ Total Blocks Available: 88
 - URL: https://unseen-ui.vercel.app/table/table-products
 - Registry Dependencies: badge, button, checkbox, dropdown-menu, input, table
 - Dependencies: @tanstack/react-table
-
-### Team Showcase Grid (`team-01`)
-- Category: team
-- Description: Four-column leadership and team member showcase with portraits, roles, and concise biographies.
-- Install Command: `npx shadcn@latest add @unseen-ui/team-01`
-- URL: https://unseen-ui.vercel.app/team/team-01
 
 ### Customer Testimonials Grid (`testimonials-01`)
 - Category: testimonials
