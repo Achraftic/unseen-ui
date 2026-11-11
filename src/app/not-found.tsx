@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import NotFound03 from "@content/components/not-found/not-found-03";
+import NotFound03 from "@content/components/not-found/not-found-sky-glow";
 
 export const metadata: Metadata = {
   title: "Not Found",

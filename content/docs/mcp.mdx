@@ -161,14 +161,14 @@ Finds relevant blocks when the user describes the component they need.
 Generates the exact CLI command to install the block via the official `shadcn` CLI.
 
 **Parameters**:
-- `name` *(string, required)*: The name of the block (e.g. `prompt-input-01`).
+- `name` *(string, required)*: The name of the block (e.g. `ai-chat-thread`).
 - `packageManager` *(string, optional)*: One of `pnpm`, `npm`, `bun`, or `yarn`. Defaults to `pnpm`.
 
 **Example LLM Output**:
 ```json
 {
-  "block": "prompt-input-01",
-  "command": "pnpm dlx shadcn@latest add @unseen-ui/prompt-input-01",
+  "block": "ai-chat-thread",
+  "command": "pnpm dlx shadcn@latest add @unseen-ui/ai-chat-thread",
   "packageManager": "pnpm",
   "dependencies": ["lucide-react"],
   "registryDependencies": ["button", "textarea"]
@@ -180,14 +180,14 @@ Generates the exact CLI command to install the block via the official `shadcn` C
 Returns the complete TypeScript source code of the component along with its dependencies, allowing your AI assistant to review or inline the block directly.
 
 **Parameters**:
-- `name` *(string, required)*: The name of the block (e.g. `card-pricing-01`).
+- `name` *(string, required)*: The name of the block (e.g. `saas-pricing`).
 
 **Example LLM Call**:
 ```json
 {
   "name": "get_block",
   "arguments": {
-    "name": "card-pricing-01"
+    "name": "saas-pricing"
   }
 }
 ```

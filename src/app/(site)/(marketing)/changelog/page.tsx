@@ -84,7 +84,7 @@ const CHANGELOG_ENTRIES: ChangelogEntry[] = [
       },
       {
         category: "New Blocks",
-        text: "Added AI Assistant Workspace (chat-assistant-01) featuring conversation history, model selector, expandable thought process, and tactile prompt input.",
+        text: "Added AI Assistant Workspace (ai-chat-workspace) featuring conversation history, model selector, expandable thought process, and tactile prompt input.",
         link: { href: "/chat", label: "View Chat Blocks" },
       },
       {

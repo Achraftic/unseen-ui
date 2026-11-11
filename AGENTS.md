@@ -248,7 +248,7 @@ When extracting custom buttons:
 
 1. **Extract Exact Classes**: Extract the exact variant classes (default/primary gradient, outline, secondary, soft destructive) from the source project's `button.tsx`.
 2. **Standardize on shadcn `<Button>`**: Always render via shadcn's `<Button>` primitive (`import { Button } from "@/components/ui/button"`), applying the extracted classes to `className`.
-3. **Add to Button Collections**: Whenever a distinctive button style is extracted, add a showcased variant to [`content/components/buttons/button-collection-01.tsx`](file:///c:/Users/hp/Desktop/projet/ShadowUI/content/components/buttons/button-collection-01.tsx) so developers can easily preview and copy the classes.
+3. **Add to Button Collections**: Whenever a distinctive button style is extracted, add a showcased variant to [button-collection.tsx](./content/components/buttons/button-collection.tsx) so developers can easily preview and copy the classes.
 
 ### Principle 4: Self-Containment & Isolation
 

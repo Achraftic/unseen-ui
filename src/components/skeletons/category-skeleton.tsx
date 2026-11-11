@@ -95,23 +95,23 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <CardOrderReceiptSkeleton className={className} />;
     case "card-with-hover":
       return <CardWithHoverSkeleton className={className} />;
-    case "template-card-01":
+    case "article-card":
       return <TemplateCard01Skeleton className={className} />;
-    case "card-services-01":
+    case "services-grid":
       return <CardServices01Skeleton className={className} />;
     case "card-spotlight":
       return <CardSpotlightSkeleton className={className} />;
-    case "card-stat-01":
+    case "stat-card":
       return <CardStat01Skeleton className={className} />;
     case "card-social-profile":
       return <CardSocialProfileSkeleton className={className} />;
 
     // ---------------- AI ELEMENTS / CHAT CATEGORY ----------------
-    case "ai-model-selector-01":
+    case "ai-model-selector":
       return <AiModelSelector01Skeleton className={className} />;
-    case "chat-assistant-01":
+    case "ai-chat-workspace":
       return <ChatAssistant01Skeleton className={className} />;
-    case "prompt-input-01":
+    case "ai-chat-thread":
       return <PromptInput01Skeleton className={className} />;
     case "floating-chat-button":
       return <FloatingChatButtonSkeleton className={className} />;
@@ -121,47 +121,47 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <LoginGradientSkeleton className={className} />;
     case "login-with-email":
       return <LoginWithEmailSkeleton className={className} />;
-    case "auth-card-01":
+    case "auth-shell":
       return <AuthCard01Skeleton className={className} />;
-    case "forgot-password-01":
+    case "forgot-password":
       return <ForgotPassword01Skeleton className={className} />;
 
     // ---------------- NAVIGATION CATEGORY ----------------
-    case "sidebar-01":
+    case "app-sidebar":
       return <Sidebar01Skeleton className={className} />;
-    case "sidebar-dashboard-01":
+    case "admin-dashboard-layout":
       return <SidebarDashboard01Skeleton className={className} />;
-    case "header-01":
+    case "floating-pill-header":
       return <Header01Skeleton className={className} />;
-    case "header-02":
+    case "unified-navbar":
       return <Header02Skeleton className={className} />;
-    case "header-03":
+    case "dual-capsule-header":
       return <Header03Skeleton className={className} />;
-    case "header-notifications-01":
+    case "notification-center":
       return <HeaderNotifications01Skeleton className={className} />;
 
     // ---------------- FAQS & FORMS CATEGORY ----------------
-    case "faq-01":
+    case "accordion-faq":
       return <Faq01Skeleton className={className} />;
-    case "faq-02":
+    case "split-faq":
       return <Faq02Skeleton className={className} />;
-    case "faq-03":
+    case "editorial-faq":
       return <Faq03Skeleton className={className} />;
-    case "contact-form-01":
+    case "contact-form":
       return <ContactForm01Skeleton className={className} />;
-    case "multi-select-01":
+    case "developer-profile-form":
       return <MultiSelect01Skeleton className={className} />;
     case "otp-form":
       return <OtpFormSkeleton className={className} />;
     case "job-onboarding-form":
       return <JobOnboardingFormSkeleton className={className} />;
-    case "dropzone-form-01":
+    case "project-brief-form":
       return <DropzoneForm01Skeleton className={className} />;
     case "password-strength":
       return <PasswordStrengthSkeleton className={className} />;
 
     // ---------------- BUTTONS CATEGORY ----------------
-    case "button-collection-01":
+    case "button-collection":
     case "button-aurora":
     case "button-tactile-gradient":
     case "button-frosted-glass":
@@ -176,25 +176,25 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <ButtonCollection01Skeleton className={className} />;
 
     // ---------------- MARKETING & DISPLAY ----------------
-    case "video-dialog-01":
+    case "video-dialog":
       return <VideoDialog01Skeleton className={className} />;
-    case "features-01":
+    case "feature-cards-grid":
       return <Features01Skeleton className={className} />;
-    case "feature-grid-01":
+    case "glow-feature-grid":
       return <FeatureGrid01Skeleton className={className} />;
-    case "hero-01":
+    case "saas-hero":
       return <Hero01Skeleton className={className} />;
-    case "pricing-01":
+    case "subscription-pricing":
       return <Pricing01Skeleton className={className} />;
-    case "pricing-02":
+    case "saas-pricing":
       return <Pricing02Skeleton className={className} />;
-    case "pricing-03":
+    case "hardware-pricing":
       return <Pricing03Skeleton className={className} />;
-    case "pricing-04":
+    case "capsule-pricing":
       return <Pricing04Skeleton className={className} />;
-    case "tech-marquee-01":
+    case "tech-marquee":
       return <TechMarquee01Skeleton className={className} />;
-    case "timeline-01":
+    case "career-timeline":
       return <Timeline01Skeleton className={className} />;
     case "table-products":
     case "table-01":
@@ -203,27 +203,27 @@ export function CategorySkeleton({ name, category = "", className = "" }: Skelet
       return <TableCrmSkeleton className={className} />;
     case "team-01":
       return <Team01Skeleton className={className} />;
-    case "testimonials-01":
+    case "testimonial-grid":
       return <Testimonials01Skeleton className={className} />;
-    case "testimonials-02":
+    case "testimonial-masonry":
       return <Testimonials02Skeleton className={className} />;
-    case "testimonials-03":
+    case "testimonial-carousel":
       return <Testimonials03Skeleton className={className} />;
 
     // ---------------- FOOTER CATEGORY ----------------
-    case "footer-01":
+    case "studio-footer":
       return <Footer01Skeleton className={className} />;
-    case "footer-02":
+    case "portfolio-footer":
       return <Footer02Skeleton className={className} />;
 
     // ---------------- NOT FOUND CATEGORY ----------------
-    case "not-found-01":
+    case "not-found-slanted":
       return <NotFound01Skeleton className={className} />;
-    case "not-found-02":
+    case "not-found-dashboard":
       return <NotFound02Skeleton className={className} />;
-    case "not-found-03":
+    case "not-found-sky-glow":
       return <NotFound03Skeleton className={className} />;
-    case "not-found-04":
+    case "not-found-outlined":
       return <NotFound04Skeleton className={className} />;
 
     // ---------------- DOTMATES CATEGORY ----------------

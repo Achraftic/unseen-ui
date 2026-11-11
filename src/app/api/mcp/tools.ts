@@ -228,7 +228,7 @@ export function registerTools(server: McpServer) {
       inputSchema: z.object({
         name: z
           .string()
-          .describe("The name of the block (e.g. 'contact-form-01', 'prompt-input-01')"),
+          .describe("The name of the block (e.g. 'contact-form', 'ai-chat-thread')"),
         packageManager: z
           .enum(["pnpm", "npm", "bun", "yarn"])
           .optional()
@@ -270,7 +270,7 @@ export function registerTools(server: McpServer) {
       inputSchema: z.object({
         name: z
           .string()
-          .describe("The name of the block (e.g. 'contact-form-01', 'card-pricing-01')"),
+          .describe("The name of the block (e.g. 'contact-form', 'saas-pricing')"),
       }),
     },
     async ({ name }) => {

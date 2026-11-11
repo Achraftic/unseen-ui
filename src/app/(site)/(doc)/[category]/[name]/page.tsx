@@ -96,7 +96,7 @@ export default async function BlockDetailPage({ params }: BlockPageProps) {
   const adjacentBlocks = getAdjacentBlocks(block.category, block.name);
 
   const buttonExamples =
-    block.category.toLowerCase() === "buttons" && block.name !== "button-collection-01"
+    block.category.toLowerCase() === "buttons" && block.name !== "button-collection"
       ? getButtonExampleCode(block.name)
       : null;
 
