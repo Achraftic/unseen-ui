@@ -1,8 +1,9 @@
 "use client";
 
-import { Layers } from "lucide-react";
+import { ArrowRight, Layers } from "lucide-react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 export interface CategoryGalleryHeaderProps {
   readonly categoriesCount: number;
@@ -54,7 +55,7 @@ export function CategoryGalleryHeader({
           <Layers className="size-4" aria-hidden="true" />
           <span>{categoriesCount} Component Groups</span>
           <span aria-hidden="true">•</span>
-          <span>{blocksCount} Total Blocks</span>
+          <span>{blocksCount} Total Components</span>
         </h2>
       </div>
     );
@@ -66,20 +67,13 @@ export function CategoryGalleryHeader({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-20px" }}
-      className={cn("flex items-center justify-between", className)}>
-      <h2 className="text-muted-foreground flex items-center gap-2 text-xs font-medium">
-        <motion.div variants={itemVariants} className="flex items-center">
-          <Layers className="size-4" aria-hidden="true" />
-        </motion.div>
-        <motion.span variants={itemVariants}>{categoriesCount} Component Groups</motion.span>
-        <motion.span
-          variants={itemVariants}
-          className="text-muted-foreground/60"
-          aria-hidden="true">
-          •
-        </motion.span>
-        <motion.span variants={itemVariants}>{blocksCount} Total Blocks</motion.span>
-      </h2>
+      className={cn("flex items-center justify-end", className)}>
+      <Link
+        href={"/docs"}
+        className="text-muted-foreground hover:text-foreground flex items-center gap-1 text-xs font-medium">
+        <motion.span variants={itemVariants}>{blocksCount} Total Components</motion.span>
+        <ArrowRight size={14} />
+      </Link>
     </motion.div>
   );
 }
