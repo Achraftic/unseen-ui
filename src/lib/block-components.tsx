@@ -27,6 +27,7 @@ export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
   "button-aurora": dynamic(() => import("@content/components/buttons/button-aurora"), { ssr: false }),
   "button-blurred-triangles": dynamic(() => import("@content/components/buttons/button-blurred-triangles"), { ssr: false }),
   "button-collection": dynamic(() => import("@content/components/buttons/button-collection"), { ssr: false }),
+  "button-create": dynamic(() => import("@content/components/buttons/button-create"), { ssr: false }),
   "button-editorial-pill": dynamic(() => import("@content/components/buttons/button-editorial-pill"), { ssr: false }),
   "button-frosted-glass": dynamic(() => import("@content/components/buttons/button-frosted-glass"), { ssr: false }),
   "button-grayless": dynamic(() => import("@content/components/buttons/button-grayless"), { ssr: false }),

@@ -14,13 +14,7 @@ import { SolarBeamButton } from "./button-solar-beam";
 import { GraylessButton } from "./button-grayless";
 import { EditorialPillButton } from "./button-editorial-pill";
 import { BlurredTrianglesButton } from "./button-blurred-triangles";
-import {
-  GoogleAuthButton,
-  GithubAuthButton,
-  AppleAuthButton,
-  MicrosoftAuthButton,
-  XAuthButton,
-} from "./button-social-auth";
+import { GoogleAuthButton } from "./button-social-auth";
 
 export default function ButtonCollection01() {
   return (

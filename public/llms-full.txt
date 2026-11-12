@@ -15,7 +15,7 @@ To use blocks from this registry, configure your components.json file with the r
 }
 ```
 
-Total Blocks Available: 87
+Total Blocks Available: 88
 
 ## All Component Blocks
 
@@ -172,6 +172,13 @@ Total Blocks Available: 87
 - Description: Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, aurora refraction beams, electric gradients, glass depth, and glowing rings.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-collection`
 - URL: https://unseen-ui.vercel.app/buttons/button-collection
+
+### Create  Button (`button-create`)
+- Category: buttons
+- Description: Expandable project action button with an optional custom icon and responsive size variants.
+- Install Command: `npx shadcn@latest add @unseen-ui/button-create`
+- URL: https://unseen-ui.vercel.app/buttons/button-create
+- Dependencies: class-variance-authority, motion
 
 ### Editorial Pill Button (`button-editorial-pill`)
 - Category: buttons
