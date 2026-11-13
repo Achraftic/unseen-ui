@@ -222,7 +222,6 @@ export function DocsSidebar({
         ref={containerRef}
         onMouseLeave={() => setHoveredPath(null)}
         className="no-scrollbar relative min-h-0 flex-1 [scrollbar-width:none] space-y-0 overflow-x-hidden overflow-y-auto px-1 pb-8 [&::-webkit-scrollbar]:hidden">
-        {/* Single Floating Indicator that moves from place to place across the entire sidebar on click and hover */}
         {indicatorRect && (
           <motion.div
             aria-hidden="true"

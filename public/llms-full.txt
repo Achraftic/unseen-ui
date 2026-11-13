@@ -24,7 +24,6 @@ Total Blocks Available: 88
 - Description: Multi-step agent execution pipeline timeline with live spinners, step completion marks, and duration logs.
 - Install Command: `npx shadcn@latest add @unseen-ui/agent-workflow-stepper`
 - URL: https://unseen-ui.vercel.app/ai-elements/agent-workflow-stepper
-- Registry Dependencies: badge
 
 ### AI Branching Switcher (`ai-branching-switcher`)
 - Category: ai-elements
