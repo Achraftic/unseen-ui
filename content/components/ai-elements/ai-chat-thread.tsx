@@ -8,15 +8,20 @@ import * as React from "react";
 import {
   ArchiveIcon,
   ArrowRight,
+  ArrowUp,
   AudioLinesIcon,
   Check,
   Code,
   Copy,
   Database,
+  Globe,
   Layout,
+  PaperclipIcon,
+  SendHorizontal,
   ZapIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AiModelSelector from "./ai-model-selector";
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -190,7 +195,7 @@ export default function PromptInput01() {
                 duration: shouldReduceMotion ? 0 : 0.3,
                 ease: TRANSITION_EASE,
               }}
-              className="relative min-h-0 flex-1 overflow-hidden rounded-3xl p-0 outline-none">
+              className="relative min-h-0 flex-1 overflow-hidden rounded-xl p-0 outline-none">
               <MessageScrollerProvider autoScroll defaultScrollPosition="last-anchor">
                 <MessageScroller className="relative h-full min-h-0">
                   <MessageScrollerViewport className="h-full">
@@ -243,7 +248,7 @@ export default function PromptInput01() {
                                   className="text-muted-foreground hover:text-foreground size-6"
                                   aria-label="Copy response">
                                   {copiedId === msg.id ? (
-                                    <Check className="size-3 text-emerald-500" />
+                                    <Check className="size-3" />
                                   ) : (
                                     <Copy className="size-3" />
                                   )}
@@ -271,7 +276,7 @@ export default function PromptInput01() {
         </AnimatePresence>
 
         {/* Prompt Input Box */}
-        <div className="border-border bg-muted/40 mt-auto w-full rounded-3xl border p-3 sm:p-4">
+        <div className="border-border bg-muted/40 mt-auto w-full rounded-xl border p-3 sm:p-4">
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
@@ -289,36 +294,38 @@ export default function PromptInput01() {
             <div className="flex flex-wrap items-center gap-1.5">
               <Button
                 type="button"
-                size="sm"
+                size="icon-sm"
                 variant="outline"
-                className="bg-card text-muted-foreground hover:bg-muted hover:text-foreground rounded-lg text-xs font-normal">
-                Design Style
+                className="bg-card text-foreground hover:bg-card/80 hover:text-foreground text-xs shadow-2xs">
+                <PaperclipIcon className="size-3.5" />
               </Button>
+              <AiModelSelector />
               <Button
                 type="button"
-                size="sm"
+                size="icon-sm"
                 variant="outline"
-                className="bg-card text-muted-foreground hover:bg-muted hover:text-foreground rounded-lg text-xs font-normal">
-                <ArchiveIcon className="size-3.5" />
-                <span>Ideas</span>
+                className="bg-card text-foreground hover:bg-card/80 hover:text-foreground text-xs shadow-2xs">
+                <Globe className="size-3.5" />
               </Button>
             </div>
             <div className="flex items-center gap-1.5">
               <Button
                 type="button"
-                size="sm"
-                variant="outline"
-                className="bg-card text-muted-foreground hover:bg-muted hover:text-foreground rounded-lg text-xs font-normal">
-                <ZapIcon className="size-3.5" />
-                <span>Framer AI</span>
+                variant="ghost"
+                size="icon-sm"
+                className=""
+                onClick={() => submitMessage(prompt)}
+                aria-label="Submit prompt">
+                <AudioLinesIcon />
               </Button>
               <Button
                 type="button"
-                size="sm"
-                className="size-8 rounded-full p-0"
+                variant="default"
+                size="icon-sm"
+                className=""
                 onClick={() => submitMessage(prompt)}
                 aria-label="Submit prompt">
-                <AudioLinesIcon className="size-4" />
+                <ArrowUp />
               </Button>
             </div>
           </div>
@@ -344,7 +351,7 @@ export default function PromptInput01() {
                 duration: shouldReduceMotion ? 0 : 0.3,
                 ease: TRANSITION_EASE,
               }}
-              className="bg-card/60 overflow-hidden rounded-3xl">
+              className="bg-card/60 overflow-hidden rounded-xl">
               <div className="flex flex-col gap-3 p-3 sm:p-4">
                 <div className="flex flex-col gap-1.5">
                   {SUGGESTIONS.map((suggestion, index) => (

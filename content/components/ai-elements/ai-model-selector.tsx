@@ -82,7 +82,7 @@ export function AiModelSelector({
   onSelectEffort,
   className,
 }: AiModelSelectorProps) {
-  const [internalModel, setInternalModel] = React.useState<AiModel>(models[0]);
+  const [internalModel, setInternalModel] = React.useState<AiModel>(models[1]);
   const [internalEffort, setInternalEffort] = React.useState<string>("Medium");
   const [isOpen, setIsOpen] = React.useState(false);
 
@@ -112,7 +112,7 @@ export function AiModelSelector({
           variant="outline"
           size="sm"
           className={cn(
-            "border-border/60 bg-background hover:bg-muted/40 h-8 gap-1.5 px-2.5 text-xs font-normal shadow-2xs",
+            "bg-card hover:bg-card/80 h-8 gap-1.5 px-2.5 text-xs shadow-2xs",
             className,
           )}>
           <SelectedModelIcon size={14} />

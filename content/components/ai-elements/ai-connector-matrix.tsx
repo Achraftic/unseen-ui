@@ -245,9 +245,9 @@ export default function AiConnectorMatrix() {
       <Dialog open={open} onOpenChange={setOpen}>
         {/* Trigger */}
         <DialogTrigger asChild>
-          <Button variant="default" className="h-9 gap-2 rounded-xl px-4 text-xs">
+          <Button variant="outline" className="h-9 gap-2 rounded-xl px-4 text-xs">
             <Link2 className="size-3.5" />
-            <span>Connect Integrations</span>
+            <span>Integrations</span>
           </Button>
         </DialogTrigger>
 

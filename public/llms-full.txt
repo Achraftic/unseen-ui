@@ -38,7 +38,7 @@ Total Blocks Available: 88
 - Description: AI prompt chat layout with suggestion cards, model switcher controls, and prompt textarea.
 - Install Command: `npx shadcn@latest add @unseen-ui/ai-chat-thread`
 - URL: https://unseen-ui.vercel.app/ai-elements/ai-chat-thread
-- Registry Dependencies: button, message-scroller
+- Registry Dependencies: button, ai-model-selector, message-scroller
 - Dependencies: react-markdown, remark-gfm, motion
 
 ### AI Chatbot Workspace (`ai-chat-workspace`)
@@ -171,6 +171,7 @@ Total Blocks Available: 88
 - Description: Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, aurora refraction beams, electric gradients, glass depth, and glowing rings.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-collection`
 - URL: https://unseen-ui.vercel.app/buttons/button-collection
+- Registry Dependencies: button-aurora, button-tactile-gradient, button-frosted-glass, button-ambient-radiant, button-soft-destructive, button-tactile-wrap-pill, button-solar-beam, button-grayless, button-editorial-pill, button-blurred-triangles, button-social-auth
 
 ### Create  Button (`button-create`)
 - Category: buttons

@@ -173,7 +173,7 @@ function extractExportInfo(
   return { exportName: pascal, isDefaultExport: true };
 }
 
-function extractDependencies(content: string) {
+function extractDependencies(content: string, registryBlockNames: Set<string>) {
   const dependencies = new Set<string>();
   const registryDependencies = new Set<string>();
 
@@ -195,6 +195,11 @@ function extractDependencies(content: string) {
       const parts = importPath.split("/");
       const uiName = parts[parts.length - 1].replace(/\.tsx?$/, "");
       if (uiName) registryDependencies.add(uiName);
+    }
+
+    if (importPath.startsWith("./")) {
+      const blockName = path.basename(importPath).replace(/\.tsx?$/, "");
+      if (registryBlockNames.has(blockName)) registryDependencies.add(blockName);
     }
 
     match = importRegex.exec(content);
@@ -222,6 +227,14 @@ export function generateBlocksData() {
   const categories = fs.readdirSync(COMPONENTS_DIR).filter((item) => {
     return fs.statSync(path.join(COMPONENTS_DIR, item)).isDirectory();
   });
+  const registryBlockNames = new Set(
+    categories.flatMap((category) =>
+      fs
+        .readdirSync(path.join(COMPONENTS_DIR, category))
+        .filter((file) => file.endsWith(".tsx"))
+        .map((file) => path.basename(file, ".tsx")),
+    ),
+  );
 
   const blocks: Record<string, BlockData> = {};
   const categorySummaries: CategorySummary[] = [];
@@ -257,7 +270,10 @@ export function generateBlocksData() {
 
       const cleanedCode = cleanSourceCode(content);
       const { title, description, tags, isNew } = extractMetadata(content, file, category);
-      const { dependencies, registryDependencies } = extractDependencies(cleanedCode);
+      const { dependencies, registryDependencies } = extractDependencies(
+        cleanedCode,
+        registryBlockNames,
+      );
       const { exportName, isDefaultExport } = extractExportInfo(cleanedCode, name);
 
       blocks[name] = {

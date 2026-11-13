@@ -82,7 +82,7 @@ function extractMetadata(
   return { title, description };
 }
 
-function extractDependencies(content: string) {
+function extractDependencies(content: string, registryBlockNames: Set<string>) {
   const dependencies = new Set<string>();
   const registryDependencies = new Set<string>();
 
@@ -102,6 +102,11 @@ function extractDependencies(content: string) {
       const parts = importPath.split("/");
       const uiName = parts[parts.length - 1].replace(/\.tsx?$/, "");
       if (uiName) registryDependencies.add(uiName);
+    }
+
+    if (importPath.startsWith("./")) {
+      const blockName = path.basename(importPath).replace(/\.tsx?$/, "");
+      if (registryBlockNames.has(blockName)) registryDependencies.add(blockName);
     }
 
     match = importRegex.exec(content);
@@ -143,6 +148,14 @@ export function generateRegistry() {
   const categories = fs.readdirSync(COMPONENTS_DIR).filter((item) => {
     return fs.statSync(path.join(COMPONENTS_DIR, item)).isDirectory();
   });
+  const registryBlockNames = new Set(
+    categories.flatMap((category) =>
+      fs
+        .readdirSync(path.join(COMPONENTS_DIR, category))
+        .filter((file) => file.endsWith(".tsx"))
+        .map((file) => path.basename(file, ".tsx")),
+    ),
+  );
 
   const registryItems: RegistryItem[] = [];
   const currentBlockNames = new Set<string>();
@@ -160,7 +173,10 @@ export function generateRegistry() {
       const relativePath = `content/components/${category}/${file}`;
       const cleanedCode = cleanSourceCode(content);
       const { title, description } = extractMetadata(content, file, category);
-      const { dependencies, registryDependencies } = extractDependencies(cleanedCode);
+      const { dependencies, registryDependencies } = extractDependencies(
+        cleanedCode,
+        registryBlockNames,
+      );
 
       const registryItem: RegistryItem = {
         $schema: "https://ui.shadcn.com/schema/registry-item.json",

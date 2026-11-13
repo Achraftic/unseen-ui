@@ -4,7 +4,19 @@
   "type": "registry:block",
   "title": "Button Styles Collection",
   "description": "Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, aurora refraction beams, electric gradients, glass depth, and glowing rings.",
-  "registryDependencies": [],
+  "registryDependencies": [
+    "button-aurora",
+    "button-tactile-gradient",
+    "button-frosted-glass",
+    "button-ambient-radiant",
+    "button-soft-destructive",
+    "button-tactile-wrap-pill",
+    "button-solar-beam",
+    "button-grayless",
+    "button-editorial-pill",
+    "button-blurred-triangles",
+    "button-social-auth"
+  ],
   "dependencies": [],
   "files": [
     {

@@ -60,7 +60,25 @@ When integrated with **React Server Components** [2], full answers stream chunk-
 - **Verification**: Grounding models cross-reference claims against indexed retrieval chunks [1].`;
 
 export default function AiCitationPopover() {
-  const [markdownText] = React.useState(REAL_AI_MARKDOWN);
+  const [markdownText, setMarkdownText] = React.useState("");
+
+  React.useEffect(() => {
+    const chunks = REAL_AI_MARKDOWN.split(/(?<=\s)|(?<=\n)/);
+    let chunkIndex = 0;
+
+    const intervalId = setInterval(() => {
+      if (chunkIndex >= chunks.length) {
+        clearInterval(intervalId);
+        return;
+      }
+
+      const nextChunk = chunks[chunkIndex];
+      chunkIndex += 1;
+      setMarkdownText((currentText) => currentText + nextChunk);
+    }, 35);
+
+    return () => clearInterval(intervalId);
+  }, []);
 
   const renderCitationBadge = (id: number) => {
     const item = SOURCES[id];
