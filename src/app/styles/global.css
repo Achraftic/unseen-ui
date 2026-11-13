@@ -563,3 +563,6 @@ button svg,
 button img {
   pointer-events: none;
 }
+[data-slot="dialog-close"] {
+  cursor: pointer;
+}
