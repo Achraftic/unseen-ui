@@ -5,7 +5,6 @@
 "use client";
 import { Check, Loader2, Circle } from "lucide-react";
 
-
 interface Step {
   id: number;
   label: string;

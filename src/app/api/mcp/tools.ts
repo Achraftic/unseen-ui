@@ -226,9 +226,7 @@ export function registerTools(server: McpServer) {
       description:
         "Get the exact shadcn CLI installation command and dependencies for an UnseenUI block",
       inputSchema: z.object({
-        name: z
-          .string()
-          .describe("The name of the block (e.g. 'contact-form', 'ai-chat-thread')"),
+        name: z.string().describe("The name of the block (e.g. 'contact-form', 'ai-chat-thread')"),
         packageManager: z
           .enum(["pnpm", "npm", "bun", "yarn"])
           .optional()
@@ -268,9 +266,7 @@ export function registerTools(server: McpServer) {
       description:
         "Get the complete metadata, dependencies, usage example, and full TypeScript source code of an UnseenUI block",
       inputSchema: z.object({
-        name: z
-          .string()
-          .describe("The name of the block (e.g. 'contact-form', 'saas-pricing')"),
+        name: z.string().describe("The name of the block (e.g. 'contact-form', 'saas-pricing')"),
       }),
     },
     async ({ name }) => {
