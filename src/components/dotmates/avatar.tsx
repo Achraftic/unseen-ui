@@ -9,23 +9,23 @@ import type {
   AccessoryKind,
   PatternKind,
 } from "./types";
-import { Pip } from "./Pip";
-import { Moss } from "./Moss";
-import { Juno } from "./Juno";
-import { Otto } from "./Otto";
-import { Bea } from "./Bea";
-import { Kai } from "./Kai";
-import { Nova } from "./Nova";
-import { Rex } from "./Rex";
-import { Lio } from "./Lio";
-import { Zuri } from "./Zuri";
-import { Nimbus } from "./Nimbus";
-import { Bo } from "./Bo";
-import { Dew } from "./Dew";
-import { Aegis } from "./Aegis";
-import { Stella } from "./Stella";
-import { Octo } from "./Octo";
-import { Mochi } from "./Mochi";
+import { Pip } from "./pip";
+import { Moss } from "./moss";
+import { Juno } from "./juno";
+import { Otto } from "./otto";
+import { Bea } from "./bea";
+import { Kai } from "./kai";
+import { Nova } from "./nova";
+import { Rex } from "./rex";
+import { Lio } from "./lio";
+import { Zuri } from "./zuri";
+import { Nimbus } from "./nimbus";
+import { Bo } from "./bo";
+import { Dew } from "./dew";
+import { Aegis } from "./aegis";
+import { Stella } from "./stella";
+import { Octo } from "./octo";
+import { Mochi } from "./mochi";
 
 export const SHAPE_NAMES = [
   "circle",

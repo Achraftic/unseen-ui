@@ -5,7 +5,7 @@
 "use client";
 
 import * as React from "react";
-import { Lio } from "@/components/dotmates/Lio";
+import { Lio } from "@/components/dotmates/lio";
 import { Button } from "@/components/ui/button";
 import { Check, Copy } from "lucide-react";
 

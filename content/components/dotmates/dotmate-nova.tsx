@@ -5,7 +5,7 @@
 "use client";
 
 import * as React from "react";
-import { Nova } from "@/components/dotmates/Nova";
+import { Nova } from "@/components/dotmates/nova";
 import { Button } from "@/components/ui/button";
 import { Check, Copy } from "lucide-react";
 

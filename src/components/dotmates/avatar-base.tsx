@@ -2,7 +2,7 @@ import { forwardRef, useId } from "react";
 import type { AvatarProps, AvatarAnchors, EyeKind, MouthKind } from "./types";
 import { DEFAULT_INK, EXPRESSION_PRESETS } from "./faces";
 import { Accessory } from "./accessories";
-import { AnimatedFace } from "./AnimatedFace";
+import { AnimatedFace } from "./animated-face";
 
 export type { EyeKind, MouthKind };
 

@@ -1,4 +1,4 @@
-import GridMotion from "@/components/shared/GridMotion";
+import GridMotion from "@/components/shared/grid-motion";
 
 const items = [
   "https://pyr1afi6kl.ufs.sh/f/j2e7NzBLrsK3GvaWY6juHxPckAmn5DJTg0zSyNbjfEq7Ka9p",

@@ -1,43 +1,43 @@
 import type { ComponentType } from "react";
-import { Pip } from "./Pip";
-import { Moss } from "./Moss";
-import { Juno } from "./Juno";
-import { Otto } from "./Otto";
-import { Bea } from "./Bea";
-import { Kai } from "./Kai";
-import { Nova } from "./Nova";
-import { Rex } from "./Rex";
-import { Lio } from "./Lio";
-import { Zuri } from "./Zuri";
-import { Nimbus } from "./Nimbus";
-import { Bo } from "./Bo";
-import { Dew } from "./Dew";
-import { Aegis } from "./Aegis";
-import { Stella } from "./Stella";
-import { Octo } from "./Octo";
-import { Mochi } from "./Mochi";
+import { Pip } from "./pip";
+import { Moss } from "./moss";
+import { Juno } from "./juno";
+import { Otto } from "./otto";
+import { Bea } from "./bea";
+import { Kai } from "./kai";
+import { Nova } from "./nova";
+import { Rex } from "./rex";
+import { Lio } from "./lio";
+import { Zuri } from "./zuri";
+import { Nimbus } from "./nimbus";
+import { Bo } from "./bo";
+import { Dew } from "./dew";
+import { Aegis } from "./aegis";
+import { Stella } from "./stella";
+import { Octo } from "./octo";
+import { Mochi } from "./mochi";
 import type { AvatarProps } from "./types";
 
 // Component exports
-export { Pip } from "./Pip";
-export { Moss } from "./Moss";
-export { Juno } from "./Juno";
-export { Otto } from "./Otto";
-export { Bea } from "./Bea";
-export { Kai } from "./Kai";
-export { Nova } from "./Nova";
-export { Rex } from "./Rex";
-export { Lio } from "./Lio";
-export { Zuri } from "./Zuri";
-export { Nimbus } from "./Nimbus";
-export { Bo } from "./Bo";
-export { Dew } from "./Dew";
-export { Aegis } from "./Aegis";
-export { Stella } from "./Stella";
-export { Octo } from "./Octo";
-export { Mochi } from "./Mochi";
+export { Pip } from "./pip";
+export { Moss } from "./moss";
+export { Juno } from "./juno";
+export { Otto } from "./otto";
+export { Bea } from "./bea";
+export { Kai } from "./kai";
+export { Nova } from "./nova";
+export { Rex } from "./rex";
+export { Lio } from "./lio";
+export { Zuri } from "./zuri";
+export { Nimbus } from "./nimbus";
+export { Bo } from "./bo";
+export { Dew } from "./dew";
+export { Aegis } from "./aegis";
+export { Stella } from "./stella";
+export { Octo } from "./octo";
+export { Mochi } from "./mochi";
 
-export { AvatarBase } from "./AvatarBase";
+export { AvatarBase } from "./avatar-base";
 export {
   Avatar,
   SHAPE_NAMES,
@@ -45,14 +45,14 @@ export {
   avatarFromSeed,
   serializeAvatar,
   parseAvatar,
-} from "./Avatar";
+} from "./avatar";
 export type {
   RegisteredShape,
   ShapeName,
   GenericAvatarProps,
   AvatarSeedConfig,
   AvatarSerializableConfig,
-} from "./Avatar";
+} from "./avatar";
 
 export type {
   AvatarProps,
@@ -66,8 +66,8 @@ export type {
   PatternKind,
 } from "./types";
 
-export { AnimatedFace } from "./AnimatedFace";
-export type { AnimatedFaceProps } from "./AnimatedFace";
+export { AnimatedFace } from "./animated-face";
+export type { AnimatedFaceProps } from "./animated-face";
 
 export {
   AnimatedDotmate,

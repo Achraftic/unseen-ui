@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
-import { AvatarBase } from "./AvatarBase";
-import type { AvatarConfig } from "./AvatarBase";
+import { AvatarBase } from "./avatar-base";
+import type { AvatarConfig } from "./avatar-base";
 import { mochi } from "./shapes";
 import type { AvatarProps } from "./types";
 

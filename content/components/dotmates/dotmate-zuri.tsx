@@ -5,7 +5,7 @@
 "use client";
 
 import * as React from "react";
-import { Zuri } from "@/components/dotmates/Zuri";
+import { Zuri } from "@/components/dotmates/zuri";
 import { Button } from "@/components/ui/button";
 import { Check, Copy } from "lucide-react";
 

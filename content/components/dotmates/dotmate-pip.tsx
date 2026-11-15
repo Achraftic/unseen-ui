@@ -5,7 +5,7 @@
 "use client";
 
 import * as React from "react";
-import { Pip } from "@/components/dotmates/Pip";
+import { Pip } from "@/components/dotmates/pip";
 import { Button } from "@/components/ui/button";
 import { Check, Copy } from "lucide-react";
 

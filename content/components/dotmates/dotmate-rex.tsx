@@ -5,7 +5,7 @@
 "use client";
 
 import * as React from "react";
-import { Rex } from "@/components/dotmates/Rex";
+import { Rex } from "@/components/dotmates/rex";
 import { Button } from "@/components/ui/button";
 import { Check, Copy } from "lucide-react";
 

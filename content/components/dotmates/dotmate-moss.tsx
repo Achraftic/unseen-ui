@@ -5,7 +5,7 @@
 "use client";
 
 import * as React from "react";
-import { Moss } from "@/components/dotmates/Moss";
+import { Moss } from "@/components/dotmates/moss";
 import { Button } from "@/components/ui/button";
 import { Check, Copy } from "lucide-react";
 

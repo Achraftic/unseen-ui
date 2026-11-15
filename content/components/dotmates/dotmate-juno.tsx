@@ -5,7 +5,7 @@
 "use client";
 
 import * as React from "react";
-import { Juno } from "@/components/dotmates/Juno";
+import { Juno } from "@/components/dotmates/juno";
 import { Button } from "@/components/ui/button";
 import { Check, Copy } from "lucide-react";
 
