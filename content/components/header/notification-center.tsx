@@ -12,7 +12,6 @@ import {
   Info,
   MessageSquare,
   PencilRuler,
-  Sparkles,
   Trash2,
   X,
 } from "lucide-react";

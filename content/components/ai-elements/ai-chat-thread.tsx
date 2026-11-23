@@ -6,7 +6,6 @@
 
 import * as React from "react";
 import {
-  ArchiveIcon,
   ArrowRight,
   ArrowUp,
   AudioLinesIcon,
@@ -17,8 +16,6 @@ import {
   Globe,
   Layout,
   PaperclipIcon,
-  SendHorizontal,
-  ZapIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AiModelSelector from "./ai-model-selector";

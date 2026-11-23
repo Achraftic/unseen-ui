@@ -10,11 +10,7 @@ export interface BlockDependenciesProps {
   readonly className?: string;
 }
 
-export function BlockDependencies({
-  dependencies,
-  registryDependencies,
-  className = "",
-}: BlockDependenciesProps) {
+export function BlockDependencies({ dependencies, className = "" }: BlockDependenciesProps) {
   // Clean deduplicated list of external npm dependencies
   const uniqueDeps = React.useMemo(() => {
     return Array.from(new Set(dependencies));
