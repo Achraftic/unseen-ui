@@ -9,19 +9,45 @@ import { Check, Trash2, FileCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
-export default function AiDiffStreamView() {
+export interface AiDiffStreamViewProps {
+  filename?: string;
+  additions?: number;
+  deletions?: number;
+  onAccept?: () => void;
+  onDiscard?: () => void;
+  className?: string;
+}
+
+export default function AiDiffStreamView({
+  filename = "lib/utils.ts",
+  additions = 3,
+  deletions = 2,
+  onAccept,
+  onDiscard,
+  className = "",
+}: AiDiffStreamViewProps) {
   const [resolved, setResolved] = React.useState<"accepted" | "discarded" | null>(null);
 
+  const handleAccept = () => {
+    setResolved("accepted");
+    onAccept?.();
+  };
+
+  const handleDiscard = () => {
+    setResolved("discarded");
+    onDiscard?.();
+  };
+
   return (
-    <div className="w-full max-w-xl p-2 sm:p-4">
+    <div className={`w-full max-w-xl p-2 sm:p-4 ${className}`}>
       <div className="space-y-4">
         {/* Top File bar */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <FileCode className="text-foreground size-4" />
-            <span className="text-foreground font-mono text-xs font-medium">lib/utils.ts</span>
+            <span className="text-foreground font-mono text-xs font-medium">{filename}</span>
             <Badge variant="secondary" className="text-[10px]">
-              +3 / -2
+              +{additions} / -{deletions}
             </Badge>
           </div>
           <div className="flex items-center gap-1.5">
@@ -32,7 +58,7 @@ export default function AiDiffStreamView() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => setResolved("discarded")}
+                  onClick={handleDiscard}
                   className="text-muted-foreground hover:text-foreground h-7 px-2.5 text-xs">
                   <Trash2 className="mr-1 size-3" />
                   Discard
@@ -40,7 +66,7 @@ export default function AiDiffStreamView() {
                 <Button
                   variant="default"
                   size="sm"
-                  onClick={() => setResolved("accepted")}
+                  onClick={handleAccept}
                   className="h-7 px-2.5 text-xs">
                   <Check className="mr-1 size-3" />
                   Accept

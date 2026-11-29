@@ -9,7 +9,7 @@ import { Code2, PenTool, Lightbulb, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-interface Template {
+export interface PromptTemplate {
   id: string;
   name: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -17,7 +17,7 @@ interface Template {
   temperature: number;
 }
 
-const TEMPLATES: Template[] = [
+export const TEMPLATES: PromptTemplate[] = [
   {
     id: "coder",
     name: "Architect",
@@ -41,19 +41,45 @@ const TEMPLATES: Template[] = [
   },
 ];
 
-export default function PromptTemplateMatrix() {
-  const [selectedId, setSelectedId] = React.useState("coder");
-  const activeTemplate = TEMPLATES.find((t) => t.id === selectedId) || TEMPLATES[0];
-  const [temp, setTemp] = React.useState(activeTemplate.temperature);
+export interface PromptTemplateMatrixProps {
+  selectedId?: string;
+  onSelectTemplate?: (template: PromptTemplate) => void;
+  temperature?: number;
+  onTemperatureChange?: (temperature: number) => void;
+  compact?: boolean;
+  className?: string;
+}
 
-  const handleSelect = (tmpl: Template) => {
-    setSelectedId(tmpl.id);
-    setTemp(tmpl.temperature);
+export default function PromptTemplateMatrix({
+  selectedId: controlledSelectedId,
+  onSelectTemplate,
+  temperature: controlledTemp,
+  onTemperatureChange,
+  compact = false,
+  className = "",
+}: PromptTemplateMatrixProps) {
+  const [internalSelectedId, setInternalSelectedId] = React.useState("coder");
+  const selectedId = controlledSelectedId ?? internalSelectedId;
+  const activeTemplate = TEMPLATES.find((t) => t.id === selectedId) || TEMPLATES[0];
+
+  const [internalTemp, setInternalTemp] = React.useState(activeTemplate.temperature);
+  const temp = controlledTemp ?? internalTemp;
+
+  const handleSelect = (tmpl: PromptTemplate) => {
+    if (controlledSelectedId === undefined) setInternalSelectedId(tmpl.id);
+    if (controlledTemp === undefined) setInternalTemp(tmpl.temperature);
+    onSelectTemplate?.(tmpl);
+    onTemperatureChange?.(tmpl.temperature);
+  };
+
+  const handleTempChange = (newTemp: number) => {
+    if (controlledTemp === undefined) setInternalTemp(newTemp);
+    onTemperatureChange?.(newTemp);
   };
 
   return (
-    <div className="w-full max-w-xl p-2 sm:p-4">
-      <div className="space-y-6">
+    <div className={compact ? className : `w-full max-w-xl p-2 sm:p-4 ${className}`}>
+      <div className={compact ? "space-y-4" : "space-y-6"}>
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
@@ -66,16 +92,28 @@ export default function PromptTemplateMatrix() {
         </div>
 
         {/* Template Grid */}
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <div
+          className={cn(
+            "grid gap-2.5",
+            compact ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-3",
+          )}>
           {TEMPLATES.map((t) => {
             const Icon = t.icon;
             const isSelected = selectedId === t.id;
             return (
               <div
                 key={t.id}
+                role="button"
+                tabIndex={0}
                 onClick={() => handleSelect(t)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleSelect(t);
+                  }
+                }}
                 className={cn(
-                  "cursor-pointer rounded-2xl p-4 transition-all",
+                  "focus-visible:ring-ring cursor-pointer rounded-2xl p-3.5 transition-all outline-none focus-visible:ring-1",
                   isSelected
                     ? "bg-muted text-foreground ring-ring ring-1"
                     : "bg-muted/40 text-muted-foreground hover:bg-muted/70",
@@ -110,7 +148,7 @@ export default function PromptTemplateMatrix() {
             max="1"
             step="0.05"
             value={temp}
-            onChange={(e) => setTemp(parseFloat(e.target.value))}
+            onChange={(e) => handleTempChange(parseFloat(e.target.value))}
             className="accent-foreground w-full cursor-pointer"
           />
           <div className="text-muted-foreground flex justify-between pt-1 text-[10px]">

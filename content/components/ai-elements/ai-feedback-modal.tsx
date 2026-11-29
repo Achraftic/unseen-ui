@@ -8,7 +8,7 @@ import * as React from "react";
 import { ThumbsDown, Check, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const CATEGORIES = [
+export const FEEDBACK_CATEGORIES = [
   "Inaccurate facts",
   "Hallucination",
   "Didn't follow prompt",
@@ -16,7 +16,17 @@ const CATEGORIES = [
   "Superficial or lazy",
 ];
 
-export default function AiFeedbackModal() {
+export interface AiFeedbackModalProps {
+  onSubmitFeedback?: (feedback: { categories: string[]; comment: string }) => void;
+  onCancel?: () => void;
+  className?: string;
+}
+
+export default function AiFeedbackModal({
+  onSubmitFeedback,
+  onCancel,
+  className = "",
+}: AiFeedbackModalProps) {
   const [selected, setSelected] = React.useState<string[]>([]);
   const [comment, setComment] = React.useState("");
   const [submitted, setSubmitted] = React.useState(false);
@@ -28,6 +38,7 @@ export default function AiFeedbackModal() {
   const handleSubmit = () => {
     if (selected.length > 0 || comment.trim()) {
       setSubmitted(true);
+      onSubmitFeedback?.({ categories: selected, comment });
     }
   };
 
@@ -58,7 +69,7 @@ export default function AiFeedbackModal() {
 
           {/* Categorical tags */}
           <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => {
+            {FEEDBACK_CATEGORIES.map((cat) => {
               const isPicked = selected.includes(cat);
               return (
                 <button

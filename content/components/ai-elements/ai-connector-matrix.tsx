@@ -209,14 +209,32 @@ const INITIAL_CONNECTORS: ConnectorApp[] = [
 // Component
 // -----------------------------------------------------------------------------
 
-export default function AiConnectorMatrix() {
+export interface AiConnectorMatrixProps {
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  trigger?: React.ReactNode;
+  className?: string;
+}
+
+export default function AiConnectorMatrix({
+  open: controlledOpen,
+  onOpenChange,
+  trigger,
+  className = "",
+}: AiConnectorMatrixProps) {
   const [connectors, setConnectors] = React.useState(INITIAL_CONNECTORS);
 
   const [selectedId, setSelectedId] = React.useState("google");
 
-  const [open, setOpen] = React.useState(false);
+  const [internalOpen, setInternalOpen] = React.useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = (newOpen: boolean) => {
+    if (controlledOpen === undefined) setInternalOpen(newOpen);
+    onOpenChange?.(newOpen);
+  };
+
   const [isSidePanelOpen, setIsSidePanelOpen] = React.useState(
-    () => !window.matchMedia("(max-width: 767px)").matches,
+    () => typeof window !== "undefined" && !window.matchMedia("(max-width: 767px)").matches,
   );
 
   const selectedApp = connectors.find((connector) => connector.id === selectedId) ?? connectors[0];
@@ -229,6 +247,7 @@ export default function AiConnectorMatrix() {
     );
   };
   React.useEffect(() => {
+    if (typeof window === "undefined") return;
     const media = window.matchMedia("(max-width: 767px)");
 
     const handleChange = (e: MediaQueryListEvent) => {
@@ -241,15 +260,22 @@ export default function AiConnectorMatrix() {
   }, []);
 
   return (
-    <div className="flex w-full items-center justify-center p-4">
+    <div
+      className={
+        trigger ? className : cn("flex w-full items-center justify-center p-4", className)
+      }>
       <Dialog open={open} onOpenChange={setOpen}>
         {/* Trigger */}
-        <DialogTrigger asChild>
-          <Button variant="outline" className="h-9 gap-2 rounded-xl px-4 text-xs">
-            <Link2 className="size-3.5" />
-            <span>Integrations</span>
-          </Button>
-        </DialogTrigger>
+        {trigger ? (
+          <DialogTrigger asChild>{trigger}</DialogTrigger>
+        ) : (
+          <DialogTrigger asChild>
+            <Button variant="outline" className="h-9 gap-2 rounded-xl px-4 text-xs">
+              <Link2 className="size-3.5" />
+              <span>Integrations</span>
+            </Button>
+          </DialogTrigger>
+        )}
 
         {/* Responsive Dialog */}
         <DialogContent

@@ -15,15 +15,9 @@ To use blocks from this registry, configure your components.json file with the r
 }
 ```
 
-Total Blocks Available: 88
+Total Blocks Available: 87
 
 ## All Component Blocks
-
-### Agent Workflow Stepper (`agent-workflow-stepper`)
-- Category: ai-elements
-- Description: Multi-step agent execution pipeline timeline with live spinners, step completion marks, and duration logs.
-- Install Command: `npx shadcn@latest add @unseen-ui/agent-workflow-stepper`
-- URL: https://unseen-ui.vercel.app/ai-elements/agent-workflow-stepper
 
 ### AI Branching Switcher (`ai-branching-switcher`)
 - Category: ai-elements
@@ -46,8 +40,8 @@ Total Blocks Available: 88
 - Description: Full-featured AI assistant with conversation history sidebar, model selector, expandable thought reasoning process, file attachments, and tactile prompt input.
 - Install Command: `npx shadcn@latest add @unseen-ui/ai-chat-workspace`
 - URL: https://unseen-ui.vercel.app/ai-elements/ai-chat-workspace
-- Registry Dependencies: button, badge, message-scroller, popover, input
-- Dependencies: @lobehub/icons, react-markdown, remark-gfm
+- Registry Dependencies: button, message-scroller, dialog, input, ai-branching-switcher, ai-citation-popover, ai-connector-matrix, ai-feedback-modal, ai-model-selector, ai-reasoning-inspector
+- Dependencies: react-markdown, remark-gfm
 
 ### AI Citation Popover (`ai-citation-popover`)
 - Category: ai-elements

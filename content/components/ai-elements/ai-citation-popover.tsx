@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 
-interface SourceItem {
+export interface SourceItem {
   id: number;
   title: string;
   domain: string;
@@ -21,7 +21,7 @@ interface SourceItem {
   url: string;
 }
 
-const SOURCES: Record<number, SourceItem> = {
+export const SOURCES: Record<number, SourceItem> = {
   1: {
     id: 1,
     title: "Attention Is All You Need — Transformer Architecture",
@@ -50,6 +50,61 @@ const SOURCES: Record<number, SourceItem> = {
     url: "https://www.w3.org/WAI/standards-guidelines/wcag/",
   },
 };
+
+export function CitationBadge({
+  id,
+  sources = SOURCES,
+}: {
+  id: number;
+  sources?: Record<number, SourceItem>;
+}) {
+  const item = sources[id];
+  if (!item) return <span>[{id}]</span>;
+
+  return (
+    <HoverCard openDelay={120} closeDelay={150}>
+      <HoverCardTrigger asChild>
+        <button
+          type="button"
+          className="bg-muted text-foreground hover:bg-muted/80 mx-0.5 inline-flex cursor-pointer items-center justify-center rounded-md px-1.5 py-0.5 align-baseline font-mono text-xs font-medium transition-all duration-150 hover:scale-105 active:scale-95">
+          [{id}]
+        </button>
+      </HoverCardTrigger>
+      <HoverCardContent
+        align="start"
+        side="bottom"
+        sideOffset={8}
+        className="bg-card w-80 rounded-2xl p-4 shadow-none backdrop-blur-md">
+        <div className="space-y-3">
+          <div className="flex items-start justify-between gap-2">
+            <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
+              <BookOpen className="size-3.5" />
+              <span>{item.domain}</span>
+            </div>
+            <Badge variant="secondary" className="text-foreground gap-1 text-[10px]">
+              <CheckCircle2 className="text-foreground size-3" />
+              {item.score}
+            </Badge>
+          </div>
+          <div>
+            <h4 className="text-foreground text-sm leading-snug font-medium">{item.title}</h4>
+            <p className="text-muted-foreground mt-1.5 line-clamp-3 text-xs leading-relaxed">
+              &ldquo;{item.snippet}&rdquo;
+            </p>
+          </div>
+          <div className="pt-1">
+            <Button variant="outline" size="sm" className="h-8 w-full gap-1.5 text-xs" asChild>
+              <a href={item.url} target="_blank" rel="noreferrer">
+                <span>Open verified source</span>
+                <ExternalLink className="size-3" />
+              </a>
+            </Button>
+          </div>
+        </div>
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
 
 const REAL_AI_MARKDOWN = `Modern generative architectures rely primarily on **multi-head self-attention mechanisms** [1] to build contextual representations across long token sequences. 
 
@@ -81,52 +136,7 @@ export default function AiCitationPopover() {
   }, []);
 
   const renderCitationBadge = (id: number) => {
-    const item = SOURCES[id];
-    if (!item) return `[${id}]`;
-
-    return (
-      <HoverCard key={id} openDelay={120} closeDelay={150}>
-        <HoverCardTrigger asChild>
-          <button
-            type="button"
-            className="bg-muted text-foreground hover:bg-muted/80 mx-0.5 inline-flex cursor-pointer items-center justify-center rounded-md px-1.5 py-0.5 align-baseline font-mono text-xs font-medium transition-all duration-150 hover:scale-105 active:scale-95">
-            [{id}]
-          </button>
-        </HoverCardTrigger>
-        <HoverCardContent
-          align="start"
-          side="bottom"
-          sideOffset={8}
-          className="bg-card w-80 rounded-2xl p-4 shadow-none backdrop-blur-md">
-          <div className="space-y-3">
-            <div className="flex items-start justify-between gap-2">
-              <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                <BookOpen className="size-3.5" />
-                <span>{item.domain}</span>
-              </div>
-              <Badge variant="secondary" className="text-foreground gap-1 text-[10px]">
-                <CheckCircle2 className="text-foreground size-3" />
-                {item.score}
-              </Badge>
-            </div>
-            <div>
-              <h4 className="text-foreground text-sm leading-snug font-medium">{item.title}</h4>
-              <p className="text-muted-foreground mt-1.5 line-clamp-3 text-xs leading-relaxed">
-                &ldquo;{item.snippet}&rdquo;
-              </p>
-            </div>
-            <div className="pt-1">
-              <Button variant="outline" size="sm" className="h-8 w-full gap-1.5 text-xs" asChild>
-                <a href={item.url} target="_blank" rel="noreferrer">
-                  <span>Open verified source</span>
-                  <ExternalLink className="size-3" />
-                </a>
-              </Button>
-            </div>
-          </div>
-        </HoverCardContent>
-      </HoverCard>
-    );
+    return <CitationBadge id={id} key={id} />;
   };
 
   const parseWithCitations = (children: React.ReactNode): React.ReactNode => {

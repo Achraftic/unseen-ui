@@ -6,7 +6,6 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
 export const BLOCK_COMPONENTS: Record<string, ComponentType> = {
-  "agent-workflow-stepper": dynamic(() => import("@content/components/ai-elements/agent-workflow-stepper"), { ssr: false }),
   "ai-branching-switcher": dynamic(() => import("@content/components/ai-elements/ai-branching-switcher"), { ssr: false }),
   "ai-chat-thread": dynamic(() => import("@content/components/ai-elements/ai-chat-thread"), { ssr: false }),
   "ai-chat-workspace": dynamic(() => import("@content/components/ai-elements/ai-chat-workspace"), { ssr: false }),

@@ -12,27 +12,47 @@ import remarkGfm from "remark-gfm";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const REASONING_STEPS = [
+export const DEFAULT_REASONING_STEPS = [
   "Parsed user query to detect intent and requested format constraints.",
   "Queried localized documentation index for related API signatures.",
   "Synthesized solution verifying tokens, dependencies, and strict accessibility standards.",
 ];
 
-export default function AiReasoningInspector() {
-  const [isOpen, setIsOpen] = React.useState(true);
+export interface AiReasoningInspectorProps {
+  steps?: string[];
+  duration?: string;
+  tokens?: number;
+  previewText?: string;
+  renderPreview?: boolean;
+  defaultOpen?: boolean;
+  className?: string;
+}
+
+export default function AiReasoningInspector({
+  steps = DEFAULT_REASONING_STEPS,
+  duration = "2.4s",
+  tokens = 842,
+  previewText,
+  renderPreview = true,
+  defaultOpen = true,
+  className = "",
+}: AiReasoningInspectorProps) {
+  const [isOpen, setIsOpen] = React.useState(defaultOpen);
 
   return (
-    <div className="w-full max-w-xl p-2 sm:p-4">
-      <div className="flex flex-col gap-4">
+    <div className={renderPreview ? `w-full max-w-xl p-2 sm:p-4 ${className}` : className}>
+      <div className="flex flex-col gap-2">
         {/* Header Trigger */}
         <div className="flex items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="text-foreground text-xs font-medium">Thought Process</span>
-                <span className="text-muted-foreground text-[9px]">2.4s</span>
+                <span className="text-muted-foreground text-[9px]">{duration}</span>
               </div>
-              <p className="text-muted-foreground text-[10px]">Generated 842 reasoning tokens</p>
+              <p className="text-muted-foreground text-[10px]">
+                Generated {tokens} reasoning tokens
+              </p>
             </div>
           </div>
           <Button
@@ -62,7 +82,7 @@ export default function AiReasoningInspector() {
                   <span>Step-by-step breakdown</span>
                 </div>
                 <div className="space-y-1.5 pl-0.5">
-                  {REASONING_STEPS.map((step, idx) => (
+                  {steps.map((step, idx) => (
                     <motion.div
                       key={idx}
                       initial={{ opacity: 0, x: -6 }}
@@ -76,7 +96,7 @@ export default function AiReasoningInspector() {
                 </div>
                 <div className="text-muted-foreground/80 flex items-center gap-1.5 pt-0.5 text-[10px]">
                   <Clock className="size-2.5" />
-                  <span>Completed in 2,418ms with 0 hallucination alerts</span>
+                  <span>Completed in {duration} with 0 hallucination alerts</span>
                 </div>
               </div>
             </motion.div>
@@ -84,13 +104,16 @@ export default function AiReasoningInspector() {
         </AnimatePresence>
 
         {/* AI Final Response Preview */}
-        <div className="text-foreground pt-2 text-sm leading-relaxed">
-          <div className="typeset typeset-chat [&>code]:bg-muted [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-xs [&>p]:mb-2 [&>p:last-child]:mb-0 [&>strong]:font-semibold">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-              {`Here is the requested solution. The reasoning above validated that all **dependencies** are strictly contained, follow semantic design tokens, and meet \`WCAG 2.2\` standards.`}
-            </ReactMarkdown>
+        {renderPreview && (
+          <div className="text-foreground pt-2 text-sm leading-relaxed">
+            <div className="typeset typeset-chat [&>code]:bg-muted [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-xs [&>p]:mb-2 [&>p:last-child]:mb-0 [&>strong]:font-semibold">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {previewText ??
+                  `Here is the requested solution. The reasoning above validated that all **dependencies** are strictly contained, follow semantic design tokens, and meet \`WCAG 2.2\` standards.`}
+              </ReactMarkdown>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

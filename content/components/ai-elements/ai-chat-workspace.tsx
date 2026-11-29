@@ -9,7 +9,6 @@ import {
   ArchiveIcon,
   ArrowUp,
   Check,
-  ChevronDown,
   Copy,
   FileText,
   Mic,
@@ -19,12 +18,11 @@ import {
   Plus,
   Search,
   Square,
+  ThumbsDown,
   Trash2,
   X,
 } from "lucide-react";
-import { Claude, DeepSeek, Gemini, OpenAI } from "@lobehub/icons";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -33,12 +31,19 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+
+import AiBranchingSwitcher from "./ai-branching-switcher";
+import { CitationBadge } from "./ai-citation-popover";
+import AiConnectorMatrix from "./ai-connector-matrix";
+import AiFeedbackModal from "./ai-feedback-modal";
+import AiModelSelector, { type AiModel, AI_MODELS } from "./ai-model-selector";
+import AiReasoningInspector from "./ai-reasoning-inspector";
 
 const Logo = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 101 109" fill="currentColor" {...props}>
@@ -58,48 +63,19 @@ interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
-  thought?: string;
+  thoughtSteps?: string[];
+  thoughtDuration?: string;
+  thoughtTokens?: number;
   attachments?: { name: string; size: string }[];
+  branches?: string[];
+  activeBranchIndex?: number;
 }
-
-interface AiModel {
-  id: string;
-  name: string;
-  provider: string;
-  badge: string;
-  icon: React.ComponentType<{ size?: string | number; className?: string }>;
-}
-
-const AI_MODELS: AiModel[] = [
-  {
-    id: "claude-3-5",
-    name: "Claude 3.5 Sonnet",
-    provider: "Anthropic",
-    badge: "Smartest",
-    icon: Claude.Color,
-  },
-  { id: "gpt-4o", name: "GPT-4o", provider: "OpenAI", badge: "Fast", icon: OpenAI },
-  {
-    id: "gemini-1-5",
-    name: "Gemini 1.5 Pro",
-    provider: "Google",
-    badge: "1M Context",
-    icon: Gemini.Color,
-  },
-  {
-    id: "deepseek-v3",
-    name: "DeepSeek V3",
-    provider: "DeepSeek",
-    badge: "Open Weights",
-    icon: DeepSeek.Color,
-  },
-];
 
 const INITIAL_CONVERSATIONS: Conversation[] = [
-  { id: "c1", title: "Q3 SaaS Pipeline Outreach", timestamp: "10m ago" },
-  { id: "c2", title: "Ideal Customer Profile (ICP Q&A)", timestamp: "2h ago" },
-  { id: "c3", title: "London Tutoring Center Leads", timestamp: "Yesterday" },
-  { id: "c4", title: "Follow-up Email Sequence Draft", timestamp: "2d ago" },
+  { id: "c1", title: "/goal Nightly E2E Test Suite", timestamp: "10m ago" },
+  { id: "c2", title: "/find-skills react performance", timestamp: "2h ago" },
+  { id: "c3", title: "/goal Migrate to Next.js 16", timestamp: "Yesterday" },
+  { id: "c4", title: "/find-skills tailwind v4 tokens", timestamp: "2d ago" },
 ];
 
 const INITIAL_MESSAGES: Message[] = [
@@ -107,59 +83,139 @@ const INITIAL_MESSAGES: Message[] = [
     id: "m1",
     role: "user",
     content:
-      "Analyze the top SaaS prospects in our pipeline file and generate a personalized cold outreach email for the highest scoring lead.",
-    attachments: [{ name: "pipeline_q3_leads.csv", size: "142 KB" }],
+      "/goal Find top-rated performance skills and audit Next.js 16 App Router bundle sizes overnight.",
+    attachments: [{ name: "next.config.mjs", size: "2.4 KB" }],
   },
   {
     id: "m2",
     role: "assistant",
-    thought:
-      "1. Parsed pipeline_q3_leads.csv: Found 24 accounts with ARR > $50k.\n2. Highest scoring account: Datavue Systems (Score: 94/100, Series B, hiring 4 SDRs).\n3. Core friction point identified: Fragmented outbound cadences across EMEA.\n4. Drafting tailored 3-step value prop with clear call-to-action.",
-    content: `I've analyzed your lead file and identified **Datavue Systems** as your top prospect (Score: 94/100).
+    thoughtSteps: [
+      "Triggered /goal autonomous execution pipeline for Next.js App Router performance.",
+      "Invoked /find-skills protocol to query the skills.sh leaderboard for React & Next.js [1].",
+      "Surfaced top-ranked skill: vercel-labs/agent-skills@react-best-practices (185K+ installs).",
+      "Automated skill installation via npx skills add and scheduled verification suite [2].",
+    ],
+    thoughtDuration: "2.3s",
+    thoughtTokens: 764,
+    branches: [
+      `### Autonomous Goal Execution Report (/goal)
 
-### Key Pipeline Highlights
-- **Account**: Datavue Systems (Series B, 180 employees)
-- **Signal**: Expanding sales footprint across EMEA with 4 open SDR roles
-- **Score**: 94/100 lead qualification index
+I initiated an overnight autonomous session to locate the highest quality skills and audit your **Next.js 16 App Router** bundle [1].
 
-| Lead Name | Industry | ARR Estimate | Signal Match |
+### Discovered Skills (/find-skills)
+| Skill Package | Installs | Source | Compatibility |
 | :--- | :--- | :--- | :--- |
-| Datavue Systems | Enterprise B2B | $12M | High (94%) |
-| CloudSphere | FinTech | $8.5M | Medium (78%) |
+| \`vercel-labs/agent-skills@react-best-practices\` | 185K+ | Official (vercel-labs) | React 19, Turbopack [2] |
+| \`anthropics/skills@frontend-design\` | 120K+ | Official (anthropics) | Tailwind CSS v4, WCAG [3] |
+| \`core-web-vitals/audit-suite\` | 42K+ | Verified | App Router Streaming |
 
-Here is a tailored outreach email ready for review:
+---
 
-> **Subject**: Scaling Datavue's EMEA outbound pipeline
->
-> *Hi Sarah,*
->
-> *Saw that Datavue is expanding its sales team across EMEA with 4 new SDR roles. Most teams at this inflection point struggle with lead qualification latency across disjointed CRM pipelines.*
->
-> *We built an automated agent workflow that pre-scores and enriches inbound accounts in under 3 minutes, giving your reps warm, actionable context before the first dial.*
->
-> *Worth a 7-minute sync next Tuesday at 2 PM CET to take a quick peek?*
->
-> *Best regards,*
-
-You can also trigger automatic sync to HubSpot using the CLI:
+### Executed Actions
+1. **Installed Recommended Skill**:
 \`\`\`bash
-curl -X POST https://api.shadowui.dev/v1/enrich/sync -d '{"leadId":"dv_8492"}'
+npx skills add vercel-labs/agent-skills@react-best-practices -g -y
+\`\`\`
+
+2. **Bundle & Server Component Verification**:
+   - Validated streaming SSR boundaries with zero client bundle leaks [2].
+   - Configured speculative decoding and KV cache grounding to minimize time-to-first-token [1].
+   - Verified keyboard focus and screen reader semantics across all interactive controls [3].
+
+3. **Scheduled Nightly /goal Runner**:
+   - The runner is active in the background and will execute automated regression tests nightly without blocking your workflow.`,
+      `### Alternative /goal Strategy (Direct Core Web Vitals)
+
+Focused specifically on **LCP** and **CLS** minimization for high-traffic entry pages:
+
+- **Installed Package**: \`core-web-vitals/audit-suite\`
+- **Optimization**: Converted static shell elements into zero-JS Server Components [2].
+- **Result**: Reduced initial JavaScript payload by 42 KB across all category routes.
+
+To run an instant verification:
+\`\`\`bash
+npx skills run react-best-practices --target=app/
 \`\`\``,
+      `### Alternative /goal Strategy (Multi-Skill Pipeline)
+
+A layered pipeline combining design system conformance with automated performance reviews:
+
+1. \`vercel-labs/agent-skills@react-best-practices\` (Performance & Turbopack)
+2. \`anthropics/skills@frontend-design\` (Semantic OKLCH & Accessible Tokens [3])
+
+Both skills are configured to run automatically before each git commit.`,
+    ],
+    activeBranchIndex: 0,
+    content: `### Autonomous Goal Execution Report (/goal)
+
+I initiated an overnight autonomous session to locate the highest quality skills and audit your **Next.js 16 App Router** bundle [1].
+
+### Discovered Skills (/find-skills)
+| Skill Package | Installs | Source | Compatibility |
+| :--- | :--- | :--- | :--- |
+| \`vercel-labs/agent-skills@react-best-practices\` | 185K+ | Official (vercel-labs) | React 19, Turbopack [2] |
+| \`anthropics/skills@frontend-design\` | 120K+ | Official (anthropics) | Tailwind CSS v4, WCAG [3] |
+| \`core-web-vitals/audit-suite\` | 42K+ | Verified | App Router Streaming |
+
+---
+
+### Executed Actions
+1. **Installed Recommended Skill**:
+\`\`\`bash
+npx skills add vercel-labs/agent-skills@react-best-practices -g -y
+\`\`\`
+
+2. **Bundle & Server Component Verification**:
+   - Validated streaming SSR boundaries with zero client bundle leaks [2].
+   - Configured speculative decoding and KV cache grounding to minimize time-to-first-token [1].
+   - Verified keyboard focus and screen reader semantics across all interactive controls [3].
+
+3. **Scheduled Nightly /goal Runner**:
+   - The runner is active in the background and will execute automated regression tests nightly without blocking your workflow.`,
   },
 ];
 
 const SUGGESTIONS = [
-  "Define Ideal Customer Profile (ICP Q&A)",
-  "Search tech companies in France",
-  "Analyze prospect pipeline conversion",
-  "Evaluate lead data quality & enrichment",
+  "/goal Set up automated regression suite",
+  "/find-skills react performance",
+  "/find-skills pr review",
+  "/goal Audit WCAG accessibility",
 ];
+
+function parseCitations(children: React.ReactNode): React.ReactNode {
+  if (typeof children === "string") {
+    const parts = children.split(/(\[\d+\])/g);
+    if (parts.length === 1) return children;
+
+    return parts.map((part, index) => {
+      const match = part.match(/^\[(\d+)\]$/);
+      if (match) {
+        const id = parseInt(match[1], 10);
+        return <CitationBadge key={index} id={id} />;
+      }
+      return part;
+    });
+  }
+
+  if (Array.isArray(children)) {
+    return children.map((child, idx) => (
+      <React.Fragment key={idx}>{parseCitations(child)}</React.Fragment>
+    ));
+  }
+
+  return children;
+}
 
 function MarkdownContent({ content }: { content: string }) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       components={{
+        p: ({ children }) => (
+          <p className="mb-2 leading-relaxed last:mb-0">{parseCitations(children)}</p>
+        ),
+        li: ({ children }) => <li>{parseCitations(children)}</li>,
+        strong: ({ children }) => <strong>{parseCitations(children)}</strong>,
         table: ({ children }) => (
           <div className="typeset-scroll my-2 overflow-x-auto">
             <table className="w-full text-left text-xs">{children}</table>
@@ -176,8 +232,14 @@ export default function ChatAssistant01() {
   const [activeChatId, setActiveChatId] = React.useState("c1");
   const [messages, setMessages] = React.useState<Message[]>(INITIAL_MESSAGES);
   const [inputText, setInputText] = React.useState("");
+
   const [selectedModel, setSelectedModel] = React.useState<AiModel>(AI_MODELS[0]);
-  const SelectedModelIcon = selectedModel.icon;
+  const [effort, setEffort] = React.useState("Medium");
+
+  const [isToolsOpen, setIsToolsOpen] = React.useState(false);
+
+  const [feedbackMessageId, setFeedbackMessageId] = React.useState<string | null>(null);
+
   const isMobile = useIsMobile();
   const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
   const [isSending, setIsSending] = React.useState(false);
@@ -186,7 +248,6 @@ export default function ChatAssistant01() {
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);
-  const _messagesViewportRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     setIsSidebarOpen(!isMobile);
@@ -197,37 +258,60 @@ export default function ChatAssistant01() {
     [conversations, searchQuery],
   );
 
-  const handleSendMessage = () => {
-    if (isSending || (!inputText.trim() && attachedFiles.length === 0)) return;
-
-    const userMessage: Message = {
-      id: `user-${Date.now()}`,
-      role: "user",
-      content: inputText.trim(),
-      attachments: attachedFiles.length > 0 ? [...attachedFiles] : undefined,
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-    setInputText("");
-    setAttachedFiles([]);
+  const triggerStreamResponse = (promptQuery: string) => {
     setIsSending(true);
 
-    // Simulated assistant streaming response
     const streamId = `assistant-${Date.now()}`;
-    const fullResponseContent = `Here is the response generated using **${selectedModel.name}** based on your request. Let me know if you would like me to refine the tone or add more data points!`;
+
+    const thoughtSteps = [
+      `Parsed query intent using ${selectedModel.name} (${selectedModel.provider}) with ${effort} reasoning effort.`,
+      `Queried skills.sh leaderboard and retrieved verified skill signatures [1] for "${promptQuery.slice(0, 28)}".`,
+      `Configured autonomous /goal pipeline with type-safe parameters [2].`,
+    ];
+
+    const responseOption1 = `### Autonomous Workflow Execution (/goal)
+
+Processing request under **${selectedModel.name}** (${effort} reasoning effort) [1]:
+
+- **Target Query**: \`${promptQuery.trim() || "/find-skills react performance"}\`
+- **Grounded Verification**: Scanned official repositories and verified package reputations [2].
+
+\`\`\`bash
+# Install verified skill
+npx skills add vercel-labs/agent-skills@react-best-practices -g -y
+\`\`\`
+
+All dependencies are verified compatible with **React 19** and **Next.js 16 App Router** [3]. The background runner will continue autonomous execution until the goal is fully achieved.`;
+
+    const responseOption2 = `### Alternative Execution Path (Targeted Audit)
+
+Applies fine-grained linting and bundle inspections without modifying system packages:
+
+\`\`\`bash
+npx skills find ${promptQuery.slice(0, 16) || "performance"} --owner vercel-labs
+\`\`\`
+
+Cross-referenced against verified App Router architectural guidelines [2].`;
+
+    const responseOption3 = `### Alternative Execution Path (Multi-Agent Teamwork)
+
+Dispatches subagents in parallel to concurrently verify performance, accessibility [3], and type safety.`;
 
     const assistantPlaceholder: Message = {
       id: streamId,
       role: "assistant",
-      thought:
-        "Synthesizing prompt context and matching against live enrichment knowledge base.\nIdentified relevant prospect parameters and generated structured recommendation.",
+      thoughtSteps,
+      thoughtDuration: "2.1s",
+      thoughtTokens: 612,
+      branches: [responseOption1, responseOption2, responseOption3],
+      activeBranchIndex: 0,
       content: "",
     };
 
-    setTimeout(() => {
-      setMessages((prev) => [...prev, assistantPlaceholder]);
+    setMessages((prev) => [...prev, assistantPlaceholder]);
 
-      const tokens = fullResponseContent.split(" ");
+    setTimeout(() => {
+      const tokens = responseOption1.split(" ");
       let tokenIndex = 0;
 
       const timer = setInterval(() => {
@@ -241,8 +325,26 @@ export default function ChatAssistant01() {
           clearInterval(timer);
           setIsSending(false);
         }
-      }, 35);
+      }, 30);
     }, 450);
+  };
+
+  const handleSendMessage = () => {
+    if (isSending || (!inputText.trim() && attachedFiles.length === 0)) return;
+
+    const userMessage: Message = {
+      id: `user-${Date.now()}`,
+      role: "user",
+      content: inputText.trim(),
+      attachments: attachedFiles.length > 0 ? [...attachedFiles] : undefined,
+    };
+
+    setMessages((prev) => [...prev, userMessage]);
+    const currentInput = inputText.trim();
+    setInputText("");
+    setAttachedFiles([]);
+
+    triggerStreamResponse(currentInput);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -296,6 +398,21 @@ export default function ChatAssistant01() {
       }));
       setAttachedFiles((prev) => [...prev, ...files]);
     }
+  };
+
+  const handleBranchChange = (messageId: string, newBranchIndex: number) => {
+    setMessages((prev) =>
+      prev.map((msg) => {
+        if (msg.id === messageId && msg.branches) {
+          return {
+            ...msg,
+            activeBranchIndex: newBranchIndex,
+            content: msg.branches[newBranchIndex] || msg.content,
+          };
+        }
+        return msg;
+      }),
+    );
   };
 
   return (
@@ -452,8 +569,8 @@ export default function ChatAssistant01() {
                       Ready when you are.
                     </h2>
                     <p className="text-muted-foreground mt-1 max-w-sm text-xs leading-relaxed">
-                      Ask questions, enrich lead pipelines, or draft personalized emails. Whenever
-                      inspiration strikes, I am right here.
+                      Search agent skills with /find-skills, schedule overnight tasks with /goal, or
+                      draft prompts. Whenever inspiration strikes, I am right here.
                     </p>
 
                     {/* Suggestions */}
@@ -473,7 +590,7 @@ export default function ChatAssistant01() {
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="space-y-6">
                     {messages.map((message) => (
                       <MessageScrollerItem
                         key={message.id}
@@ -505,40 +622,16 @@ export default function ChatAssistant01() {
 
                         {/* Assistant Message */}
                         {message.role === "assistant" && (
-                          <div className="group text-foreground relative w-full space-y-2 text-sm leading-relaxed">
-                            {/* Thought Process Dropdown */}
-                            {message.thought && (
-                              <Popover>
-                                <PopoverTrigger asChild>
-                                  <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    className="border-border/40 bg-muted/25 text-muted-foreground hover:bg-muted/50 hover:text-foreground h-7 gap-1.5 rounded-md border px-2.5 text-xs font-normal transition-transform active:scale-[0.98]">
-                                    <span className="bg-muted-foreground/50 size-1.5 rounded-full" />
-                                    <span className="font-sans text-xs font-medium tracking-tight">
-                                      Thought Process
-                                    </span>
-                                    <ChevronDown className="text-muted-foreground/70 size-3" />
-                                  </Button>
-                                </PopoverTrigger>
-                                <PopoverContent
-                                  align="start"
-                                  side="bottom"
-                                  sideOffset={4}
-                                  className="border-border/70 bg-popover/95 w-80 max-w-[90vw] origin-top-left rounded-xl border p-3 shadow-md backdrop-blur-md sm:w-96">
-                                  <div className="mb-2 flex items-center justify-between pb-1.5 font-sans">
-                                    <span className="text-foreground text-xs font-medium">
-                                      Reasoning Process
-                                    </span>
-                                    <span className="text-muted-foreground text-[10px]">
-                                      Model Trace
-                                    </span>
-                                  </div>
-                                  <div className="text-muted-foreground/90 max-h-52 overflow-y-auto font-sans text-[11.5px] leading-relaxed whitespace-pre-wrap">
-                                    {message.thought}
-                                  </div>
-                                </PopoverContent>
-                              </Popover>
+                          <div className="group text-foreground relative w-full space-y-3 text-sm leading-relaxed">
+                            {/* Reasoning Inspector */}
+                            {message.thoughtSteps && message.thoughtSteps.length > 0 && (
+                              <AiReasoningInspector
+                                steps={message.thoughtSteps}
+                                duration={message.thoughtDuration || "2.1s"}
+                                tokens={message.thoughtTokens || 640}
+                                renderPreview={false}
+                                defaultOpen={false}
+                              />
                             )}
 
                             {/* Main Message Content */}
@@ -547,8 +640,34 @@ export default function ChatAssistant01() {
                                 <MarkdownContent content={message.content} />
                               </div>
 
+                              {/* Branching Switcher Bar */}
+                              {message.branches && message.branches.length > 1 && (
+                                <div className="mt-3">
+                                  <AiBranchingSwitcher
+                                    responses={message.branches}
+                                    currentIndex={message.activeBranchIndex ?? 0}
+                                    onIndexChange={(newIdx) =>
+                                      handleBranchChange(message.id, newIdx)
+                                    }
+                                    onRegenerate={() =>
+                                      triggerStreamResponse("Regenerate response variant")
+                                    }
+                                    renderContent={false}
+                                  />
+                                </div>
+                              )}
+
                               {/* Message Action Footer */}
-                              <div className="mt-3 flex items-center justify-end pt-2">
+                              <div className="mt-2 flex items-center justify-end gap-1 pt-1">
+                                <Button
+                                  variant="ghost"
+                                  size="icon-xs"
+                                  onClick={() => setFeedbackMessageId(message.id)}
+                                  aria-label="Report response quality feedback"
+                                  title="Provide feedback"
+                                  className="transition-transform active:scale-90">
+                                  <ThumbsDown className="size-3" />
+                                </Button>
                                 <Button
                                   variant="ghost"
                                   size="icon-xs"
@@ -577,7 +696,9 @@ export default function ChatAssistant01() {
                       <MessageScrollerItem
                         messageId="sending-indicator"
                         className="flex items-center px-1 py-1">
-                        <p className="shimmer text-muted-foreground text-xs">Thinking&hellip;</p>
+                        <p className="shimmer text-muted-foreground text-xs">
+                          Executing autonomous goal&hellip;
+                        </p>
                       </MessageScrollerItem>
                     )}
                   </div>
@@ -590,7 +711,7 @@ export default function ChatAssistant01() {
 
         {/* ── Tactile Chat Input Area ── */}
         <div className="p-3 pt-0 sm:p-4 sm:pt-0">
-          <div className="border-border/60 bg-muted/30 focus-within:border-border/90 focus-within:ring-ring/20 dark:border-border dark:bg-muted/20 relative rounded-xl border p-3 shadow-xs backdrop-blur-xl transition-[border-color,box-shadow] focus-within:ring-1">
+          <div className="border-border/60 bg-muted focus-within:border-border/90 focus-within:ring-ring/20 dark:border-border dark:bg-muted/20 relative rounded-xl border p-3 shadow-xs backdrop-blur-xl transition-[border-color,box-shadow] focus-within:ring-1">
             {/* Attachment preview chips */}
             {attachedFiles.length > 0 && (
               <div className="mb-2 flex flex-wrap gap-1.5">
@@ -633,8 +754,8 @@ export default function ChatAssistant01() {
               name="prompt"
               aria-label="Ask assistant or draft prompt"
               autoComplete="off"
-              placeholder="Draft an outreach email, analyze a lead file, or ask anything…"
-              className="text-foreground placeholder:text-muted-foreground/60 w-full resize-none border-0 bg-transparent px-2 outline-none focus:ring-0"
+              placeholder="Draft a goal, search skills, or type a prompt (e.g. /goal, /find-skills)…"
+              className="text-foreground placeholder:text-muted-foreground/50 w-full resize-none border-0 bg-transparent px-2 outline-none focus:ring-0"
             />
 
             {/* Actions Bar */}
@@ -645,90 +766,37 @@ export default function ChatAssistant01() {
                   variant="outline"
                   size="icon"
                   onClick={() => fileInputRef.current?.click()}
-                  title="Attach lead files or briefs"
+                  title="Attach files or briefs"
                   aria-label="Attach files"
-                  className="border-border/60 bg-background hover:bg-background/80 size-8 transition-transform active:scale-95">
+                  className="bg-card hover:bg-card/80 size-8 shadow-2xs transition-transform active:scale-95">
                   <Paperclip className="text-muted-foreground size-3.5" />
                 </Button>
 
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="border-border/60 bg-background hover:bg-background/80 h-8 gap-1.5 px-3 text-xs font-normal transition-transform active:scale-[0.98]">
-                  <ArchiveIcon className="text-muted-foreground size-3.5" />
-                  <span>Tools</span>
-                </Button>
+                {/* Integrations & Tools Dialog */}
+                <AiConnectorMatrix
+                  open={isToolsOpen}
+                  onOpenChange={setIsToolsOpen}
+                  trigger={
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="bg-card hover:bg-card/80 h-8 gap-1.5 px-2.5 text-xs shadow-2xs transition-transform active:scale-95">
+                      <ArchiveIcon className="text-muted-foreground size-3.5" />
+                      <span className="text-foreground font-medium">Tools</span>
+                    </Button>
+                  }
+                />
               </div>
 
               {/* Right Actions */}
               <div className="flex items-center gap-2">
-                {/* Model Selector Popover */}
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="border-border/60 bg-background hover:bg-muted/40 h-8 gap-1.5 px-2.5 text-xs font-normal shadow-2xs transition-transform active:scale-[0.98]">
-                      <SelectedModelIcon size={14} />
-                      <span className="text-foreground font-medium">{selectedModel.name}</span>
-                      <ChevronDown className="text-muted-foreground/70 size-3" />
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent
-                    align="end"
-                    side="top"
-                    className="w-64 max-w-[calc(100vw-2rem)] origin-bottom-right p-2 shadow-lg">
-                    <div className="text-muted-foreground mb-1.5 px-2 text-[11px] font-medium tracking-wider uppercase">
-                      Select Model
-                    </div>
-                    <div className="space-y-1">
-                      {AI_MODELS.map((model) => {
-                        const isSelected = selectedModel.id === model.id;
-                        const ModelIcon = model.icon;
-                        return (
-                          <div
-                            key={model.id}
-                            role="button"
-                            tabIndex={0}
-                            onClick={() => setSelectedModel(model)}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter" || e.key === " ") {
-                                e.preventDefault();
-                                setSelectedModel(model);
-                              }
-                            }}
-                            className={cn(
-                              "focus-visible:ring-ring flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs transition-colors focus-visible:ring-1 focus-visible:outline-none",
-                              isSelected
-                                ? "bg-muted text-foreground font-medium"
-                                : "hover:bg-muted/50",
-                            )}>
-                            <div className="flex items-center gap-2.5">
-                              <div className="bg-muted/60 flex size-6 shrink-0 items-center justify-center rounded-md">
-                                <ModelIcon size={14} />
-                              </div>
-                              <div>
-                                <div className="text-foreground">{model.name}</div>
-                                <div className="text-muted-foreground text-[10px]">
-                                  {model.provider}
-                                </div>
-                              </div>
-                            </div>
-                            {isSelected ? (
-                              <Check className="text-primary size-3.5" />
-                            ) : (
-                              <Badge
-                                variant="outline"
-                                className="border-border/60 text-muted-foreground rounded-md py-0 text-[10px]">
-                                {model.badge}
-                              </Badge>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </PopoverContent>
-                </Popover>
+                {/* AI Model Selector */}
+                <AiModelSelector
+                  selectedModel={selectedModel}
+                  onSelectModel={setSelectedModel}
+                  effort={effort}
+                  onSelectEffort={setEffort}
+                />
 
                 {isSending ? (
                   <Button
@@ -745,11 +813,11 @@ export default function ChatAssistant01() {
                     variant="outline"
                     aria-label="Voice input"
                     title="Voice input"
-                    className="border-border/60 bg-background hover:bg-background/80 size-8 transition-transform active:scale-95">
+                    className="bg-card hover:bg-card/80 size-8 shadow-2xs transition-transform active:scale-95">
                     <Mic className="text-muted-foreground size-4" />
                   </Button>
                 ) : (
-                  /* Tactile Primary Button with bottom reflection line */
+                  /* Tactile Primary Button */
                   <Button
                     size="icon"
                     onClick={handleSendMessage}
@@ -764,6 +832,26 @@ export default function ChatAssistant01() {
           </div>
         </div>
       </main>
+
+      {/* RLHF Feedback Modal Dialog */}
+      <Dialog
+        open={Boolean(feedbackMessageId)}
+        onOpenChange={(isOpen) => {
+          if (!isOpen) setFeedbackMessageId(null);
+        }}>
+        <DialogContent className="p-4 sm:max-w-md">
+          <DialogTitle className="sr-only">Provide Output Feedback</DialogTitle>
+          <DialogDescription className="sr-only">
+            Select categories and provide optional feedback on model output.
+          </DialogDescription>
+          <AiFeedbackModal
+            onCancel={() => setFeedbackMessageId(null)}
+            onSubmitFeedback={() => {
+              setTimeout(() => setFeedbackMessageId(null), 1000);
+            }}
+          />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
