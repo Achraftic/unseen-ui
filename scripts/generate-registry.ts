@@ -197,6 +197,84 @@ export function generateRegistry() {
         categories: [category],
       };
 
+      // Bundle complete dotmates primitives for any dotmate-* block or dotmates-collection
+      const DOTMATES_SRC_DIR = path.join(ROOT_DIR, "src/components/dotmates");
+      if (category === "dotmates" && fs.existsSync(DOTMATES_SRC_DIR)) {
+        if (!registryItem.dependencies.includes("motion")) {
+          registryItem.dependencies.push("motion");
+        }
+
+        const requiredFiles = [
+          "avatar-base.tsx",
+          "shapes.ts",
+          "types.ts",
+          "faces.tsx",
+          "accessories.tsx",
+          "animated-face.tsx",
+        ];
+
+        if (name === "dotmates-collection") {
+          // Add all avatar files and index.ts for the complete collection block
+          const dotmateSrcFiles = fs.readdirSync(DOTMATES_SRC_DIR);
+          for (const df of dotmateSrcFiles) {
+            if (df.endsWith(".tsx") || df.endsWith(".ts")) {
+              if (!requiredFiles.includes(df)) {
+                requiredFiles.push(df);
+              }
+            }
+          }
+        } else if (name.startsWith("dotmate-")) {
+          // Individual dotmate block: e.g. dotmate-bea -> bea.tsx
+          const avatarName = name.replace("dotmate-", "");
+          const specificFile = `${avatarName}.tsx`;
+          if (fs.existsSync(path.join(DOTMATES_SRC_DIR, specificFile))) {
+            requiredFiles.push(specificFile);
+          }
+        }
+
+        for (const rf of requiredFiles) {
+          const rfPath = path.join(DOTMATES_SRC_DIR, rf);
+          if (fs.existsSync(rfPath)) {
+            registryItem.files.push({
+              path: `src/components/dotmates/${rf}`,
+              type: "registry:component",
+              target: `components/dotmates/${rf}`,
+              content: fs.readFileSync(rfPath, "utf-8"),
+            });
+          }
+        }
+      }
+
+      // Also bundle dotmates/bea for floating-chat-button which uses Bea
+      if (name === "floating-chat-button" && fs.existsSync(DOTMATES_SRC_DIR)) {
+        if (!registryItem.dependencies.includes("motion")) {
+          registryItem.dependencies.push("motion");
+        }
+
+        const requiredFiles = [
+          "avatar-base.tsx",
+          "shapes.ts",
+          "types.ts",
+          "faces.tsx",
+          "accessories.tsx",
+          "animated-face.tsx",
+          "bea.tsx",
+          "index.ts",
+        ];
+
+        for (const rf of requiredFiles) {
+          const rfPath = path.join(DOTMATES_SRC_DIR, rf);
+          if (fs.existsSync(rfPath)) {
+            registryItem.files.push({
+              path: `src/components/dotmates/${rf}`,
+              type: "registry:component",
+              target: `components/dotmates/${rf}`,
+              content: fs.readFileSync(rfPath, "utf-8"),
+            });
+          }
+        }
+      }
+
       registryItems.push(registryItem);
 
       // Write individual registry item JSON
