@@ -4,7 +4,9 @@
   "type": "registry:block",
   "title": "Nova DotMate Avatar",
   "description": "Nova: a starburst vector avatar (Cosmic Spark) with expressive styling.",
-  "registryDependencies": ["button"],
+  "registryDependencies": [
+    "button"
+  ],
   "dependencies": [],
   "files": [
     {
@@ -14,5 +16,7 @@
       "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Nova } from \"@/components/dotmates/nova\";\nimport { Button } from \"@/components/ui/button\";\nimport { Check, Copy } from \"lucide-react\";\n\nexport function DotmateNovaDemo() {\n  const [size, setSize] = React.useState<number>(96);\n  const [copied, setCopied] = React.useState(false);\n\n  const handleCopy = () => {\n    navigator.clipboard.writeText(`<Nova size={${size}} />`);\n    setCopied(true);\n    setTimeout(() => setCopied(false), 2000);\n  };\n\n  return (\n    <div className=\"flex flex-col items-center justify-center gap-6 p-8 sm:p-12\">\n      <div className=\"group bg-card text-card-foreground relative flex size-40 items-center justify-center rounded-3xl shadow-none transition-transform duration-300 hover:scale-105\">\n        <Nova size={size} className=\"transition-transform duration-300\" />\n      </div>\n\n      <div className=\"flex flex-col items-center gap-3 text-center\">\n        <div className=\"space-y-0.5\">\n          <h3 className=\"text-foreground text-sm font-medium\">Nova</h3>\n          <p className=\"text-muted-foreground text-xs\">Starburst · Cosmic Spark</p>\n        </div>\n\n        <div className=\"flex items-center gap-2\">\n          {[48, 64, 96, 120].map((s) => (\n            <Button\n              key={s}\n              variant={size === s ? \"default\" : \"secondary\"}\n              size=\"sm\"\n              onClick={() => setSize(s)}\n              className=\"h-7 px-2.5 text-xs shadow-none\">\n              {s}px\n            </Button>\n          ))}\n          <Button\n            variant=\"outline\"\n            size=\"sm\"\n            onClick={handleCopy}\n            className=\"h-7 gap-1 px-2.5 text-xs shadow-none\">\n            {copied ? <Check className=\"text-success size-3\" /> : <Copy className=\"size-3\" />}\n            <span>{copied ? \"Copied\" : \"JSX\"}</span>\n          </Button>\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport default DotmateNovaDemo;"
     }
   ],
-  "categories": ["dotmates"]
+  "categories": [
+    "dotmates"
+  ]
 }
