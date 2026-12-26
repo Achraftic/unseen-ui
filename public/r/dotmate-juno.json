@@ -4,12 +4,8 @@
   "type": "registry:block",
   "title": "Juno DotMate Avatar",
   "description": "Juno: a tall bean vector avatar (Curious Observer) with expressive styling.",
-  "registryDependencies": [
-    "button"
-  ],
-  "dependencies": [
-    "motion"
-  ],
+  "registryDependencies": ["button"],
+  "dependencies": ["motion"],
   "files": [
     {
       "path": "content/components/dotmates/dotmate-juno.tsx",
@@ -60,7 +56,5 @@
       "content": "import { forwardRef } from \"react\";\nimport { AvatarBase } from \"./avatar-base\";\nimport type { AvatarConfig } from \"./avatar-base\";\nimport { roundedRect } from \"./shapes\";\nimport type { AvatarProps } from \"./types\";\n\nconst config: AvatarConfig = {\n  shape: roundedRect(100, 140, 50),\n  defaultColor: \"#6AA6FF\",\n  face: { eyes: \"wide\", mouth: \"o\", dy: -10 },\n  gloss: { cx: -18, cy: -46, rx: 12, ry: 18, rotate: -12 },\n  bounce: { cy: 66, rx: 42 },\n  anchors: { top: [0, -70], left: [-50, -10], right: [50, -10], chest: [0, 34], eyeLine: -16 },\n};\n\n/** Juno: tall capsule avatar. Accepts any <svg> prop plus size, title and color. */\nexport const Juno = forwardRef<SVGSVGElement, AvatarProps>(function Juno(props, ref) {\n  return <AvatarBase ref={ref} config={config} {...props} />;\n});\n"
     }
   ],
-  "categories": [
-    "dotmates"
-  ]
+  "categories": ["dotmates"]
 }

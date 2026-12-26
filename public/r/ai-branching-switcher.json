@@ -4,13 +4,8 @@
   "type": "registry:block",
   "title": "AI Branching Switcher",
   "description": "Alternative completion pagination bar allowing navigation between model regenerations and parallel completion branches.",
-  "registryDependencies": [
-    "button"
-  ],
-  "dependencies": [
-    "react-markdown",
-    "remark-gfm"
-  ],
+  "registryDependencies": ["button"],
+  "dependencies": ["react-markdown", "remark-gfm"],
   "files": [
     {
       "path": "content/components/ai-elements/ai-branching-switcher.tsx",
@@ -19,7 +14,5 @@
       "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { ChevronLeft, ChevronRight, RotateCcw, Copy, Check } from \"lucide-react\";\nimport ReactMarkdown from \"react-markdown\";\nimport remarkGfm from \"remark-gfm\";\nimport { Button } from \"@/components/ui/button\";\n\nexport const BRANCH_RESPONSES = [\n  \"**Option 1 (Context API)**: Implement state using React context with localized providers to minimize prop drilling across your feature components.\",\n  \"**Option 2 (Micro-Store)**: A lighter approach uses `zustand` with granular selectors to eliminate redundant tree re-renders.\",\n  \"**Option 3 (URL Sync)**: Synchronize search parameters via `nuqs` or Next.js `useSearchParams()` for bookmarkable, shareable UI states.\",\n];\n\nexport interface AiBranchingSwitcherProps {\n  responses?: string[];\n  currentIndex?: number;\n  onIndexChange?: (index: number) => void;\n  onRegenerate?: () => void;\n  renderContent?: boolean;\n  className?: string;\n}\n\nexport default function AiBranchingSwitcher({\n  responses = BRANCH_RESPONSES,\n  currentIndex,\n  onIndexChange,\n  onRegenerate,\n  renderContent = true,\n  className = \"\",\n}: AiBranchingSwitcherProps) {\n  const [internalIndex, setInternalIndex] = React.useState(0);\n  const [copied, setCopied] = React.useState(false);\n\n  const index = currentIndex ?? internalIndex;\n  const setIndex = (newIndex: number) => {\n    if (currentIndex === undefined) {\n      setInternalIndex(newIndex);\n    }\n    onIndexChange?.(newIndex);\n  };\n\n  const handleCopy = () => {\n    navigator.clipboard.writeText(responses[index] || \"\");\n    setCopied(true);\n    setTimeout(() => setCopied(false), 1500);\n  };\n\n  const footer = (\n    <div className=\"flex items-center justify-between pt-1\">\n      {/* Branch controls */}\n      <div className=\"flex items-center gap-1.5\">\n        <Button\n          variant=\"outline\"\n          size=\"icon\"\n          className=\"size-7\"\n          disabled={index === 0}\n          onClick={() => setIndex(Math.max(0, index - 1))}>\n          <ChevronLeft className=\"size-3.5\" />\n        </Button>\n        <span className=\"text-muted-foreground px-1 text-xs font-medium\">\n          {index + 1} / {responses.length}\n        </span>\n        <Button\n          variant=\"outline\"\n          size=\"icon\"\n          className=\"size-7\"\n          disabled={index === responses.length - 1}\n          onClick={() => setIndex(Math.min(responses.length - 1, index + 1))}>\n          <ChevronRight className=\"size-3.5\" />\n        </Button>\n      </div>\n\n      {/* Quick utility actions */}\n      <div className=\"flex items-center gap-1.5\">\n        <Button\n          variant=\"ghost\"\n          size=\"sm\"\n          onClick={handleCopy}\n          className=\"text-muted-foreground h-7 px-2 text-xs\">\n          {copied ? (\n            <Check className=\"text-foreground mr-1 size-3\" />\n          ) : (\n            <Copy className=\"mr-1 size-3\" />\n          )}\n          {copied ? \"Copied\" : \"Copy\"}\n        </Button>\n        <Button\n          variant=\"ghost\"\n          size=\"sm\"\n          onClick={onRegenerate}\n          className=\"text-muted-foreground h-7 px-2 text-xs\">\n          <RotateCcw className=\"mr-1 size-3\" />\n          Regenerate\n        </Button>\n      </div>\n    </div>\n  );\n\n  if (!renderContent) {\n    return <div className={className}>{footer}</div>;\n  }\n\n  return (\n    <div className={`w-full max-w-xl p-2 sm:p-4 ${className}`}>\n      <div className=\"space-y-4\">\n        {/* Dynamic response content */}\n        <div className=\"bg-muted/30 text-foreground min-h-[64px] rounded-2xl p-4 text-sm leading-relaxed\">\n          <div className=\"typeset typeset-chat [&>code]:bg-muted [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-xs [&>p]:mb-0\">\n            <ReactMarkdown remarkPlugins={[remarkGfm]}>{responses[index]}</ReactMarkdown>\n          </div>\n        </div>\n\n        {/* Footer pagination and actions */}\n        {footer}\n      </div>\n    </div>\n  );\n}"
     }
   ],
-  "categories": [
-    "ai-elements"
-  ]
+  "categories": ["ai-elements"]
 }

@@ -43,7 +43,7 @@ export default function AiFeedbackModal({
   };
 
   return (
-    <div className="w-full max-w-xl p-2 sm:p-4">
+    <div className={`w-full max-w-xl p-2 sm:p-4 ${className}`.trim()}>
       {submitted ? (
         <div className="flex flex-col items-center justify-center space-y-2 py-6 text-center">
           <div className="bg-muted text-foreground flex size-10 items-center justify-center rounded-full">
@@ -100,6 +100,11 @@ export default function AiFeedbackModal({
 
           {/* Footer Submit */}
           <div className="flex justify-end gap-2">
+            {onCancel && (
+              <Button variant="ghost" size="sm" onClick={onCancel} className="h-8 text-xs">
+                Cancel
+              </Button>
+            )}
             <Button
               variant="default"
               size="sm"

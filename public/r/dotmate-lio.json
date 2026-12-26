@@ -4,12 +4,8 @@
   "type": "registry:block",
   "title": "Lio DotMate Avatar",
   "description": "Lio: a squircle vector avatar (Steady Guardian) with expressive styling.",
-  "registryDependencies": [
-    "button"
-  ],
-  "dependencies": [
-    "motion"
-  ],
+  "registryDependencies": ["button"],
+  "dependencies": ["motion"],
   "files": [
     {
       "path": "content/components/dotmates/dotmate-lio.tsx",
@@ -60,7 +56,5 @@
       "content": "import { forwardRef } from \"react\";\nimport { AvatarBase } from \"./avatar-base\";\nimport type { AvatarConfig } from \"./avatar-base\";\nimport { roundedRect } from \"./shapes\";\nimport type { AvatarProps } from \"./types\";\n\nconst config: AvatarConfig = {\n  shape: roundedRect(144, 104, 52),\n  defaultColor: \"#8C9EFF\",\n  face: { eyes: \"dot\", mouth: \"flat\", dy: 0 },\n  gloss: { cx: -36, cy: -28, rx: 22, ry: 9, rotate: -12 },\n  bounce: { cy: 48, rx: 58 },\n  anchors: { top: [0, -52], left: [-70, 0], right: [70, 0], chest: [0, 32], eyeLine: -6 },\n};\n\n/** Lio: wide pill avatar. Accepts any <svg> prop plus size, title and color. */\nexport const Lio = forwardRef<SVGSVGElement, AvatarProps>(function Lio(props, ref) {\n  return <AvatarBase ref={ref} config={config} {...props} />;\n});\n"
     }
   ],
-  "categories": [
-    "dotmates"
-  ]
+  "categories": ["dotmates"]
 }

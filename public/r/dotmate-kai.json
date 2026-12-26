@@ -4,12 +4,8 @@
   "type": "registry:block",
   "title": "Kai DotMate Avatar",
   "description": "Kai: a teardrop vector avatar (Calm Sage) with expressive styling.",
-  "registryDependencies": [
-    "button"
-  ],
-  "dependencies": [
-    "motion"
-  ],
+  "registryDependencies": ["button"],
+  "dependencies": ["motion"],
   "files": [
     {
       "path": "content/components/dotmates/dotmate-kai.tsx",
@@ -60,7 +56,5 @@
       "content": "import { forwardRef } from \"react\";\nimport { AvatarBase } from \"./avatar-base\";\nimport type { AvatarConfig } from \"./avatar-base\";\nimport { regularPolygon } from \"./shapes\";\nimport type { AvatarProps } from \"./types\";\n\nconst config: AvatarConfig = {\n  shape: regularPolygon(6, 72, 0.22),\n  defaultColor: \"#3FC1C9\",\n  face: { eyes: \"wide\", mouth: \"smile\", dy: 0 },\n  gloss: { cx: -28, cy: -40, rx: 20, ry: 10, rotate: -35 },\n  bounce: { cy: 58, rx: 46 },\n  anchors: { top: [0, -72], left: [-60, 0], right: [60, 0], chest: [0, 36], eyeLine: -6 },\n};\n\n/** Kai: rounded hexagon avatar. Accepts any <svg> prop plus size, title and color. */\nexport const Kai = forwardRef<SVGSVGElement, AvatarProps>(function Kai(props, ref) {\n  return <AvatarBase ref={ref} config={config} {...props} />;\n});\n"
     }
   ],
-  "categories": [
-    "dotmates"
-  ]
+  "categories": ["dotmates"]
 }

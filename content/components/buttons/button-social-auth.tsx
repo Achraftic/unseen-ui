@@ -81,13 +81,7 @@ const GitLabIcon = ({ className = "size-4", ...props }: React.SVGProps<SVGSVGEle
 );
 
 export type SocialProvider =
-  | "google"
-  | "github"
-  | "apple"
-  | "microsoft"
-  | "x"
-  | "discord"
-  | "gitlab";
+  "google" | "github" | "apple" | "microsoft" | "x" | "discord" | "gitlab";
 
 export interface SocialAuthButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
