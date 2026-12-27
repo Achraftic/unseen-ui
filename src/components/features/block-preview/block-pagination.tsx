@@ -10,6 +10,12 @@ export interface BlockPaginationProps {
   readonly className?: string;
 }
 
+const navButtonClasses =
+  "group control-surface h-auto flex-1 gap-3.5 rounded-md p-3.5 no-underline hover:no-underline sm:max-w-[320px]";
+
+const arrowBoxClasses =
+  "control-active text-muted-foreground group-hover:text-foreground flex size-8 shrink-0 items-center justify-center rounded-sm shadow-none transition-transform duration-200";
+
 export function BlockPagination({ prevBlock, nextBlock, className }: BlockPaginationProps) {
   if (!prevBlock && !nextBlock) return null;
 
@@ -21,14 +27,10 @@ export function BlockPagination({ prevBlock, nextBlock, className }: BlockPagina
         className,
       )}>
       {prevBlock ? (
-        <Button
-          asChild
-          variant="link"
-          size="lg"
-          className="group hover:bg-muted h-auto flex-1 justify-start gap-3.5 p-4 sm:max-w-[320px]">
+        <Button asChild variant="ghost" className={cn(navButtonClasses, "justify-start")}>
           <Link href={`/${prevBlock.category}/${prevBlock.name}`}>
-            <div className="text-muted-foreground group-hover:bg-background group-hover:text-foreground flex size-8 shrink-0 items-center justify-center rounded-sm transition-colors transition-transform duration-200 group-hover:-translate-x-0.5">
-              <ChevronLeft className="size-4" />
+            <div className={cn(arrowBoxClasses, "group-hover:-translate-x-0.5")}>
+              <ChevronLeft className="size-4" aria-hidden="true" />
             </div>
             <div className="flex flex-col items-start gap-0.5 overflow-hidden text-left">
               <span className="text-muted-foreground text-[11px] capitalize">
@@ -45,11 +47,7 @@ export function BlockPagination({ prevBlock, nextBlock, className }: BlockPagina
       )}
 
       {nextBlock ? (
-        <Button
-          asChild
-          variant="ghost"
-          size="lg"
-          className="group hover:bg-muted h-auto flex-1 justify-end gap-3.5 p-4 transition-colors sm:ml-auto sm:max-w-[320px]">
+        <Button asChild variant="ghost" className={cn(navButtonClasses, "justify-end sm:ml-auto")}>
           <Link href={`/${nextBlock.category}/${nextBlock.name}`}>
             <div className="flex flex-col items-end gap-0.5 overflow-hidden text-right">
               <span className="text-muted-foreground text-[11px] capitalize">
@@ -59,8 +57,8 @@ export function BlockPagination({ prevBlock, nextBlock, className }: BlockPagina
                 {nextBlock.title}
               </span>
             </div>
-            <div className="text-muted-foreground group-hover:bg-background group-hover:text-foreground flex size-8 shrink-0 items-center justify-center rounded-sm transition-colors transition-transform duration-200 group-hover:translate-x-0.5">
-              <ChevronRight className="size-4" />
+            <div className={cn(arrowBoxClasses, "group-hover:translate-x-0.5")}>
+              <ChevronRight className="size-4" aria-hidden="true" />
             </div>
           </Link>
         </Button>
