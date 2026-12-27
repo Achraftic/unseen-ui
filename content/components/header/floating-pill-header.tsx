@@ -26,7 +26,7 @@ export default function Header01() {
   ];
 
   return (
-    <header className="sticky top-4 z-40 w-full px-2 sm:px-4">
+    <header className="sticky top-4 z-60 w-full px-2 sm:px-4">
       <div className="mx-auto max-w-6xl">
         <div className="flex items-center justify-between gap-4">
           {/* Brand Pill */}

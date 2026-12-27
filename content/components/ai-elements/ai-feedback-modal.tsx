@@ -72,17 +72,19 @@ export default function AiFeedbackModal({
             {FEEDBACK_CATEGORIES.map((cat) => {
               const isPicked = selected.includes(cat);
               return (
-                <button
+                <Button
                   key={cat}
                   type="button"
+                  variant={isPicked ? "default" : "secondary"}
+                  size="sm"
                   onClick={() => toggleCategory(cat)}
-                  className={`rounded-full px-3 py-1 text-xs transition-colors ${
+                  className={`h-auto rounded-full px-3 py-1 text-xs font-normal transition-colors ${
                     isPicked
-                      ? "bg-foreground text-background font-medium"
+                      ? "bg-foreground text-background hover:bg-foreground/90 font-medium"
                       : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
                   }`}>
                   {cat}
-                </button>
+                </Button>
               );
             })}
           </div>

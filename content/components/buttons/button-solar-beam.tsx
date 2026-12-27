@@ -1,12 +1,13 @@
 /**
  * @title "Solar Beam Button"
  * @description "Vibrant solar orange button with a luminous lower reflection, ring glow, and shadcn-style size variants."
+ * @new
  */
 "use client";
 
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 export const solarButtonVariants = cva(
   "relative inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-0 bg-[#FF5C00] font-medium text-white shadow-lg ring-2 inset-shadow-sm shadow-[#FF5C00]/45 ring-[#FF5C00] inset-shadow-white/80 transition-all duration-150 hover:bg-[#E65000] focus-visible:ring-2 focus-visible:ring-[#FF5C00] focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform",

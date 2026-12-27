@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 /**
  * @title Card With Hover
  * @description Product card featuring layered progressive backdrop blur, ambient glassmorphism depth, and smooth hover interactions.
+ * @new
  */
 const IMAGE_URL =
   "https://images.unsplash.com/photo-1488161628813-04466f872be2?ixlib=rb-4.1.0&auto=format&fit=crop&q=60&w=600";

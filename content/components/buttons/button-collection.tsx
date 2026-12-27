@@ -1,6 +1,7 @@
 /**
  * @title "Button Styles Collection"
  * @description "Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, aurora refraction beams, electric gradients, glass depth, and glowing rings."
+ * @new
  */
 "use client";
 import { AlertCircle } from "lucide-react";

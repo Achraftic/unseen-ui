@@ -11,10 +11,11 @@
   "scripts": {
     "dev": "next dev",
     "preinstall": "node -e \"if(!process.env.npm_config_user_agent?.includes('pnpm')){console.error('\\x1b[31mError: UnseenUI requires pnpm. Please run: pnpm install\\x1b[0m');process.exit(1)}\"",
-    "prebuild": "pnpm run generate:registry && pnpm run generate:blocks && pnpm run generate:llms",
+    "prebuild": "pnpm run generate:registry && pnpm run validate:registry && pnpm run generate:blocks && pnpm run generate:llms",
     "build": "next build",
     "start": "next start",
     "generate:registry": "tsx scripts/generate-registry.ts",
+    "validate:registry": "tsx scripts/validate-registry.ts",
     "generate:blocks": "tsx scripts/generate-blocks-data.ts",
     "generate:llms": "tsx scripts/generate-llms-txt.ts",
     "update:packages": "tsx scripts/update-packages.ts",

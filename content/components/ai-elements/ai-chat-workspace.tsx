@@ -217,7 +217,7 @@ function MarkdownContent({ content }: { content: string }) {
         li: ({ children }) => <li>{parseCitations(children)}</li>,
         strong: ({ children }) => <strong>{parseCitations(children)}</strong>,
         table: ({ children }) => (
-          <div className="typeset-scroll my-2 overflow-x-auto">
+          <div className="my-2 overflow-x-auto">
             <table className="w-full text-left text-xs">{children}</table>
           </div>
         ),
@@ -636,7 +636,7 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
 
                             {/* Main Message Content */}
                             <div className="text-foreground w-full rounded-xl bg-transparent px-1 py-1">
-                              <div className="typeset typeset-chat w-full max-w-none text-sm">
+                              <div className="[&>code]:bg-muted [&>pre]:bg-muted w-full max-w-none space-y-2 text-sm leading-relaxed [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:font-mono [&>code]:text-xs [&>h1]:text-base [&>h1]:font-medium [&>h2]:text-sm [&>h2]:font-medium [&>h3]:text-sm [&>h3]:font-medium [&>ol]:list-decimal [&>ol]:space-y-1 [&>ol]:pl-5 [&>p]:mb-2 [&>p:last-child]:mb-0 [&>pre]:overflow-x-auto [&>pre]:rounded-lg [&>pre]:p-3 [&>strong]:font-medium [&>ul]:list-disc [&>ul]:space-y-1 [&>ul]:pl-5">
                                 <MarkdownContent content={message.content} />
                               </div>
 
@@ -696,7 +696,7 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
                       <MessageScrollerItem
                         messageId="sending-indicator"
                         className="flex items-center px-1 py-1">
-                        <p className="shimmer text-muted-foreground text-xs">
+                        <p className="text-muted-foreground animate-pulse text-xs">
                           Executing autonomous goal&hellip;
                         </p>
                       </MessageScrollerItem>

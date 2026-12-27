@@ -30,7 +30,7 @@ function generateLlmsFull() {
   out += "```json\n";
   out += "{\n";
   out += '  "registries": {\n';
-  out += `    "${CLI_PACKAGE_PREFIX}": "${SITE_URL}/r"\n`;
+  out += `    "${CLI_PACKAGE_PREFIX}": "${SITE_URL}/r/{name}.json"\n`;
   out += "  }\n";
   out += "}\n";
   out += "```\n\n";

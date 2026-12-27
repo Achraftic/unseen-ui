@@ -108,7 +108,7 @@ export default function TechMarquee01() {
       </div>
 
       {/* Embedded Continuous Scroll Keyframes */}
-      <style jsx global>{`
+      <style>{`
         @keyframes marqueeScroll {
           from {
             transform: translateX(0);

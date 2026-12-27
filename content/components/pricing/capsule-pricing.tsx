@@ -1,13 +1,14 @@
 /**
  * @title "Capsule Tier Pricing"
  * @description "Modern subscription plans with inner gradient pill cards, billing cycle toggle, and bold action triggers."
+ * @new
  */
 "use client";
 
 import { useState } from "react";
 import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 export default function Pricing04() {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annually">("annually");

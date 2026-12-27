@@ -1,6 +1,7 @@
 /**
  * @title "Editorial Split FAQ"
  * @description "Asymmetrical split FAQ section featuring an editorial introduction card with an accent CTA and an expanding rounded accordion."
+ * @new
  */
 "use client";
 

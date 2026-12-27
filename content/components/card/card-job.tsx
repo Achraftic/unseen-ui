@@ -1,6 +1,7 @@
 /**
  * @title "Job Card"
  * @description "Card that shows job position, remote working options, company name, and action button."
+ * @new
  */
 
 "use client";

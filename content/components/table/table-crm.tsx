@@ -1,6 +1,7 @@
 /**
  * @title "Full CRM Data Table"
  * @description "Production-ready CRM datagrid powered by TanStack Table featuring search, status & priority filtering, multi-column sorting, row selection with bulk actions, column visibility, and pagination."
+ * @new
  */
 "use client";
 

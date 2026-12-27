@@ -5,7 +5,7 @@
 "use client";
 
 import { Layers, Cpu, CreditCard, Feather } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 

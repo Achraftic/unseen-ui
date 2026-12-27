@@ -1,6 +1,7 @@
 /**
  * @title "DotMates Avatar Collection"
  * @description "An expressive collection of 10 vector avatar characters with interactive expressions and color customizer."
+ * @new
  */
 "use client";
 

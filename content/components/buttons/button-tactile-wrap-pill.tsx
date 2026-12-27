@@ -1,12 +1,13 @@
 /**
  * @title "Tactile Wrap Pill Button"
  * @description "Layered pill button with a contrast badge, frosted container, rotating arrow, and shadcn-style size variants."
+ * @new
  */
 "use client";
 
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
 
 export const wrapPillVariants = cva(

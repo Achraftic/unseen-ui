@@ -7,7 +7,7 @@
 import * as React from "react";
 import { Button, type buttonVariants } from "@/components/ui/button";
 import type { VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 // High-precision self-contained SVGs
 const GoogleIcon = ({ className = "size-4", ...props }: React.SVGProps<SVGSVGElement>) => (

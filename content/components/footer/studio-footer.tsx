@@ -1,6 +1,7 @@
 /**
  * @title "Studio Typographic Footer"
  * @description "Creative studio footer with oversized background typography watermark and quick actions."
+ * @new
  */
 
 import { Mail } from "lucide-react";

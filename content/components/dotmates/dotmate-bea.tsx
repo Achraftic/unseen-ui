@@ -1,6 +1,7 @@
 /**
  * @title "Bea DotMate Avatar"
  * @description "Bea: a rounded diamond vector avatar (Radiant Dreamer) with expressive styling."
+ * @new
  */
 "use client";
 

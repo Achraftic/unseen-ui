@@ -1,6 +1,7 @@
 /**
  * @title "Services Cards Grid"
  * @description "Tactile services and technical expertise grid featuring rounded capsule header badges, action pill icons, and clean surface cards."
+ * @new
  */
 "use client";
 

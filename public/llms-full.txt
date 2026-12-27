@@ -10,7 +10,7 @@ To use blocks from this registry, configure your components.json file with the r
 ```json
 {
   "registries": {
-    "@unseen-ui": "https://unseen-ui.vercel.app/r"
+    "@unseen-ui": "https://unseen-ui.vercel.app/r/{name}.json"
   }
 }
 ```
@@ -40,7 +40,7 @@ Total Blocks Available: 87
 - Description: Full-featured AI assistant with conversation history sidebar, model selector, expandable thought reasoning process, file attachments, and tactile prompt input.
 - Install Command: `npx shadcn@latest add @unseen-ui/ai-chat-workspace`
 - URL: https://unseen-ui.vercel.app/ai-elements/ai-chat-workspace
-- Registry Dependencies: button, message-scroller, dialog, input, ai-branching-switcher, ai-citation-popover, ai-connector-matrix, ai-feedback-modal, ai-model-selector, ai-reasoning-inspector
+- Registry Dependencies: button, message-scroller, dialog, input, use-mobile, ai-branching-switcher, ai-citation-popover, ai-connector-matrix, ai-feedback-modal, ai-model-selector, ai-reasoning-inspector
 - Dependencies: react-markdown, remark-gfm
 
 ### AI Citation Popover (`ai-citation-popover`)
@@ -51,9 +51,9 @@ Total Blocks Available: 87
 - Registry Dependencies: button, badge, hover-card
 - Dependencies: react-markdown, remark-gfm
 
-### Ai Connector Matrix (`ai-connector-matrix`)
+### AI Connector Matrix (`ai-connector-matrix`)
 - Category: ai-elements
-- Description: A pre-built Ai Connector Matrix Ai-elements block.
+- Description: Interactive integrations dialog displaying connected AI app tools, callable function signatures, and authorized scopes.
 - Install Command: `npx shadcn@latest add @unseen-ui/ai-connector-matrix`
 - URL: https://unseen-ui.vercel.app/ai-elements/ai-connector-matrix
 - Registry Dependencies: button, dialog
@@ -274,14 +274,14 @@ Total Blocks Available: 87
 
 ### Card Spotlight (`card-spotlight`)
 - Category: card
-- Description: A pre-built Card Spotlight Card block.
+- Description: Spotlight place card featuring an image preview with frosted glass gradient blur and location badge.
 - Install Command: `npx shadcn@latest add @unseen-ui/card-spotlight`
 - URL: https://unseen-ui.vercel.app/card/card-spotlight
 - Registry Dependencies: card
 
 ### Card With Hover (`card-with-hover`)
 - Category: card
-- Description: A pre-built Card With Hover Card block.
+- Description: Product card featuring layered progressive backdrop blur, ambient glassmorphism depth, and smooth hover interactions.
 - Install Command: `npx shadcn@latest add @unseen-ui/card-with-hover`
 - URL: https://unseen-ui.vercel.app/card/card-with-hover
 - Registry Dependencies: button

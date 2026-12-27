@@ -1,6 +1,7 @@
 /**
  * @title "Hardware & POS Equipment Packages"
  * @description "Modern 2-tier equipment package pricing cards with tactile checklists, hardware diagrams, and glowing beam CTA."
+ * @new
  */
 "use client";
 

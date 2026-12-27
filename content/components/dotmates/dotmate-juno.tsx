@@ -1,6 +1,7 @@
 /**
  * @title "Juno DotMate Avatar"
  * @description "Juno: a tall bean vector avatar (Curious Observer) with expressive styling."
+ * @new
  */
 "use client";
 

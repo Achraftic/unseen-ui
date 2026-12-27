@@ -1,12 +1,13 @@
 /**
  * @title "Blurred Triangles Button"
  * @description "Emerald button with layered triangle artwork, ambient blur, micro-motion, and shadcn-style size variants."
+ * @new
  */
 "use client";
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 export const TRIANGLES_CONFIG = {
   base: "bg-[#059669] hover:bg-[#047857] ring-2 ring-[#10B981] text-white shadow-[#059669]/45 shadow-lg",

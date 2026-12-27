@@ -34,7 +34,7 @@ export function BlockPreviewCanvas({
     <ResizablePanelGroup
       orientation="horizontal"
       className={cn(
-        "inset-control-shadow dark:outline-border relative min-h-[400px] w-full rounded-md outline! outline-white",
+        "inset-control-shadow dark:outline-border relative min-h-[400px] w-full overflow-visible! rounded-md outline! outline-white",
         className,
       )}>
       <ResizablePanel
@@ -42,8 +42,9 @@ export function BlockPreviewCanvas({
         panelRef={panelRef}
         defaultSize={100}
         minSize={30}
-        onResize={handlePanelResize}>
-        <div className="relative flex min-h-[380px] w-full items-center justify-center overflow-x-auto p-4 sm:p-6 md:p-8">
+        onResize={handlePanelResize}
+        className="overflow-visible!">
+        <div className="relative flex min-h-[380px] w-full items-center justify-center overflow-visible p-4 sm:p-6 md:p-8">
           {Component ? (
             <Component key={reloadKey} />
           ) : (

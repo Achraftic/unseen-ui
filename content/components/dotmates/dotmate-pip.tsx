@@ -1,6 +1,7 @@
 /**
  * @title "Pip DotMate Avatar"
  * @description "Pip: a round ball vector avatar (Playful Explorer) with expressive styling."
+ * @new
  */
 "use client";
 

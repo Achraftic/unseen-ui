@@ -1,11 +1,12 @@
 /**
  * @title "OTP Verification Form"
  * @description "One-time passcode verification card with Zod schema validation, automatic focus progression, and submission state."
+ * @new
  */
 
 "use client";
 
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
 import * as React from "react";
 import { z } from "zod";

@@ -110,7 +110,7 @@ export default function AiBranchingSwitcher({
       <div className="space-y-4">
         {/* Dynamic response content */}
         <div className="bg-muted/30 text-foreground min-h-[64px] rounded-2xl p-4 text-sm leading-relaxed">
-          <div className="typeset typeset-chat [&>code]:bg-muted [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-xs [&>p]:mb-0">
+          <div className="[&>code]:bg-muted space-y-1.5 text-sm leading-relaxed [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:font-mono [&>code]:text-xs [&>p]:mb-0 [&>strong]:font-medium">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{responses[index]}</ReactMarkdown>
           </div>
         </div>

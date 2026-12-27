@@ -5,10 +5,10 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUp, X } from "lucide-react";
+import { ArrowDownRight, ArrowUp, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Bea } from "@/components/dotmates";
+import { Bea } from "@/components/dotmates/bea";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Input } from "@/components/ui/input";
 import {
@@ -25,6 +25,7 @@ import remarkGfm from "remark-gfm";
 export interface FloatingChatButtonProps {
   className?: string;
   defaultOpen?: boolean;
+  showHint?: boolean;
 }
 
 interface ChatMessage {
@@ -53,7 +54,11 @@ const DEFAULT_MESSAGES: ChatMessage[] = [
 
 const SUGGESTIONS = ["Browse blocks", "Documentation", "Templates"];
 
-export function FloatingChatButton({ className, defaultOpen = false }: FloatingChatButtonProps) {
+export function FloatingChatButton({
+  className,
+  defaultOpen = false,
+  showHint = true,
+}: FloatingChatButtonProps) {
   const [isOpen, setIsOpen] = React.useState(defaultOpen);
   const [messages, setMessages] = React.useState<ChatMessage[]>(DEFAULT_MESSAGES);
   const [input, setInput] = React.useState("");
@@ -170,229 +175,240 @@ export function FloatingChatButton({ className, defaultOpen = false }: FloatingC
   };
 
   return (
-    <div
-      className={cn(
-        "fixed right-0 bottom-0 z-50 flex items-center justify-center p-6 sm:p-10",
-        className,
-      )}>
-      <div ref={containerRef} className="relative">
-        <Button
-          size="icon"
-          variant="secondary"
-          onClick={() => {
-            setIsHelpPromptVisible(false);
-            setIsOpen((prev) => !prev);
-          }}
-          aria-expanded={isOpen}
-          aria-haspopup="dialog"
-          aria-label={isOpen ? "Close AI chat assistant" : "Open AI chat assistant"}
-          className={cn(
-            "relative size-12 rounded-full shadow-none transition-transform active:scale-95",
-            isOpen ? "-z-10" : "z-10",
-          )}>
-          {isOpen ? (
-            <X className="size-6 transition-transform" />
-          ) : (
-            <Bea animated className="size-10 transition-transform" />
-          )}
-        </Button>
-        <AnimatePresence>
-          {!isOpen && isHelpPromptVisible && (
-            <motion.div
-              initial={{
-                opacity: 0,
-                transform: shouldReduceMotion ? "translateY(0)" : "translateY(6px) scale(0.97)",
-              }}
-              animate={{ opacity: 1, transform: "translateY(0) scale(1)" }}
-              exit={{
-                opacity: 0,
-                transform: shouldReduceMotion ? "translateY(0)" : "translateY(6px) scale(0.97)",
-              }}
-              transition={{
-                duration: shouldReduceMotion ? 0.15 : 0.2,
-                ease: [0.23, 1, 0.32, 1],
-              }}
-              style={{ transformOrigin: "bottom right" }}
-              className="absolute right-6 bottom-11 mb-3">
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setIsHelpPromptVisible(false);
-                  setIsOpen(true);
-                }}
-                className="bg-card text-card-foreground h-10 rounded-full rounded-br-none px-4 text-sm shadow-none">
-                Hi 👋 there! Need help?
-              </Button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              role="dialog"
-              aria-label="AI Assistant Chat"
-              initial={{ width: 0, height: 0, x: 0, y: 0, zIndex: 20 }}
-              animate={{ width: 320, height: 412, x: 0, y: 0, zIndex: 20 }}
-              exit={{
-                width: 0,
-                height: 0,
-                x: -16,
-                y: -16,
-                zIndex: 0,
-                transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
-              }}
-              transition={{
-                duration: 0.58,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              style={{ transformOrigin: "bottom right", zIndex: isOpen ? 20 : 0 }}
-              className="bg-muted absolute right-0 bottom-0 overflow-hidden rounded-2xl shadow-none">
+    <>
+      {showHint && (
+        <div className="flex min-h-44 flex-col items-center justify-center px-6 text-center">
+          <div className="text-muted-foreground inline-flex items-center gap-2 text-sm font-medium tracking-tight">
+            <span>Chat lives in the bottom-right corner</span>
+            <ArrowDownRight className="size-4 shrink-0" aria-hidden="true" />
+          </div>
+        </div>
+      )}
+      <div
+        className={cn(
+          "fixed right-0 bottom-0 z-50 flex items-center justify-center p-6 sm:p-10",
+          className,
+        )}>
+        <div ref={containerRef} className="relative">
+          <Button
+            size="icon"
+            variant="secondary"
+            onClick={() => {
+              setIsHelpPromptVisible(false);
+              setIsOpen((prev) => !prev);
+            }}
+            aria-expanded={isOpen}
+            aria-haspopup="dialog"
+            aria-label={isOpen ? "Close AI chat assistant" : "Open AI chat assistant"}
+            className={cn(
+              "relative size-12 rounded-full shadow-none transition-transform active:scale-95",
+              isOpen ? "-z-10" : "z-10",
+            )}>
+            {isOpen ? (
+              <X className="size-6 transition-transform" />
+            ) : (
+              <Bea animated className="size-10 transition-transform" />
+            )}
+          </Button>
+          <AnimatePresence>
+            {!isOpen && isHelpPromptVisible && (
               <motion.div
-                initial={{ opacity: 1 }}
-                animate={{ opacity: 1 }}
+                initial={{
+                  opacity: 0,
+                  transform: shouldReduceMotion ? "translateY(0)" : "translateY(6px) scale(0.97)",
+                }}
+                animate={{ opacity: 1, transform: "translateY(0) scale(1)" }}
                 exit={{
                   opacity: 0,
-                  transition: { duration: 0.18, ease: "easeOut" },
+                  transform: shouldReduceMotion ? "translateY(0)" : "translateY(6px) scale(0.97)",
                 }}
-                className="flex h-[412px] w-[320px] shrink-0 flex-col justify-between p-4">
-                {/* Header */}
-                <div className="flex h-[40px] items-center justify-between gap-1">
-                  <div className="flex flex-1 items-center gap-2">
-                    <div className="relative flex items-center justify-center">
-                      <Bea animated size={26} />
-                      <span className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full bg-emerald-500" />
-                    </div>
-                    <div>
-                      <h4 className="text-foreground text-xs leading-tight font-medium">
-                        Bea Assistant
-                      </h4>
-                      <p className="text-muted-foreground text-[10px] leading-none">Online</p>
-                    </div>
-                  </div>
-                  <Button
-                    size="xs"
-                    variant="outline"
-                    onClick={handleNewSession}
-                    className="h-6 rounded-full px-2 text-[10px] shadow-none">
-                    {messages.length === 0 ? "Reset" : "New Session"}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="icon-xs"
-                    onClick={() => setIsOpen(false)}
-                    aria-label="Close AI chat assistant"
-                    className="size-6 rounded-full shadow-none">
-                    <X className="size-3.5" />
-                  </Button>
-                </div>
-
-                {/* Body: Discussion list or Empty State */}
-                <div className="relative flex min-h-0 flex-1 flex-col py-2">
-                  {messages.length === 0 ? (
-                    <div className="flex flex-1 flex-col justify-center p-3">
-                      <h5 className="text-foreground font-serif text-base font-medium">
-                        How can I make
-                        <br />
-                        your experience easier?
-                      </h5>
-                      <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
-                        Ask about UnseenUI blocks, copy component code, or pick a starter template.
-                      </p>
-                    </div>
-                  ) : (
-                    <MessageScrollerProvider autoScroll defaultScrollPosition="last-anchor">
-                      <MessageScroller className="relative h-full min-h-0">
-                        <MessageScrollerViewport className="h-full">
-                          <MessageScrollerContent className="space-y-3 px-1 py-1">
-                            {messages.map((message) => (
-                              <MessageScrollerItem
-                                key={message.id}
-                                scrollAnchor={message.sender === "user"}
-                                className={cn(
-                                  "flex",
-                                  message.sender === "user" ? "justify-end" : "justify-start",
-                                )}>
-                                <div
-                                  className={cn(
-                                    "max-w-[85%] text-xs shadow-none",
-                                    message.sender === "user"
-                                      ? "bg-primary text-primary-foreground rounded-xl rounded-tr-sm px-3 py-1.5"
-                                      : "text-foreground rounded-xl rounded-tl-sm bg-transparent px-1 py-1",
-                                  )}>
-                                  {message.sender === "user" ? (
-                                    <p className="leading-relaxed break-words whitespace-pre-wrap">
-                                      {message.content}
-                                    </p>
-                                  ) : (
-                                    <div className="typeset typeset-chat [&>code]:bg-muted/70 [&>pre]:bg-muted text-xs leading-relaxed [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-[11px] [&>ol]:mb-1.5 [&>ol]:list-decimal [&>ol]:pl-3.5 [&>p]:mb-1.5 [&>p:last-child]:mb-0 [&>pre]:my-1.5 [&>pre]:rounded-md [&>pre]:p-2 [&>ul]:mb-1.5 [&>ul]:list-disc [&>ul]:pl-3.5">
-                                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                                        {message.content}
-                                      </ReactMarkdown>
-                                    </div>
-                                  )}
-                                </div>
-                              </MessageScrollerItem>
-                            ))}
-                            {isTyping && messages[messages.length - 1]?.sender === "user" && (
-                              <div className="flex w-max items-center px-1 py-1">
-                                <p className="shimmer text-muted-foreground text-xs">
-                                  Thinking&hellip;
-                                </p>
-                              </div>
-                            )}
-                          </MessageScrollerContent>
-                        </MessageScrollerViewport>
-                        <MessageScrollerButton />
-                      </MessageScroller>
-                    </MessageScrollerProvider>
-                  )}
-                </div>
-
-                {/* Suggestions & Input */}
-                <div className="pt-2">
-                  {/* List of suggestions */}
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {SUGGESTIONS.map((suggestion) => (
-                      <Button
-                        key={suggestion}
-                        variant="secondary"
-                        size="xs"
-                        onClick={() => handleSend(suggestion)}
-                        className="bg-card text-muted-foreground hover:bg-card/80 hover:text-card-foreground h-6 rounded-full px-2.5 text-[11px] shadow-xs">
-                        {suggestion}
-                      </Button>
-                    ))}
-                  </div>
-
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      handleSend();
-                    }}
-                    className="relative mt-2 flex items-center gap-2">
-                    <Input
-                      placeholder="Type your message..."
-                      value={input}
-                      onChange={(e) => setInput(e.target.value)}
-                      className="bg-card text-card-foreground h-10 rounded-full pr-11 text-xs shadow-none"
-                      type="text"
-                    />
-                    <Button
-                      type="submit"
-                      size="icon-sm"
-                      aria-label="Send message"
-                      disabled={!input.trim()}
-                      className="absolute top-1 right-1 rounded-full shadow-none disabled:opacity-40">
-                      <ArrowUp className="size-3.5" />
-                    </Button>
-                  </form>
-                </div>
+                transition={{
+                  duration: shouldReduceMotion ? 0.15 : 0.2,
+                  ease: [0.23, 1, 0.32, 1],
+                }}
+                style={{ transformOrigin: "bottom right" }}
+                className="absolute right-6 bottom-11 mb-3">
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    setIsHelpPromptVisible(false);
+                    setIsOpen(true);
+                  }}
+                  className="bg-card text-card-foreground h-10 rounded-full rounded-br-none px-4 text-sm shadow-none">
+                  Hi 👋 there! Need help?
+                </Button>
               </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            )}
+          </AnimatePresence>
+          <AnimatePresence>
+            {isOpen && (
+              <motion.div
+                role="dialog"
+                aria-label="AI Assistant Chat"
+                initial={{ width: 0, height: 0, x: 0, y: 0, zIndex: 20 }}
+                animate={{ width: 320, height: 412, x: 0, y: 0, zIndex: 20 }}
+                exit={{
+                  width: 0,
+                  height: 0,
+                  x: -16,
+                  y: -16,
+                  zIndex: 0,
+                  transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
+                }}
+                transition={{
+                  duration: 0.58,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformOrigin: "bottom right", zIndex: isOpen ? 20 : 0 }}
+                className="bg-muted absolute right-0 bottom-0 overflow-hidden rounded-2xl shadow-none">
+                <motion.div
+                  initial={{ opacity: 1 }}
+                  animate={{ opacity: 1 }}
+                  exit={{
+                    opacity: 0,
+                    transition: { duration: 0.18, ease: "easeOut" },
+                  }}
+                  className="flex h-[412px] w-[320px] shrink-0 flex-col justify-between p-4">
+                  {/* Header */}
+                  <div className="flex h-[40px] items-center justify-between gap-1">
+                    <div className="flex flex-1 items-center gap-2">
+                      <div className="relative flex items-center justify-center">
+                        <Bea animated size={26} />
+                        <span className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full bg-emerald-500" />
+                      </div>
+                      <div>
+                        <h4 className="text-foreground text-xs leading-tight font-medium">
+                          Bea Assistant
+                        </h4>
+                        <p className="text-muted-foreground text-[10px] leading-none">Online</p>
+                      </div>
+                    </div>
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      onClick={handleNewSession}
+                      className="h-6 rounded-full px-2 text-[10px] shadow-none">
+                      {messages.length === 0 ? "Reset" : "New Session"}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon-xs"
+                      onClick={() => setIsOpen(false)}
+                      aria-label="Close AI chat assistant"
+                      className="size-6 rounded-full shadow-none">
+                      <X className="size-3.5" />
+                    </Button>
+                  </div>
+
+                  {/* Body: Discussion list or Empty State */}
+                  <div className="relative flex min-h-0 flex-1 flex-col py-2">
+                    {messages.length === 0 ? (
+                      <div className="flex flex-1 flex-col justify-center p-3">
+                        <h5 className="text-foreground font-serif text-base font-medium">
+                          How can I make
+                          <br />
+                          your experience easier?
+                        </h5>
+                        <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
+                          Ask about UnseenUI blocks, copy component code, or pick a starter
+                          template.
+                        </p>
+                      </div>
+                    ) : (
+                      <MessageScrollerProvider autoScroll defaultScrollPosition="last-anchor">
+                        <MessageScroller className="relative h-full min-h-0">
+                          <MessageScrollerViewport className="h-full">
+                            <MessageScrollerContent className="space-y-3 px-1 py-1">
+                              {messages.map((message) => (
+                                <MessageScrollerItem
+                                  key={message.id}
+                                  scrollAnchor={message.sender === "user"}
+                                  className={cn(
+                                    "flex",
+                                    message.sender === "user" ? "justify-end" : "justify-start",
+                                  )}>
+                                  <div
+                                    className={cn(
+                                      "max-w-[85%] text-xs shadow-none",
+                                      message.sender === "user"
+                                        ? "bg-primary text-primary-foreground rounded-xl rounded-tr-sm px-3 py-1.5"
+                                        : "text-foreground rounded-xl rounded-tl-sm bg-transparent px-1 py-1",
+                                    )}>
+                                    {message.sender === "user" ? (
+                                      <p className="leading-relaxed break-words whitespace-pre-wrap">
+                                        {message.content}
+                                      </p>
+                                    ) : (
+                                      <div className="[&>code]:bg-muted/70 [&>pre]:bg-muted space-y-1.5 text-xs leading-relaxed [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:font-mono [&>code]:text-[11px] [&>ol]:mb-1.5 [&>ol]:list-decimal [&>ol]:pl-4 [&>p]:mb-1.5 [&>p:last-child]:mb-0 [&>pre]:my-1.5 [&>pre]:overflow-x-auto [&>pre]:rounded-md [&>pre]:p-2 [&>strong]:font-medium [&>ul]:mb-1.5 [&>ul]:list-disc [&>ul]:pl-4">
+                                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                          {message.content}
+                                        </ReactMarkdown>
+                                      </div>
+                                    )}
+                                  </div>
+                                </MessageScrollerItem>
+                              ))}
+                              {isTyping && messages[messages.length - 1]?.sender === "user" && (
+                                <div className="flex w-max items-center px-1 py-1">
+                                  <p className="text-muted-foreground animate-pulse text-xs">
+                                    Thinking&hellip;
+                                  </p>
+                                </div>
+                              )}
+                            </MessageScrollerContent>
+                          </MessageScrollerViewport>
+                          <MessageScrollerButton />
+                        </MessageScroller>
+                      </MessageScrollerProvider>
+                    )}
+                  </div>
+
+                  {/* Suggestions & Input */}
+                  <div className="pt-2">
+                    {/* List of suggestions */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {SUGGESTIONS.map((suggestion) => (
+                        <Button
+                          key={suggestion}
+                          variant="secondary"
+                          size="xs"
+                          onClick={() => handleSend(suggestion)}
+                          className="bg-card text-muted-foreground hover:bg-card/80 hover:text-card-foreground h-6 rounded-full px-2.5 text-[11px] shadow-xs">
+                          {suggestion}
+                        </Button>
+                      ))}
+                    </div>
+
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        handleSend();
+                      }}
+                      className="relative mt-2 flex items-center gap-2">
+                      <Input
+                        placeholder="Type your message..."
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                        className="bg-card text-card-foreground h-10 rounded-full pr-11 text-xs shadow-none"
+                        type="text"
+                      />
+                      <Button
+                        type="submit"
+                        size="icon-sm"
+                        aria-label="Send message"
+                        disabled={!input.trim()}
+                        className="absolute top-1 right-1 rounded-full shadow-none disabled:opacity-40">
+                        <ArrowUp className="size-3.5" />
+                      </Button>
+                    </form>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

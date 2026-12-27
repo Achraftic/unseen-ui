@@ -1,12 +1,13 @@
 /**
  * @title "Editorial Pill Button"
  * @description "Editorial pill button with serif typography, an arrow medallion, and shadcn-style size variants."
+ * @new
  */
 "use client";
 
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 
 export const editorialPillVariants = cva(

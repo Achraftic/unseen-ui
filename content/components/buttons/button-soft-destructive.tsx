@@ -1,12 +1,13 @@
 /**
  * @title "Soft Destructive Button"
  * @description "Refined danger action button with a soft tinted background, tactile inset shadow, and shadcn-style size variants."
+ * @new
  */
 "use client";
 
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 export const softDestructiveVariants = cva(
   "inset-shadow-destructive/20 border-destructive/10 bg-destructive/10 text-destructive shadow-destructive/5 hover:bg-destructive/15 focus-visible:ring-destructive dark:inset-shadow-destructive/60 dark:bg-destructive/20 dark:hover:bg-destructive/30 inline-flex shrink-0 cursor-pointer items-center justify-center border font-medium shadow-md inset-shadow-sm transition-all duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-px disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:transition-transform",

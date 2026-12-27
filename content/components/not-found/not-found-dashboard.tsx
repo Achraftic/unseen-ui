@@ -1,6 +1,7 @@
 /**
  * @title "Dashboard Empty State 404"
  * @description "Clean and structured 404 not found block with search icon badge, explanatory text, and return to dashboard action."
+ * @new
  */
 "use client";
 

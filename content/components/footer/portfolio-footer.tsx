@@ -1,6 +1,7 @@
 /**
  * @title "Editorial Portfolio Footer"
  * @description "Minimal editorial portfolio footer with interactive CTA headline, local time widget, and back to top anchor."
+ * @new
  */
 
 "use client";
@@ -125,7 +126,7 @@ export default function Footer02() {
 
         {/* Bottom meta row */}
         <div className="text-muted-foreground mt-12 flex flex-col items-center justify-between gap-4 pt-6 text-xs sm:flex-row">
-          <p>© {new Date().getFullYear()} Achraf. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Your Name. All rights reserved.</p>
 
           <Button
             type="button"

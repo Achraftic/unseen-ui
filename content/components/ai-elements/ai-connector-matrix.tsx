@@ -1,3 +1,7 @@
+/**
+ * @title "AI Connector Matrix"
+ * @description "Interactive integrations dialog displaying connected AI app tools, callable function signatures, and authorized scopes."
+ */
 "use client";
 
 import * as React from "react";
@@ -317,18 +321,19 @@ export default function AiConnectorMatrix({
                   const isSelected = selectedId === app.id;
 
                   return (
-                    <button
+                    <Button
                       key={app.id}
                       type="button"
+                      variant="ghost"
                       onClick={() => setSelectedId(app.id)}
                       aria-pressed={isSelected}
                       className={cn(
-                        "group flex w-full cursor-pointer",
+                        "group flex h-auto w-full cursor-pointer",
                         "items-center justify-between gap-2",
-                        "rounded-lg p-2.5 text-left",
+                        "rounded-lg p-2.5 text-left font-normal whitespace-normal",
                         "transition-colors",
                         isSelected
-                          ? "bg-card text-foreground ring-border ring-1"
+                          ? "bg-card text-foreground ring-border hover:bg-card ring-1"
                           : "text-muted-foreground hover:bg-muted/40",
                       )}>
                       <div className="flex min-w-0 items-center gap-3">
@@ -363,7 +368,7 @@ export default function AiConnectorMatrix({
                           )}
                         />
                       </div>
-                    </button>
+                    </Button>
                   );
                 })}
               </div>

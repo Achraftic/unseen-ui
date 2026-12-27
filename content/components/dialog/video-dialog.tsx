@@ -38,10 +38,11 @@ export default function VideoDialog01({
     <div className="flex w-full items-center justify-center p-2 sm:p-8">
       <Dialog>
         <DialogTrigger asChild>
-          <button
+          <Button
             type="button"
+            variant="ghost"
             aria-label={`Play video: ${title}`}
-            className="group bg-card text-card-foreground focus-visible:ring-ring relative w-full max-w-4xl cursor-pointer overflow-hidden rounded-3xl border-0 p-0 text-left shadow-none transition-transform duration-300 ease-out outline-none hover:scale-[1.01] focus-visible:ring-2 lg:max-w-5xl">
+            className="group bg-card text-card-foreground focus-visible:ring-ring hover:bg-card relative block h-auto w-full max-w-4xl cursor-pointer overflow-hidden rounded-3xl border-0 p-0 text-left font-normal whitespace-normal shadow-none transition-transform duration-300 ease-out outline-none hover:scale-[1.01] focus-visible:ring-2 lg:max-w-5xl">
             <div className="bg-muted relative aspect-video w-full overflow-hidden">
               <Image
                 src={thumbnailSrc}
@@ -69,7 +70,7 @@ export default function VideoDialog01({
                 </div>
               </div>
             </div>
-          </button>
+          </Button>
         </DialogTrigger>
 
         <DialogContent

@@ -1,6 +1,7 @@
 /**
  * @title "Slanted Typography 404"
  * @description "Creative 404 page featuring rotated repetition of 'page not found' text and a focal circular back navigation button."
+ * @new
  */
 "use client";
 

@@ -1,6 +1,7 @@
 /**
  * @title "AI Model Selector"
  * @description "Tactile AI model switcher popover displaying provider badges, status checkmarks, and brand icons."
+ * @new
  */
 "use client";
 

@@ -64,11 +64,13 @@ export function CitationBadge({
   return (
     <HoverCard openDelay={120} closeDelay={150}>
       <HoverCardTrigger asChild>
-        <button
+        <Button
           type="button"
-          className="bg-muted text-foreground hover:bg-muted/80 mx-0.5 inline-flex cursor-pointer items-center justify-center rounded-md px-1.5 py-0.5 align-baseline font-mono text-xs font-medium transition-all duration-150 hover:scale-105 active:scale-95">
+          variant="ghost"
+          size="xs"
+          className="bg-muted text-foreground hover:bg-muted/80 mx-0.5 inline-flex h-auto cursor-pointer items-center justify-center rounded-md px-1.5 py-0.5 align-baseline font-mono text-xs font-medium transition-all duration-150 hover:scale-105 active:scale-95">
           [{id}]
-        </button>
+        </Button>
       </HoverCardTrigger>
       <HoverCardContent
         align="start"
@@ -176,7 +178,7 @@ export default function AiCitationPopover() {
         </div>
 
         {/* Real Markdown Answer Viewport */}
-        <div className="typeset typeset-chat text-foreground text-sm leading-relaxed [&>h3]:mt-4 [&>h3]:mb-2 [&>h3]:text-sm [&>h3]:font-medium [&>p]:mb-3 [&>ul]:mb-3">
+        <div className="text-foreground space-y-2.5 text-sm leading-relaxed [&>h3]:mt-4 [&>h3]:mb-2 [&>h3]:text-sm [&>h3]:font-medium [&>p]:mb-3 [&>p:last-child]:mb-0 [&>strong]:font-medium [&>ul]:mb-3 [&>ul]:list-disc [&>ul]:space-y-1 [&>ul]:pl-5">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{

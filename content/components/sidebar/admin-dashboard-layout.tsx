@@ -1,6 +1,7 @@
 /**
  * @title "Administrative Dashboard Layout"
  * @description "Complete responsive dashboard layout featuring a collapsible navigation sidebar, top control bar, interactive stat metrics, project progression trackers, and analytics overview."
+ * @new
  */
 "use client";
 
@@ -141,8 +142,8 @@ function NavUser() {
                 state === "collapsed" && "justify-center p-0",
               )}>
               <Avatar className="size-8 shrink-0 rounded-lg grayscale">
-                <AvatarImage src="https://github.com/shadcn.png" alt="Achraf Tichirra" />
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                <AvatarImage src="https://github.com/shadcn.png" alt="Alex Morgan" />
+                <AvatarFallback className="rounded-lg">AM</AvatarFallback>
               </Avatar>
 
               <div
@@ -151,11 +152,9 @@ function NavUser() {
                   state === "collapsed" && "hidden",
                 )}>
                 <span className="text-sidebar-foreground truncate text-xs font-medium">
-                  Achraf Tichirra
+                  Alex Morgan
                 </span>
-                <span className="text-muted-foreground truncate text-[10px]">
-                  achraftichirra3@gmail.com
-                </span>
+                <span className="text-muted-foreground truncate text-[10px]">alex@example.com</span>
               </div>
 
               <MoreVertical
@@ -175,16 +174,16 @@ function NavUser() {
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-2 py-1.5 text-left text-sm">
                 <Avatar className="size-8 rounded-lg">
-                  <AvatarImage src="https://github.com/shadcn.png" alt="Achraf Tichirra" />
-                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                  <AvatarImage src="https://github.com/shadcn.png" alt="Alex Morgan" />
+                  <AvatarFallback className="rounded-lg">AM</AvatarFallback>
                 </Avatar>
 
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="text-sidebar-foreground truncate text-xs font-medium">
-                    Achraf Tichirra
+                    Alex Morgan
                   </span>
                   <span className="text-muted-foreground truncate text-[10px]">
-                    achraftichirra3@gmail.com
+                    alex@example.com
                   </span>
                 </div>
               </div>
@@ -332,8 +331,8 @@ function Header() {
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger className="cursor-pointer" asChild>
             <Avatar className="size-8">
-              <AvatarImage src="https://github.com/shadcn.png" alt="Achraf" />
-              <AvatarFallback>CN</AvatarFallback>
+              <AvatarImage src="https://github.com/shadcn.png" alt="Alex" />
+              <AvatarFallback>AM</AvatarFallback>
             </Avatar>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-56" align="end">
@@ -374,7 +373,7 @@ export default function SidebarDashboard01() {
                 <div className="space-y-6">
                   <div className="flex flex-col gap-2 py-3 sm:py-4">
                     <h2 className="text-foreground text-xl font-medium capitalize sm:text-2xl md:text-3xl">
-                      Welcome back, Achraf 👋
+                      Welcome back, Alex 👋
                     </h2>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <p className="text-foreground/60 max-w-xl text-sm sm:text-base md:text-lg">

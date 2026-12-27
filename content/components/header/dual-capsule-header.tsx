@@ -1,6 +1,7 @@
 /**
  * @title "Floating Dual-Capsule Header"
  * @description "Modern floating dual-capsule navigation header with rounded pill pods, responsive mobile drawer, and CTA."
+ * @new
  */
 "use client";
 

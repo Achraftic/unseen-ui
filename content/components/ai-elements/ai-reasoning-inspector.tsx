@@ -106,7 +106,7 @@ export default function AiReasoningInspector({
         {/* AI Final Response Preview */}
         {renderPreview && (
           <div className="text-foreground pt-2 text-sm leading-relaxed">
-            <div className="typeset typeset-chat [&>code]:bg-muted [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:text-xs [&>p]:mb-2 [&>p:last-child]:mb-0 [&>strong]:font-semibold">
+            <div className="[&>code]:bg-muted space-y-2 text-sm leading-relaxed [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:font-mono [&>code]:text-xs [&>p]:mb-2 [&>p:last-child]:mb-0 [&>strong]:font-semibold">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {previewText ??
                   `Here is the requested solution. The reasoning above validated that all **dependencies** are strictly contained, follow semantic design tokens, and meet \`WCAG 2.2\` standards.`}

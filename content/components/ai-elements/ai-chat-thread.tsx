@@ -13,12 +13,15 @@ import {
   Code,
   Copy,
   Database,
+  FileText,
   Globe,
   Layout,
   PaperclipIcon,
+  Square,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import AiModelSelector from "./ai-model-selector";
+import AiModelSelector, { AI_MODELS, type AiModel } from "./ai-model-selector";
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -27,6 +30,7 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller";
+import { cn } from "@/lib/utils";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -44,6 +48,8 @@ interface ThreadMessage {
   role: "user" | "assistant";
   content: string;
   timestamp: string;
+  attachments?: string[];
+  webSearch?: boolean;
 }
 
 const SUGGESTIONS: Suggestion[] = [
@@ -73,7 +79,7 @@ function MarkdownContent({ content }: { content: string }) {
       remarkPlugins={[remarkGfm]}
       components={{
         table: ({ children }) => (
-          <div className="typeset-scroll my-2 overflow-x-auto">
+          <div className="my-2 overflow-x-auto">
             <table className="w-full text-left text-xs">{children}</table>
           </div>
         ),
@@ -88,48 +94,123 @@ export default function PromptInput01() {
   const [messages, setMessages] = React.useState<ThreadMessage[]>([]);
   const [isTyping, setIsTyping] = React.useState(false);
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const [attachments, setAttachments] = React.useState<File[]>([]);
+  const [webSearchEnabled, setWebSearchEnabled] = React.useState(false);
+  const [isListening, setIsListening] = React.useState(false);
+  const [selectedModel, setSelectedModel] = React.useState<AiModel>(AI_MODELS[1]);
+  const [effort, setEffort] = React.useState<string>("Medium");
+  const fileInputRef = React.useRef<HTMLInputElement | null>(null);
   const streamingIntervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
+  const typingTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const voiceTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  React.useEffect(() => {
-    return () => {
-      if (streamingIntervalRef.current) {
-        clearInterval(streamingIntervalRef.current);
-      }
-    };
-  }, []);
-
-  const handleCopy = (text: string, id: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
-
-  const submitMessage = (textToSend: string, customResponse?: string) => {
-    const trimmed = textToSend.trim();
-    if (!trimmed || isTyping) return;
-
+  const stopStreaming = React.useCallback(() => {
+    if (typingTimeoutRef.current) {
+      clearTimeout(typingTimeoutRef.current);
+      typingTimeoutRef.current = null;
+    }
     if (streamingIntervalRef.current) {
       clearInterval(streamingIntervalRef.current);
       streamingIntervalRef.current = null;
     }
+    setIsTyping(false);
+  }, []);
 
+  React.useEffect(() => {
+    return () => {
+      if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+      if (streamingIntervalRef.current) clearInterval(streamingIntervalRef.current);
+      if (voiceTimeoutRef.current) clearTimeout(voiceTimeoutRef.current);
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+    };
+  }, []);
+
+  const handleCopy = async (text: string, id: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = setTimeout(() => setCopiedId(null), 2000);
+    } catch {
+      // Clipboard API may be unavailable in insecure contexts
+    }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFiles = Array.from(e.target.files ?? []);
+    if (selectedFiles.length > 0) {
+      setAttachments((prev) => [...prev, ...selectedFiles]);
+    }
+    e.target.value = "";
+  };
+
+  const handleRemoveAttachment = (indexToRemove: number) => {
+    setAttachments((prev) => prev.filter((_, idx) => idx !== indexToRemove));
+  };
+
+  const handleToggleVoice = () => {
+    if (isListening) {
+      if (voiceTimeoutRef.current) {
+        clearTimeout(voiceTimeoutRef.current);
+        voiceTimeoutRef.current = null;
+      }
+      setIsListening(false);
+      return;
+    }
+
+    setIsListening(true);
+    voiceTimeoutRef.current = setTimeout(() => {
+      setPrompt((prev) =>
+        prev.trim()
+          ? `${prev.trim()} Build a responsive dashboard card`
+          : "Build a responsive dashboard card",
+      );
+      setIsListening(false);
+      voiceTimeoutRef.current = null;
+    }, 1200);
+  };
+
+  const submitMessage = (textToSend: string, customResponse?: string) => {
+    const trimmed = textToSend.trim();
+    const attachedNames = attachments.map((file) => file.name);
+    if ((!trimmed && attachedNames.length === 0) || isTyping) return;
+
+    if (voiceTimeoutRef.current) {
+      clearTimeout(voiceTimeoutRef.current);
+      voiceTimeoutRef.current = null;
+    }
+    setIsListening(false);
+    stopStreaming();
+
+    const displayPrompt = trimmed || `Shared ${attachedNames.length} file(s)`;
     const userMessage: ThreadMessage = {
       id: `u-${Date.now()}`,
       role: "user",
-      content: trimmed,
+      content: displayPrompt,
       timestamp: "Just now",
+      attachments: attachedNames.length > 0 ? attachedNames : undefined,
+      webSearch: webSearchEnabled || undefined,
     };
 
     setMessages((prev) => [...prev, userMessage]);
     setPrompt("");
+    setAttachments([]);
     setIsTyping(true);
+
+    const contextNotes: string[] = [
+      `Model: **${selectedModel.name}** (${effort} effort)`,
+      webSearchEnabled ? "Web search: **Enabled** (live sources checked)" : "",
+      attachedNames.length > 0 ? `Attached: \`${attachedNames.join("`, `")}\`` : "",
+    ].filter(Boolean);
 
     const fullResponse =
       customResponse ||
-      `I generated an interface plan for "${trimmed}":\n\n- Verified component tokens against warm OKLCH palette\n- Layout configured for responsive container wrapping\n- Added keyboard navigable focus states\n- Bound headless \`MessageScroller\` primitives for anchored turns`;
+      `I generated an interface plan for "${displayPrompt}":\n\n- ${contextNotes.join("\n- ")}\n- Verified component tokens against warm OKLCH palette\n- Layout configured for responsive container wrapping\n- Added keyboard navigable focus states`;
 
-    setTimeout(() => {
+    typingTimeoutRef.current = setTimeout(() => {
+      typingTimeoutRef.current = null;
       const assistantId = `a-${Date.now()}`;
       setMessages((prev) => [
         ...prev,
@@ -210,6 +291,24 @@ export default function PromptInput01() {
                             <>
                               <div className="bg-primary text-primary-foreground max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed sm:max-w-[75%]">
                                 <p className="break-words whitespace-pre-wrap">{msg.content}</p>
+                                {(msg.attachments?.length || msg.webSearch) && (
+                                  <div className="mt-2 flex flex-wrap gap-1.5">
+                                    {msg.attachments?.map((fileName) => (
+                                      <span
+                                        key={fileName}
+                                        className="bg-primary-foreground/15 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px]">
+                                        <FileText className="size-3" />
+                                        <span className="max-w-36 truncate">{fileName}</span>
+                                      </span>
+                                    ))}
+                                    {msg.webSearch && (
+                                      <span className="bg-primary-foreground/15 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px]">
+                                        <Globe className="size-3" />
+                                        Web search
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
                               </div>
                               <div className="text-muted-foreground/60 flex items-center gap-1.5 px-1">
                                 <span className="text-[10px]">{msg.timestamp}</span>
@@ -231,7 +330,7 @@ export default function PromptInput01() {
                           ) : (
                             <div className="w-fit max-w-[88%] min-w-[120px] sm:max-w-[85%]">
                               <div className="text-foreground w-full rounded-2xl bg-transparent px-1 py-1 text-sm leading-relaxed">
-                                <div className="typeset typeset-chat max-w-none text-sm text-inherit [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+                                <div className="[&>code]:bg-muted [&>pre]:bg-muted max-w-none space-y-2 text-sm leading-relaxed text-inherit [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:font-mono [&>code]:text-xs [&>ol]:list-decimal [&>ol]:space-y-1 [&>ol]:pl-5 [&>p]:mb-2 [&>p:last-child]:mb-0 [&>pre]:overflow-x-auto [&>pre]:rounded-lg [&>pre]:p-3 [&>strong]:font-medium [&>ul]:list-disc [&>ul]:space-y-1 [&>ul]:pl-5">
                                   <MarkdownContent content={msg.content} />
                                 </div>
                               </div>
@@ -258,7 +357,7 @@ export default function PromptInput01() {
 
                       {isTyping && messages[messages.length - 1]?.role === "user" && (
                         <div className="flex w-max max-w-[85%] items-center px-1 py-1">
-                          <p className="shimmer text-muted-foreground text-xs">
+                          <p className="text-muted-foreground animate-pulse text-xs">
                             Generating response&hellip;
                           </p>
                         </div>
@@ -274,6 +373,37 @@ export default function PromptInput01() {
 
         {/* Prompt Input Box */}
         <div className="border-border bg-muted/40 mt-auto w-full rounded-xl border p-3 sm:p-4">
+          <input
+            ref={fileInputRef}
+            type="file"
+            multiple
+            onChange={handleFileChange}
+            className="hidden"
+            aria-label="Attach files"
+          />
+
+          {attachments.length > 0 && (
+            <div className="mb-2 flex flex-wrap gap-1.5 px-1">
+              {attachments.map((file, index) => (
+                <div
+                  key={`${file.name}-${file.lastModified}-${index}`}
+                  className="bg-card text-foreground inline-flex items-center gap-1.5 rounded-lg py-1 pr-1 pl-2.5 text-xs">
+                  <FileText className="text-muted-foreground size-3.5 shrink-0" />
+                  <span className="max-w-44 truncate">{file.name}</span>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-xs"
+                    onClick={() => handleRemoveAttachment(index)}
+                    aria-label={`Remove ${file.name}`}
+                    className="text-muted-foreground hover:text-foreground size-5 rounded-md">
+                    <X className="size-3" />
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
+
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
@@ -284,7 +414,7 @@ export default function PromptInput01() {
               }
             }}
             className="text-foreground placeholder:text-muted-foreground min-h-24 w-full resize-none border-0 bg-transparent p-2 text-sm outline-none focus:ring-0"
-            placeholder="Type here your prompt..."
+            placeholder={isListening ? "Listening for your prompt..." : "Type here your prompt..."}
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
@@ -293,37 +423,68 @@ export default function PromptInput01() {
                 type="button"
                 size="icon-sm"
                 variant="outline"
+                onClick={() => fileInputRef.current?.click()}
+                aria-label="Attach files"
+                title="Attach files"
                 className="bg-card text-foreground hover:bg-card/80 hover:text-foreground text-xs shadow-2xs">
                 <PaperclipIcon className="size-3.5" />
               </Button>
-              <AiModelSelector />
+              <AiModelSelector
+                selectedModel={selectedModel}
+                onSelectModel={setSelectedModel}
+                effort={effort}
+                onSelectEffort={setEffort}
+              />
               <Button
                 type="button"
                 size="icon-sm"
-                variant="outline"
-                className="bg-card text-foreground hover:bg-card/80 hover:text-foreground text-xs shadow-2xs">
+                variant={webSearchEnabled ? "default" : "outline"}
+                onClick={() => setWebSearchEnabled((prev) => !prev)}
+                aria-pressed={webSearchEnabled}
+                aria-label={webSearchEnabled ? "Disable web search" : "Enable web search"}
+                title={webSearchEnabled ? "Web search enabled" : "Enable web search"}
+                className={cn(
+                  "text-xs shadow-2xs",
+                  !webSearchEnabled &&
+                    "bg-card text-foreground hover:bg-card/80 hover:text-foreground",
+                )}>
                 <Globe className="size-3.5" />
               </Button>
             </div>
             <div className="flex items-center gap-1.5">
               <Button
                 type="button"
-                variant="ghost"
+                variant={isListening ? "secondary" : "ghost"}
                 size="icon-sm"
-                className=""
-                onClick={() => submitMessage(prompt)}
-                aria-label="Submit prompt">
-                <AudioLinesIcon />
+                onClick={handleToggleVoice}
+                aria-pressed={isListening}
+                aria-label={isListening ? "Stop voice input" : "Start voice input"}
+                title={isListening ? "Stop voice input" : "Voice input"}
+                className={cn(isListening && "text-foreground animate-pulse")}>
+                <AudioLinesIcon className="size-4" />
               </Button>
-              <Button
-                type="button"
-                variant="default"
-                size="icon-sm"
-                className=""
-                onClick={() => submitMessage(prompt)}
-                aria-label="Submit prompt">
-                <ArrowUp />
-              </Button>
+              {isTyping ? (
+                <Button
+                  type="button"
+                  variant="default"
+                  size="icon-sm"
+                  onClick={stopStreaming}
+                  aria-label="Stop generating"
+                  title="Stop generating">
+                  <Square className="size-3 fill-current" />
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  variant="default"
+                  size="icon-sm"
+                  disabled={!prompt.trim() && attachments.length === 0}
+                  onClick={() => submitMessage(prompt)}
+                  aria-label="Submit prompt"
+                  title="Send prompt">
+                  <ArrowUp />
+                </Button>
+              )}
             </div>
           </div>
         </div>

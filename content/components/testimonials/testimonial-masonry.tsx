@@ -1,6 +1,7 @@
 /**
  * @title "Masonry Quote Testimonials"
  * @description "Multi-column masonry testimonial cards with watermark quotation marks, subtle gradient frames, and author avatars."
+ * @new
  */
 "use client";
 

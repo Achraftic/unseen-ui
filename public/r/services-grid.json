@@ -4,7 +4,10 @@
   "type": "registry:block",
   "title": "Services Cards Grid",
   "description": "Tactile services and technical expertise grid featuring rounded capsule header badges, action pill icons, and clean surface cards.",
-  "registryDependencies": ["card", "button"],
+  "registryDependencies": [
+    "card",
+    "button"
+  ],
   "dependencies": [],
   "files": [
     {
@@ -14,5 +17,7 @@
       "content": "\"use client\";\n\nimport { Card } from \"@/components/ui/card\";\nimport { Button } from \"@/components/ui/button\";\nimport { Layout } from \"lucide-react\";\n\nconst service = {\n  title: \"UI/UX Implementation\",\n  description:\n    \"Translating Figma designs into responsive, accessible interfaces with Tailwind CSS, Framer Motion, and GSAP.\",\n  icon: Layout,\n};\n\nexport default function CardServices01() {\n  return (\n    <Card className=\"border-border/50 bg-card/60 outline-muted/60 dark:outline-muted/90 flex h-full w-full max-w-md flex-col justify-between gap-4 rounded-3xl border p-4 outline-4 sm:p-6\">\n      <div className=\"border-border/50 bg-secondary/50 flex items-center justify-between gap-3 rounded-2xl border p-2 px-4\">\n        <h3 className=\"text-foreground text-base font-medium\">{service.title}</h3>\n        <Button\n          size=\"icon\"\n          variant=\"default\"\n          aria-label={service.title}\n          className=\"bg-foreground text-background hover:bg-foreground size-9 shrink-0 cursor-default rounded-full\">\n          <service.icon className=\"size-4\" />\n        </Button>\n      </div>\n      <p className=\"text-muted-foreground text-sm leading-relaxed\">{service.description}</p>\n    </Card>\n  );\n}"
     }
   ],
-  "categories": ["card"]
+  "categories": [
+    "card"
+  ]
 }

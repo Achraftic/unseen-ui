@@ -1,34 +1,27 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import {
+  COMPONENTS_DIR,
+  DOTMATES_CORE_FILES,
+  DOTMATES_SRC_DIR,
+  HOOKS_SRC_DIR,
+  REGISTRY_DIR,
+  REGISTRY_INDEX_FILE,
+  UI_SRC_DIR,
+  cleanSourceCode,
+  extractDependencies,
+  extractMetadata,
+  getAllRegistryBlockNames,
+  getAllRegistryCategories,
+  getRegistryItemUrl,
+} from "./registry-utils";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const ROOT_DIR = path.join(__dirname, "..");
-const COMPONENTS_DIR = path.join(ROOT_DIR, "content/components");
-const REGISTRY_DIR = path.join(ROOT_DIR, "public/r");
-const REGISTRY_INDEX_FILE = path.join(REGISTRY_DIR, "registry.json");
-
-const KNOWN_PACKAGES: Record<string, string> = {
-  "class-variance-authority": "class-variance-authority",
-  "motion/react": "motion",
-  motion: "motion",
-  "framer-motion": "framer-motion",
-  "next-themes": "next-themes",
-  "developer-icons": "developer-icons",
-  sonner: "sonner",
-  "@lobehub/icons": "@lobehub/icons",
-  "react-markdown": "react-markdown",
-  "remark-gfm": "remark-gfm",
-  "react-hook-form": "react-hook-form",
-  zod: "zod",
-  "@hookform/resolvers": "@hookform/resolvers",
-  "@tanstack/react-table": "@tanstack/react-table",
-};
-
-// Dependencies already present in standard initialized shadcn/ui projects
-const IGNORED_DEPENDENCIES = new Set(["clsx", "tailwind-merge", "lucide-react"]);
+interface RegistryItemFile {
+  path: string;
+  type: string;
+  target: string;
+  content: string;
+}
 
 interface RegistryItem {
   $schema: string;
@@ -38,101 +31,105 @@ interface RegistryItem {
   description: string;
   registryDependencies: string[];
   dependencies: string[];
-  files: {
-    path: string;
-    type: string;
-    target: string;
-    content: string;
-  }[];
+  files: RegistryItemFile[];
   categories: string[];
 }
 
-function extractMetadata(
-  content: string,
-  filename: string,
-  category: string,
-): { title: string; description: string } {
-  const jsDocMatch = content.match(/\/\*\*([\s\S]*?)\*\//);
-  let title: string | undefined;
-  let description: string | undefined;
-
-  const baseName = path.basename(filename, path.extname(filename));
-
-  if (jsDocMatch) {
-    const doc = jsDocMatch[1];
-    const titleMatch = doc.match(/@title\s+"([^"]+)"/);
-    const descMatch = doc.match(/@description\s+"([^"]+)"/);
-
-    if (titleMatch) title = titleMatch[1];
-    if (descMatch) description = descMatch[1];
-  }
-
-  if (!title) {
-    title = baseName
-      .split("-")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
-  }
-
-  if (!description) {
-    const categoryTitle = category.charAt(0).toUpperCase() + category.slice(1);
-    description = `A pre-built ${title} ${categoryTitle} block.`;
-  }
-
-  return { title, description };
+function addUnique(list: string[], value: string) {
+  if (!list.includes(value)) list.push(value);
 }
 
-function extractDependencies(content: string, registryBlockNames: Set<string>) {
-  const dependencies = new Set<string>();
-  const registryDependencies = new Set<string>();
+function buildPrimitiveItems(): RegistryItem[] {
+  const primitives: RegistryItem[] = [];
 
-  const importRegex = /import\s+(?:[\s\S]*?from\s+)?["']([^"']+)["']/g;
-  let match: RegExpExecArray | null = importRegex.exec(content);
-
-  while (match !== null) {
-    const importPath = match[1];
-
-    for (const [key, pkg] of Object.entries(KNOWN_PACKAGES)) {
-      if (importPath === key || importPath.startsWith(`${key}/`)) {
-        dependencies.add(pkg);
-      }
-    }
-
-    if (importPath.startsWith("@/components/ui/")) {
-      const parts = importPath.split("/");
-      const uiName = parts[parts.length - 1].replace(/\.tsx?$/, "");
-      if (uiName) registryDependencies.add(uiName);
-    }
-
-    if (importPath.startsWith("./")) {
-      const blockName = path.basename(importPath).replace(/\.tsx?$/, "");
-      if (registryBlockNames.has(blockName)) registryDependencies.add(blockName);
-    }
-
-    match = importRegex.exec(content);
+  // 1. Custom UI: message-scroller
+  const messageScrollerPath = path.join(UI_SRC_DIR, "message-scroller.tsx");
+  if (fs.existsSync(messageScrollerPath)) {
+    const content = fs.readFileSync(messageScrollerPath, "utf-8");
+    const { dependencies, registryDependencies } = extractDependencies(content, new Set());
+    primitives.push({
+      $schema: "https://ui.shadcn.com/schema/registry-item.json",
+      name: "message-scroller",
+      type: "registry:ui",
+      title: "Message Scroller",
+      description:
+        "Headless anchored scroll viewport for streaming AI chat transcripts and turn navigation.",
+      registryDependencies,
+      dependencies,
+      files: [
+        {
+          path: "src/components/ui/message-scroller.tsx",
+          type: "registry:ui",
+          target: "components/ui/message-scroller.tsx",
+          content,
+        },
+      ],
+      categories: ["ui"],
+    });
   }
 
-  return {
-    dependencies: Array.from(dependencies).filter((d) => !IGNORED_DEPENDENCIES.has(d)),
-    registryDependencies: Array.from(registryDependencies),
-  };
-}
+  // 2. Custom Hook: use-mobile
+  const useMobilePath = path.join(HOOKS_SRC_DIR, "use-mobile.ts");
+  if (fs.existsSync(useMobilePath)) {
+    const content = fs.readFileSync(useMobilePath, "utf-8");
+    const { dependencies, registryDependencies } = extractDependencies(content, new Set());
+    primitives.push({
+      $schema: "https://ui.shadcn.com/schema/registry-item.json",
+      name: "use-mobile",
+      type: "registry:hook",
+      title: "useIsMobile Hook",
+      description: "Responsive media-query hook that detects mobile viewport widths.",
+      registryDependencies,
+      dependencies,
+      files: [
+        {
+          path: "src/hooks/use-mobile.ts",
+          type: "registry:hook",
+          target: "hooks/use-mobile.ts",
+          content,
+        },
+      ],
+      categories: ["hooks"],
+    });
+  }
 
-function cleanSourceCode(content: string): string {
-  let cleaned = content.replace(/^\/\*\*[\s\S]*?@title[\s\S]*?\*\/\r?\n?/m, "").trimStart();
+  // 3. Shared DotMates runtime primitives
+  if (fs.existsSync(DOTMATES_SRC_DIR)) {
+    const files: RegistryItemFile[] = [];
+    const deps = new Set<string>();
+    const regDeps = new Set<string>();
 
-  // Strip standalone demo/example functions: Sizes, WithIcon, Preview
-  cleaned = cleaned.replace(
-    /export\s+function\s+[A-Za-z0-9_]*(?:Sizes|WithIcon|Preview)\s*\([^)]*\)\s*\{[\s\S]*?\n\}\r?\n?/g,
-    "",
-  );
-  // Strip default preview export wrappers: export default function *Preview() { ... }
-  cleaned = cleaned.replace(
-    /export\s+default\s+function\s+[A-Za-z0-9_]*Preview\s*\([^)]*\)\s*\{[\s\S]*?\n\}\r?\n?/g,
-    "",
-  );
+    for (const rf of DOTMATES_CORE_FILES) {
+      const rfPath = path.join(DOTMATES_SRC_DIR, rf);
+      if (!fs.existsSync(rfPath)) continue;
+      const content = fs.readFileSync(rfPath, "utf-8");
+      const extracted = extractDependencies(content, new Set());
+      for (const d of extracted.dependencies) deps.add(d);
+      for (const rd of extracted.registryDependencies) regDeps.add(rd);
 
-  return cleaned.trim();
+      files.push({
+        path: `src/components/dotmates/${rf}`,
+        type: "registry:component",
+        target: `components/dotmates/${rf}`,
+        content,
+      });
+    }
+
+    primitives.push({
+      $schema: "https://ui.shadcn.com/schema/registry-item.json",
+      name: "dotmates-core",
+      type: "registry:component",
+      title: "DotMates Core",
+      description:
+        "Shared SVG avatar renderer, shapes, faces, and animation primitives for DotMates.",
+      registryDependencies: Array.from(regDeps),
+      dependencies: Array.from(deps),
+      files,
+      categories: ["dotmates"],
+    });
+  }
+
+  return primitives;
 }
 
 export function generateRegistry() {
@@ -145,30 +142,36 @@ export function generateRegistry() {
     fs.mkdirSync(REGISTRY_DIR, { recursive: true });
   }
 
-  const categories = fs.readdirSync(COMPONENTS_DIR).filter((item) => {
-    return fs.statSync(path.join(COMPONENTS_DIR, item)).isDirectory();
-  });
-  const registryBlockNames = new Set(
-    categories.flatMap((category) =>
-      fs
-        .readdirSync(path.join(COMPONENTS_DIR, category))
-        .filter((file) => file.endsWith(".tsx"))
-        .map((file) => path.basename(file, ".tsx")),
-    ),
-  );
+  const categories = getAllRegistryCategories();
+  const registryBlockNames = getAllRegistryBlockNames(categories);
 
   const registryItems: RegistryItem[] = [];
-  const currentBlockNames = new Set<string>();
+  const emittedNames = new Set<string>();
+  const coreFileSet = new Set<string>(DOTMATES_CORE_FILES);
+
+  // Emit shared primitive items first
+  for (const primitive of buildPrimitiveItems()) {
+    emittedNames.add(primitive.name);
+    registryItems.push(primitive);
+    fs.writeFileSync(
+      path.join(REGISTRY_DIR, `${primitive.name}.json`),
+      JSON.stringify(primitive, null, 2),
+      "utf-8",
+    );
+  }
 
   for (const category of categories) {
     const catDir = path.join(COMPONENTS_DIR, category);
-    const files = fs.readdirSync(catDir).filter((file) => file.endsWith(".tsx"));
+    const files = fs
+      .readdirSync(catDir)
+      .filter((file) => file.endsWith(".tsx"))
+      .sort();
 
     for (const file of files) {
       const fullPath = path.join(catDir, file);
       const content = fs.readFileSync(fullPath, "utf-8");
       const name = path.basename(file, ".tsx");
-      currentBlockNames.add(name);
+      emittedNames.add(name);
 
       const relativePath = `content/components/${category}/${file}`;
       const cleanedCode = cleanSourceCode(content);
@@ -176,6 +179,7 @@ export function generateRegistry() {
       const { dependencies, registryDependencies } = extractDependencies(
         cleanedCode,
         registryBlockNames,
+        { resolveInternalUrls: true, selfName: name },
       );
 
       const registryItem: RegistryItem = {
@@ -184,7 +188,7 @@ export function generateRegistry() {
         type: "registry:block",
         title,
         description,
-        registryDependencies: registryDependencies.filter((d) => d !== name),
+        registryDependencies,
         dependencies,
         files: [
           {
@@ -197,117 +201,124 @@ export function generateRegistry() {
         categories: [category],
       };
 
-      // Bundle complete dotmates primitives for any dotmate-* block or dotmates-collection
-      const DOTMATES_SRC_DIR = path.join(ROOT_DIR, "src/components/dotmates");
-      if (category === "dotmates" && fs.existsSync(DOTMATES_SRC_DIR)) {
-        if (!registryItem.dependencies.includes("motion")) {
-          registryItem.dependencies.push("motion");
-        }
+      const dotmatesCoreUrl = getRegistryItemUrl("dotmates-core");
 
-        const requiredFiles = [
-          "avatar-base.tsx",
-          "shapes.ts",
-          "types.ts",
-          "faces.tsx",
-          "accessories.tsx",
-          "animated-face.tsx",
-        ];
+      // Attach only non-core avatar files and depend on dotmates-core.json
+      if (category === "dotmates" && fs.existsSync(DOTMATES_SRC_DIR)) {
+        addUnique(registryItem.registryDependencies, dotmatesCoreUrl);
 
         if (name === "dotmates-collection") {
-          // Add all avatar files and index.ts for the complete collection block
-          const dotmateSrcFiles = fs.readdirSync(DOTMATES_SRC_DIR);
+          const dotmateSrcFiles = fs
+            .readdirSync(DOTMATES_SRC_DIR)
+            .filter((df) => (df.endsWith(".tsx") || df.endsWith(".ts")) && !coreFileSet.has(df))
+            .sort();
+
           for (const df of dotmateSrcFiles) {
-            if (df.endsWith(".tsx") || df.endsWith(".ts")) {
-              if (!requiredFiles.includes(df)) {
-                requiredFiles.push(df);
-              }
+            const dfPath = path.join(DOTMATES_SRC_DIR, df);
+            const dfContent = fs.readFileSync(dfPath, "utf-8");
+            const extra = extractDependencies(dfContent, registryBlockNames, {
+              resolveInternalUrls: true,
+            });
+            for (const d of extra.dependencies) addUnique(registryItem.dependencies, d);
+            for (const rd of extra.registryDependencies) {
+              addUnique(registryItem.registryDependencies, rd);
             }
+
+            registryItem.files.push({
+              path: `src/components/dotmates/${df}`,
+              type: "registry:component",
+              target: `components/dotmates/${df}`,
+              content: dfContent,
+            });
           }
         } else if (name.startsWith("dotmate-")) {
-          // Individual dotmate block: e.g. dotmate-bea -> bea.tsx
           const avatarName = name.replace("dotmate-", "");
           const specificFile = `${avatarName}.tsx`;
-          if (fs.existsSync(path.join(DOTMATES_SRC_DIR, specificFile))) {
-            requiredFiles.push(specificFile);
-          }
-        }
+          const specificPath = path.join(DOTMATES_SRC_DIR, specificFile);
+          if (fs.existsSync(specificPath)) {
+            const dfContent = fs.readFileSync(specificPath, "utf-8");
+            const extra = extractDependencies(dfContent, registryBlockNames, {
+              resolveInternalUrls: true,
+            });
+            for (const d of extra.dependencies) addUnique(registryItem.dependencies, d);
 
-        for (const rf of requiredFiles) {
-          const rfPath = path.join(DOTMATES_SRC_DIR, rf);
-          if (fs.existsSync(rfPath)) {
             registryItem.files.push({
-              path: `src/components/dotmates/${rf}`,
+              path: `src/components/dotmates/${specificFile}`,
               type: "registry:component",
-              target: `components/dotmates/${rf}`,
-              content: fs.readFileSync(rfPath, "utf-8"),
+              target: `components/dotmates/${specificFile}`,
+              content: dfContent,
             });
           }
         }
       }
 
-      // Also bundle dotmates/bea for floating-chat-button which uses Bea
+      // floating-chat-button uses only Bea (no barrel index.ts) + dotmates-core.json
       if (name === "floating-chat-button" && fs.existsSync(DOTMATES_SRC_DIR)) {
-        if (!registryItem.dependencies.includes("motion")) {
-          registryItem.dependencies.push("motion");
-        }
-
-        const requiredFiles = [
-          "avatar-base.tsx",
-          "shapes.ts",
-          "types.ts",
-          "faces.tsx",
-          "accessories.tsx",
-          "animated-face.tsx",
-          "bea.tsx",
-          "index.ts",
-        ];
-
-        for (const rf of requiredFiles) {
-          const rfPath = path.join(DOTMATES_SRC_DIR, rf);
-          if (fs.existsSync(rfPath)) {
-            registryItem.files.push({
-              path: `src/components/dotmates/${rf}`,
-              type: "registry:component",
-              target: `components/dotmates/${rf}`,
-              content: fs.readFileSync(rfPath, "utf-8"),
-            });
-          }
+        const beaPath = path.join(DOTMATES_SRC_DIR, "bea.tsx");
+        if (fs.existsSync(beaPath)) {
+          addUnique(registryItem.registryDependencies, dotmatesCoreUrl);
+          registryItem.files.push({
+            path: "src/components/dotmates/bea.tsx",
+            type: "registry:component",
+            target: "components/dotmates/bea.tsx",
+            content: fs.readFileSync(beaPath, "utf-8"),
+          });
         }
       }
 
       registryItems.push(registryItem);
 
-      // Write individual registry item JSON
-      const itemFile = path.join(REGISTRY_DIR, `${name}.json`);
-      fs.writeFileSync(itemFile, JSON.stringify(registryItem, null, 2), "utf-8");
+      fs.writeFileSync(
+        path.join(REGISTRY_DIR, `${name}.json`),
+        JSON.stringify(registryItem, null, 2),
+        "utf-8",
+      );
     }
   }
 
-  // Remove obsolete JSON files that no longer correspond to components
+  // Remove obsolete JSON files
   const existingJsonFiles = fs.readdirSync(REGISTRY_DIR).filter((file) => file.endsWith(".json"));
   for (const jsonFile of existingJsonFiles) {
     if (jsonFile === "registry.json") continue;
     const blockName = path.basename(jsonFile, ".json");
-    if (!currentBlockNames.has(blockName)) {
+    if (!emittedNames.has(blockName)) {
       console.log(`Cleaning obsolete registry file: ${jsonFile}`);
       fs.unlinkSync(path.join(REGISTRY_DIR, jsonFile));
     }
   }
 
-  // Sort alphabetically by name
+  // Sort alphabetically and emit lightweight manifest (omit inline file content)
   registryItems.sort((a, b) => a.name.localeCompare(b.name));
+
+  const manifestItems = registryItems.map((item) => ({
+    $schema: item.$schema,
+    name: item.name,
+    type: item.type,
+    title: item.title,
+    description: item.description,
+    registryDependencies: item.registryDependencies,
+    dependencies: item.dependencies,
+    files: item.files.map(({ path: filePath, type, target }) => ({
+      path: filePath,
+      type,
+      target,
+    })),
+    categories: item.categories,
+  }));
 
   const registryManifest = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "unseen-ui",
     homepage: "https://unseen-ui.vercel.app",
-    items: registryItems,
+    items: manifestItems,
   };
 
   fs.writeFileSync(REGISTRY_INDEX_FILE, JSON.stringify(registryManifest, null, 2), "utf-8");
 
+  const blockCount = registryItems.filter((i) => i.type === "registry:block").length;
+  const primitiveCount = registryItems.length - blockCount;
   console.log(
-    `Generated registry for ${registryItems.length} blocks in public/r/ and updated public/r/registry.json`,
+    `Generated registry for ${blockCount} blocks + ${primitiveCount} shared primitives in public/r/ and updated public/r/registry.json`,
   );
 }
 
