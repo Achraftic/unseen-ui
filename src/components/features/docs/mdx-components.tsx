@@ -137,7 +137,7 @@ export const mdxComponents = {
     );
   },
   table: (props: React.ComponentProps<"table">) => (
-    <div className="border-border bg-card text-card-foreground my-4 overflow-hidden rounded-xl border">
+    <div className="border-border bg-card text-card-foreground my-4 overflow-hidden rounded-md border">
       <Table {...props} />
     </div>
   ),
@@ -163,21 +163,12 @@ export const mdxComponents = {
   ),
   TabsList: (props: React.ComponentProps<typeof TabsList>) => (
     <TabsList
-      className={cn(
-        "bg-muted text-muted-foreground inline-flex h-8 items-center justify-start rounded-lg p-0.5",
-        props.className,
-      )}
+      className={cn("inline-flex items-center justify-start", props.className)}
       {...props}
     />
   ),
   TabsTrigger: (props: React.ComponentProps<typeof TabsTrigger>) => (
-    <TabsTrigger
-      className={cn(
-        "data-[state=active]:text-foreground dark:data-[state=active]:text-card-foreground rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
-        props.className,
-      )}
-      {...props}
-    />
+    <TabsTrigger className={cn("px-2.5 py-1", props.className)} {...props} />
   ),
   TabsContent: (props: React.ComponentProps<typeof TabsContent>) => (
     <TabsContent className={cn("mt-3 space-y-3 outline-none", props.className)} {...props} />

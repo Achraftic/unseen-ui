@@ -71,11 +71,11 @@ function Tabs({
 }
 
 const tabsListVariants = cva(
-  "inset-control-shadow group/tabs-list text-muted-foreground inline-flex w-fit items-center justify-center rounded-md p-[3px] group-data-[orientation=horizontal]/tabs:h-9 group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col data-[variant=line]:rounded-none",
+  "group/tabs-list text-muted-foreground inline-flex w-fit items-center justify-center group-data-[orientation=horizontal]/tabs:h-9 group-data-[orientation=vertical]/tabs:h-fit group-data-[orientation=vertical]/tabs:flex-col data-[variant=line]:rounded-none",
   {
     variants: {
       variant: {
-        default: "bg-accent dark:bg-card",
+        default: "control-track",
         line: "gap-1 bg-transparent",
       },
     },
@@ -147,7 +147,7 @@ function TabsTrigger({
               ? ctx.orientation === "vertical"
                 ? "bg-foreground inset-y-0 -right-1 w-0.5 rounded-full"
                 : "bg-foreground inset-x-0 bottom-[-5px] h-0.5 rounded-full"
-              : "bg-background inset-control-shadow dark:border-border dark:bg-accent-strong inset-0 rounded-sm border border-transparent shadow-xs dark:shadow-sm",
+              : "control-active inset-0",
           )}
         />
       )}

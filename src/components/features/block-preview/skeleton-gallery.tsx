@@ -28,7 +28,7 @@ export function SkeletonGallery({ blocks, categories }: SkeletonGalleryProps) {
           variant={selectedCategory === "all" ? "default" : "outline"}
           size="sm"
           onClick={() => setSelectedCategory("all")}
-          className="h-8 rounded-lg px-3.5 text-xs font-medium">
+          className="h-8 rounded-sm px-3.5 text-xs font-medium">
           All ({blocks.length})
         </Button>
 
@@ -39,7 +39,7 @@ export function SkeletonGallery({ blocks, categories }: SkeletonGalleryProps) {
             variant={selectedCategory === cat.name ? "default" : "outline"}
             size="sm"
             onClick={() => setSelectedCategory(cat.name)}
-            className="h-8 rounded-lg px-3.5 text-xs font-medium capitalize">
+            className="h-8 rounded-sm px-3.5 text-xs font-medium capitalize">
             {cat.title} ({cat.count})
           </Button>
         ))}

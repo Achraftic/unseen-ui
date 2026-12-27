@@ -147,7 +147,7 @@ export function BlockCopyActions({
             size={size}
             onClick={handleCopyCode}
             title="Copy raw code"
-            className="dark:bg-accent dark:hover:bg-accent/80">
+            className="control-surface">
             <Copy className="size-3.5" />
             <span>Code</span>
             <ChevronDown className="size-3.5" />

@@ -27,7 +27,7 @@ export function BlockPagination({ prevBlock, nextBlock, className }: BlockPagina
           size="lg"
           className="group hover:bg-muted h-auto flex-1 justify-start gap-3.5 p-4 sm:max-w-[320px]">
           <Link href={`/${prevBlock.category}/${prevBlock.name}`}>
-            <div className="text-muted-foreground group-hover:bg-background group-hover:text-foreground flex size-8 shrink-0 items-center justify-center rounded-xl transition-colors transition-transform duration-200 group-hover:-translate-x-0.5">
+            <div className="text-muted-foreground group-hover:bg-background group-hover:text-foreground flex size-8 shrink-0 items-center justify-center rounded-sm transition-colors transition-transform duration-200 group-hover:-translate-x-0.5">
               <ChevronLeft className="size-4" />
             </div>
             <div className="flex flex-col items-start gap-0.5 overflow-hidden text-left">
@@ -59,7 +59,7 @@ export function BlockPagination({ prevBlock, nextBlock, className }: BlockPagina
                 {nextBlock.title}
               </span>
             </div>
-            <div className="text-muted-foreground group-hover:bg-background group-hover:text-foreground flex size-8 shrink-0 items-center justify-center rounded-xl transition-colors transition-transform duration-200 group-hover:translate-x-0.5">
+            <div className="text-muted-foreground group-hover:bg-background group-hover:text-foreground flex size-8 shrink-0 items-center justify-center rounded-sm transition-colors transition-transform duration-200 group-hover:translate-x-0.5">
               <ChevronRight className="size-4" />
             </div>
           </Link>

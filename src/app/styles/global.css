@@ -439,6 +439,18 @@ body,
   @apply inset-shadow-2xs inset-shadow-white/90 outline outline-white/70 dark:outline-0 dark:inset-shadow-xs dark:inset-shadow-foreground/11;
 }
 
+@utility control-track {
+  @apply bg-accent dark:bg-card inset-control-shadow rounded-md p-[3px];
+}
+
+@utility control-active {
+  @apply bg-background dark:bg-accent-strong inset-control-shadow rounded-sm border border-transparent shadow-xs dark:shadow-sm;
+}
+
+@utility control-surface {
+  @apply bg-card dark:bg-accent hover:bg-card/90 dark:hover:bg-accent/80 text-foreground inset-control-shadow rounded-sm transition-colors;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

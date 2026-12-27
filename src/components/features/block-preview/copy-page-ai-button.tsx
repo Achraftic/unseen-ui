@@ -35,7 +35,7 @@ export function CopyPageAiButton({ block, className = "" }: CopyPageAiButtonProp
       variant="toolbar"
       size="toolbar"
       onClick={handleCopy}
-      className={`dark:bg-accent dark:hover:bg-accent/80 ${className}`.trim()}
+      className={`control-surface ${className}`.trim()}
       title="Copy page markdown for AI agents (Cursor, Claude, Copilot, ChatGPT)">
       {copied ? (
         <>

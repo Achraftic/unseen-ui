@@ -87,7 +87,7 @@ export function CliCommand({
   return (
     <div
       className={cn(
-        "bg-accent dark:bg-card inset-control-shadow inline-flex h-9 items-center rounded-md p-0.5 transition-colors outline-none!",
+        "control-track inline-flex h-9 items-center transition-colors outline-none!",
         className,
       )}>
       {/* Segmented Package Manager Switcher */}
@@ -95,8 +95,9 @@ export function CliCommand({
         <DropdownMenuTrigger asChild>
           <Button
             variant="toolbar"
+            size="sm"
             aria-label={`Select package manager, currently ${packageManager}`}
-            className="hover:bg-background dark:bg-accent-strong dark:hover:bg-accent-strong/90 ml-0.5 h-7 w-15.5 gap-1.5 rounded-sm border-none text-xs font-semibold transition-colors">
+            className="control-active hover:bg-background dark:hover:bg-accent-strong/90 h-full w-15.5 gap-1.5 rounded-sm text-xs font-medium shadow-none transition-colors">
             <PackageManagerIcon pm={packageManager} className="size-3" aria-hidden="true" />
             <span>{packageManager}</span>
           </Button>
@@ -132,7 +133,7 @@ export function CliCommand({
         type="button"
         onClick={onCopy}
         aria-label={`Copy ${packageManager} command: ${activeCommand}`}
-        className="hover:text-foreground focus-visible:ring-ring flex w-full cursor-pointer items-center gap-1.5 overflow-hidden rounded-xs border-0 bg-transparent px-1.5 text-left font-mono text-xs outline-none focus-visible:ring-1"
+        className="hover:text-foreground focus-visible:ring-ring flex w-full cursor-pointer items-center gap-1.5 overflow-hidden rounded-sm border-0 bg-transparent px-1.5 text-left font-mono text-xs outline-none focus-visible:ring-1"
         title={`Copy ${packageManager} command: ${activeCommand}`}>
         <span className="text-muted-foreground/50 select-none" aria-hidden="true">
           $
