@@ -173,7 +173,7 @@ export const mdxComponents = {
   TabsTrigger: (props: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
       className={cn(
-        "data-[state=active]:bg-background data-[state=active]:text-foreground dark:data-[state=active]:bg-card dark:data-[state=active]:text-card-foreground rounded-md px-2.5 py-1 text-xs font-medium transition-all data-[state=active]:shadow-xs",
+        "data-[state=active]:text-foreground dark:data-[state=active]:text-card-foreground rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
         props.className,
       )}
       {...props}

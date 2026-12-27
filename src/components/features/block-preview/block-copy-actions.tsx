@@ -142,7 +142,12 @@ export function BlockCopyActions({
     <div className={cn("inline-flex items-center -space-x-px", className)}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant={variant} size={size} onClick={handleCopyCode} title="Copy raw code">
+          <Button
+            variant={variant}
+            size={size}
+            onClick={handleCopyCode}
+            title="Copy raw code"
+            className="dark:bg-accent dark:hover:bg-accent/80">
             <Copy className="size-3.5" />
             <span>Code</span>
             <ChevronDown className="size-3.5" />

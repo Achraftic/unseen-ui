@@ -214,7 +214,7 @@ export function DocsSidebar({
           aria-label="Filter documentation and component blocks"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="bg-card inset-control-shadow focus:outline-foregorund! rounded-sm border-0 pl-8 text-xs! transition-colors ease-in-out focus:ring-0!"
+          className="bg-card dark:bg-accent inset-control-shadow focus:outline-foregorund! rounded-sm border-0 pl-8 text-xs! transition-colors ease-in-out focus:ring-0!"
         />
       </div>
 

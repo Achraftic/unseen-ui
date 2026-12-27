@@ -87,7 +87,7 @@ export function CliCommand({
   return (
     <div
       className={cn(
-        "bg-accent inset-control-shadow inline-flex h-9 items-center rounded-md p-0.5 transition-colors outline-none!",
+        "bg-accent dark:bg-card inset-control-shadow inline-flex h-9 items-center rounded-md p-0.5 transition-colors outline-none!",
         className,
       )}>
       {/* Segmented Package Manager Switcher */}
@@ -96,7 +96,7 @@ export function CliCommand({
           <Button
             variant="toolbar"
             aria-label={`Select package manager, currently ${packageManager}`}
-            className="hover:bg-background ml-0.5 h-7 w-15.5 gap-1.5 rounded-sm border-none text-xs font-semibold transition-colors">
+            className="hover:bg-background dark:bg-accent-strong dark:hover:bg-accent-strong/90 ml-0.5 h-7 w-15.5 gap-1.5 rounded-sm border-none text-xs font-semibold transition-colors">
             <PackageManagerIcon pm={packageManager} className="size-3" aria-hidden="true" />
             <span>{packageManager}</span>
           </Button>
