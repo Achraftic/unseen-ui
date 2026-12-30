@@ -108,18 +108,20 @@ export function SidebarDashboard01Skeleton({ className = "" }: BaseSkeletonProps
 export function Header01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      {/* Floating pill navbar */}
-      <div className="border-border bg-card text-card-foreground flex w-full max-w-[240px] items-center justify-between rounded-full border px-3 py-1.5 shadow-xs">
-        <div className="flex items-center gap-1.5">
-          <div className="bg-foreground size-3.5 rounded-full" />
+      {/* Dual floating pill header */}
+      <div className="flex w-full max-w-[260px] items-center justify-between gap-2">
+        <div className="bg-card text-card-foreground flex items-center gap-1.5 rounded-full py-1.5 pr-3 pl-1.5">
+          <div className="bg-foreground size-4 rounded-full" />
           <div className="bg-foreground h-2 w-10 rounded-xs" />
         </div>
-        <div className="flex gap-2">
-          <div className="bg-muted-foreground/40 h-1.5 w-6 rounded-xs" />
-          <div className="bg-muted-foreground/40 h-1.5 w-6 rounded-xs" />
-          <div className="bg-muted-foreground/40 h-1.5 w-6 rounded-xs" />
+        <div className="bg-card text-card-foreground flex items-center gap-2 rounded-full p-1.5 pl-2.5">
+          <div className="bg-muted flex items-center gap-1.5 rounded-full px-1.5 py-1">
+            <div className="bg-foreground/70 h-1.5 w-6 rounded-xs" />
+            <div className="bg-muted-foreground/35 h-1.5 w-6 rounded-xs" />
+          </div>
+          <div className="bg-muted size-3.5 rounded-full" />
+          <div className="bg-foreground h-4 w-10 rounded-full" />
         </div>
-        <div className="bg-foreground h-4 w-10 rounded-full" />
       </div>
     </div>
   );
@@ -128,18 +130,18 @@ export function Header01Skeleton({ className = "" }: BaseSkeletonProps) {
 export function Header02Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      {/* Edge-to-edge navbar with search */}
-      <div className="border-border bg-card text-card-foreground flex w-full max-w-[240px] items-center justify-between rounded-lg border px-3 py-1.5 shadow-xs">
-        <div className="flex items-center gap-1.5">
-          <div className="bg-foreground size-3.5 rounded-md" />
-          <div className="bg-foreground h-2 w-8 rounded-xs" />
+      {/* Full-width navbar with links, search shortcut, and action */}
+      <div className="bg-card text-card-foreground flex w-full max-w-[260px] items-center justify-between gap-2 rounded-xl px-3 py-2">
+        <div className="flex items-center gap-2">
+          <div className="bg-foreground size-4 rounded-md" />
+          <div className="bg-muted-foreground/40 h-1.5 w-6 rounded-xs" />
+          <div className="bg-muted-foreground/30 h-1.5 w-6 rounded-xs" />
         </div>
-        {/* Search bar with shortcut pill */}
-        <div className="border-border bg-muted/20 flex items-center gap-1.5 rounded-lg border px-2 py-1">
-          <div className="bg-muted-foreground/40 h-1.5 w-12 rounded-xs" />
-          <div className="border-border bg-muted h-2 w-4 rounded-xs border" />
+        <div className="bg-muted flex items-center gap-1.5 rounded-md px-2 py-1">
+          <div className="bg-muted-foreground/40 h-1.5 w-8 rounded-xs" />
+          <div className="bg-background h-2.5 w-4 rounded-xs" />
         </div>
-        <div className="border-border bg-muted size-4 rounded-full border" />
+        <div className="bg-foreground h-4 w-10 rounded-md" />
       </div>
     </div>
   );

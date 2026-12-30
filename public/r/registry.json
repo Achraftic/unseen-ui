@@ -1440,11 +1440,14 @@
       "name": "floating-pill-header",
       "type": "registry:block",
       "title": "Floating Pill Header",
-      "description": "Modern floating dual-pill navigation header with responsive mobile collapse menu and CTA button.",
+      "description": "Dual-capsule floating header with concentric pill geometry, sliding active indicator, synced theme toggle, and animated mobile sheet.",
       "registryDependencies": [
         "button"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "next-themes",
+        "motion"
+      ],
       "files": [
         {
           "path": "content/components/header/floating-pill-header.tsx",
@@ -2173,7 +2176,7 @@
       "name": "unified-navbar",
       "type": "registry:block",
       "title": "Unified Navbar",
-      "description": "Full-width seamless navigation bar with center links, search shortcut, and action buttons.",
+      "description": "Full-width navigation bar with active links, working Cmd+K search shortcut, quiet sign in, and animated mobile drawer.",
       "registryDependencies": [
         "button"
       ],
