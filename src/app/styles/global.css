@@ -451,6 +451,35 @@ body,
   @apply bg-card dark:bg-accent hover:bg-card/90 dark:hover:bg-accent/80 text-foreground inset-control-shadow rounded-sm transition-colors;
 }
 
+/* Sonner toast matched to docs inset-control-shadow surfaces */
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
+  @apply bg-card text-foreground inset-control-shadow items-start rounded-sm border-0 px-3.5 py-2.5 text-xs font-medium shadow-xs dark:shadow-sm;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-icon] {
+  @apply mt-px flex items-start justify-start self-start;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-title] {
+  @apply text-foreground text-xs font-medium;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-description] {
+  @apply text-muted-foreground text-xs font-normal;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] {
+  @apply bg-primary text-primary-foreground rounded-sm border-0 px-2.5 py-1 text-xs font-medium shadow-2xs transition-colors;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-cancel] {
+  @apply control-surface rounded-sm border-0 px-2.5 py-1 text-xs font-medium;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-close-button] {
+  @apply control-surface border-0 shadow-xs;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
