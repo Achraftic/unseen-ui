@@ -109,6 +109,7 @@
       "registryDependencies": [
         "button",
         "dialog",
+        "dropdown-menu",
         "input",
         "https://unseen-ui.vercel.app/r/message-scroller.json",
         "https://unseen-ui.vercel.app/r/use-mobile.json",

@@ -12,9 +12,13 @@ import {
   Copy,
   FileText,
   Mic,
+  MoreHorizontal,
   PanelLeftClose,
   PanelLeftOpen,
   Paperclip,
+  Pencil,
+  Pin,
+  PinOff,
   Plus,
   Search,
   Square,
@@ -26,6 +30,13 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import {
   MessageScroller,
@@ -57,6 +68,7 @@ interface Conversation {
   id: string;
   title: string;
   timestamp: string;
+  pinned?: boolean;
 }
 
 interface Message {
@@ -234,10 +246,22 @@ export default function ChatAssistant01() {
   const [attachedFiles, setAttachedFiles] = React.useState<{ name: string; size: string }[]>([]);
   const [searchQuery, setSearchQuery] = React.useState("");
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const [openMenuChatId, setOpenMenuChatId] = React.useState<string | null>(null);
+  const [editingChatId, setEditingChatId] = React.useState<string | null>(null);
+  const [editingTitle, setEditingTitle] = React.useState("");
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const renameInputRef = React.useRef<HTMLInputElement>(null);
+  const skipMenuFocusRestoreRef = React.useRef(false);
   const streamTimerRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
   const streamDelayRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    if (editingChatId) {
+      renameInputRef.current?.focus();
+      renameInputRef.current?.select();
+    }
+  }, [editingChatId]);
 
   React.useEffect(() => {
     setIsSidebarOpen(!isMobile);
@@ -264,6 +288,15 @@ export default function ChatAssistant01() {
     if (!query) return conversations;
     return conversations.filter((c) => c.title.toLowerCase().includes(query));
   }, [conversations, searchQuery]);
+
+  const pinnedConversations = React.useMemo(
+    () => filteredConversations.filter((c) => c.pinned),
+    [filteredConversations],
+  );
+  const recentConversations = React.useMemo(
+    () => filteredConversations.filter((c) => !c.pinned),
+    [filteredConversations],
+  );
 
   const activeConversation = React.useMemo(
     () => conversations.find((c) => c.id === activeChatId),
@@ -404,6 +437,177 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
     });
   };
 
+  const handleTogglePin = (id: string) => {
+    setConversations((prev) => prev.map((c) => (c.id === id ? { ...c, pinned: !c.pinned } : c)));
+  };
+
+  const handleStartRename = (conv: Conversation) => {
+    setEditingChatId(conv.id);
+    setEditingTitle(conv.title);
+  };
+
+  const handleCommitRename = (id: string) => {
+    const nextTitle = editingTitle.trim();
+    if (nextTitle) {
+      setConversations((prev) => prev.map((c) => (c.id === id ? { ...c, title: nextTitle } : c)));
+    }
+    setEditingChatId(null);
+    setEditingTitle("");
+  };
+
+  const handleCancelRename = () => {
+    setEditingChatId(null);
+    setEditingTitle("");
+  };
+
+  const handleDuplicateConversation = (conv: Conversation) => {
+    const newId = `c-${Date.now()}`;
+    const copy: Conversation = {
+      id: newId,
+      title: `${conv.title} (copy)`,
+      timestamp: "Now",
+      pinned: conv.pinned,
+    };
+    setConversations((prev) => {
+      const idx = prev.findIndex((c) => c.id === conv.id);
+      if (idx === -1) return [copy, ...prev];
+      const next = [...prev];
+      next.splice(idx + 1, 0, copy);
+      return next;
+    });
+    setActiveChatId(newId);
+  };
+
+  const renderConversationRow = (conv: Conversation) => {
+    const isActive = activeChatId === conv.id;
+    const isMenuOpen = openMenuChatId === conv.id;
+    const isEditing = editingChatId === conv.id;
+
+    return (
+      <li
+        key={conv.id}
+        className={cn(
+          "group relative flex items-center rounded-lg transition-colors duration-150",
+          isActive
+            ? "bg-card text-foreground dark:bg-accent dark:ring-foreground/10 dark:ring-1"
+            : "text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong/60 [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-card",
+        )}>
+        {isEditing ? (
+          <div className="w-full px-1.5 py-1">
+            <Input
+              ref={renameInputRef}
+              value={editingTitle}
+              onChange={(e) => setEditingTitle(e.target.value)}
+              onBlur={() => handleCommitRename(conv.id)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleCommitRename(conv.id);
+                } else if (e.key === "Escape") {
+                  e.preventDefault();
+                  handleCancelRename();
+                }
+              }}
+              aria-label="Rename conversation"
+              className="bg-card text-foreground dark:bg-background h-7 rounded-md border-0 px-2 text-sm shadow-none focus-visible:ring-1"
+            />
+          </div>
+        ) : (
+          <>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => {
+                setActiveChatId(conv.id);
+                if (isMobile) setIsSidebarOpen(false);
+              }}
+              className={cn(
+                "h-9 min-w-0 flex-1 justify-between gap-2 rounded-lg px-2.5 text-left text-sm font-normal hover:bg-transparent",
+                isActive ? "text-foreground font-medium" : "hover:text-foreground text-current",
+              )}>
+              <span className="truncate">{conv.title}</span>
+              <span
+                className={cn(
+                  "text-muted-foreground shrink-0 text-xs tabular-nums transition-opacity group-focus-within:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-0",
+                  isMenuOpen && "opacity-0",
+                )}>
+                {conv.timestamp}
+              </span>
+            </Button>
+
+            <DropdownMenu
+              open={isMenuOpen}
+              onOpenChange={(open) => setOpenMenuChatId(open ? conv.id : null)}>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label={`More actions for ${conv.title}`}
+                  className={cn(
+                    "text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/20 absolute right-1.5 size-6 rounded-md transition-opacity group-focus-within:opacity-100 focus-visible:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100",
+                    isMenuOpen ? "opacity-100" : "opacity-0",
+                  )}>
+                  <MoreHorizontal aria-hidden="true" className="size-3.5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="end"
+                side="bottom"
+                onCloseAutoFocus={(e) => {
+                  if (skipMenuFocusRestoreRef.current) {
+                    e.preventDefault();
+                    skipMenuFocusRestoreRef.current = false;
+                    renameInputRef.current?.focus();
+                    renameInputRef.current?.select();
+                  }
+                }}
+                className="dark:border-foreground/15 w-44 rounded-xl p-1 shadow-none">
+                <DropdownMenuItem
+                  onClick={() => handleTogglePin(conv.id)}
+                  className="cursor-pointer gap-2 rounded-lg px-2.5 py-2 text-xs">
+                  {conv.pinned ? (
+                    <>
+                      <PinOff aria-hidden="true" className="size-3.5" />
+                      <span>Unpin</span>
+                    </>
+                  ) : (
+                    <>
+                      <Pin aria-hidden="true" className="size-3.5" />
+                      <span>Pin</span>
+                    </>
+                  )}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => {
+                    skipMenuFocusRestoreRef.current = true;
+                    handleStartRename(conv);
+                  }}
+                  className="cursor-pointer gap-2 rounded-lg px-2.5 py-2 text-xs">
+                  <Pencil aria-hidden="true" className="size-3.5" />
+                  <span>Rename</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleDuplicateConversation(conv)}
+                  className="cursor-pointer gap-2 rounded-lg px-2.5 py-2 text-xs">
+                  <Copy aria-hidden="true" className="size-3.5" />
+                  <span>Duplicate</span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onClick={() => handleDeleteConversation(conv.id)}
+                  className="text-destructive focus:text-destructive cursor-pointer gap-2 rounded-lg px-2.5 py-2 text-xs">
+                  <Trash2 aria-hidden="true" className="size-3.5" />
+                  <span>Delete</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </>
+        )}
+      </li>
+    );
+  };
+
   const handleCopy = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
     setCopiedId(id);
@@ -507,54 +711,31 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
           </div>
 
           {/* Conversation List */}
-          <div className="mt-5 flex-1 overflow-y-auto">
-            <p className="text-muted-foreground mb-1.5 px-2 text-xs font-medium">Recent</p>
+          <div className="mt-5 flex-1 space-y-4 overflow-y-auto">
             {filteredConversations.length === 0 ? (
-              <p className="text-muted-foreground px-2 py-4 text-xs">No matching chats</p>
+              <div>
+                <p className="text-muted-foreground mb-1.5 px-2 text-xs font-medium">Recent</p>
+                <p className="text-muted-foreground px-2 py-4 text-xs">No matching chats</p>
+              </div>
             ) : (
-              <ul className="space-y-0.5">
-                {filteredConversations.map((conv) => {
-                  const isActive = activeChatId === conv.id;
-                  return (
-                    <li
-                      key={conv.id}
-                      className={cn(
-                        "group relative flex items-center rounded-lg transition-colors duration-150",
-                        isActive
-                          ? "bg-card text-foreground dark:bg-accent dark:ring-foreground/10 dark:ring-1"
-                          : "text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong/60 [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-card",
-                      )}>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        onClick={() => {
-                          setActiveChatId(conv.id);
-                          if (isMobile) setIsSidebarOpen(false);
-                        }}
-                        className={cn(
-                          "h-9 min-w-0 flex-1 justify-between gap-2 rounded-lg px-2.5 text-left text-sm font-normal hover:bg-transparent",
-                          isActive
-                            ? "text-foreground font-medium"
-                            : "hover:text-foreground text-current",
-                        )}>
-                        <span className="truncate">{conv.title}</span>
-                        <span className="text-muted-foreground shrink-0 text-xs tabular-nums transition-opacity group-focus-within:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-0">
-                          {conv.timestamp}
-                        </span>
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-xs"
-                        onClick={() => handleDeleteConversation(conv.id)}
-                        aria-label={`Delete ${conv.title}`}
-                        className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-destructive dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background absolute right-1.5 size-6 rounded-md opacity-0 transition-opacity group-focus-within:opacity-100 focus-visible:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100">
-                        <Trash2 aria-hidden="true" className="size-3.5" />
-                      </Button>
-                    </li>
-                  );
-                })}
-              </ul>
+              <>
+                {pinnedConversations.length > 0 && (
+                  <div>
+                    <p className="text-muted-foreground mb-1.5 px-2 text-xs font-medium">Pinned</p>
+                    <ul className="space-y-0.5">
+                      {pinnedConversations.map(renderConversationRow)}
+                    </ul>
+                  </div>
+                )}
+                {recentConversations.length > 0 && (
+                  <div>
+                    <p className="text-muted-foreground mb-1.5 px-2 text-xs font-medium">Recent</p>
+                    <ul className="space-y-0.5">
+                      {recentConversations.map(renderConversationRow)}
+                    </ul>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>
