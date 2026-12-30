@@ -3,33 +3,31 @@ import type { BaseSkeletonProps } from "./types";
 export function Faq01Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="grid w-full max-w-[240px] grid-cols-2 gap-2.5">
-        {/* Left side: Intro Card */}
-        <div className="border-border bg-card text-card-foreground flex flex-col justify-between space-y-2 rounded-md border p-2.5">
-          <div className="space-y-1">
-            <div className="bg-primary/70 h-1.5 w-10 rounded-xs" />
-            <div className="bg-foreground h-3 w-16 rounded-xs" />
+      <div className="grid w-full max-w-[248px] grid-cols-12 items-start gap-2.5">
+        {/* Left side: Sticky Intro Card */}
+        <div className="bg-card text-card-foreground col-span-5 flex flex-col justify-between space-y-4 rounded-xl p-2.5">
+          <div className="space-y-1.5">
+            <div className="bg-foreground h-2.5 w-14 rounded-xs" />
             <div className="bg-muted-foreground/40 h-1.5 w-full rounded-xs" />
+            <div className="bg-muted-foreground/30 h-1.5 w-4/5 rounded-xs" />
           </div>
-          <div className="pt-2">
-            <div className="border-border bg-muted/40 h-3.5 w-full rounded-md border" />
-          </div>
+          <div className="bg-muted/70 h-3.5 w-14 rounded-md" />
         </div>
 
         {/* Right side: Accordion list */}
-        <div className="space-y-1.5">
+        <div className="col-span-7 space-y-1.5">
           {Array.from({ length: 3 }).map((_, i) => (
             <div
               key={i}
-              className={`border-border bg-card text-card-foreground rounded-md border p-2 ${
-                i === 0 ? "border-primary/40 bg-accent/20" : ""
+              className={`text-card-foreground rounded-lg p-2 ${
+                i === 0 ? "bg-accent" : "bg-card"
               }`}>
-              <div className="flex items-center justify-between">
-                <div className="bg-foreground/80 h-2 w-14 rounded-xs" />
+              <div className="flex items-center justify-between gap-2">
+                <div className="bg-foreground/80 h-2 w-16 rounded-xs" />
                 <div className="bg-muted-foreground/50 size-2 rounded-xs" />
               </div>
               {i === 0 && (
-                <div className="mt-1.5 space-y-1 pt-1">
+                <div className="mt-1.5 space-y-1">
                   <div className="bg-muted-foreground/40 h-1.5 w-full rounded-xs" />
                   <div className="bg-muted-foreground/30 h-1.5 w-4/5 rounded-xs" />
                 </div>
@@ -45,24 +43,26 @@ export function Faq01Skeleton({ className = "" }: BaseSkeletonProps) {
 export function Faq02Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="grid w-full max-w-[240px] grid-cols-12 gap-2.5">
+      <div className="grid w-full max-w-[248px] grid-cols-12 items-start gap-3">
         {/* Left column: Heading & CTA button */}
         <div className="col-span-5 space-y-2">
-          <div className="bg-primary/70 h-1.5 w-10 rounded-xs" />
+          <div className="bg-muted-foreground/50 h-1.5 w-10 rounded-xs" />
           <div className="space-y-1">
-            <div className="bg-foreground h-3 w-16 rounded-xs" />
+            <div className="bg-foreground h-2.5 w-16 rounded-xs" />
             <div className="bg-muted-foreground/40 h-1.5 w-full rounded-xs" />
           </div>
-          <div className="bg-foreground mt-2 h-4 w-14 rounded-lg" />
+          <div className="bg-foreground h-4 w-14 rounded-md" />
         </div>
 
-        {/* Right column: Question cards with chevron */}
+        {/* Right column: Borderless question cards with chevron */}
         <div className="col-span-7 space-y-1.5">
           {Array.from({ length: 3 }).map((_, i) => (
             <div
               key={i}
-              className="border-border bg-card text-card-foreground space-y-1 rounded-md border p-2">
-              <div className="flex items-center justify-between">
+              className={`text-card-foreground space-y-1.5 rounded-lg p-2 ${
+                i === 0 ? "bg-accent" : "bg-card"
+              }`}>
+              <div className="flex items-center justify-between gap-2">
                 <div className="bg-foreground/80 h-2 w-18 rounded-xs" />
                 <svg
                   className="text-muted-foreground/60 size-2.5"
@@ -73,7 +73,7 @@ export function Faq02Skeleton({ className = "" }: BaseSkeletonProps) {
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </div>
-              {i === 0 && <div className="bg-muted-foreground/40 h-1.5 w-full rounded-xs pt-0.5" />}
+              {i === 0 && <div className="bg-muted-foreground/40 h-1.5 w-full rounded-xs" />}
             </div>
           ))}
         </div>
@@ -85,42 +85,37 @@ export function Faq02Skeleton({ className = "" }: BaseSkeletonProps) {
 export function Faq03Skeleton({ className = "" }: BaseSkeletonProps) {
   return (
     <div className={`flex w-full items-center justify-center p-6 ${className}`}>
-      <div className="grid w-full max-w-[260px] grid-cols-2 gap-2.5">
+      <div className="grid w-full max-w-[260px] grid-cols-12 items-start gap-2.5">
         {/* Left column: Editorial Card */}
-        <div className="border-border bg-card text-card-foreground flex flex-col justify-between space-y-2 rounded-md border p-3 shadow-xs">
+        <div className="bg-card text-card-foreground col-span-5 flex flex-col justify-between space-y-4 rounded-xl p-2.5">
           <div className="space-y-1.5">
             <div className="bg-muted-foreground/60 h-1.5 w-8 rounded-xs" />
-            <div className="bg-foreground h-3.5 w-20 rounded-xs" />
+            <div className="bg-foreground h-3 w-16 rounded-xs" />
             <div className="bg-muted-foreground/40 h-1.5 w-full rounded-xs" />
             <div className="bg-muted-foreground/30 h-1.5 w-3/4 rounded-xs" />
           </div>
-          <div className="pt-2">
-            <div className="bg-foreground h-4 w-16 rounded-lg" />
-          </div>
+          <div className="bg-foreground/85 h-4 w-14 rounded-md" />
         </div>
 
-        {/* Right column: Rounded Accordion Card */}
-        <div className="border-border/60 bg-muted/40 space-y-1.5 rounded-md border p-2.5">
-          <div className="bg-foreground/70 mx-auto mb-1 h-2 w-20 rounded-xs" />
-          <div className="space-y-1.5">
-            <div className="border-border/70 bg-card/90 space-y-1.5 rounded-md border p-2">
-              <div className="flex items-center justify-between">
-                <div className="bg-foreground/80 h-2 w-20 rounded-xs" />
-                <div className="bg-foreground/60 size-2 rounded-full" />
-              </div>
-              <div className="space-y-1 pt-1">
-                <div className="bg-muted-foreground/35 h-1.5 w-full rounded-xs" />
-                <div className="bg-muted-foreground/25 h-1.5 w-3/5 rounded-xs" />
-              </div>
+        {/* Right column: Nested Rounded Accordion Plate */}
+        <div className="bg-muted/60 col-span-7 space-y-1.5 rounded-xl p-2">
+          <div className="bg-card space-y-1.5 rounded-lg p-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="bg-foreground/80 h-2 w-20 rounded-xs" />
+              <div className="bg-foreground/60 size-2 rounded-full" />
             </div>
-            <div className="border-border/50 bg-card/60 flex items-center justify-between rounded-md border p-2">
-              <div className="bg-foreground/70 h-2 w-16 rounded-xs" />
-              <div className="bg-muted-foreground/40 size-2 rounded-full" />
+            <div className="space-y-1">
+              <div className="bg-muted-foreground/35 h-1.5 w-full rounded-xs" />
+              <div className="bg-muted-foreground/25 h-1.5 w-3/5 rounded-xs" />
             </div>
-            <div className="border-border/50 bg-card/60 flex items-center justify-between rounded-md border p-2">
-              <div className="bg-foreground/70 h-2 w-14 rounded-xs" />
-              <div className="bg-muted-foreground/40 size-2 rounded-full" />
-            </div>
+          </div>
+          <div className="bg-card/75 flex items-center justify-between gap-2 rounded-lg p-2">
+            <div className="bg-foreground/70 h-2 w-16 rounded-xs" />
+            <div className="bg-muted-foreground/40 size-2 rounded-full" />
+          </div>
+          <div className="bg-card/75 flex items-center justify-between gap-2 rounded-lg p-2">
+            <div className="bg-foreground/70 h-2 w-14 rounded-xs" />
+            <div className="bg-muted-foreground/40 size-2 rounded-full" />
           </div>
         </div>
       </div>

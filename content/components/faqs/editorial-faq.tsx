@@ -1,6 +1,6 @@
 /**
  * @title "Editorial Split FAQ"
- * @description "Asymmetrical split FAQ section featuring an editorial introduction card with an accent CTA and an expanding rounded accordion."
+ * @description "Asymmetrical split FAQ section with a sticky editorial card, warm vermilion CTA, and smooth accessible accordion."
  * @new
  */
 "use client";
@@ -29,12 +29,12 @@ const faqs = [
   {
     question: "Can I inspect your past projects and source code?",
     answer:
-      "Yes! You can explore live demos and open-source repositories showcasing clean architectures, APIs, and accessible component blocks.",
+      "Yes. You can explore live demos and open-source repositories covering application architecture, APIs, and accessible component blocks.",
   },
   {
     question: "Are you open to contract or full-time opportunities?",
     answer:
-      "Yes, I am actively open to Frontend, Full-Stack, and AI Web opportunities across full-time engineering and high-impact advisory contracts.",
+      "Yes. I am open to Frontend, Full-Stack, and AI Web roles across full-time engineering and advisory contracts.",
   },
   {
     question: "How can I get in touch to start a project?",
@@ -45,83 +45,97 @@ const faqs = [
 
 export default function Faq03() {
   const [activeIndex, setActiveIndex] = React.useState<number | null>(0);
+  const baseId = React.useId();
 
   const handleToggle = (index: number) => {
     setActiveIndex(index === activeIndex ? null : index);
   };
 
   return (
-    <section className="w-full max-w-6xl p-2 sm:p-6 lg:p-8">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+    <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
         {/* Editorial Left Card */}
-        <div className="border-border/60 bg-card text-card-foreground flex flex-1 flex-col justify-between gap-6 rounded-3xl border p-4 sm:p-8 md:p-10">
-          <div className="space-y-3">
-            <span className="text-xs font-medium tracking-widest text-[#FB4623] uppercase">
-              FAQ
-            </span>
-            <h2 className="text-foreground text-2xl font-medium tracking-tight sm:text-3xl md:text-4xl">
-              Questions, <span className="text-[#FB4623]">Answers</span>
+        <div className="bg-card text-card-foreground flex flex-col justify-between gap-10 rounded-3xl p-6 sm:p-8 lg:sticky lg:top-8 lg:col-span-5">
+          <div className="space-y-4">
+            <p className="text-sm font-medium text-[#D9381A] dark:text-[#FB4623]">Support</p>
+            <h2 className="text-foreground text-3xl font-medium tracking-tight sm:text-4xl">
+              Questions, <span className="text-[#D9381A] dark:text-[#FB4623]">answers</span>
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed sm:text-base">
-              Answers to common questions to help you understand our development process, technical
-              stack, and how we collaborate effectively together.
+              Answers to common questions about the development process, technical stack, and how we
+              collaborate together.
             </p>
           </div>
 
           <div>
             <Button
               size="lg"
-              className="h-11 w-full rounded-xl border border-[#FB4623] bg-[#FB4623] px-7 font-medium text-white transition-all hover:bg-[#E53E1F] active:translate-y-px sm:w-auto"
+              className="h-11 w-full rounded-xl bg-[#D9381A] px-6 font-medium text-[#FFFFFF] transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] sm:w-auto [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#C43114]"
               asChild>
-              <a href="mailto:hello@example.com">Contact Us</a>
+              <a href="mailto:hello@example.com">Contact us</a>
             </Button>
           </div>
         </div>
 
-        {/* Right Accordion */}
-        <div className="border-border/50 bg-muted/40 flex flex-1 flex-col gap-4 rounded-3xl border p-3 sm:p-6 md:p-8">
-          <p className="text-foreground text-center text-lg font-medium sm:text-xl md:text-2xl">
-            Your Questions, Answered
-          </p>
-
-          <div className="space-y-3">
+        {/* Right Accordion Plate */}
+        <div className="bg-muted/60 rounded-3xl p-3 sm:p-4 lg:col-span-7">
+          <div className="space-y-2">
             {faqs.map((item, index) => {
               const isActive = activeIndex === index;
+              const triggerId = `${baseId}-trigger-${index}`;
+              const panelId = `${baseId}-panel-${index}`;
 
               return (
                 <div
-                  key={index}
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={isActive}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      handleToggle(index);
-                    }
-                  }}
-                  onClick={() => handleToggle(index)}
-                  className="group border-border/50 bg-card/80 hover:bg-card cursor-pointer rounded-2xl border p-4 transition-all duration-200 hover:border-[#FB4623]/40 sm:p-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-foreground text-sm font-medium sm:text-base">
-                      {item.question}
-                    </h3>
-                    <Plus
-                      className={cn(
-                        "text-muted-foreground group-hover:text-foreground size-4.5 shrink-0 transition-transform duration-200",
-                        isActive && "rotate-45 text-[#FB4623] group-hover:text-[#FB4623]",
-                      )}
-                    />
-                  </div>
+                  key={item.question}
+                  data-state={isActive ? "open" : "closed"}
+                  className={cn(
+                    "bg-card text-card-foreground overflow-hidden rounded-2xl transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                    isActive
+                      ? "bg-card"
+                      : "bg-card/75 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-card",
+                  )}>
+                  <h3>
+                    <Button
+                      id={triggerId}
+                      type="button"
+                      variant="ghost"
+                      aria-expanded={isActive}
+                      aria-controls={panelId}
+                      onClick={() => handleToggle(index)}
+                      className="text-foreground flex h-auto w-full items-center justify-between gap-4 p-5 text-left text-sm font-medium whitespace-normal transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-transparent sm:px-6 sm:py-5 sm:text-base">
+                      <span>{item.question}</span>
+                      <Plus
+                        aria-hidden="true"
+                        className={cn(
+                          "text-muted-foreground size-4 shrink-0 transition-transform duration-[240ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+                          isActive && "rotate-45 text-[#D9381A] dark:text-[#FB4623]",
+                        )}
+                      />
+                    </Button>
+                  </h3>
 
                   {/* Animated Answer Body */}
                   <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={triggerId}
+                    aria-hidden={!isActive}
+                    inert={!isActive}
                     className={cn(
-                      "grid transition-all duration-300 ease-in-out",
-                      isActive ? "mt-3 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                      "grid transition-[grid-template-rows,opacity,visibility] duration-[240ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-[opacity,visibility] motion-reduce:duration-150",
+                      isActive
+                        ? "visible grid-rows-[1fr] opacity-100"
+                        : "invisible grid-rows-[0fr] opacity-0",
                     )}>
                     <div className="overflow-hidden">
-                      <p className="text-muted-foreground text-sm leading-relaxed">{item.answer}</p>
+                      <p
+                        className={cn(
+                          "text-muted-foreground px-5 pb-5 text-sm leading-relaxed transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:translate-y-0 motion-reduce:transition-none sm:px-6 sm:pb-6",
+                          isActive ? "translate-y-0" : "-translate-y-1",
+                        )}>
+                        {item.answer}
+                      </p>
                     </div>
                   </div>
                 </div>

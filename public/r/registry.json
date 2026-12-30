@@ -8,7 +8,7 @@
       "name": "accordion-faq",
       "type": "registry:block",
       "title": "Accordion FAQ",
-      "description": "Two-column FAQ section featuring an introduction card and an interactive question accordion.",
+      "description": "Two-column FAQ section with a sticky intro card and a smooth, accessible question accordion.",
       "registryDependencies": [
         "button"
       ],
@@ -1367,7 +1367,7 @@
       "name": "editorial-faq",
       "type": "registry:block",
       "title": "Editorial Split FAQ",
-      "description": "Asymmetrical split FAQ section featuring an editorial introduction card with an accent CTA and an expanding rounded accordion.",
+      "description": "Asymmetrical split FAQ section with a sticky editorial card, warm vermilion CTA, and smooth accessible accordion.",
       "registryDependencies": [
         "button"
       ],
@@ -1951,7 +1951,7 @@
       "name": "split-faq",
       "type": "registry:block",
       "title": "Split FAQ Grid",
-      "description": "Clean split layout FAQ section with bold headline, contact CTA, and toggleable question cards.",
+      "description": "Borderless split layout FAQ section with a sticky intro column and smooth, accessible question disclosures.",
       "registryDependencies": [
         "button"
       ],
