@@ -1521,6 +1521,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "image-folder",
+      "type": "registry:block",
+      "title": "Image Folder",
+      "description": "Minimalist frosted-glass folder card that fans out images on hover, supports drag-and-drop and file uploads, inline renaming, and clean lightbox and grid dialogs.",
+      "registryDependencies": [
+        "button",
+        "dialog"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "content/components/card/image-folder.tsx",
+          "type": "registry:component",
+          "target": "components/image-folder.tsx"
+        }
+      ],
+      "categories": [
+        "card"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "job-onboarding-form",
       "type": "registry:block",
       "title": "Job Search Onboarding Form",

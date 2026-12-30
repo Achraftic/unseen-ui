@@ -368,3 +368,45 @@ export function CardSocialProfileSkeleton({ className }: BaseSkeletonProps) {
     </SkeletonLayout>
   );
 }
+
+export function ImageFolderSkeleton({ className }: BaseSkeletonProps) {
+  return (
+    <SkeletonLayout
+      className={className}
+      maxWidth="max-w-[200px]"
+      cardClassName="relative overflow-visible rounded-none bg-transparent p-0 ring-0">
+      <div className="relative mx-auto mt-4 aspect-[320/232] w-[168px]">
+        {/* Seamless back folder silhouette */}
+        <svg
+          viewBox="0 0 320 232"
+          fill="none"
+          className="text-muted pointer-events-none absolute inset-0 h-full w-full"
+          aria-hidden="true">
+          <path
+            d="M0 24A24 24 0 0 1 24 0H92C108 0 114 26 134 26H296A24 24 0 0 1 320 50V208A24 24 0 0 1 296 232H24A24 24 0 0 1 0 208Z"
+            fill="currentColor"
+          />
+        </svg>
+
+        {/* Fanned photo cards peeking out */}
+        <div className="bg-muted-foreground/30 ring-card absolute bottom-12 left-1/2 h-14 w-16 -translate-x-[58px] -rotate-8 rounded-lg ring-1" />
+        <div className="bg-muted-foreground/45 ring-card absolute bottom-14 left-1/2 h-14 w-18 -translate-x-1/2 rounded-lg ring-1" />
+        <div className="bg-muted-foreground/30 ring-card absolute bottom-12 left-1/2 h-14 w-16 -translate-x-[6px] rotate-8 rounded-lg ring-1" />
+
+        {/* Frosted front flap */}
+        <div className="bg-card/75 absolute inset-x-0 bottom-0 flex h-[67%] flex-col justify-between rounded-[13px] p-3 shadow-xs backdrop-blur-md">
+          <div className="flex justify-end">
+            <div className="bg-muted h-3.5 w-6 rounded-full" />
+          </div>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <div className="bg-foreground h-2.5 w-14 rounded-xs" />
+              <div className="bg-muted-foreground/40 h-2 w-3 rounded-xs" />
+            </div>
+            <div className="bg-foreground size-5 rounded-full" />
+          </div>
+        </div>
+      </div>
+    </SkeletonLayout>
+  );
+}
