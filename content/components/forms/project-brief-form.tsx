@@ -1,35 +1,36 @@
 /**
- * @title "Project Brief and Asset Dropzone Form"
- * @description "Full project request form featuring Zod validation, interactive dropdown selectors, drag-and-drop file upload zone, and real-time submission feedback."
+ * @title "Project Brief Form"
+ * @description "Minimal project brief form with Zod validation, service and timeline selectors, and drag-and-drop file upload."
  */
 "use client";
 
 import * as React from "react";
 import {
-  UploadCloud,
-  FileText,
-  FileImage,
-  FileArchive,
-  File,
-  X,
-  ChevronDown,
   Check,
+  ChevronDown,
+  File,
+  FileArchive,
+  FileImage,
+  FileText,
   Loader2,
-  AlertCircle,
+  Upload,
+  X,
 } from "lucide-react";
+import { z } from "zod";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { z } from "zod";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
-const MAX_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50MB
+const MAX_FILES = 10;
+const MAX_FILE_SIZE_BYTES = 50 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = ["pdf", "png", "jpg", "jpeg", "svg", "webp", "zip", "doc", "docx"];
 
 const uploadedFileSchema = z
@@ -37,34 +38,30 @@ const uploadedFileSchema = z
     id: z.string(),
     name: z.string().min(1, { error: "File name is required" }),
     size: z.string(),
-    sizeBytes: z.number().max(MAX_FILE_SIZE_BYTES, { error: "File size exceeds 50MB limit" }),
+    sizeBytes: z.number().max(MAX_FILE_SIZE_BYTES, { error: "Max file size is 50 MB" }),
     type: z.string(),
-    progress: z.number(),
   })
   .refine(
     (file) => {
-      const ext = file.name.split(".").pop()?.toLowerCase() || "";
+      const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
       return ALLOWED_EXTENSIONS.includes(ext);
     },
-    { error: "Unsupported file format. Please upload PDF, PNG, JPG, SVG, ZIP, or DOC." },
+    { error: "Unsupported file type" },
   );
 
-const dropzoneFormSchema = z.object({
-  fullName: z.string().trim().min(2, { error: "Full name is required (at least 2 characters)" }),
+const projectBriefSchema = z.object({
+  fullName: z.string().trim().min(2, { error: "Enter your name" }),
   email: z
     .string()
     .trim()
-    .pipe(z.email({ error: "Please enter a valid work email" })),
-  service: z.string().min(1, { error: "Please select a service domain" }),
-  budget: z.string().min(1, { error: "Please select an estimated project timeline" }),
-  description: z
-    .string()
-    .trim()
-    .min(10, { error: "Please describe your project (at least 10 characters)" }),
+    .pipe(z.email({ error: "Enter a valid email" })),
+  service: z.string().min(1, { error: "Select a service" }),
+  budget: z.string().min(1, { error: "Select a timeline" }),
+  description: z.string().trim().min(10, { error: "Add at least 10 characters" }),
   files: z
     .array(uploadedFileSchema)
-    .min(1, { error: "Please attach at least one project asset or specification document" })
-    .max(10, { error: "You can attach a maximum of 10 files" }),
+    .min(1, { error: "Attach at least one file" })
+    .max(MAX_FILES, { error: `Max ${MAX_FILES} files` }),
 });
 
 interface UploadedFileItem {
@@ -73,84 +70,103 @@ interface UploadedFileItem {
   size: string;
   sizeBytes: number;
   type: string;
-  progress: number;
 }
 
 const SERVICE_OPTIONS = [
-  "Brand Identity & Design System",
-  "Fullstack Web Application (Next.js)",
-  "Mobile App Development (React Native)",
-  "Cloud Architecture & API Infrastructure",
-  "AI Integration & LLM Tooling",
+  "Design system",
+  "Web app",
+  "Mobile app",
+  "API and cloud",
+  "AI integration",
 ];
 
-const BUDGET_OPTIONS = [
-  "Rapid Sprint (2 - 4 Weeks | $10k - $20k)",
-  "Standard Product (1 - 2 Months | $25k - $50k)",
-  "Enterprise Scale (3+ Months | $60k+)",
-  "Flexible / Advisory Retainer",
+const TIMELINE_OPTIONS = [
+  "2 to 4 weeks ($10k - $20k)",
+  "1 to 2 months ($25k - $50k)",
+  "3+ months ($60k+)",
+  "Flexible",
 ];
 
-export default function DropzoneForm01() {
+function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function getFileIcon(fileName: string) {
+  const ext = fileName.split(".").pop()?.toLowerCase() ?? "";
+  if (["png", "jpg", "jpeg", "svg", "webp"].includes(ext)) {
+    return <FileImage aria-hidden="true" className="text-muted-foreground size-4" />;
+  }
+  if (["zip", "rar", "tar", "gz"].includes(ext)) {
+    return <FileArchive aria-hidden="true" className="text-muted-foreground size-4" />;
+  }
+  if (["pdf", "doc", "docx", "txt"].includes(ext)) {
+    return <FileText aria-hidden="true" className="text-muted-foreground size-4" />;
+  }
+  return <File aria-hidden="true" className="text-muted-foreground size-4" />;
+}
+
+export default function ProjectBriefForm() {
+  const baseId = React.useId();
+  const nameId = `${baseId}-name`;
+  const emailId = `${baseId}-email`;
+  const filesId = `${baseId}-files`;
+  const briefId = `${baseId}-brief`;
+
   const [fullName, setFullName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [selectedService, setSelectedService] = React.useState("");
-  const [selectedBudget, setSelectedBudget] = React.useState("");
+  const [selectedTimeline, setSelectedTimeline] = React.useState("");
   const [description, setDescription] = React.useState("");
   const [files, setFiles] = React.useState<UploadedFileItem[]>([]);
   const [isDragging, setIsDragging] = React.useState(false);
-  const [isSubmitting, _setIsSubmitting] = React.useState(false);
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [submittedEmail, setSubmittedEmail] = React.useState<string | null>(null);
   const [errors, setErrors] = React.useState<Record<string, string>>({});
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);
 
-  const formatFileSize = (bytes: number): string => {
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-  };
-
-  const getFileIcon = (fileName: string) => {
-    const ext = fileName.split(".").pop()?.toLowerCase();
-    if (["png", "jpg", "jpeg", "svg", "webp"].includes(ext || "")) {
-      return <FileImage className="text-foreground size-5" />;
-    }
-    if (["zip", "rar", "tar", "gz"].includes(ext || "")) {
-      return <FileArchive className="text-foreground size-5" />;
-    }
-    if (["pdf", "doc", "docx", "txt"].includes(ext || "")) {
-      return <FileText className="text-foreground size-5" />;
-    }
-    return <File className="text-foreground size-5" />;
+  const clearError = (field: string) => {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
   };
 
   const handleProcessFiles = (newFiles: FileList | null) => {
     if (!newFiles || newFiles.length === 0) return;
 
-    const fileList = Array.from(newFiles);
-    const acceptedItems: UploadedFileItem[] = [];
+    const incoming = Array.from(newFiles);
+    if (files.length + incoming.length > MAX_FILES) {
+      setErrors((prev) => ({ ...prev, files: `Max ${MAX_FILES} files` }));
+      return;
+    }
+
+    const accepted: UploadedFileItem[] = [];
     let fileError: string | null = null;
 
-    for (const file of fileList) {
-      const ext = file.name.split(".").pop()?.toLowerCase() || "";
+    for (const file of incoming) {
+      const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
 
       if (!ALLOWED_EXTENSIONS.includes(ext)) {
-        fileError = `"${file.name}" has an unsupported format. Please upload PDF, PNG, JPG, SVG, ZIP, or DOC files.`;
+        fileError = `"${file.name}" is not supported`;
         break;
       }
 
       if (file.size > MAX_FILE_SIZE_BYTES) {
-        fileError = `"${file.name}" exceeds the 50MB size limit (${formatFileSize(file.size)}).`;
+        fileError = `"${file.name}" exceeds 50 MB`;
         break;
       }
 
-      acceptedItems.push({
+      accepted.push({
         id: `${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         name: file.name,
         size: formatFileSize(file.size),
         sizeBytes: file.size,
         type: file.type || ext,
-        progress: 100,
       });
     }
 
@@ -159,27 +175,25 @@ export default function DropzoneForm01() {
       return;
     }
 
-    setFiles((prev) => [...prev, ...acceptedItems]);
-    setErrors((prev) => {
-      const next = { ...prev };
-      delete next.files;
-      return next;
-    });
+    setFiles((prev) => [...prev, ...accepted]);
+    clearError("files");
   };
 
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDragOver = (e: React.DragEvent<HTMLLabelElement>) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsDragging(true);
+    if (!isDragging) setIsDragging(true);
   };
 
-  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDragLeave = (e: React.DragEvent<HTMLLabelElement>) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsDragging(false);
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      setIsDragging(false);
+    }
   };
 
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = (e: React.DragEvent<HTMLLabelElement>) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(false);
@@ -187,18 +201,15 @@ export default function DropzoneForm01() {
   };
 
   const handleRemoveFile = (id: string) => {
-    setFiles((prev) => {
-      const remaining = prev.filter((file) => file.id !== id);
-      return remaining;
-    });
+    setFiles((prev) => prev.filter((file) => file.id !== id));
   };
 
   const validate = () => {
-    const result = dropzoneFormSchema.safeParse({
+    const result = projectBriefSchema.safeParse({
       fullName,
       email,
       service: selectedService,
-      budget: selectedBudget,
+      budget: selectedTimeline,
       description,
       files,
     });
@@ -208,9 +219,7 @@ export default function DropzoneForm01() {
       const nextErrors: Record<string, string> = {};
 
       for (const [key, msgs] of Object.entries(flattened.fieldErrors)) {
-        if (msgs?.[0]) {
-          nextErrors[key] = msgs[0];
-        }
+        if (msgs?.[0]) nextErrors[key] = msgs[0];
       }
 
       if (flattened.formErrors.length > 0 && !nextErrors.files) {
@@ -225,110 +234,135 @@ export default function DropzoneForm01() {
     return true;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
-    const submissionData = {
-      fullName,
-      email,
-      service: selectedService,
-      budget: selectedBudget,
-      description,
-      files: files.map((f) => ({ name: f.name, size: f.size, type: f.type })),
-    };
-
-    alert(`Form Data (before sending to server):\n\n${JSON.stringify(submissionData, null, 2)}`);
+    setIsSubmitting(true);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    setIsSubmitting(false);
+    setSubmittedEmail(email.trim());
   };
 
+  const handleReset = () => {
+    setFullName("");
+    setEmail("");
+    setSelectedService("");
+    setSelectedTimeline("");
+    setDescription("");
+    setFiles([]);
+    setErrors({});
+    setSubmittedEmail(null);
+  };
+
+  if (submittedEmail) {
+    return (
+      <div className="bg-card text-card-foreground mx-auto w-full max-w-xl rounded-3xl p-8 text-center shadow-none sm:p-12">
+        <div className="bg-muted mx-auto flex size-10 items-center justify-center rounded-full">
+          <Check aria-hidden="true" className="text-foreground size-5" />
+        </div>
+        <h2 className="text-foreground mt-4 text-xl font-medium tracking-tight">Brief sent</h2>
+        <p className="text-muted-foreground mt-1.5 text-sm">
+          Confirmation sent to {submittedEmail}.
+        </p>
+        <Button variant="outline" onClick={handleReset} className="mt-6 h-10 rounded-xl px-5">
+          New brief
+        </Button>
+      </div>
+    );
+  }
+
   return (
-    <div className="bg-card text-card-foreground mx-auto w-full max-w-2xl rounded-2xl p-4 shadow-none sm:rounded-3xl sm:p-8 md:p-12">
-      {/* Header */}
-      <div className="space-y-1.5 sm:space-y-2">
+    <div className="bg-card text-card-foreground mx-auto w-full max-w-xl rounded-3xl p-6 shadow-none sm:p-8 md:p-10">
+      <div className="space-y-1.5">
         <h2 className="text-foreground text-xl font-medium tracking-tight sm:text-2xl">
-          Project Brief & Asset Upload
+          Project brief
         </h2>
-        <p className="text-muted-foreground text-xs sm:text-sm">
-          Select your required deliverables, describe your product objectives, and drag and drop
-          reference assets or design specifications.
+        <p className="text-muted-foreground text-sm">
+          Share your scope and attach reference files.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4 sm:mt-8 sm:space-y-6">
-        {/* Contact Details */}
+      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="full-name" className="text-xs sm:text-sm">
-              Full Name
+          <div className="space-y-1.5">
+            <Label htmlFor={nameId} className="text-sm font-medium">
+              Name
             </Label>
             <Input
-              id="full-name"
-              placeholder="e.g. Alex Morgan"
+              id={nameId}
+              autoComplete="name"
+              placeholder="Alex Morgan"
               value={fullName}
+              aria-invalid={Boolean(errors.fullName)}
               onChange={(e) => {
                 setFullName(e.target.value);
-                if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: "" }));
+                clearError("fullName");
               }}
-              className="bg-muted/40 h-11 px-3.5 text-base shadow-none focus-visible:ring-1 sm:px-4 sm:text-sm"
+              className="bg-muted/60 h-11 rounded-xl border-0 px-3.5 text-sm shadow-none transition-colors focus-visible:ring-1"
             />
             {errors.fullName && <p className="text-destructive text-xs">{errors.fullName}</p>}
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="email" className="text-xs sm:text-sm">
-              Work Email
+          <div className="space-y-1.5">
+            <Label htmlFor={emailId} className="text-sm font-medium">
+              Email
             </Label>
             <Input
-              id="email"
+              id={emailId}
               type="email"
+              autoComplete="email"
+              spellCheck={false}
               placeholder="alex@company.com"
               value={email}
+              aria-invalid={Boolean(errors.email)}
               onChange={(e) => {
                 setEmail(e.target.value);
-                if (errors.email) setErrors((prev) => ({ ...prev, email: "" }));
+                clearError("email");
               }}
-              className="bg-muted/40 h-11 px-3.5 text-base shadow-none focus-visible:ring-1 sm:px-4 sm:text-sm"
+              className="bg-muted/60 h-11 rounded-xl border-0 px-3.5 text-sm shadow-none transition-colors focus-visible:ring-1"
             />
             {errors.email && <p className="text-destructive text-xs">{errors.email}</p>}
           </div>
         </div>
 
-        {/* Dropdown Zone: Two Dropdowns */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {/* Service Dropdown */}
-          <div className="space-y-2">
-            <Label className="text-xs sm:text-sm">Project Service</Label>
+          <div className="space-y-1.5">
+            <Label className="text-sm font-medium">Service</Label>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   type="button"
-                  variant="outline"
-                  className="bg-muted/40 hover:bg-muted/60 h-11 w-full justify-between px-3.5 text-xs font-normal shadow-none sm:px-4 sm:text-sm">
+                  variant="ghost"
+                  aria-invalid={Boolean(errors.service)}
+                  className="bg-muted/60 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-muted h-11 w-full justify-between rounded-xl px-3.5 text-sm font-normal shadow-none transition-colors">
                   <span
-                    className={
-                      selectedService
-                        ? "text-foreground truncate font-medium"
-                        : "text-muted-foreground truncate"
-                    }>
-                    {selectedService || "Select service domain..."}
+                    className={cn(
+                      "truncate",
+                      selectedService ? "text-foreground" : "text-muted-foreground",
+                    )}>
+                    {selectedService || "Select service"}
                   </span>
-                  <ChevronDown className="text-muted-foreground ml-2 size-4 shrink-0" />
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="text-muted-foreground ml-2 size-4 shrink-0"
+                  />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="start"
-                className="w-(--radix-dropdown-menu-trigger-width) max-w-[calc(100vw-2.5rem)] p-1 shadow-lg">
+                className="w-(--radix-dropdown-menu-trigger-width) max-w-[calc(100vw-2.5rem)] rounded-xl p-1 shadow-none">
                 {SERVICE_OPTIONS.map((service) => (
                   <DropdownMenuItem
                     key={service}
                     onClick={() => {
                       setSelectedService(service);
-                      if (errors.service) setErrors((prev) => ({ ...prev, service: "" }));
+                      clearError("service");
                     }}
-                    className="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-xs whitespace-normal sm:text-sm">
+                    className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm">
                     <span>{service}</span>
                     {selectedService === service && (
-                      <Check className="text-foreground size-4 shrink-0" />
+                      <Check aria-hidden="true" className="text-foreground size-4 shrink-0" />
                     )}
                   </DropdownMenuItem>
                 ))}
@@ -337,40 +371,42 @@ export default function DropzoneForm01() {
             {errors.service && <p className="text-destructive text-xs">{errors.service}</p>}
           </div>
 
-          {/* Budget & Timeline Dropdown */}
-          <div className="space-y-2">
-            <Label className="text-xs sm:text-sm">Timeline & Scope</Label>
+          <div className="space-y-1.5">
+            <Label className="text-sm font-medium">Timeline</Label>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   type="button"
-                  variant="outline"
-                  className="bg-muted/40 hover:bg-muted/60 h-11 w-full justify-between px-3.5 text-xs font-normal shadow-none sm:px-4 sm:text-sm">
+                  variant="ghost"
+                  aria-invalid={Boolean(errors.budget)}
+                  className="bg-muted/60 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-muted h-11 w-full justify-between rounded-xl px-3.5 text-sm font-normal shadow-none transition-colors">
                   <span
-                    className={
-                      selectedBudget
-                        ? "text-foreground truncate font-medium"
-                        : "text-muted-foreground truncate"
-                    }>
-                    {selectedBudget || "Select timeline..."}
+                    className={cn(
+                      "truncate",
+                      selectedTimeline ? "text-foreground" : "text-muted-foreground",
+                    )}>
+                    {selectedTimeline || "Select timeline"}
                   </span>
-                  <ChevronDown className="text-muted-foreground ml-2 size-4 shrink-0" />
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="text-muted-foreground ml-2 size-4 shrink-0"
+                  />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="start"
-                className="w-(--radix-dropdown-menu-trigger-width) max-w-[calc(100vw-2.5rem)] p-1 shadow-lg">
-                {BUDGET_OPTIONS.map((budget) => (
+                className="w-(--radix-dropdown-menu-trigger-width) max-w-[calc(100vw-2.5rem)] rounded-xl p-1 shadow-none">
+                {TIMELINE_OPTIONS.map((timeline) => (
                   <DropdownMenuItem
-                    key={budget}
+                    key={timeline}
                     onClick={() => {
-                      setSelectedBudget(budget);
-                      if (errors.budget) setErrors((prev) => ({ ...prev, budget: "" }));
+                      setSelectedTimeline(timeline);
+                      clearError("budget");
                     }}
-                    className="flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-xs whitespace-normal sm:text-sm">
-                    <span>{budget}</span>
-                    {selectedBudget === budget && (
-                      <Check className="text-foreground size-4 shrink-0" />
+                    className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm">
+                    <span>{timeline}</span>
+                    {selectedTimeline === timeline && (
+                      <Check aria-hidden="true" className="text-foreground size-4 shrink-0" />
                     )}
                   </DropdownMenuItem>
                 ))}
@@ -380,134 +416,119 @@ export default function DropzoneForm01() {
           </div>
         </div>
 
-        {/* Dropzone Area: Drag & Drop File Upload */}
-        <div className="space-y-2">
-          <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between">
-            <Label className="text-xs sm:text-sm">Supporting Assets & Guidelines</Label>
-            <span className="text-muted-foreground text-xs">Required (min 1 file, max 50MB)</span>
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <Label htmlFor={filesId} className="text-sm font-medium">
+              Files
+            </Label>
+            <span className="text-muted-foreground text-xs tabular-nums">
+              {files.length}/{MAX_FILES} max, 50 MB
+            </span>
           </div>
 
-          <input
-            ref={fileInputRef}
-            type="file"
-            multiple
-            accept=".pdf,.png,.jpg,.jpeg,.svg,.webp,.zip,.doc,.docx"
-            className="hidden"
-            onChange={(e) => {
-              handleProcessFiles(e.target.files);
-              if (fileInputRef.current) fileInputRef.current.value = "";
-            }}
-          />
-
-          <div
+          <label
+            htmlFor={filesId}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
-            onClick={() => fileInputRef.current?.click()}
-            className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-4 text-center transition-all duration-200 sm:rounded-2xl sm:p-6 md:p-8 ${
+            className={cn(
+              "has-[:focus-visible]:ring-ring/50 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed px-4 py-6 text-center transition-[color,background-color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] has-[:focus-visible]:ring-2",
               errors.files
-                ? "border-destructive/60 bg-destructive/5 hover:border-destructive"
+                ? "border-destructive/60 bg-destructive/5"
                 : isDragging
-                  ? "border-foreground bg-accent/30 scale-[1.01]"
-                  : "border-border hover:border-foreground/30 hover:bg-muted/30"
-            }`}>
-            <div className="bg-muted flex size-10 items-center justify-center rounded-md transition-transform duration-300 group-hover:scale-110 sm:size-12">
-              <UploadCloud
-                className={`size-5 sm:size-6 ${errors.files ? "text-destructive" : "text-foreground"}`}
-              />
-            </div>
-            <p className="text-foreground mt-2.5 text-xs font-medium sm:mt-3 sm:text-sm">
-              <span className="underline underline-offset-4">Click to browse</span> or drag and drop
-              files here
-            </p>
-            <p className="text-muted-foreground mt-1 text-[11px] sm:text-xs">
-              Supports PDF, PNG, JPG, SVG, DOC, or ZIP (up to 50MB per file)
-            </p>
-          </div>
+                  ? "border-foreground bg-accent"
+                  : "border-input bg-muted/40 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-muted/70",
+            )}>
+            <input
+              ref={fileInputRef}
+              id={filesId}
+              type="file"
+              multiple
+              accept=".pdf,.png,.jpg,.jpeg,.svg,.webp,.zip,.doc,.docx"
+              className="sr-only"
+              onChange={(e) => {
+                handleProcessFiles(e.target.files);
+                if (fileInputRef.current) fileInputRef.current.value = "";
+              }}
+            />
+            <Upload
+              aria-hidden="true"
+              className={cn("size-4", errors.files ? "text-destructive" : "text-muted-foreground")}
+            />
+            <p className="text-foreground mt-2 text-sm font-medium">Drop files or browse</p>
+            <p className="text-muted-foreground mt-0.5 text-xs">PDF, PNG, JPG, SVG, DOC, ZIP</p>
+          </label>
 
-          {errors.files && (
-            <p className="text-destructive mt-2 flex items-center gap-1.5 text-xs">
-              <AlertCircle className="size-3.5 shrink-0" />
-              {errors.files}
-            </p>
-          )}
+          {errors.files && <p className="text-destructive text-xs">{errors.files}</p>}
 
-          {/* Uploaded Files List */}
           {files.length > 0 && (
-            <div className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-1.5">
               {files.map((file) => (
-                <div
+                <li
                   key={file.id}
-                  className="bg-muted/40 hover:bg-muted/60 flex items-center justify-between gap-2 rounded-md p-2.5 transition-colors sm:p-3">
-                  <div className="flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden sm:gap-3">
-                    <div className="bg-background flex size-8 shrink-0 items-center justify-center rounded-md sm:size-9">
+                  className="bg-muted/60 flex items-center justify-between gap-3 rounded-xl px-3 py-2">
+                  <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                    <span className="bg-card flex size-8 shrink-0 items-center justify-center rounded-lg">
                       {getFileIcon(file.name)}
-                    </div>
+                    </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-foreground truncate text-xs font-medium sm:text-sm">
-                        {file.name}
-                      </p>
-                      <p className="text-muted-foreground text-[11px] sm:text-xs">{file.size}</p>
+                      <p className="text-foreground truncate text-sm font-medium">{file.name}</p>
+                      <p className="text-muted-foreground text-xs tabular-nums">{file.size}</p>
                     </div>
                   </div>
-
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleRemoveFile(file.id);
-                    }}
-                    className="text-muted-foreground hover:bg-background hover:text-foreground size-8 shrink-0 rounded-full active:scale-95"
+                    onClick={() => handleRemoveFile(file.id)}
+                    className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-card [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground size-8 shrink-0 rounded-lg"
                     aria-label={`Remove ${file.name}`}>
-                    <X className="size-4" />
+                    <X aria-hidden="true" className="size-4" />
                   </Button>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
 
-        {/* Textarea: Project Brief */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <Label htmlFor="description" className="text-xs sm:text-sm">
-              Project Scope & Requirements
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <Label htmlFor={briefId} className="text-sm font-medium">
+              Brief
             </Label>
-            <span className="text-muted-foreground text-xs">{description.length} / 500</span>
+            <span className="text-muted-foreground text-xs tabular-nums">
+              {description.length}/500
+            </span>
           </div>
           <Textarea
-            id="description"
+            id={briefId}
             rows={4}
             maxLength={500}
-            placeholder="Outline your product vision, key target audience, primary milestones, and must-have functionality..."
+            placeholder="Goals, key features, or constraints"
             value={description}
+            aria-invalid={Boolean(errors.description)}
             onChange={(e) => {
               setDescription(e.target.value);
-              if (errors.description) setErrors((prev) => ({ ...prev, description: "" }));
+              clearError("description");
             }}
-            className="bg-muted/40 p-3 text-base shadow-none focus-visible:ring-1 sm:text-sm"
+            className="bg-muted/60 resize-none rounded-xl border-0 p-3.5 text-sm shadow-none transition-colors focus-visible:ring-1"
           />
           {errors.description && <p className="text-destructive text-xs">{errors.description}</p>}
         </div>
 
-        {/* Submit Action */}
-        <div className="pt-2">
-          <Button
-            type="submit"
-            disabled={isSubmitting}
-            className="h-11 w-full text-sm font-medium shadow-none transition-transform active:scale-[0.98]">
-            {isSubmitting ? (
-              <>
-                <Loader2 className="mr-2 size-4 animate-spin" />
-                Sending Project Brief...
-              </>
-            ) : (
-              <>Submit</>
-            )}
-          </Button>
-        </div>
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="h-11 w-full rounded-xl text-sm font-medium shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
+          {isSubmitting ? (
+            <>
+              <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+              Sending...
+            </>
+          ) : (
+            "Send brief"
+          )}
+        </Button>
       </form>
     </div>
   );

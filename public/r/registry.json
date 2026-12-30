@@ -1817,14 +1817,14 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "project-brief-form",
       "type": "registry:block",
-      "title": "Project Brief and Asset Dropzone Form",
-      "description": "Full project request form featuring Zod validation, interactive dropdown selectors, drag-and-drop file upload zone, and real-time submission feedback.",
+      "title": "Project Brief Form",
+      "description": "Minimal project brief form with Zod validation, service and timeline selectors, and drag-and-drop file upload.",
       "registryDependencies": [
         "button",
+        "dropdown-menu",
         "input",
         "label",
-        "textarea",
-        "dropdown-menu"
+        "textarea"
       ],
       "dependencies": [
         "zod"

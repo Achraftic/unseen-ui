@@ -101,24 +101,24 @@ export function JobOnboardingFormSkeleton({ className }: BaseSkeletonProps) {
 
 export function DropzoneForm01Skeleton({ className }: BaseSkeletonProps) {
   return (
-    <SkeletonLayout className={className} maxWidth="max-w-[220px]" cardClassName="space-y-2 p-3.5">
-      <div className="space-y-0.5">
-        <div className="bg-foreground h-2.5 w-20 rounded-xs" />
+    <SkeletonLayout className={className} maxWidth="max-w-[220px]" cardClassName="space-y-2.5 p-4">
+      <div className="space-y-1">
+        <div className="bg-foreground h-2.5 w-16 rounded-xs" />
         <div className="bg-muted-foreground/40 h-1.5 w-28 rounded-xs" />
       </div>
       <div className="grid grid-cols-2 gap-1.5 pt-0.5">
-        <div className="border-border bg-muted/20 h-4.5 rounded-md border" />
-        <div className="border-border bg-muted/20 h-4.5 rounded-md border" />
+        <div className="bg-muted/60 h-5 rounded-md" />
+        <div className="bg-muted/60 h-5 rounded-md" />
       </div>
       <div className="grid grid-cols-2 gap-1.5">
-        <div className="border-border bg-muted/30 h-4.5 rounded-md border" />
-        <div className="border-border bg-muted/30 h-4.5 rounded-md border" />
+        <div className="bg-muted/60 h-5 rounded-md" />
+        <div className="bg-muted/60 h-5 rounded-md" />
       </div>
-      <div className="border-border bg-muted/15 flex h-10 w-full flex-col items-center justify-center rounded-md border border-dashed p-1">
+      <div className="border-input bg-muted/40 flex h-11 w-full flex-col items-center justify-center rounded-lg border border-dashed p-1">
         <div className="bg-muted-foreground/40 size-3 rounded-xs" />
-        <div className="bg-muted-foreground/30 mt-1 h-1 w-16 rounded-xs" />
+        <div className="bg-muted-foreground/30 mt-1 h-1 w-14 rounded-xs" />
       </div>
-      <div className="border-border bg-muted/20 h-6 w-full rounded-md border" />
+      <div className="bg-muted/60 h-8 w-full rounded-md" />
       <div className="bg-foreground h-5 w-full rounded-md" />
     </SkeletonLayout>
   );
