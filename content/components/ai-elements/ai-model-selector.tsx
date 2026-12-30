@@ -110,24 +110,27 @@ export function AiModelSelector({
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
         <Button
-          variant="outline"
+          variant="ghost"
           size="sm"
           className={cn(
-            "bg-card hover:bg-card/80 h-8 gap-1.5 px-2.5 text-xs shadow-2xs",
+            "h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+            isOpen
+              ? "bg-accent-strong text-foreground dark:bg-foreground/25 dark:text-foreground dark:ring-foreground/25 dark:ring-1"
+              : "bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 dark:ring-1",
             className,
           )}>
-          <SelectedModelIcon size={14} />
-          <span className="text-foreground font-medium">
+          <SelectedModelIcon size={14} className="shrink-0" />
+          <span className="font-medium">
             {currentModel.name}
-            <span className="text-muted-foreground/70 ml-1 text-xs">{effort}</span>
+            <span className="text-muted-foreground ml-1.5 text-xs font-normal">{effort}</span>
           </span>
-          <ChevronDown className="text-muted-foreground size-3" />
+          <ChevronDown aria-hidden="true" className="text-muted-foreground size-3.5 shrink-0" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
         align="end"
         side="top"
-        className="w-64 max-w-[calc(100vw-2rem)] p-2 pb-0 shadow-lg">
+        className="dark:border-foreground/15 w-64 max-w-[calc(100vw-2rem)] rounded-xl p-2 pb-1 shadow-none">
         <div className="space-y-1">
           {models.map((model) => {
             const isSelected = currentModel.id === model.id;
@@ -139,24 +142,26 @@ export function AiModelSelector({
                 key={model.id}
                 onClick={() => handleSelect(model)}
                 className={cn(
-                  "h-auto w-full cursor-pointer justify-between rounded-md px-2.5 py-2 text-left text-xs font-normal transition-colors",
-                  isSelected ? "bg-muted text-foreground font-medium" : "hover:bg-muted/50",
+                  "h-auto w-full cursor-pointer justify-between rounded-lg px-2.5 py-2 text-left text-xs font-normal transition-colors duration-150",
+                  isSelected
+                    ? "bg-secondary text-foreground font-medium"
+                    : "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary/70",
                 )}>
                 <div className="flex items-center gap-2.5">
-                  <div className="bg-muted/60 flex size-6 shrink-0 items-center justify-center rounded-md">
+                  <div className="bg-muted flex size-6 shrink-0 items-center justify-center rounded-md">
                     <ModelIcon size={14} />
                   </div>
                   <div>
                     <div className="text-foreground">{model.name}</div>
-                    <div className="text-muted-foreground text-[10px]">{model.provider}</div>
+                    <div className="text-muted-foreground text-xs">{model.provider}</div>
                   </div>
                 </div>
                 {isSelected ? (
-                  <Check className="text-primary size-3.5" />
+                  <Check aria-hidden="true" className="text-foreground size-3.5 shrink-0" />
                 ) : (
                   <Badge
-                    variant="outline"
-                    className="border-border/60 text-muted-foreground rounded-md py-0 text-[10px]">
+                    variant="secondary"
+                    className="text-muted-foreground rounded-md px-1.5 py-0 text-[11px] font-normal">
                     {model.badge}
                   </Badge>
                 )}
@@ -164,16 +169,22 @@ export function AiModelSelector({
             );
           })}
         </div>
-        <Separator />
+        <Separator className="my-2" />
         <DropdownMenu onOpenChange={(open) => setIsOpen(open)}>
           <DropdownMenuTrigger asChild>
-            <div className="hover:bg-muted my-2 flex cursor-pointer items-center justify-between gap-2 rounded-sm p-2 transition-colors ease-in-out">
-              <h4 className="text-foreground flex-1 text-xs font-medium tracking-wider">Effort</h4>
-              <p className="text-muted-foreground text-xs">{effort}</p>
-              <ChevronRight className="text-muted-foreground size-3.5" />
-            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              className="[@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary mb-1 flex h-9 w-full items-center justify-between gap-2 rounded-lg px-2.5 text-xs font-medium shadow-none transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
+              <span className="text-foreground flex-1 text-left">Effort</span>
+              <span className="text-muted-foreground font-normal">{effort}</span>
+              <ChevronRight aria-hidden="true" className="text-muted-foreground size-3.5" />
+            </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent side="bottom" align="end" className="w-48 p-1 shadow-lg">
+          <DropdownMenuContent
+            side="bottom"
+            align="end"
+            className="w-48 rounded-xl p-1 shadow-none">
             <DropdownMenuGroup>
               {EFFORT_LEVELS.map((level) => {
                 const isSelected = effort === level.value;
@@ -181,12 +192,14 @@ export function AiModelSelector({
                   <DropdownMenuItem
                     key={level.value}
                     onClick={() => setEffort(level.value)}
-                    className="flex cursor-pointer items-center justify-between rounded-sm px-2 py-2 text-xs">
+                    className="flex cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs">
                     <div>
                       <div className="text-foreground font-medium">{level.label}</div>
-                      <div className="text-muted-foreground text-[10px]">{level.description}</div>
+                      <div className="text-muted-foreground text-[11px]">{level.description}</div>
                     </div>
-                    {isSelected && <Check className="text-primary size-3.5" />}
+                    {isSelected && (
+                      <Check aria-hidden="true" className="text-foreground size-3.5 shrink-0" />
+                    )}
                   </DropdownMenuItem>
                 );
               })}

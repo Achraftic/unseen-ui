@@ -705,7 +705,7 @@ export function MessageScrollerButton({
         aria-label={isEnd ? "Jump to latest" : "Jump to top"}
         onClick={handleClick}
         className={cn(
-          "dark:bg-accent dark:text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong h-7 gap-1 rounded-full px-2.5 text-xs font-medium shadow-none transition-[color,background-color,opacity,transform,visibility] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-[opacity,visibility]",
+          "dark:bg-accent-strong dark:text-foreground dark:ring-foreground/15 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 h-7 gap-1 rounded-full px-2.5 text-xs font-medium shadow-none transition-[color,background-color,opacity,transform,visibility] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-[opacity,visibility] dark:ring-1",
           canScroll
             ? "pointer-events-auto visible translate-y-0 opacity-100"
             : cn(

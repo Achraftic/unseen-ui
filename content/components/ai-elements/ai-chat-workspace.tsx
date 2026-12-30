@@ -225,6 +225,7 @@ export default function ChatAssistant01() {
   const [effort, setEffort] = React.useState("Medium");
 
   const [isToolsOpen, setIsToolsOpen] = React.useState(false);
+  const [isListening, setIsListening] = React.useState(false);
   const [feedbackMessageId, setFeedbackMessageId] = React.useState<string | null>(null);
 
   const isMobile = useIsMobile();
@@ -367,6 +368,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
     setMessages((prev) => [...prev, userMessage]);
     setInputText("");
     setAttachedFiles([]);
+    setIsListening(false);
     triggerStreamResponse(currentInput);
   };
 
@@ -383,6 +385,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
     setConversations((prev) => [{ id: newId, title: "New chat", timestamp: "Now" }, ...prev]);
     setActiveChatId(newId);
     setMessages([]);
+    setIsListening(false);
     if (isMobile) setIsSidebarOpen(false);
   };
 
@@ -480,7 +483,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
             variant="ghost"
             size="sm"
             onClick={handleNewChat}
-            className="bg-card text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent mt-3 h-9 w-full justify-start gap-2 rounded-lg px-3 text-sm font-medium shadow-none transition-colors">
+            className="bg-card text-foreground dark:bg-accent-strong dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 mt-3 h-9 w-full justify-start gap-2 rounded-lg px-3 text-sm font-medium shadow-none transition-colors dark:ring-1">
             <Plus aria-hidden="true" className="size-4 shrink-0" />
             <span>New chat</span>
           </Button>
@@ -499,7 +502,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
               aria-label="Search conversations"
               autoComplete="off"
               spellCheck={false}
-              className="bg-card text-foreground placeholder:text-muted-foreground dark:bg-card h-9 rounded-lg border-0 pl-8 text-sm shadow-none focus-visible:ring-1"
+              className="bg-card text-foreground placeholder:text-muted-foreground dark:bg-card dark:ring-foreground/12 h-9 rounded-lg border-0 pl-8 text-sm shadow-none focus-visible:ring-1 dark:ring-1"
             />
           </div>
 
@@ -518,8 +521,8 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                       className={cn(
                         "group relative flex items-center rounded-lg transition-colors duration-150",
                         isActive
-                          ? "bg-card text-foreground dark:bg-accent"
-                          : "text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent/60 [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-card/70",
+                          ? "bg-card text-foreground dark:bg-accent dark:ring-foreground/10 dark:ring-1"
+                          : "text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong/60 [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-card",
                       )}>
                       <Button
                         type="button"
@@ -735,7 +738,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
 
         {/* Composer */}
         <div className="px-4 pt-2 pb-4 sm:px-6 sm:pb-5">
-          <div className="bg-secondary dark:bg-sidebar focus-within:ring-ring/40 mx-auto max-w-3xl rounded-2xl p-3 shadow-none transition-[box-shadow] duration-150 focus-within:ring-1">
+          <div className="bg-secondary dark:bg-sidebar dark:ring-foreground/12 focus-within:ring-ring/50 mx-auto max-w-3xl rounded-2xl p-3 shadow-none transition-[box-shadow] duration-150 focus-within:ring-1 dark:ring-1">
             {attachedFiles.length > 0 && (
               <div className="mb-2 flex flex-wrap gap-1.5">
                 {attachedFiles.map((file, idx) => (
@@ -776,7 +779,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
               name="prompt"
               aria-label="Message"
               autoComplete="off"
-              placeholder="Ask anything..."
+              placeholder={isListening ? "Listening..." : "Ask anything..."}
               className="text-foreground placeholder:text-muted-foreground w-full resize-none border-0 bg-transparent px-1.5 text-sm leading-relaxed outline-none focus:ring-0"
             />
 
@@ -789,7 +792,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                   onClick={() => fileInputRef.current?.click()}
                   title="Attach files"
                   aria-label="Attach files"
-                  className="bg-card text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground rounded-lg shadow-none">
+                  className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] dark:ring-1">
                   <Paperclip aria-hidden="true" className="size-4" />
                 </Button>
 
@@ -801,15 +804,21 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="bg-card text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium shadow-none">
-                      <ArchiveIcon aria-hidden="true" className="text-muted-foreground size-3.5" />
+                      aria-pressed={isToolsOpen}
+                      className={cn(
+                        "h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                        isToolsOpen
+                          ? "bg-accent-strong text-foreground dark:bg-foreground/25 dark:text-foreground dark:ring-foreground/25 dark:ring-1"
+                          : "bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 dark:ring-1",
+                      )}>
+                      <ArchiveIcon aria-hidden="true" className="size-3.5" />
                       <span>Tools</span>
                     </Button>
                   }
                 />
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <AiModelSelector
                   selectedModel={selectedModel}
                   onSelectModel={setSelectedModel}
@@ -821,20 +830,27 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                   <Button
                     type="button"
                     size="icon-sm"
-                    variant="destructive"
                     onClick={stopStream}
                     aria-label="Stop generating"
-                    className="rounded-lg shadow-none">
-                    <Square aria-hidden="true" className="size-3.5 fill-current" />
+                    title="Stop generating"
+                    className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
+                    <Square aria-hidden="true" className="size-3 fill-current" />
                   </Button>
                 ) : !inputText.trim() && attachedFiles.length === 0 ? (
                   <Button
                     type="button"
                     size="icon-sm"
                     variant="ghost"
-                    aria-label="Voice input"
-                    title="Voice input"
-                    className="bg-card text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground rounded-lg shadow-none">
+                    onClick={() => setIsListening((prev) => !prev)}
+                    aria-pressed={isListening}
+                    aria-label={isListening ? "Stop voice input" : "Voice input"}
+                    title={isListening ? "Stop voice input" : "Voice input"}
+                    className={cn(
+                      "h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                      isListening
+                        ? "bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90"
+                        : "bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 dark:ring-1",
+                    )}>
                     <Mic aria-hidden="true" className="size-4" />
                   </Button>
                 ) : (
@@ -843,7 +859,8 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                     size="icon-sm"
                     onClick={handleSendMessage}
                     aria-label="Send message"
-                    className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 rounded-lg shadow-none">
+                    title="Send message"
+                    className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
                     <ArrowUp aria-hidden="true" className="size-4" />
                   </Button>
                 )}

@@ -310,17 +310,17 @@ export default function PromptInput01() {
                                   </div>
                                 )}
                               </div>
-                              <div className="text-muted-foreground/60 flex items-center gap-1.5 px-1">
-                                <span className="text-[10px]">{msg.timestamp}</span>
+                              <div className="text-muted-foreground flex items-center gap-1.5 px-1">
+                                <span className="text-xs tabular-nums">{msg.timestamp}</span>
                                 <Button
                                   type="button"
                                   variant="ghost"
                                   size="icon-xs"
                                   onClick={() => handleCopy(msg.content, msg.id)}
-                                  className="text-muted-foreground hover:text-foreground size-6"
+                                  className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground size-6"
                                   aria-label="Copy prompt">
                                   {copiedId === msg.id ? (
-                                    <Check className="size-3 text-emerald-500" />
+                                    <Check className="text-foreground size-3" />
                                   ) : (
                                     <Copy className="size-3" />
                                   )}
@@ -334,8 +334,8 @@ export default function PromptInput01() {
                                   <MarkdownContent content={msg.content} />
                                 </div>
                               </div>
-                              <div className="text-muted-foreground/60 mt-1 flex items-center justify-between px-1">
-                                <span className="text-[10px]">{msg.timestamp}</span>
+                              <div className="text-muted-foreground mt-1 flex items-center justify-between px-1">
+                                <span className="text-xs tabular-nums">{msg.timestamp}</span>
                                 <Button
                                   type="button"
                                   variant="ghost"
@@ -357,9 +357,7 @@ export default function PromptInput01() {
 
                       {isTyping && messages[messages.length - 1]?.role === "user" && (
                         <div className="flex w-max max-w-[85%] items-center px-1 py-1">
-                          <p className="text-muted-foreground animate-pulse text-xs">
-                            Generating response&hellip;
-                          </p>
+                          <p className="text-muted-foreground text-xs">Generating response...</p>
                         </div>
                       )}
                     </MessageScrollerContent>
@@ -372,7 +370,7 @@ export default function PromptInput01() {
         </AnimatePresence>
 
         {/* Prompt Input Box */}
-        <div className="border-border bg-muted/40 mt-auto w-full rounded-xl border p-3 sm:p-4">
+        <div className="bg-secondary dark:bg-sidebar dark:ring-foreground/12 focus-within:ring-ring/50 mt-auto w-full rounded-2xl p-3 shadow-none transition-[box-shadow] duration-150 focus-within:ring-1 sm:p-4 dark:ring-1">
           <input
             ref={fileInputRef}
             type="file"
@@ -422,12 +420,12 @@ export default function PromptInput01() {
               <Button
                 type="button"
                 size="icon-sm"
-                variant="outline"
+                variant="ghost"
                 onClick={() => fileInputRef.current?.click()}
                 aria-label="Attach files"
                 title="Attach files"
-                className="bg-card text-foreground hover:bg-card/80 hover:text-foreground text-xs shadow-2xs">
-                <PaperclipIcon className="size-3.5" />
+                className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] dark:ring-1">
+                <PaperclipIcon aria-hidden="true" className="size-4" />
               </Button>
               <AiModelSelector
                 selectedModel={selectedModel}
@@ -438,51 +436,57 @@ export default function PromptInput01() {
               <Button
                 type="button"
                 size="icon-sm"
-                variant={webSearchEnabled ? "default" : "outline"}
+                variant="ghost"
                 onClick={() => setWebSearchEnabled((prev) => !prev)}
                 aria-pressed={webSearchEnabled}
                 aria-label={webSearchEnabled ? "Disable web search" : "Enable web search"}
                 title={webSearchEnabled ? "Web search enabled" : "Enable web search"}
                 className={cn(
-                  "text-xs shadow-2xs",
-                  !webSearchEnabled &&
-                    "bg-card text-foreground hover:bg-card/80 hover:text-foreground",
+                  "h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  webSearchEnabled
+                    ? "bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90"
+                    : "bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 dark:ring-1",
                 )}>
-                <Globe className="size-3.5" />
+                <Globe aria-hidden="true" className="size-4" />
               </Button>
             </div>
             <div className="flex items-center gap-1.5">
               <Button
                 type="button"
-                variant={isListening ? "secondary" : "ghost"}
+                variant="ghost"
                 size="icon-sm"
                 onClick={handleToggleVoice}
                 aria-pressed={isListening}
                 aria-label={isListening ? "Stop voice input" : "Start voice input"}
                 title={isListening ? "Stop voice input" : "Voice input"}
-                className={cn(isListening && "text-foreground animate-pulse")}>
-                <AudioLinesIcon className="size-4" />
+                className={cn(
+                  "h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  isListening
+                    ? "bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90"
+                    : "bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 dark:ring-1",
+                )}>
+                <AudioLinesIcon aria-hidden="true" className="size-4" />
               </Button>
               {isTyping ? (
                 <Button
                   type="button"
-                  variant="default"
                   size="icon-sm"
                   onClick={stopStreaming}
                   aria-label="Stop generating"
-                  title="Stop generating">
-                  <Square className="size-3 fill-current" />
+                  title="Stop generating"
+                  className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
+                  <Square aria-hidden="true" className="size-3 fill-current" />
                 </Button>
               ) : (
                 <Button
                   type="button"
-                  variant="default"
                   size="icon-sm"
                   disabled={!prompt.trim() && attachments.length === 0}
                   onClick={() => submitMessage(prompt)}
                   aria-label="Submit prompt"
-                  title="Send prompt">
-                  <ArrowUp />
+                  title="Send prompt"
+                  className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 h-8 w-8 rounded-lg shadow-none transition-[color,background-color,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
+                  <ArrowUp aria-hidden="true" className="size-4" />
                 </Button>
               )}
             </div>
@@ -526,14 +530,14 @@ export default function PromptInput01() {
                         type="button"
                         variant="ghost"
                         onClick={() => handleSuggestionClick(suggestion)}
-                        className="group text-muted-foreground hover:bg-muted/80 hover:text-foreground h-auto w-full items-center justify-start gap-3 rounded-xl p-3 text-left text-xs font-normal whitespace-normal transition-all active:scale-[0.98]">
-                        <div className="bg-muted/60 flex size-7 shrink-0 items-center justify-center rounded-lg transition-transform group-hover:scale-105">
+                        className="group text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground h-auto w-full items-center justify-start gap-3 rounded-xl p-3 text-left text-xs font-normal whitespace-normal transition-colors duration-150">
+                        <div className="bg-secondary flex size-7 shrink-0 items-center justify-center rounded-lg">
                           {suggestion.icon}
                         </div>
                         <span className="text-foreground flex-1 font-medium">
                           {suggestion.text}
                         </span>
-                        <ArrowRight className="size-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                        <ArrowRight className="size-3.5 -translate-x-1 opacity-0 transition-[transform,opacity] duration-150 group-hover:translate-x-0 group-hover:opacity-100" />
                       </Button>
                     </motion.div>
                   ))}

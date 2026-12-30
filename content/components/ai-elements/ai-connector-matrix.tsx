@@ -354,9 +354,9 @@ export default function AiConnectorMatrix({
 
                       <div className="flex shrink-0 items-center gap-2">
                         {app.connected ? (
-                          <span className="flex size-2 rounded-full bg-emerald-500 ring-2 ring-emerald-500/20" />
+                          <span className="bg-success ring-success/20 flex size-2 rounded-full ring-2" />
                         ) : (
-                          <span className="text-muted-foreground/60 text-[10px]">Off</span>
+                          <span className="text-muted-foreground text-[11px]">Off</span>
                         )}
 
                         <ChevronRight

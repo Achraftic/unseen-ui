@@ -274,28 +274,28 @@ export function FloatingChatButton({
                     <div className="flex flex-1 items-center gap-2">
                       <div className="relative flex items-center justify-center">
                         <Bea animated size={26} />
-                        <span className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full bg-emerald-500" />
+                        <span className="bg-success absolute -right-0.5 -bottom-0.5 size-2 rounded-full" />
                       </div>
                       <div>
                         <h4 className="text-foreground text-xs leading-tight font-medium">
                           Bea Assistant
                         </h4>
-                        <p className="text-muted-foreground text-[10px] leading-none">Online</p>
+                        <p className="text-muted-foreground text-[11px] leading-none">Online</p>
                       </div>
                     </div>
                     <Button
                       size="xs"
-                      variant="outline"
+                      variant="ghost"
                       onClick={handleNewSession}
-                      className="h-6 rounded-full px-2 text-[10px] shadow-none">
+                      className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 h-6 rounded-full px-2 text-[11px] shadow-none dark:ring-1">
                       {messages.length === 0 ? "Reset" : "New Session"}
                     </Button>
                     <Button
-                      variant="outline"
+                      variant="ghost"
                       size="icon-xs"
                       onClick={() => setIsOpen(false)}
                       aria-label="Close AI chat assistant"
-                      className="size-6 rounded-full shadow-none">
+                      className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 size-6 rounded-full shadow-none dark:ring-1">
                       <X className="size-3.5" />
                     </Button>
                   </div>
@@ -350,9 +350,7 @@ export function FloatingChatButton({
                               ))}
                               {isTyping && messages[messages.length - 1]?.sender === "user" && (
                                 <div className="flex w-max items-center px-1 py-1">
-                                  <p className="text-muted-foreground animate-pulse text-xs">
-                                    Thinking&hellip;
-                                  </p>
+                                  <p className="text-muted-foreground text-xs">Thinking...</p>
                                 </div>
                               )}
                             </MessageScrollerContent>
@@ -370,10 +368,10 @@ export function FloatingChatButton({
                       {SUGGESTIONS.map((suggestion) => (
                         <Button
                           key={suggestion}
-                          variant="secondary"
+                          variant="ghost"
                           size="xs"
                           onClick={() => handleSend(suggestion)}
-                          className="bg-card text-muted-foreground hover:bg-card/80 hover:text-card-foreground h-6 rounded-full px-2.5 text-[11px] shadow-xs">
+                          className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 h-6 rounded-full px-2.5 text-[11px] shadow-none dark:ring-1">
                           {suggestion}
                         </Button>
                       ))}
