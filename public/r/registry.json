@@ -306,9 +306,8 @@
       "name": "app-sidebar",
       "type": "registry:block",
       "title": "Application Dashboard Sidebar",
-      "description": "Collapsible application dashboard sidebar featuring expandable navigation items, compact rail toggle, animated width transitions, and responsive user profile.",
+      "description": "Collapsible application dashboard sidebar using shadcn's icon-rail transition, smooth drawer easing, tooltips, and minimal skeleton canvas.",
       "registryDependencies": [
-        "badge",
         "button",
         "sidebar"
       ],

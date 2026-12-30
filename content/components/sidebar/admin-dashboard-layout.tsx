@@ -126,7 +126,7 @@ const sidebarItems = [
 ];
 
 function NavUser() {
-  const { isMobile, state } = useSidebar();
+  const { isMobile } = useSidebar();
 
   return (
     <SidebarMenu>
@@ -137,32 +137,20 @@ function NavUser() {
             className="bg-sidebar-accent inset-shadow-sm dark:inset-shadow-white/5">
             <SidebarMenuButton
               size="lg"
-              className={cn(
-                "data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground",
-                state === "collapsed" && "justify-center p-0",
-              )}>
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground overflow-hidden">
               <Avatar className="size-8 shrink-0 rounded-lg grayscale">
                 <AvatarImage src="https://github.com/shadcn.png" alt="Alex Morgan" />
                 <AvatarFallback className="rounded-lg">AM</AvatarFallback>
               </Avatar>
 
-              <div
-                className={cn(
-                  "grid flex-1 text-left text-sm leading-tight",
-                  state === "collapsed" && "hidden",
-                )}>
+              <div className="grid min-w-0 flex-1 text-left text-sm leading-tight whitespace-nowrap transition-opacity duration-[220ms] ease-[cubic-bezier(0.32,0.72,0,1)] group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:opacity-0 motion-reduce:transition-none">
                 <span className="text-sidebar-foreground truncate text-xs font-medium">
                   Alex Morgan
                 </span>
                 <span className="text-muted-foreground truncate text-[10px]">alex@example.com</span>
               </div>
 
-              <MoreVertical
-                className={cn(
-                  "text-muted-foreground ml-auto size-4",
-                  state === "collapsed" && "hidden",
-                )}
-              />
+              <MoreVertical className="text-muted-foreground ml-auto size-4 shrink-0 transition-opacity duration-[220ms] ease-[cubic-bezier(0.32,0.72,0,1)] group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:opacity-0 motion-reduce:transition-none" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
 
@@ -232,14 +220,10 @@ function AppSidebar({
   const [searchQuery, setSearchQuery] = React.useState("");
 
   return (
-    <Sidebar collapsible="icon" className="relative h-full border-none">
-      <SidebarContent className="bg-sidebar border-none py-4 shadow-none">
-        <SidebarGroup>
-          <div
-            className={cn(
-              "flex items-center",
-              state === "collapsed" ? "mb-4 w-full justify-center" : "gap-2",
-            )}>
+    <Sidebar collapsible="icon" className="absolute inset-y-0 left-0 h-full border-none">
+      <SidebarContent className="bg-sidebar overflow-x-hidden border-none py-4 shadow-none">
+        <SidebarGroup className="p-2">
+          <div className="flex h-8 items-center gap-2 overflow-hidden">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-[#FB4623] text-white">
               <svg
                 viewBox="0 0 103.45 85.18"
@@ -264,25 +248,35 @@ function AppSidebar({
                 />
               </svg>
             </span>
-            <div className={cn("text-center text-lg", state === "collapsed" && "hidden")}>
-              <h2 className="text-sidebar-foreground font-normal">Admin Panel</h2>
-            </div>
+            <h2 className="text-sidebar-foreground min-w-0 truncate text-lg font-normal whitespace-nowrap transition-opacity duration-[220ms] ease-[cubic-bezier(0.32,0.72,0,1)] group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:opacity-0 motion-reduce:transition-none">
+              Admin Panel
+            </h2>
           </div>
 
           {/* Search Bar with SidebarInput */}
-          <div className={cn("mt-2 mb-5 w-full", state === "collapsed" && "hidden")}>
-            <SidebarGroup className="w-full p-0">
-              <SidebarGroupContent className="relative">
-                <SidebarInput
-                  id="search"
-                  placeholder="Search the docs..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-background text-foreground h-9 border-none pl-8 text-xs shadow-none"
-                />
-                <Search className="text-muted-foreground/60 pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 select-none" />
-              </SidebarGroupContent>
-            </SidebarGroup>
+          <div
+            aria-hidden={state === "collapsed"}
+            inert={state === "collapsed"}
+            className={cn(
+              "grid w-full transition-[grid-template-rows,opacity,margin] duration-[320ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+              state === "collapsed"
+                ? "pointer-events-none mt-2 mb-0 grid-rows-[0fr] opacity-0"
+                : "mt-4 mb-4 grid-rows-[1fr] opacity-100",
+            )}>
+            <div className="overflow-hidden">
+              <SidebarGroup className="w-full p-0">
+                <SidebarGroupContent className="relative">
+                  <SidebarInput
+                    id="search"
+                    placeholder="Search the docs..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="bg-background text-foreground h-9 border-none pl-8 text-xs shadow-none"
+                  />
+                  <Search className="text-muted-foreground/60 pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 select-none" />
+                </SidebarGroupContent>
+              </SidebarGroup>
+            </div>
           </div>
 
           {/* Menu Items with SidebarMenu & SidebarMenuButton */}
@@ -359,15 +353,15 @@ export default function SidebarDashboard01() {
   const [activeTab, setActiveTab] = React.useState("Home");
 
   return (
-    <div className="bg-sidebar text-sidebar-foreground relative w-full max-w-full overflow-hidden rounded-3xl">
+    <div className="bg-sidebar text-sidebar-foreground relative w-full max-w-full overflow-hidden rounded-xl">
       <SidebarProvider defaultOpen={true} className="min-h-[600px] sm:min-h-[880px]">
         <AppSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
-        <main className="bg-sidebar w-full flex-1 overflow-hidden">
+        <main className="bg-sidebar w-full min-w-0 flex-1 overflow-hidden">
           <Header />
 
           {/* Dashboard Container with Inset Shadow White */}
           <div className="mt-2 px-2 pb-4 sm:px-4">
-            <div className="bg-background @container min-h-[500px] rounded-3xl px-3.5 py-6 inset-shadow-sm inset-shadow-white sm:min-h-screen sm:rounded-4xl sm:px-6 md:px-10 dark:inset-shadow-white/20">
+            <div className="bg-background @container min-h-[500px] rounded-xl px-3.5 py-6 inset-shadow-sm inset-shadow-white sm:min-h-screen sm:rounded-2xl sm:px-6 md:px-10 dark:inset-shadow-white/20">
               <div className="space-y-4">
                 {/* Welcome Section */}
                 <div className="space-y-6">
