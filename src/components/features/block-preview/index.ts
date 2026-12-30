@@ -5,6 +5,7 @@ export * from "./block-preview-canvas";
 export * from "./block-code-panel";
 export * from "./block-usage-panel";
 export * from "./block-viewport-controls";
+export * from "./viewport-presets";
 export * from "./cli-command";
 export * from "./copy-button";
 export * from "./code-snippet";

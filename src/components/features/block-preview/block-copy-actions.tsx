@@ -16,7 +16,12 @@ import {
 import { generateBlockLlmPrompt } from "@/lib/block-usage";
 import { SITE_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import { ChatGptIcon, ClaudeIcon, CursorIcon, V0Icon } from "@/components/features/brand";
+import {
+  ChatGptIcon,
+  ClaudeIcon,
+  CursorIcon,
+  V0Icon,
+} from "@/components/features/brand/ai-chat-icons";
 
 export interface BlockCopyActionsProps {
   readonly block: {

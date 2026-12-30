@@ -5,13 +5,14 @@ import { BlockViewportControls } from "./block-viewport-controls";
 import { CliCommand } from "./cli-command";
 import { BlockCopyActions } from "./block-copy-actions";
 import type { BlockData } from "@/lib/registry";
+import type { ViewportPresetId } from "./viewport-presets";
 import { cn } from "@/lib/utils";
 
 export interface BlockPreviewToolbarProps {
   readonly block: BlockData;
   readonly cmd?: string;
-  readonly activeSize: number;
-  readonly onResizePreset: (sizePercent: number) => void;
+  readonly activePreset: ViewportPresetId;
+  readonly onSelectPreset: (preset: ViewportPresetId) => void;
   readonly onReload?: () => void;
   readonly className?: string;
 }
@@ -19,8 +20,8 @@ export interface BlockPreviewToolbarProps {
 export function BlockPreviewToolbar({
   block,
   cmd,
-  activeSize,
-  onResizePreset,
+  activePreset,
+  onSelectPreset,
   onReload,
   className = "",
 }: BlockPreviewToolbarProps) {
@@ -34,8 +35,8 @@ export function BlockPreviewToolbar({
         </TabsList>
 
         <BlockViewportControls
-          activeSize={activeSize}
-          onResizePreset={onResizePreset}
+          activePreset={activePreset}
+          onSelectPreset={onSelectPreset}
           blockName={block.name}
           onReload={onReload}
         />

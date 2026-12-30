@@ -3,17 +3,22 @@ import type { Metadata } from "next";
 import { Inter, La_Belle_Aurore, Geist, Geist_Mono, Merriweather } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
-import { GlobalLoadingProvider, SoundProvider } from "@/components/features/feedback";
+import { GlobalLoadingProvider } from "@/components/features/feedback/global-loading";
+import { SoundProvider } from "@/components/features/feedback/sound-provider";
 import { siteConfig } from "@/lib/site";
 
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
+  display: "swap",
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
+  display: "swap",
+  preload: false,
 });
 
 const inter = Inter({

@@ -3,7 +3,7 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { DocsSidebar } from "./docs-sidebar";
 import type { CategorySummary } from "@/lib/registry";
 import { MobileNav } from "../navigation";
-import { Logo } from "../brand";
+import Logo from "../brand/logo";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 

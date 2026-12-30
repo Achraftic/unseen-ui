@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Zap, Terminal, ChevronRight, Search, Blocks } from "lucide-react";
+import { BookOpen, Zap, Terminal, ChevronRight, Search } from "lucide-react";
 import type { CategorySummary } from "@/lib/registry";
 import { cn } from "@/lib/utils";
 import {
@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import { motion, useReducedMotion } from "motion/react";
-import { Logo } from "../brand";
+import Logo from "../brand/logo";
 import { siteConfig } from "@/lib/site";
 import { DocsThemeSwitcher } from "./docs-theme-switcher";
 

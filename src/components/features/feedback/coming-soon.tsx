@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 
-import { PrimaryBtn } from "@/components/features/brand";
+import { PrimaryBtn } from "@/components/features/brand/primary-btn";
 import { DotGrid } from "@/components/features/backgrounds";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";

@@ -9,6 +9,7 @@ import { BlockPreviewToolbar } from "./block-preview-toolbar";
 import { BlockPreviewCanvas } from "./block-preview-canvas";
 import { BlockCodePanel } from "./block-code-panel";
 import { BlockUsagePanel } from "./block-usage-panel";
+import { VIEWPORT_PRESETS, type ViewportPresetId } from "./viewport-presets";
 
 export interface BlockPreviewWrapperProps {
   readonly block: BlockData;
@@ -28,19 +29,32 @@ export function BlockPreviewWrapper({
   cmd,
 }: BlockPreviewWrapperProps) {
   const panelRef = React.useRef<PanelImperativeHandle>(null);
-  const [activeSize, setActiveSize] = React.useState<number>(100);
+
+  const [activePreset, setActivePreset] = React.useState<ViewportPresetId>("desktop");
+  const [useIframe, setUseIframe] = React.useState<boolean>(false);
   const [reloadKey, setReloadKey] = React.useState<number>(0);
+  const [iframeReloadSignal, setIframeReloadSignal] = React.useState<number>(0);
 
-  const handleResizePreset = (sizePercent: number) => {
-    setActiveSize(sizePercent);
-    // Crucial for react-resizable-panels: passing a percentage string (e.g. "65%")
-    // resizes the panel relative to the container. Numbers are interpreted as pixels.
-    panelRef.current?.resize(`${sizePercent}%`);
-  };
+  const handleSelectPreset = React.useCallback((presetId: ViewportPresetId) => {
+    setActivePreset(presetId);
+    if (presetId !== "desktop") {
+      setUseIframe(true);
+    }
+    // react-resizable-panels v4 accepts percentage ("100%") or pixel ("768px", "390px") strings.
+    panelRef.current?.resize(VIEWPORT_PRESETS[presetId].width);
+  }, []);
 
-  const handleReload = () => {
-    setReloadKey((prev) => prev + 1);
-  };
+  const handleActivateIframe = React.useCallback(() => {
+    setUseIframe(true);
+  }, []);
+
+  const handleReload = React.useCallback(() => {
+    if (useIframe) {
+      setIframeReloadSignal((prev) => prev + 1);
+    } else {
+      setReloadKey((prev) => prev + 1);
+    }
+  }, [useIframe]);
 
   return (
     <Tabs defaultValue="preview" className="w-full space-y-4">
@@ -51,8 +65,8 @@ export function BlockPreviewWrapper({
       <BlockPreviewToolbar
         block={block}
         cmd={cmd}
-        activeSize={activeSize}
-        onResizePreset={handleResizePreset}
+        activePreset={activePreset}
+        onSelectPreset={handleSelectPreset}
         onReload={handleReload}
       />
 
@@ -61,8 +75,12 @@ export function BlockPreviewWrapper({
         <BlockPreviewCanvas
           blockName={block.name}
           panelRef={panelRef}
-          onResize={setActiveSize}
+          initialPreset={activePreset}
+          useIframe={useIframe}
+          onActivateIframe={handleActivateIframe}
+          onPresetChange={setActivePreset}
           reloadKey={reloadKey}
+          iframeReloadSignal={iframeReloadSignal}
         />
       </TabsContent>
 

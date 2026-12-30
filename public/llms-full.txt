@@ -106,10 +106,10 @@ Total Blocks Available: 88
 
 ### Prompt Template Matrix (`prompt-template-matrix`)
 - Category: ai-elements
-- Description: Curated role preset matrix with temperature tuning slider and quick-switch system prompts.
+- Description: Compact, reusable system prompt preset list with calibrated temperature control and one-click reset.
 - Install Command: `npx shadcn@latest add @unseen-ui/prompt-template-matrix`
 - URL: https://unseen-ui.vercel.app/ai-elements/prompt-template-matrix
-- Registry Dependencies: badge
+- Registry Dependencies: button
 
 ### Auth Shell (`auth-shell`)
 - Category: auth
@@ -516,10 +516,11 @@ Total Blocks Available: 88
 
 ### Floating Pill Header (`floating-pill-header`)
 - Category: header
-- Description: Modern floating dual-pill navigation header with responsive mobile collapse menu and CTA button.
+- Description: Dual-capsule floating header with concentric pill geometry, sliding active indicator, synced theme toggle, and animated mobile sheet.
 - Install Command: `npx shadcn@latest add @unseen-ui/floating-pill-header`
 - URL: https://unseen-ui.vercel.app/header/floating-pill-header
 - Registry Dependencies: button
+- Dependencies: next-themes, motion
 
 ### Notification Center (`notification-center`)
 - Category: header
@@ -530,7 +531,7 @@ Total Blocks Available: 88
 
 ### Unified Navbar (`unified-navbar`)
 - Category: header
-- Description: Full-width seamless navigation bar with center links, search shortcut, and action buttons.
+- Description: Full-width navigation bar with active links, working Cmd+K search shortcut, quiet sign in, and animated mobile drawer.
 - Install Command: `npx shadcn@latest add @unseen-ui/unified-navbar`
 - URL: https://unseen-ui.vercel.app/header/unified-navbar
 - Registry Dependencies: button

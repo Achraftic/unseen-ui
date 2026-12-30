@@ -241,7 +241,9 @@ export default function AiChatWorkspace() {
   const [feedbackMessageId, setFeedbackMessageId] = React.useState<string | null>(null);
 
   const isMobile = useIsMobile();
-  const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = React.useState(
+    () => typeof window !== "undefined" && window.innerWidth >= 768,
+  );
   const [isSending, setIsSending] = React.useState(false);
   const [attachedFiles, setAttachedFiles] = React.useState<{ name: string; size: string }[]>([]);
   const [searchQuery, setSearchQuery] = React.useState("");

@@ -22,9 +22,9 @@ const CollapsibleContent = forwardRef<
       ref={ref}
       {...props}
       className={cn(
-        "CollapsibleContent overflow-hidden",
+        "overflow-hidden",
         mounted &&
-          "data-[state=closed]:animate-fd-collapsible-up data-[state=open]:animate-fd-collapsible-down",
+          "CollapsibleContent data-[state=closed]:animate-fd-collapsible-up data-[state=open]:animate-fd-collapsible-down",
         props.className,
       )}>
       {children}
