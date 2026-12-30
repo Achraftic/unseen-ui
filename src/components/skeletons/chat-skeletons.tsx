@@ -56,36 +56,45 @@ export function PromptInput01Skeleton({ className }: BaseSkeletonProps) {
 
 export function ChatAssistant01Skeleton({ className }: BaseSkeletonProps) {
   return (
-    <SkeletonLayout className={className} maxWidth="max-w-[240px]" cardClassName="flex p-0">
+    <SkeletonLayout
+      className={className}
+      maxWidth="max-w-[248px]"
+      cardClassName="flex overflow-hidden rounded-2xl p-0">
       {/* Mini sidebar wireframe */}
-      <div className="border-border bg-muted/40 w-16 space-y-1.5 border-r p-1.5">
-        <div className="border-border bg-background h-3 w-full rounded-md border" />
-        <div className="bg-muted-foreground/30 h-2 w-10 rounded-xs" />
-        <div className="bg-muted-foreground/20 h-2 w-12 rounded-xs" />
-        <div className="bg-muted-foreground/20 h-2 w-9 rounded-xs" />
+      <div className="bg-secondary dark:bg-sidebar w-18 shrink-0 space-y-2 p-2">
+        <div className="flex items-center justify-between">
+          <div className="bg-foreground/80 h-2 w-8 rounded-xs" />
+          <div className="bg-muted-foreground/40 size-2 rounded-xs" />
+        </div>
+        <div className="bg-card h-3.5 w-full rounded-md" />
+        <div className="space-y-1 pt-1">
+          <div className="bg-card dark:bg-accent h-3 w-full rounded-md" />
+          <div className="bg-muted-foreground/25 h-2 w-11 rounded-xs" />
+          <div className="bg-muted-foreground/20 h-2 w-10 rounded-xs" />
+        </div>
       </div>
 
       {/* Mini main chat area */}
-      <div className="flex flex-1 flex-col justify-between p-2">
+      <div className="bg-card flex flex-1 flex-col justify-between p-2.5">
         {/* Header */}
         <div className="flex items-center justify-between pb-1">
-          <div className="bg-foreground/80 h-2.5 w-14 rounded-xs" />
-          <div className="border-border bg-background h-3 w-10 rounded-full border" />
+          <div className="bg-foreground/80 h-2 w-14 rounded-xs" />
+          <div className="bg-muted-foreground/30 h-1.5 w-8 rounded-xs" />
         </div>
 
         {/* Messages */}
-        <div className="my-2 space-y-1.5">
-          <div className="bg-muted/80 ml-auto h-3 w-20 rounded-lg" />
-          <div className="border-border/50 bg-muted/20 space-y-1 rounded-lg border p-1">
-            <div className="bg-muted-foreground/40 h-2 w-12 rounded-xs" />
-            <div className="bg-foreground/70 h-2.5 w-24 rounded-xs" />
+        <div className="my-2 space-y-2">
+          <div className="bg-secondary dark:bg-accent ml-auto h-3.5 w-20 rounded-lg" />
+          <div className="space-y-1">
+            <div className="bg-muted-foreground/40 h-1.5 w-16 rounded-xs" />
+            <div className="bg-foreground/70 h-2 w-24 rounded-xs" />
           </div>
         </div>
 
-        {/* Bottom input */}
-        <div className="border-border bg-muted/30 flex items-center justify-between rounded-md border p-1">
-          <div className="bg-muted-foreground/40 h-2 w-14 rounded-xs" />
-          <div className="bg-foreground size-3.5 rounded-full" />
+        {/* Bottom composer */}
+        <div className="bg-secondary dark:bg-sidebar flex items-center justify-between rounded-lg p-1.5">
+          <div className="bg-muted-foreground/40 h-2 w-12 rounded-xs" />
+          <div className="bg-foreground size-3 rounded-sm" />
         </div>
       </div>
     </SkeletonLayout>

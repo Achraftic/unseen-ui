@@ -692,9 +692,8 @@ export function MessageScrollerButton({
   return (
     <div
       className={cn(
-        "pointer-events-none absolute right-4 bottom-4 z-10 transition-all duration-200",
-        !canScroll && "invisible translate-y-1 opacity-0",
-        canScroll && "pointer-events-auto translate-y-0 opacity-100",
+        "pointer-events-none absolute inset-x-0 z-10 flex justify-center",
+        isEnd ? "bottom-3" : "top-3",
       )}>
       <Button
         type="button"
@@ -702,17 +701,28 @@ export function MessageScrollerButton({
         size="sm"
         data-active={activeAttr}
         tabIndex={canScroll ? 0 : -1}
-        aria-label={isEnd ? "Scroll to latest messages" : "Scroll to earliest messages"}
+        aria-hidden={!canScroll}
+        aria-label={isEnd ? "Jump to latest" : "Jump to top"}
         onClick={handleClick}
         className={cn(
-          "h-8 gap-1.5 rounded-full px-3 text-xs font-normal shadow-none transition-all",
+          "dark:bg-accent dark:text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong h-7 gap-1 rounded-full px-2.5 text-xs font-medium shadow-none transition-[color,background-color,opacity,transform,visibility] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-[opacity,visibility]",
+          canScroll
+            ? "pointer-events-auto visible translate-y-0 opacity-100"
+            : cn(
+                "pointer-events-none invisible opacity-0",
+                isEnd ? "translate-y-1" : "-translate-y-1",
+              ),
           className,
         )}
         {...props}>
         {children ?? (
           <>
-            {isEnd ? <ArrowDown className="size-3.5" /> : <ArrowUp className="size-3.5" />}
-            <span>{isEnd ? "Jump to latest" : "Jump to earliest"}</span>
+            {isEnd ? (
+              <ArrowDown aria-hidden="true" className="size-3.5" />
+            ) : (
+              <ArrowUp aria-hidden="true" className="size-3.5" />
+            )}
+            <span>{isEnd ? "Latest" : "Top"}</span>
           </>
         )}
       </Button>

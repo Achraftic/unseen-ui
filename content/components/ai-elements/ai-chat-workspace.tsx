@@ -1,6 +1,6 @@
 /**
  * @title "AI Chatbot Workspace"
- * @description "Full-featured AI assistant with conversation history sidebar, model selector, expandable thought reasoning process, file attachments, and tactile prompt input."
+ * @description "Minimal AI assistant workspace with a high-contrast collapsible sidebar, model selector, reasoning inspector, attachments, and clean composer."
  */
 "use client";
 
@@ -22,7 +22,11 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -31,18 +35,14 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 
 import AiBranchingSwitcher from "./ai-branching-switcher";
 import { CitationBadge } from "./ai-citation-popover";
 import AiConnectorMatrix from "./ai-connector-matrix";
 import AiFeedbackModal from "./ai-feedback-modal";
-import AiModelSelector, { type AiModel, AI_MODELS } from "./ai-model-selector";
+import AiModelSelector, { AI_MODELS, type AiModel } from "./ai-model-selector";
 import AiReasoningInspector from "./ai-reasoning-inspector";
 
 const Logo = (props: React.SVGProps<SVGSVGElement>) => (
@@ -72,114 +72,98 @@ interface Message {
 }
 
 const INITIAL_CONVERSATIONS: Conversation[] = [
-  { id: "c1", title: "/goal Nightly E2E Test Suite", timestamp: "10m ago" },
-  { id: "c2", title: "/find-skills react performance", timestamp: "2h ago" },
-  { id: "c3", title: "/goal Migrate to Next.js 16", timestamp: "Yesterday" },
-  { id: "c4", title: "/find-skills tailwind v4 tokens", timestamp: "2d ago" },
+  { id: "c1", title: "Next.js 16 bundle audit", timestamp: "10m" },
+  { id: "c2", title: "React rendering review", timestamp: "2h" },
+  { id: "c3", title: "Tailwind v4 tokens", timestamp: "1d" },
+  { id: "c4", title: "E2E test suite setup", timestamp: "2d" },
 ];
 
 const INITIAL_MESSAGES: Message[] = [
   {
     id: "m1",
     role: "user",
-    content:
-      "/goal Find top-rated performance skills and audit Next.js 16 App Router bundle sizes overnight.",
+    content: "Audit our Next.js 16 App Router bundle size and recommend targeted improvements.",
     attachments: [{ name: "next.config.mjs", size: "2.4 KB" }],
   },
   {
     id: "m2",
     role: "assistant",
     thoughtSteps: [
-      "Triggered /goal autonomous execution pipeline for Next.js App Router performance.",
-      "Invoked /find-skills protocol to query the skills.sh leaderboard for React & Next.js [1].",
-      "Surfaced top-ranked skill: vercel-labs/agent-skills@react-best-practices (185K+ installs).",
-      "Automated skill installation via npx skills add and scheduled verification suite [2].",
+      "Inspected App Router layout and route segments for client bundle leaks [1].",
+      "Cross-referenced recommended optimizations for React 19 and Turbopack.",
+      "Summarized actionable bundle reductions and verification commands [2].",
     ],
     thoughtDuration: "2.3s",
     thoughtTokens: 764,
     branches: [
-      `### Autonomous Goal Execution Report (/goal)
+      `### Bundle Audit Summary
 
-I initiated an overnight autonomous session to locate the highest quality skills and audit your **Next.js 16 App Router** bundle [1].
+I audited your **Next.js 16 App Router** configuration and identified three quick wins [1].
 
-### Discovered Skills (/find-skills)
-| Skill Package | Installs | Source | Compatibility |
-| :--- | :--- | :--- | :--- |
-| \`vercel-labs/agent-skills@react-best-practices\` | 185K+ | Official (vercel-labs) | React 19, Turbopack [2] |
-| \`anthropics/skills@frontend-design\` | 120K+ | Official (anthropics) | Tailwind CSS v4, WCAG [3] |
-| \`core-web-vitals/audit-suite\` | 42K+ | Verified | App Router Streaming |
+| Area | Impact | Recommendation |
+| :--- | :--- | :--- |
+| \`lucide-react\` | Medium | Keep named imports for clean tree-shaking [2] |
+| Markdown parser | High | Render static documentation on the server [3] |
+| Client wrappers | Medium | Push \`"use client"\` down to interactive leaves |
 
----
-
-### Executed Actions
-1. **Installed Recommended Skill**:
+### Next Steps
+1. **Run the bundle analyzer**:
 \`\`\`bash
-npx skills add vercel-labs/agent-skills@react-best-practices -g -y
+pnpm exec next experimental-analyze
 \`\`\`
 
-2. **Bundle & Server Component Verification**:
-   - Validated streaming SSR boundaries with zero client bundle leaks [2].
-   - Configured speculative decoding and KV cache grounding to minimize time-to-first-token [1].
-   - Verified keyboard focus and screen reader semantics across all interactive controls [3].
+2. **Split heavy client panels**:
+   - Lazy-load modals, drawers, and syntax highlighters [2].
+   - Keep layout shells and static headers as Server Components [1].
+   - Verify keyboard focus and contrast across interactive states [3].`,
+      `### Core Web Vitals Focus
 
-3. **Scheduled Nightly /goal Runner**:
-   - The runner is active in the background and will execute automated regression tests nightly without blocking your workflow.`,
-      `### Alternative /goal Strategy (Direct Core Web Vitals)
+Targeted changes focused specifically on **LCP** and **CLS** for entry routes:
 
-Focused specifically on **LCP** and **CLS** minimization for high-traffic entry pages:
+- **Static shell**: Convert top navigation wrappers into Server Components [2].
+- **Payload reduction**: Trim client JS by moving syntax highlighting to build time.
 
-- **Installed Package**: \`core-web-vitals/audit-suite\`
-- **Optimization**: Converted static shell elements into zero-JS Server Components [2].
-- **Result**: Reduced initial JavaScript payload by 42 KB across all category routes.
-
-To run an instant verification:
 \`\`\`bash
-npx skills run react-best-practices --target=app/
+pnpm build
 \`\`\``,
-      `### Alternative /goal Strategy (Multi-Skill Pipeline)
+      `### Incremental Rollout
 
-A layered pipeline combining design system conformance with automated performance reviews:
+Pair performance audits with automated checks before merging:
 
-1. \`vercel-labs/agent-skills@react-best-practices\` (Performance & Turbopack)
-2. \`anthropics/skills@frontend-design\` (Semantic OKLCH & Accessible Tokens [3])
+1. Server Component boundary audit (Turbopack)
+2. Accessible color and contrast verification [3]
 
-Both skills are configured to run automatically before each git commit.`,
+Both run cleanly inside standard CI checks.`,
     ],
     activeBranchIndex: 0,
-    content: `### Autonomous Goal Execution Report (/goal)
+    content: `### Bundle Audit Summary
 
-I initiated an overnight autonomous session to locate the highest quality skills and audit your **Next.js 16 App Router** bundle [1].
+I audited your **Next.js 16 App Router** configuration and identified three quick wins [1].
 
-### Discovered Skills (/find-skills)
-| Skill Package | Installs | Source | Compatibility |
-| :--- | :--- | :--- | :--- |
-| \`vercel-labs/agent-skills@react-best-practices\` | 185K+ | Official (vercel-labs) | React 19, Turbopack [2] |
-| \`anthropics/skills@frontend-design\` | 120K+ | Official (anthropics) | Tailwind CSS v4, WCAG [3] |
-| \`core-web-vitals/audit-suite\` | 42K+ | Verified | App Router Streaming |
+| Area | Impact | Recommendation |
+| :--- | :--- | :--- |
+| \`lucide-react\` | Medium | Keep named imports for clean tree-shaking [2] |
+| Markdown parser | High | Render static documentation on the server [3] |
+| Client wrappers | Medium | Push \`"use client"\` down to interactive leaves |
 
----
-
-### Executed Actions
-1. **Installed Recommended Skill**:
+### Next Steps
+1. **Run the bundle analyzer**:
 \`\`\`bash
-npx skills add vercel-labs/agent-skills@react-best-practices -g -y
+pnpm exec next experimental-analyze
 \`\`\`
 
-2. **Bundle & Server Component Verification**:
-   - Validated streaming SSR boundaries with zero client bundle leaks [2].
-   - Configured speculative decoding and KV cache grounding to minimize time-to-first-token [1].
-   - Verified keyboard focus and screen reader semantics across all interactive controls [3].
-
-3. **Scheduled Nightly /goal Runner**:
-   - The runner is active in the background and will execute automated regression tests nightly without blocking your workflow.`,
+2. **Split heavy client panels**:
+   - Lazy-load modals, drawers, and syntax highlighters [2].
+   - Keep layout shells and static headers as Server Components [1].
+   - Verify keyboard focus and contrast across interactive states [3].`,
   },
 ];
 
 const SUGGESTIONS = [
-  "/goal Set up automated regression suite",
-  "/find-skills react performance",
-  "/find-skills pr review",
-  "/goal Audit WCAG accessibility",
+  "Audit bundle size",
+  "Review component accessibility",
+  "Refactor state updates",
+  "Draft API route tests",
 ];
 
 function parseCitations(children: React.ReactNode): React.ReactNode {
@@ -217,10 +201,14 @@ function MarkdownContent({ content }: { content: string }) {
         li: ({ children }) => <li>{parseCitations(children)}</li>,
         strong: ({ children }) => <strong>{parseCitations(children)}</strong>,
         table: ({ children }) => (
-          <div className="my-2 overflow-x-auto">
+          <div className="my-3 overflow-x-auto">
             <table className="w-full text-left text-xs">{children}</table>
           </div>
         ),
+        th: ({ children }) => (
+          <th className="text-muted-foreground pr-4 pb-2 font-medium">{children}</th>
+        ),
+        td: ({ children }) => <td className="py-1.5 pr-4">{children}</td>,
       }}>
       {content}
     </ReactMarkdown>
@@ -237,7 +225,6 @@ export default function ChatAssistant01() {
   const [effort, setEffort] = React.useState("Medium");
 
   const [isToolsOpen, setIsToolsOpen] = React.useState(false);
-
   const [feedbackMessageId, setFeedbackMessageId] = React.useState<string | null>(null);
 
   const isMobile = useIsMobile();
@@ -248,73 +235,111 @@ export default function ChatAssistant01() {
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const streamTimerRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
+  const streamDelayRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   React.useEffect(() => {
     setIsSidebarOpen(!isMobile);
   }, [isMobile]);
 
-  const filteredConversations = React.useMemo(
-    () => conversations.filter((c) => c.title.toLowerCase().includes(searchQuery.toLowerCase())),
-    [conversations, searchQuery],
+  React.useEffect(() => {
+    if (!isMobile || !isSidebarOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsSidebarOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMobile, isSidebarOpen]);
+
+  React.useEffect(() => {
+    return () => {
+      if (streamDelayRef.current) clearTimeout(streamDelayRef.current);
+      if (streamTimerRef.current) clearInterval(streamTimerRef.current);
+    };
+  }, []);
+
+  const filteredConversations = React.useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return conversations;
+    return conversations.filter((c) => c.title.toLowerCase().includes(query));
+  }, [conversations, searchQuery]);
+
+  const activeConversation = React.useMemo(
+    () => conversations.find((c) => c.id === activeChatId),
+    [conversations, activeChatId],
   );
 
+  const stopStream = () => {
+    if (streamDelayRef.current) {
+      clearTimeout(streamDelayRef.current);
+      streamDelayRef.current = null;
+    }
+    if (streamTimerRef.current) {
+      clearInterval(streamTimerRef.current);
+      streamTimerRef.current = null;
+    }
+    setIsSending(false);
+  };
+
   const triggerStreamResponse = (promptQuery: string) => {
+    stopStream();
     setIsSending(true);
 
     const streamId = `assistant-${Date.now()}`;
-
     const thoughtSteps = [
-      `Parsed query intent using ${selectedModel.name} (${selectedModel.provider}) with ${effort} reasoning effort.`,
-      `Queried skills.sh leaderboard and retrieved verified skill signatures [1] for "${promptQuery.slice(0, 28)}".`,
-      `Configured autonomous /goal pipeline with type-safe parameters [2].`,
+      `Parsed request using ${selectedModel.name} (${effort} effort).`,
+      `Reviewed relevant context for "${promptQuery.slice(0, 32)}" [1].`,
+      "Prepared structured answer with verification steps [2].",
     ];
 
-    const responseOption1 = `### Autonomous Workflow Execution (/goal)
+    const responseOption1 = `### Summary
 
-Processing request under **${selectedModel.name}** (${effort} reasoning effort) [1]:
+Handled request with **${selectedModel.name}** (${effort} effort) [1]:
 
-- **Target Query**: \`${promptQuery.trim() || "/find-skills react performance"}\`
-- **Grounded Verification**: Scanned official repositories and verified package reputations [2].
-
-\`\`\`bash
-# Install verified skill
-npx skills add vercel-labs/agent-skills@react-best-practices -g -y
-\`\`\`
-
-All dependencies are verified compatible with **React 19** and **Next.js 16 App Router** [3]. The background runner will continue autonomous execution until the goal is fully achieved.`;
-
-    const responseOption2 = `### Alternative Execution Path (Targeted Audit)
-
-Applies fine-grained linting and bundle inspections without modifying system packages:
+- **Prompt**: \`${promptQuery.trim() || "Audit bundle size"}\`
+- **Check**: Verified imports, boundaries, and accessibility [2].
 
 \`\`\`bash
-npx skills find ${promptQuery.slice(0, 16) || "performance"} --owner vercel-labs
+pnpm exec tsc --noEmit
 \`\`\`
 
-Cross-referenced against verified App Router architectural guidelines [2].`;
+All checks align with **React 19** and **Next.js 16** conventions [3].`;
 
-    const responseOption3 = `### Alternative Execution Path (Multi-Agent Teamwork)
+    const responseOption2 = `### Quick Audit
 
-Dispatches subagents in parallel to concurrently verify performance, accessibility [3], and type safety.`;
+Focused pass on layout and client JS weight:
 
-    const assistantPlaceholder: Message = {
-      id: streamId,
-      role: "assistant",
-      thoughtSteps,
-      thoughtDuration: "2.1s",
-      thoughtTokens: 612,
-      branches: [responseOption1, responseOption2, responseOption3],
-      activeBranchIndex: 0,
-      content: "",
-    };
+\`\`\`bash
+pnpm build
+\`\`\`
 
-    setMessages((prev) => [...prev, assistantPlaceholder]);
+Keep heavy client modules isolated behind dynamic imports [2].`;
 
-    setTimeout(() => {
+    const responseOption3 = `### Verification Checklist
+
+- Check contrast ratios on light and dark surfaces [3]
+- Confirm keyboard navigation and focus rings
+- Verify zero TypeScript or lint errors`;
+
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: streamId,
+        role: "assistant",
+        thoughtSteps,
+        thoughtDuration: "2.1s",
+        thoughtTokens: 612,
+        branches: [responseOption1, responseOption2, responseOption3],
+        activeBranchIndex: 0,
+        content: "",
+      },
+    ]);
+
+    streamDelayRef.current = setTimeout(() => {
       const tokens = responseOption1.split(" ");
       let tokenIndex = 0;
 
-      const timer = setInterval(() => {
+      streamTimerRef.current = setInterval(() => {
         tokenIndex += 2;
         const currentSlice = tokens.slice(0, tokenIndex).join(" ");
         setMessages((prev) =>
@@ -322,66 +347,58 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
         );
 
         if (tokenIndex >= tokens.length) {
-          clearInterval(timer);
-          setIsSending(false);
+          stopStream();
         }
       }, 30);
-    }, 450);
+    }, 350);
   };
 
   const handleSendMessage = () => {
     if (isSending || (!inputText.trim() && attachedFiles.length === 0)) return;
 
+    const currentInput = inputText.trim();
     const userMessage: Message = {
       id: `user-${Date.now()}`,
       role: "user",
-      content: inputText.trim(),
+      content: currentInput,
       attachments: attachedFiles.length > 0 ? [...attachedFiles] : undefined,
     };
 
     setMessages((prev) => [...prev, userMessage]);
-    const currentInput = inputText.trim();
     setInputText("");
     setAttachedFiles([]);
-
     triggerStreamResponse(currentInput);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      if (!isSending) {
-        handleSendMessage();
-      }
+      if (!isSending) handleSendMessage();
     }
   };
 
   const handleNewChat = () => {
+    stopStream();
     const newId = `c-${Date.now()}`;
-    const newConv: Conversation = {
-      id: newId,
-      title: "New Conversation",
-      timestamp: "Just now",
-    };
-    setConversations((prev) => [newConv, ...prev]);
+    setConversations((prev) => [{ id: newId, title: "New chat", timestamp: "Now" }, ...prev]);
     setActiveChatId(newId);
     setMessages([]);
-    if (isMobile) {
-      setIsSidebarOpen(false);
-    }
+    if (isMobile) setIsSidebarOpen(false);
   };
 
-  const handleDeleteConversation = (id: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    setConversations((prev) => prev.filter((c) => c.id !== id));
-    if (activeChatId === id) {
-      const remaining = conversations.filter((c) => c.id !== id);
-      if (remaining.length > 0) {
-        setActiveChatId(remaining[0].id);
-      } else {
-        setMessages([]);
+  const handleDeleteConversation = (id: string) => {
+    setConversations((prev) => {
+      const remaining = prev.filter((c) => c.id !== id);
+      if (activeChatId === id) {
+        if (remaining.length > 0) {
+          setActiveChatId(remaining[0].id);
+        } else {
+          setActiveChatId("");
+          setMessages([]);
+        }
       }
-    }
+      return remaining;
+    });
   };
 
   const handleCopy = (text: string, id: string) => {
@@ -391,13 +408,13 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
   };
 
   const handleFileAttach = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      const files = Array.from(e.target.files).map((f) => ({
-        name: f.name,
-        size: `${Math.round(f.size / 1024)} KB`,
-      }));
-      setAttachedFiles((prev) => [...prev, ...files]);
-    }
+    if (!e.target.files) return;
+    const files = Array.from(e.target.files).map((f) => ({
+      name: f.name,
+      size: `${Math.max(1, Math.round(f.size / 1024))} KB`,
+    }));
+    setAttachedFiles((prev) => [...prev, ...files]);
+    e.target.value = "";
   };
 
   const handleBranchChange = (messageId: string, newBranchIndex: number) => {
@@ -416,138 +433,153 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
   };
 
   return (
-    <div className="bg-background relative mx-auto flex w-full overflow-hidden rounded-2xl sm:h-[780px]">
+    <div className="bg-card text-card-foreground relative mx-auto flex h-[680px] w-full overflow-hidden rounded-3xl shadow-none sm:h-[760px]">
       {/* Mobile Drawer Backdrop */}
       {isMobile && isSidebarOpen && (
         <div
-          role="button"
-          tabIndex={0}
+          aria-hidden="true"
           onClick={() => setIsSidebarOpen(false)}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") setIsSidebarOpen(false);
-          }}
-          className="absolute inset-0 z-20 bg-black/50 backdrop-blur-xs"
-          aria-label="Close conversation sidebar"
+          className="bg-foreground/25 dark:bg-background/70 absolute inset-0 z-20 transition-opacity duration-200"
         />
       )}
 
-      {/* ── Left Sidebar (Desktop Static / Mobile Drawer) ── */}
+      {/* Sidebar */}
       <aside
+        aria-label="Conversation history"
+        aria-hidden={!isSidebarOpen}
+        inert={!isSidebarOpen}
         className={cn(
-          "rounded-xl transition-all duration-300 motion-reduce:transition-none",
+          "bg-secondary dark:bg-sidebar flex flex-col overflow-hidden",
           isMobile
-            ? "bg-card text-card-foreground absolute inset-y-0 left-0 z-30 flex w-72 max-w-[85%] flex-col p-3 shadow-2xl"
-            : "bg-muted/40 static flex w-64 shrink-0 flex-col p-3",
-          isMobile && (isSidebarOpen ? "translate-x-0" : "pointer-events-none -translate-x-full"),
-          !isMobile &&
-            !isSidebarOpen &&
-            "pointer-events-none w-0 overflow-hidden border-r-0 p-0 opacity-0",
+            ? "absolute inset-y-0 left-0 z-30 w-68 max-w-[82%] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+            : "shrink-0 transition-[width,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+          isMobile && (isSidebarOpen ? "translate-x-0" : "-translate-x-full"),
+          !isMobile && (isSidebarOpen ? "w-64 opacity-100" : "w-0 opacity-0"),
         )}>
-        {/* Sidebar Header */}
-        <div className="flex flex-col items-center justify-between gap-2 pb-3">
+        <div className="flex h-full w-64 shrink-0 flex-col p-3">
+          {/* Sidebar Header */}
+          <div className="flex h-9 items-center justify-between px-1.5">
+            <div className="flex items-center gap-2">
+              <Logo aria-hidden="true" className="text-foreground size-4 shrink-0" />
+              <span className="text-foreground text-sm font-medium tracking-tight">Assistant</span>
+            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              onClick={() => setIsSidebarOpen(false)}
+              className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-card rounded-lg"
+              aria-label="Close sidebar">
+              <PanelLeftClose aria-hidden="true" className="size-4" />
+            </Button>
+          </div>
+
+          {/* Primary Sidebar Action */}
           <Button
+            type="button"
             variant="ghost"
-            size="icon-sm"
-            onClick={() => setIsSidebarOpen(false)}
-            className="self-end transition-transform active:scale-95"
-            aria-label="Close sidebar">
-            <PanelLeftClose className="size-3.5" />
-          </Button>
-          <Button
-            onClick={handleNewChat}
-            variant="outline"
             size="sm"
-            className="border-border/60 bg-background/80 hover:bg-background w-full justify-start gap-2 font-normal transition-transform active:scale-[0.98]">
-            <Plus className="text-foreground size-4" />
-            <span>New Chat</span>
+            onClick={handleNewChat}
+            className="bg-card text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent mt-3 h-9 w-full justify-start gap-2 rounded-lg px-3 text-sm font-medium shadow-none transition-colors">
+            <Plus aria-hidden="true" className="size-4 shrink-0" />
+            <span>New chat</span>
           </Button>
-        </div>
 
-        {/* Search Chats */}
-        <div className="relative mb-3">
-          <Search
-            aria-hidden="true"
-            className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 select-none"
-          />
-          <Input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search conversations…"
-            aria-label="Search conversations"
-            autoComplete="off"
-            spellCheck={false}
-            className="pl-8"
-          />
-        </div>
+          {/* Search */}
+          <div className="relative mt-2">
+            <Search
+              aria-hidden="true"
+              className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2"
+            />
+            <Input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search"
+              aria-label="Search conversations"
+              autoComplete="off"
+              spellCheck={false}
+              className="bg-card text-foreground placeholder:text-muted-foreground dark:bg-card h-9 rounded-lg border-0 pl-8 text-sm shadow-none focus-visible:ring-1"
+            />
+          </div>
 
-        {/* Conversation List */}
-        <div className="flex-1 overflow-y-auto pr-1">
-          <span className="text-muted-foreground mb-2 block px-2 text-[11px] font-medium tracking-wider uppercase">
-            Recent Chats
-          </span>
-          <div className="space-y-1">
-            {filteredConversations.map((conv) => {
-              const isActive = activeChatId === conv.id;
-              return (
-                <div
-                  key={conv.id}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => {
-                    setActiveChatId(conv.id);
-                    if (isMobile) {
-                      setIsSidebarOpen(false);
-                    }
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActiveChatId(conv.id);
-                      if (isMobile) {
-                        setIsSidebarOpen(false);
-                      }
-                    }
-                  }}
-                  className={cn(
-                    "group focus-visible:ring-ring flex cursor-pointer items-center justify-between rounded-md px-2.5 py-2 text-xs transition-colors focus-visible:ring-1 focus-visible:outline-none",
-                    isActive
-                      ? "border-border/60 bg-background text-foreground border font-medium"
-                      : "text-muted-foreground hover:bg-background/60 hover:text-foreground",
-                  )}>
-                  <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate">{conv.title}</span>
-                    <span className="text-muted-foreground/70 text-[10px]">{conv.timestamp}</span>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={(e) => handleDeleteConversation(conv.id, e)}
-                    aria-label={`Delete conversation ${conv.title}`}
-                    className="hover:text-destructive size-6 p-0 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100 active:scale-90">
-                    <Trash2 className="size-3" />
-                  </Button>
-                </div>
-              );
-            })}
+          {/* Conversation List */}
+          <div className="mt-5 flex-1 overflow-y-auto">
+            <p className="text-muted-foreground mb-1.5 px-2 text-xs font-medium">Recent</p>
+            {filteredConversations.length === 0 ? (
+              <p className="text-muted-foreground px-2 py-4 text-xs">No matching chats</p>
+            ) : (
+              <ul className="space-y-0.5">
+                {filteredConversations.map((conv) => {
+                  const isActive = activeChatId === conv.id;
+                  return (
+                    <li
+                      key={conv.id}
+                      className={cn(
+                        "group relative flex items-center rounded-lg transition-colors duration-150",
+                        isActive
+                          ? "bg-card text-foreground dark:bg-accent"
+                          : "text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent/60 [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-card/70",
+                      )}>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        onClick={() => {
+                          setActiveChatId(conv.id);
+                          if (isMobile) setIsSidebarOpen(false);
+                        }}
+                        className={cn(
+                          "h-9 min-w-0 flex-1 justify-between gap-2 rounded-lg px-2.5 text-left text-sm font-normal hover:bg-transparent",
+                          isActive
+                            ? "text-foreground font-medium"
+                            : "hover:text-foreground text-current",
+                        )}>
+                        <span className="truncate">{conv.title}</span>
+                        <span className="text-muted-foreground shrink-0 text-xs tabular-nums transition-opacity group-focus-within:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-0">
+                          {conv.timestamp}
+                        </span>
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-xs"
+                        onClick={() => handleDeleteConversation(conv.id)}
+                        aria-label={`Delete ${conv.title}`}
+                        className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-destructive dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background absolute right-1.5 size-6 rounded-md opacity-0 transition-opacity group-focus-within:opacity-100 focus-visible:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100">
+                        <Trash2 aria-hidden="true" className="size-3.5" />
+                      </Button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
         </div>
       </aside>
 
-      {/* ── Main Chat Area ── */}
-      <main className="bg-background flex flex-1 flex-col overflow-hidden">
-        {/* Top Navbar */}
-        <div className="absolute top-2 left-2 z-10 flex items-center gap-2">
-          {(isMobile || !isSidebarOpen) && (
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => setIsSidebarOpen(true)}
-              aria-label="Open conversation history"
-              className="transition-transform active:scale-95">
-              <PanelLeftOpen className="size-3.5" />
-            </Button>
-          )}
+      {/* Main Chat Area */}
+      <main className="bg-card flex min-w-0 flex-1 flex-col overflow-hidden">
+        {/* Top Bar */}
+        <div className="flex h-12 shrink-0 items-center justify-between gap-3 px-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-2">
+            {(isMobile || !isSidebarOpen) && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                onClick={() => setIsSidebarOpen(true)}
+                aria-label="Open sidebar"
+                className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background rounded-lg">
+                <PanelLeftOpen aria-hidden="true" className="size-4" />
+              </Button>
+            )}
+            <p className="text-foreground truncate text-sm font-medium">
+              {activeConversation?.title ?? "New chat"}
+            </p>
+          </div>
+          <span className="text-muted-foreground hidden shrink-0 text-xs sm:inline">
+            {selectedModel.name}
+          </span>
         </div>
 
         {/* Message Stream */}
@@ -557,33 +589,29 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
           scrollPreviousItemPeek={48}
           className="min-h-0 flex-1">
           <MessageScroller className="h-full">
-            <MessageScrollerViewport className="p-3 sm:p-6">
-              <MessageScrollerContent ariaBusy={isSending} className="min-h-full">
+            <MessageScrollerViewport className="px-4 py-4 sm:px-6">
+              <MessageScrollerContent ariaBusy={isSending} className="mx-auto min-h-full max-w-3xl">
                 {messages.length === 0 ? (
-                  /* Empty State */
                   <div className="flex h-full flex-col items-center justify-center text-center">
-                    <div className="border-border/70 bg-card text-card-foreground flex size-11 items-center justify-center rounded-xl border shadow-xs">
-                      <Logo className="text-foreground size-6" />
+                    <div className="bg-secondary dark:bg-background flex size-10 items-center justify-center rounded-xl">
+                      <Logo aria-hidden="true" className="text-foreground size-5" />
                     </div>
-                    <h2 className="text-foreground mt-4 text-2xl font-normal tracking-tight">
-                      Ready when you are.
+                    <h2 className="text-foreground mt-4 text-xl font-medium tracking-tight sm:text-2xl">
+                      What are we working on?
                     </h2>
-                    <p className="text-muted-foreground mt-1 max-w-sm text-xs leading-relaxed">
-                      Search agent skills with /find-skills, schedule overnight tasks with /goal, or
-                      draft prompts. Whenever inspiration strikes, I am right here.
+                    <p className="text-muted-foreground mt-1.5 max-w-sm text-sm">
+                      Ask a question, attach a file, or pick a prompt below.
                     </p>
 
-                    {/* Suggestions */}
-                    <div className="mt-6 flex max-w-lg flex-wrap justify-center gap-2">
+                    <div className="mt-6 flex max-w-md flex-wrap justify-center gap-2">
                       {SUGGESTIONS.map((text) => (
                         <Button
                           key={text}
-                          variant="outline"
+                          type="button"
+                          variant="ghost"
                           size="sm"
-                          onClick={() => {
-                            setInputText(text);
-                          }}
-                          className="border-border/60 bg-muted/30 text-foreground hover:border-border hover:bg-muted/60 h-auto rounded-md px-3 py-1.5 text-[11px] transition-transform active:scale-[0.98]">
+                          onClick={() => setInputText(text)}
+                          className="bg-secondary text-foreground dark:bg-background [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent h-8 rounded-lg px-3 text-xs font-normal shadow-none">
                           {text}
                         </Button>
                       ))}
@@ -600,18 +628,22 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
                           "flex w-full flex-col",
                           message.role === "user" ? "items-end" : "items-stretch",
                         )}>
-                        {/* User Message */}
                         {message.role === "user" && (
-                          <div className="bg-muted text-foreground max-w-[85%] rounded-xl px-4 py-2.5 text-sm leading-relaxed sm:max-w-[75%]">
+                          <div className="bg-secondary text-foreground dark:bg-accent max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed sm:max-w-[75%]">
                             {message.attachments && message.attachments.length > 0 && (
                               <div className="mb-2 flex flex-wrap gap-1.5">
                                 {message.attachments.map((att) => (
                                   <span
                                     key={att.name}
-                                    className="border-border/60 bg-background/80 flex items-center gap-1.5 rounded-md border px-2 py-1 text-[11px]">
-                                    <FileText className="text-muted-foreground size-3" />
+                                    className="bg-card text-foreground dark:bg-background flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs">
+                                    <FileText
+                                      aria-hidden="true"
+                                      className="text-muted-foreground size-3.5"
+                                    />
                                     <span>{att.name}</span>
-                                    <span className="text-muted-foreground">({att.size})</span>
+                                    <span className="text-muted-foreground tabular-nums">
+                                      {att.size}
+                                    </span>
                                   </span>
                                 ))}
                               </div>
@@ -620,10 +652,8 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
                           </div>
                         )}
 
-                        {/* Assistant Message */}
                         {message.role === "assistant" && (
                           <div className="group text-foreground relative w-full space-y-3 text-sm leading-relaxed">
-                            {/* Reasoning Inspector */}
                             {message.thoughtSteps && message.thoughtSteps.length > 0 && (
                               <AiReasoningInspector
                                 steps={message.thoughtSteps}
@@ -634,13 +664,11 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
                               />
                             )}
 
-                            {/* Main Message Content */}
-                            <div className="text-foreground w-full rounded-xl bg-transparent px-1 py-1">
-                              <div className="[&>code]:bg-muted [&>pre]:bg-muted w-full max-w-none space-y-2 text-sm leading-relaxed [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:font-mono [&>code]:text-xs [&>h1]:text-base [&>h1]:font-medium [&>h2]:text-sm [&>h2]:font-medium [&>h3]:text-sm [&>h3]:font-medium [&>ol]:list-decimal [&>ol]:space-y-1 [&>ol]:pl-5 [&>p]:mb-2 [&>p:last-child]:mb-0 [&>pre]:overflow-x-auto [&>pre]:rounded-lg [&>pre]:p-3 [&>strong]:font-medium [&>ul]:list-disc [&>ul]:space-y-1 [&>ul]:pl-5">
+                            <div className="text-foreground w-full">
+                              <div className="[&>code]:bg-secondary [&>pre]:bg-secondary dark:[&>code]:bg-background dark:[&>pre]:bg-background w-full max-w-none space-y-2 text-sm leading-relaxed [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&>code]:rounded-sm [&>code]:px-1.5 [&>code]:py-0.5 [&>code]:font-mono [&>code]:text-xs [&>h1]:text-base [&>h1]:font-medium [&>h2]:text-sm [&>h2]:font-medium [&>h3]:text-sm [&>h3]:font-medium [&>ol]:list-decimal [&>ol]:space-y-1 [&>ol]:pl-5 [&>p]:mb-2 [&>p:last-child]:mb-0 [&>pre]:overflow-x-auto [&>pre]:rounded-xl [&>pre]:p-3.5 [&>strong]:font-medium [&>ul]:list-disc [&>ul]:space-y-1 [&>ul]:pl-5">
                                 <MarkdownContent content={message.content} />
                               </div>
 
-                              {/* Branching Switcher Bar */}
                               {message.branches && message.branches.length > 1 && (
                                 <div className="mt-3">
                                   <AiBranchingSwitcher
@@ -657,32 +685,32 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
                                 </div>
                               )}
 
-                              {/* Message Action Footer */}
-                              <div className="mt-2 flex items-center justify-end gap-1 pt-1">
+                              <div className="mt-2 flex items-center justify-end gap-1">
                                 <Button
+                                  type="button"
                                   variant="ghost"
                                   size="icon-xs"
                                   onClick={() => setFeedbackMessageId(message.id)}
-                                  aria-label="Report response quality feedback"
+                                  aria-label="Provide feedback"
                                   title="Provide feedback"
-                                  className="transition-transform active:scale-90">
-                                  <ThumbsDown className="size-3" />
+                                  className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background rounded-md">
+                                  <ThumbsDown aria-hidden="true" className="size-3.5" />
                                 </Button>
                                 <Button
+                                  type="button"
                                   variant="ghost"
                                   size="icon-xs"
                                   onClick={() => handleCopy(message.content, message.id)}
-                                  aria-label={
-                                    copiedId === message.id
-                                      ? "Copied response to clipboard"
-                                      : "Copy response"
-                                  }
+                                  aria-label={copiedId === message.id ? "Copied" : "Copy response"}
                                   title={copiedId === message.id ? "Copied" : "Copy response"}
-                                  className="transition-transform active:scale-90">
+                                  className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background rounded-md">
                                   {copiedId === message.id ? (
-                                    <Check className="size-3 text-emerald-500" />
+                                    <Check
+                                      aria-hidden="true"
+                                      className="text-foreground size-3.5"
+                                    />
                                   ) : (
-                                    <Copy className="size-3" />
+                                    <Copy aria-hidden="true" className="size-3.5" />
                                   )}
                                 </Button>
                               </div>
@@ -693,12 +721,8 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
                     ))}
 
                     {isSending && (
-                      <MessageScrollerItem
-                        messageId="sending-indicator"
-                        className="flex items-center px-1 py-1">
-                        <p className="text-muted-foreground animate-pulse text-xs">
-                          Executing autonomous goal&hellip;
-                        </p>
+                      <MessageScrollerItem messageId="sending-indicator" className="py-1">
+                        <p className="text-muted-foreground text-xs">Thinking...</p>
                       </MessageScrollerItem>
                     )}
                   </div>
@@ -709,32 +733,31 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
           </MessageScroller>
         </MessageScrollerProvider>
 
-        {/* ── Tactile Chat Input Area ── */}
-        <div className="p-3 pt-0 sm:p-4 sm:pt-0">
-          <div className="border-border/60 bg-muted focus-within:border-border/90 focus-within:ring-ring/20 dark:border-border dark:bg-muted/20 relative rounded-xl border p-3 shadow-xs backdrop-blur-xl transition-[border-color,box-shadow] focus-within:ring-1">
-            {/* Attachment preview chips */}
+        {/* Composer */}
+        <div className="px-4 pt-2 pb-4 sm:px-6 sm:pb-5">
+          <div className="bg-secondary dark:bg-sidebar focus-within:ring-ring/40 mx-auto max-w-3xl rounded-2xl p-3 shadow-none transition-[box-shadow] duration-150 focus-within:ring-1">
             {attachedFiles.length > 0 && (
               <div className="mb-2 flex flex-wrap gap-1.5">
                 {attachedFiles.map((file, idx) => (
                   <span
-                    key={file.name + idx}
-                    className="border-border/60 bg-background flex items-center gap-1.5 rounded-md border px-2 py-1 text-[11px]">
-                    <FileText className="text-muted-foreground size-3" />
-                    <span className="max-w-[150px] truncate">{file.name}</span>
+                    key={`${file.name}-${idx}`}
+                    className="bg-card text-foreground flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs">
+                    <FileText aria-hidden="true" className="text-muted-foreground size-3.5" />
+                    <span className="max-w-[160px] truncate">{file.name}</span>
                     <Button
+                      type="button"
                       variant="ghost"
-                      size="icon"
+                      size="icon-xs"
                       onClick={() => setAttachedFiles((prev) => prev.filter((_, i) => i !== idx))}
-                      aria-label={`Remove attachment ${file.name}`}
-                      className="hover:text-destructive size-4 p-0 transition-transform active:scale-90">
-                      <X className="size-3" />
+                      aria-label={`Remove ${file.name}`}
+                      className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:text-destructive size-4 rounded-sm p-0">
+                      <X aria-hidden="true" className="size-3" />
                     </Button>
                   </span>
                 ))}
               </div>
             )}
 
-            {/* Hidden File Input */}
             <input
               type="file"
               ref={fileInputRef}
@@ -745,52 +768,48 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
               tabIndex={-1}
             />
 
-            {/* Input Textarea */}
             <textarea
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               onKeyDown={handleKeyDown}
               rows={2}
               name="prompt"
-              aria-label="Ask assistant or draft prompt"
+              aria-label="Message"
               autoComplete="off"
-              placeholder="Draft a goal, search skills, or type a prompt (e.g. /goal, /find-skills)…"
-              className="text-foreground placeholder:text-muted-foreground/50 w-full resize-none border-0 bg-transparent px-2 outline-none focus:ring-0"
+              placeholder="Ask anything..."
+              className="text-foreground placeholder:text-muted-foreground w-full resize-none border-0 bg-transparent px-1.5 text-sm leading-relaxed outline-none focus:ring-0"
             />
 
-            {/* Actions Bar */}
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pt-2">
-              {/* Left Actions */}
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pt-1">
               <div className="flex items-center gap-1.5">
                 <Button
-                  variant="outline"
-                  size="icon"
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
                   onClick={() => fileInputRef.current?.click()}
-                  title="Attach files or briefs"
+                  title="Attach files"
                   aria-label="Attach files"
-                  className="bg-card hover:bg-card/80 size-8 shadow-2xs transition-transform active:scale-95">
-                  <Paperclip className="text-muted-foreground size-3.5" />
+                  className="bg-card text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground rounded-lg shadow-none">
+                  <Paperclip aria-hidden="true" className="size-4" />
                 </Button>
 
-                {/* Integrations & Tools Dialog */}
                 <AiConnectorMatrix
                   open={isToolsOpen}
                   onOpenChange={setIsToolsOpen}
                   trigger={
                     <Button
-                      variant="outline"
+                      type="button"
+                      variant="ghost"
                       size="sm"
-                      className="bg-card hover:bg-card/80 h-8 gap-1.5 px-2.5 text-xs shadow-2xs transition-transform active:scale-95">
-                      <ArchiveIcon className="text-muted-foreground size-3.5" />
-                      <span className="text-foreground font-medium">Tools</span>
+                      className="bg-card text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium shadow-none">
+                      <ArchiveIcon aria-hidden="true" className="text-muted-foreground size-3.5" />
+                      <span>Tools</span>
                     </Button>
                   }
                 />
               </div>
 
-              {/* Right Actions */}
               <div className="flex items-center gap-2">
-                {/* AI Model Selector */}
                 <AiModelSelector
                   selectedModel={selectedModel}
                   onSelectModel={setSelectedModel}
@@ -800,31 +819,32 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
 
                 {isSending ? (
                   <Button
-                    size="icon"
+                    type="button"
+                    size="icon-sm"
                     variant="destructive"
-                    onClick={() => setIsSending(false)}
-                    aria-label="Stop generating response"
-                    className="size-8 transition-transform active:scale-95">
-                    <Square className="size-3.5 fill-current" />
+                    onClick={stopStream}
+                    aria-label="Stop generating"
+                    className="rounded-lg shadow-none">
+                    <Square aria-hidden="true" className="size-3.5 fill-current" />
                   </Button>
                 ) : !inputText.trim() && attachedFiles.length === 0 ? (
                   <Button
-                    size="icon"
-                    variant="outline"
+                    type="button"
+                    size="icon-sm"
+                    variant="ghost"
                     aria-label="Voice input"
                     title="Voice input"
-                    className="bg-card hover:bg-card/80 size-8 shadow-2xs transition-transform active:scale-95">
-                    <Mic className="text-muted-foreground size-4" />
+                    className="bg-card text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground rounded-lg shadow-none">
+                    <Mic aria-hidden="true" className="size-4" />
                   </Button>
                 ) : (
-                  /* Tactile Primary Button */
                   <Button
-                    size="icon"
+                    type="button"
+                    size="icon-sm"
                     onClick={handleSendMessage}
                     aria-label="Send message"
-                    className="bg-primary text-primary-foreground hover:bg-primary/90 relative size-8 overflow-hidden shadow-xs transition-transform active:scale-95">
-                    <span className="absolute bottom-0 -z-10 h-2 w-full rotate-8 bg-white/20 blur-xs" />
-                    <ArrowUp className="size-4" />
+                    className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 rounded-lg shadow-none">
+                    <ArrowUp aria-hidden="true" className="size-4" />
                   </Button>
                 )}
               </div>
@@ -833,21 +853,21 @@ Dispatches subagents in parallel to concurrently verify performance, accessibili
         </div>
       </main>
 
-      {/* RLHF Feedback Modal Dialog */}
+      {/* Feedback Modal */}
       <Dialog
         open={Boolean(feedbackMessageId)}
         onOpenChange={(isOpen) => {
           if (!isOpen) setFeedbackMessageId(null);
         }}>
         <DialogContent className="p-4 sm:max-w-md">
-          <DialogTitle className="sr-only">Provide Output Feedback</DialogTitle>
+          <DialogTitle className="sr-only">Provide feedback</DialogTitle>
           <DialogDescription className="sr-only">
-            Select categories and provide optional feedback on model output.
+            Select categories and add optional feedback on this response.
           </DialogDescription>
           <AiFeedbackModal
             onCancel={() => setFeedbackMessageId(null)}
             onSubmitFeedback={() => {
-              setTimeout(() => setFeedbackMessageId(null), 1000);
+              setTimeout(() => setFeedbackMessageId(null), 800);
             }}
           />
         </DialogContent>
