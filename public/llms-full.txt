@@ -27,7 +27,7 @@ Total Blocks Available: 88
 - Registry Dependencies: button
 - Dependencies: react-markdown, remark-gfm
 
-### Interactive Chat Thread (`ai-chat-thread`)
+### AI Chat Thread (`ai-chat-thread`)
 - Category: ai-elements
 - Description: AI prompt chat layout with suggestion cards, model switcher controls, and prompt textarea.
 - Install Command: `npx shadcn@latest add @unseen-ui/ai-chat-thread`
@@ -35,12 +35,12 @@ Total Blocks Available: 88
 - Registry Dependencies: button, ai-model-selector, message-scroller
 - Dependencies: react-markdown, remark-gfm, motion
 
-### AI Chatbot Workspace (`ai-chat-workspace`)
+### AI Chat Workspace (`ai-chat-workspace`)
 - Category: ai-elements
-- Description: Full-featured AI assistant with conversation history sidebar, model selector, expandable thought reasoning process, file attachments, and tactile prompt input.
+- Description: Minimal AI assistant workspace with a high-contrast collapsible sidebar, model selector, reasoning inspector, attachments, and clean composer.
 - Install Command: `npx shadcn@latest add @unseen-ui/ai-chat-workspace`
 - URL: https://unseen-ui.vercel.app/ai-elements/ai-chat-workspace
-- Registry Dependencies: button, message-scroller, dialog, input, use-mobile, ai-branching-switcher, ai-citation-popover, ai-connector-matrix, ai-feedback-modal, ai-model-selector, ai-reasoning-inspector
+- Registry Dependencies: button, dialog, dropdown-menu, input, message-scroller, use-mobile, ai-branching-switcher, ai-citation-popover, ai-connector-matrix, ai-feedback-modal, ai-model-selector, ai-reasoning-inspector
 - Dependencies: react-markdown, remark-gfm
 
 ### AI Citation Popover (`ai-citation-popover`)
@@ -111,14 +111,14 @@ Total Blocks Available: 88
 - URL: https://unseen-ui.vercel.app/ai-elements/prompt-template-matrix
 - Registry Dependencies: badge
 
-### Glassmorphic Auth Shell (`auth-shell`)
+### Auth Shell (`auth-shell`)
 - Category: auth
 - Description: Frosted glass authentication container with centered brand mark, social sign-in, and divider.
 - Install Command: `npx shadcn@latest add @unseen-ui/auth-shell`
 - URL: https://unseen-ui.vercel.app/auth/auth-shell
 - Registry Dependencies: button, input, label, card
 
-### Minimalist Forgot Password (`forgot-password`)
+### Forgot Password (`forgot-password`)
 - Category: auth
 - Description: Clean and smooth password recovery card featuring state transitions, email validation, and countdown resend timer.
 - Install Command: `npx shadcn@latest add @unseen-ui/forgot-password`
@@ -160,14 +160,14 @@ Total Blocks Available: 88
 - URL: https://unseen-ui.vercel.app/buttons/button-blurred-triangles
 - Dependencies: class-variance-authority
 
-### Button Styles Collection (`button-collection`)
+### Button Collection (`button-collection`)
 - Category: buttons
 - Description: Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, aurora refraction beams, electric gradients, glass depth, and glowing rings.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-collection`
 - URL: https://unseen-ui.vercel.app/buttons/button-collection
 - Registry Dependencies: button-aurora, button-tactile-gradient, button-frosted-glass, button-ambient-radiant, button-soft-destructive, button-tactile-wrap-pill, button-solar-beam, button-grayless, button-editorial-pill, button-blurred-triangles, button-social-auth
 
-### Create  Button (`button-create`)
+### Create Button (`button-create`)
 - Category: buttons
 - Description: Expandable project action button with an optional custom icon and responsive size variants.
 - Install Command: `npx shadcn@latest add @unseen-ui/button-create`
@@ -231,7 +231,7 @@ Total Blocks Available: 88
 - URL: https://unseen-ui.vercel.app/buttons/button-tactile-wrap-pill
 - Dependencies: class-variance-authority
 
-### Article Preview Card (`article-card`)
+### Article Card (`article-card`)
 - Category: card
 - Description: Clean editorial showcase card with image preview, publish date metadata, and direct case study action trigger.
 - Install Command: `npx shadcn@latest add @unseen-ui/article-card`
@@ -265,7 +265,7 @@ Total Blocks Available: 88
 - Install Command: `npx shadcn@latest add @unseen-ui/card-order-receipt`
 - URL: https://unseen-ui.vercel.app/card/card-order-receipt
 
-### Social Media Profile Card (`card-social-profile`)
+### Social Profile Card (`card-social-profile`)
 - Category: card
 - Description: Instagram-inspired user profile card featuring cover banner, verified badge, stats counter, follow toggle, story highlights, and interactive media grid.
 - Install Command: `npx shadcn@latest add @unseen-ui/card-social-profile`
@@ -294,20 +294,20 @@ Total Blocks Available: 88
 - Registry Dependencies: button, dialog
 - Dependencies: motion
 
-### Services Cards Grid (`services-grid`)
+### Services Grid (`services-grid`)
 - Category: card
 - Description: Tactile services and technical expertise grid featuring rounded capsule header badges, action pill icons, and clean surface cards.
 - Install Command: `npx shadcn@latest add @unseen-ui/services-grid`
 - URL: https://unseen-ui.vercel.app/card/services-grid
 - Registry Dependencies: card, button
 
-### Analytical Stat Card (`stat-card`)
+### Stat Card (`stat-card`)
 - Category: card
 - Description: Dashboard metric card with icon indicator, percentage badge, and large typographic display with subtle blue hover glow.
 - Install Command: `npx shadcn@latest add @unseen-ui/stat-card`
 - URL: https://unseen-ui.vercel.app/card/stat-card
 
-### Hero Video Modal Dialog (`video-dialog`)
+### Video Dialog (`video-dialog`)
 - Category: dialog
 - Description: Interactive video dialog triggered by a hero thumbnail preview with play button overlay.
 - Install Command: `npx shadcn@latest add @unseen-ui/video-dialog`
@@ -393,26 +393,26 @@ Total Blocks Available: 88
 
 ### Accordion FAQ (`accordion-faq`)
 - Category: faqs
-- Description: Two-column FAQ section featuring an introduction card and an interactive question accordion.
+- Description: Two-column FAQ section with a sticky intro card and a smooth, accessible question accordion.
 - Install Command: `npx shadcn@latest add @unseen-ui/accordion-faq`
 - URL: https://unseen-ui.vercel.app/faqs/accordion-faq
 - Registry Dependencies: button
 
 ### Editorial Split FAQ (`editorial-faq`)
 - Category: faqs
-- Description: Asymmetrical split FAQ section featuring an editorial introduction card with an accent CTA and an expanding rounded accordion.
+- Description: Asymmetrical split FAQ section with a sticky editorial card, warm vermilion CTA, and smooth accessible accordion.
 - Install Command: `npx shadcn@latest add @unseen-ui/editorial-faq`
 - URL: https://unseen-ui.vercel.app/faqs/editorial-faq
 - Registry Dependencies: button
 
 ### Split FAQ Grid (`split-faq`)
 - Category: faqs
-- Description: Clean split layout FAQ section with bold headline, contact CTA, and toggleable question cards.
+- Description: Borderless split layout FAQ section with a sticky intro column and smooth, accessible question disclosures.
 - Install Command: `npx shadcn@latest add @unseen-ui/split-faq`
 - URL: https://unseen-ui.vercel.app/faqs/split-faq
 - Registry Dependencies: button
 
-### Interactive Career Journey Timeline (`career-timeline`)
+### Career Timeline (`career-timeline`)
 - Category: features
 - Description: Centered vertical milestone timeline with period badges, organization indicators, and technology tag chips.
 - Install Command: `npx shadcn@latest add @unseen-ui/career-timeline`
@@ -431,7 +431,7 @@ Total Blocks Available: 88
 - Install Command: `npx shadcn@latest add @unseen-ui/glow-feature-grid`
 - URL: https://unseen-ui.vercel.app/features/glow-feature-grid
 
-### Dual Infinite Tech Marquee (`tech-marquee`)
+### Tech Marquee (`tech-marquee`)
 - Category: features
 - Description: Continuous dual-row scrolling technology showcase with edge gradient fade masks, hover pause, and developer icons.
 - Install Command: `npx shadcn@latest add @unseen-ui/tech-marquee`
@@ -460,7 +460,7 @@ Total Blocks Available: 88
 - Registry Dependencies: button, input, textarea, form
 - Dependencies: react-hook-form, @hookform/resolvers, zod
 
-### Developer Stack & Profile Form (`developer-profile-form`)
+### Developer Profile Form (`developer-profile-form`)
 - Category: forms
 - Description: Full engineering profile form with Zod validation, searchable multi-select tag input, role selectors, experience level, and validation feedback.
 - Install Command: `npx shadcn@latest add @unseen-ui/developer-profile-form`
@@ -491,15 +491,15 @@ Total Blocks Available: 88
 - URL: https://unseen-ui.vercel.app/forms/password-strength
 - Registry Dependencies: input, label, button
 
-### Project Brief and Asset Dropzone Form (`project-brief-form`)
+### Project Brief Form (`project-brief-form`)
 - Category: forms
-- Description: Full project request form featuring Zod validation, interactive dropdown selectors, drag-and-drop file upload zone, and real-time submission feedback.
+- Description: Minimal project brief form with Zod validation, service and timeline selectors, and drag-and-drop file upload.
 - Install Command: `npx shadcn@latest add @unseen-ui/project-brief-form`
 - URL: https://unseen-ui.vercel.app/forms/project-brief-form
-- Registry Dependencies: button, input, label, textarea, dropdown-menu
+- Registry Dependencies: button, dropdown-menu, input, label, textarea
 - Dependencies: zod
 
-### Floating Pill Navigation Header (`animated-pill-header`)
+### Animated Pill Header (`animated-pill-header`)
 - Category: header
 - Description: A floating pill-style navigation header with smooth, animated dropdown menus for key site sections.
 - Install Command: `npx shadcn@latest add @unseen-ui/animated-pill-header`
@@ -521,7 +521,7 @@ Total Blocks Available: 88
 - URL: https://unseen-ui.vercel.app/header/floating-pill-header
 - Registry Dependencies: button
 
-### Interactive Notification Center (`notification-center`)
+### Notification Center (`notification-center`)
 - Category: header
 - Description: Header notification trigger with unread badge count, categorized alerts, timestamps, and mark-as-read actions.
 - Install Command: `npx shadcn@latest add @unseen-ui/notification-center`
@@ -535,35 +535,35 @@ Total Blocks Available: 88
 - URL: https://unseen-ui.vercel.app/header/unified-navbar
 - Registry Dependencies: button
 
-### Modern SaaS Hero (`saas-hero`)
+### SaaS Hero (`saas-hero`)
 - Category: hero
 - Description: Impactful landing page hero section with pill badges, strong typography, dual CTA buttons, and ambient glow.
 - Install Command: `npx shadcn@latest add @unseen-ui/saas-hero`
 - URL: https://unseen-ui.vercel.app/hero/saas-hero
 - Registry Dependencies: button
 
-### Dashboard Empty State 404 (`not-found-dashboard`)
+### Dashboard 404 (`not-found-dashboard`)
 - Category: not-found
 - Description: Clean and structured 404 not found block with search icon badge, explanatory text, and return to dashboard action.
 - Install Command: `npx shadcn@latest add @unseen-ui/not-found-dashboard`
 - URL: https://unseen-ui.vercel.app/not-found/not-found-dashboard
 - Registry Dependencies: button
 
-### Outlined Stroke 404 (`not-found-outlined`)
+### Outlined 404 (`not-found-outlined`)
 - Category: not-found
 - Description: Bold architectural 404 block with giant stroked typography, contextual status labels, and quick action bar.
 - Install Command: `npx shadcn@latest add @unseen-ui/not-found-outlined`
 - URL: https://unseen-ui.vercel.app/not-found/not-found-outlined
 - Registry Dependencies: button
 
-### Atmospheric Sky Glow 404 (`not-found-sky-glow`)
+### Sky Glow 404 (`not-found-sky-glow`)
 - Category: not-found
 - Description: High-impact 404 layout with ambient electric blue radial sky glow, giant numeric display, logo mark, and dual action buttons.
 - Install Command: `npx shadcn@latest add @unseen-ui/not-found-sky-glow`
 - URL: https://unseen-ui.vercel.app/not-found/not-found-sky-glow
 - Registry Dependencies: button
 
-### Slanted Typography 404 (`not-found-slanted`)
+### Slanted 404 (`not-found-slanted`)
 - Category: not-found
 - Description: Creative 404 page featuring rotated repetition of 'page not found' text and a focal circular back navigation button.
 - Install Command: `npx shadcn@latest add @unseen-ui/not-found-slanted`
@@ -577,42 +577,42 @@ Total Blocks Available: 88
 - URL: https://unseen-ui.vercel.app/pricing/capsule-pricing
 - Registry Dependencies: button
 
-### Hardware & POS Equipment Packages (`hardware-pricing`)
+### Hardware Pricing (`hardware-pricing`)
 - Category: pricing
 - Description: Modern 2-tier equipment package pricing cards with tactile checklists, hardware diagrams, and glowing beam CTA.
 - Install Command: `npx shadcn@latest add @unseen-ui/hardware-pricing`
 - URL: https://unseen-ui.vercel.app/pricing/hardware-pricing
 - Registry Dependencies: button
 
-### Tiered SaaS Pricing Comparison (`saas-pricing`)
+### SaaS Pricing (`saas-pricing`)
 - Category: pricing
 - Description: Interactive 3-tier pricing cards with billing interval toggle, popular spotlight glow, and feature checklists.
 - Install Command: `npx shadcn@latest add @unseen-ui/saas-pricing`
 - URL: https://unseen-ui.vercel.app/pricing/saas-pricing
 - Registry Dependencies: button
 
-### Subscription Pricing Cards (`subscription-pricing`)
+### Subscription Pricing (`subscription-pricing`)
 - Category: pricing
 - Description: Three-tier pricing table with highlighted popular plan, feature checklists, and action buttons.
 - Install Command: `npx shadcn@latest add @unseen-ui/subscription-pricing`
 - URL: https://unseen-ui.vercel.app/pricing/subscription-pricing
 - Registry Dependencies: button, badge
 
-### Administrative Dashboard Layout (`admin-dashboard-layout`)
+### Admin Dashboard Layout (`admin-dashboard-layout`)
 - Category: sidebar
 - Description: Complete responsive dashboard layout featuring a collapsible navigation sidebar, top control bar, interactive stat metrics, project progression trackers, and analytics overview.
 - Install Command: `npx shadcn@latest add @unseen-ui/admin-dashboard-layout`
 - URL: https://unseen-ui.vercel.app/sidebar/admin-dashboard-layout
 - Registry Dependencies: avatar, button, card, dropdown-menu, sidebar
 
-### Application Dashboard Sidebar (`app-sidebar`)
+### App Sidebar (`app-sidebar`)
 - Category: sidebar
-- Description: Collapsible application dashboard sidebar featuring expandable navigation items, compact rail toggle, animated width transitions, and responsive user profile.
+- Description: Collapsible application dashboard sidebar using shadcn's icon-rail transition, smooth drawer easing, tooltips, and minimal skeleton canvas.
 - Install Command: `npx shadcn@latest add @unseen-ui/app-sidebar`
 - URL: https://unseen-ui.vercel.app/sidebar/app-sidebar
-- Registry Dependencies: badge, button, sidebar
+- Registry Dependencies: button, sidebar
 
-### Full CRM Data Table (`table-crm`)
+### CRM Data Table (`table-crm`)
 - Category: table
 - Description: Production-ready CRM datagrid powered by TanStack Table featuring search, status & priority filtering, multi-column sorting, row selection with bulk actions, column visibility, and pagination.
 - Install Command: `npx shadcn@latest add @unseen-ui/table-crm`
@@ -620,7 +620,7 @@ Total Blocks Available: 88
 - Registry Dependencies: avatar, badge, button, checkbox, dropdown-menu, input, table
 - Dependencies: @tanstack/react-table
 
-### Footwear & Sneaker Inventory Table (`table-products`)
+### Inventory Table (`table-products`)
 - Category: table
 - Description: Clean product inventory datagrid powered by TanStack Table featuring search, status filtering, category tabs, column sorting, row selection, and quick actions.
 - Install Command: `npx shadcn@latest add @unseen-ui/table-products`
@@ -628,7 +628,7 @@ Total Blocks Available: 88
 - Registry Dependencies: badge, button, checkbox, dropdown-menu, input, table
 - Dependencies: @tanstack/react-table
 
-### Spotlight Carousel Testimonial (`testimonial-carousel`)
+### Testimonial Carousel (`testimonial-carousel`)
 - Category: testimonials
 - Description: Editorial spotlight quote paired with an interactive portrait carousel, author info, and smooth transitions.
 - Install Command: `npx shadcn@latest add @unseen-ui/testimonial-carousel`
@@ -636,13 +636,13 @@ Total Blocks Available: 88
 - Registry Dependencies: button
 - Dependencies: motion
 
-### Customer Testimonials Grid (`testimonial-grid`)
+### Testimonial Grid (`testimonial-grid`)
 - Category: testimonials
 - Description: Three-column feedback grid displaying customer quotes, avatars, names, roles, and star ratings.
 - Install Command: `npx shadcn@latest add @unseen-ui/testimonial-grid`
 - URL: https://unseen-ui.vercel.app/testimonials/testimonial-grid
 
-### Masonry Quote Testimonials (`testimonial-masonry`)
+### Testimonial Masonry (`testimonial-masonry`)
 - Category: testimonials
 - Description: Multi-column masonry testimonial cards with watermark quotation marks, subtle gradient frames, and author avatars.
 - Install Command: `npx shadcn@latest add @unseen-ui/testimonial-masonry`

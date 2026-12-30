@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Inter, La_Belle_Aurore, Geist, Geist_Mono, Merriweather } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
-import { GlobalLoadingProvider } from "@/components/features/feedback";
+import { GlobalLoadingProvider, SoundProvider } from "@/components/features/feedback";
 import { siteConfig } from "@/lib/site";
 
 const geist = Geist({
@@ -115,7 +115,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange>
-          <GlobalLoadingProvider>{children}</GlobalLoadingProvider>
+          <SoundProvider>
+            <GlobalLoadingProvider>{children}</GlobalLoadingProvider>
+          </SoundProvider>
           <Toaster />
         </ThemeProvider>
       </body>

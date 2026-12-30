@@ -194,12 +194,12 @@ export function DocsSidebar({
         className,
       )}>
       {/* Quick Search & Filter */}
-      <div className="flex justify-between">
+      <div className="flex items-center justify-between gap-2">
         <Link
           href="/"
-          className="text-foreground flex items-center gap-2.5 text-sm font-medium tracking-tight">
-          <Logo className="text-foreground size-5" aria-hidden="true" />
-          <span>{siteConfig.name}</span>
+          className="text-foreground flex min-w-0 items-center gap-2 text-sm font-medium tracking-tight">
+          <Logo className="text-foreground size-5 shrink-0" aria-hidden="true" />
+          <span className="truncate">{siteConfig.name}</span>
         </Link>
         <DocsThemeSwitcher />
       </div>

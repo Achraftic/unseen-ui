@@ -22,7 +22,7 @@ export function SiteHeader({ className, searchData }: SiteHeaderProps) {
           <MainNav categories={searchData?.categories} />
         </div>
 
-        <div className="flex items-center gap-2 md:gap-2 lg:gap-3">
+        <div className="flex items-center gap-2">
           {searchData && (
             <SearchDialog categories={searchData.categories} blocks={searchData.blocks} />
           )}

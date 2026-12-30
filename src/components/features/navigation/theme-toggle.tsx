@@ -14,7 +14,7 @@ export function ThemeToggle() {
   }, []);
 
   if (!mounted) {
-    return <div className="size-8 rounded-md" />;
+    return <div className="size-8 rounded-sm" aria-hidden="true" />;
   }
 
   const isDark = resolvedTheme === "dark";
@@ -25,7 +25,8 @@ export function ThemeToggle() {
       size="icon-sm"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}>
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      className="transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.96]">
       {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
     </Button>
   );
