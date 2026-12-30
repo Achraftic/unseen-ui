@@ -1866,9 +1866,9 @@
       "name": "prompt-template-matrix",
       "type": "registry:block",
       "title": "Prompt Template Matrix",
-      "description": "Curated role preset matrix with temperature tuning slider and quick-switch system prompts.",
+      "description": "Compact, reusable system prompt preset list with calibrated temperature control and one-click reset.",
       "registryDependencies": [
-        "badge"
+        "button"
       ],
       "dependencies": [],
       "files": [

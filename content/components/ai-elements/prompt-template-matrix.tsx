@@ -1,19 +1,20 @@
 /**
  * @title "Prompt Template Matrix"
- * @description "Curated role preset matrix with temperature tuning slider and quick-switch system prompts."
+ * @description "Compact, reusable system prompt preset list with calibrated temperature control and one-click reset."
  */
 "use client";
 
 import * as React from "react";
-import { Code2, PenTool, Lightbulb, Check } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Check, Code2, Lightbulb, PenTool, RotateCcw } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export interface PromptTemplate {
   id: string;
   name: string;
-  icon: React.ComponentType<{ className?: string }>;
-  description: string;
+  description?: string;
+  systemPrompt?: string;
+  icon?: React.ComponentType<{ className?: string }>;
   temperature: number;
 }
 
@@ -21,49 +22,87 @@ export const TEMPLATES: PromptTemplate[] = [
   {
     id: "coder",
     name: "Architect",
+    description: "Structured TypeScript with clear patterns.",
+    systemPrompt: "Respond with concise, strongly typed TypeScript and clear module boundaries.",
     icon: Code2,
-    description: "Generates clean TypeScript with best practices.",
     temperature: 0.2,
   },
   {
     id: "writer",
     name: "Copywriter",
+    description: "Direct headlines and concise microcopy.",
+    systemPrompt: "Write plain, specific product copy without filler or hype.",
     icon: PenTool,
-    description: "Crafts clear headlines and UX microcopy.",
     temperature: 0.7,
   },
   {
     id: "brainstormer",
     name: "Ideator",
+    description: "Broad options, trade-offs, and angles.",
+    systemPrompt: "List distinct approaches with clear pros, cons, and risks.",
     icon: Lightbulb,
-    description: "Explores options, risks, and solutions.",
     temperature: 0.9,
   },
 ];
 
 export interface PromptTemplateMatrixProps {
+  /** Custom preset list. Falls back to the built-in TEMPLATES presets. */
+  templates?: PromptTemplate[];
+  /** Controlled active preset id. */
   selectedId?: string;
+  /** Uncontrolled initial preset id. */
+  defaultSelectedId?: string;
+  /** Called when a user selects a preset. */
   onSelectTemplate?: (template: PromptTemplate) => void;
+  /** Controlled temperature value. */
   temperature?: number;
+  /** Uncontrolled initial temperature value. */
+  defaultTemperature?: number;
+  /** Called when temperature changes or resets. */
   onTemperatureChange?: (temperature: number) => void;
+  /** Toggle visibility of the temperature slider row. */
+  showTemperature?: boolean;
+  minTemperature?: number;
+  maxTemperature?: number;
+  step?: number;
+  /** Optional heading label. */
+  title?: string;
+  /** Strips outer card padding/background for embedding in popovers or sidebars. */
   compact?: boolean;
   className?: string;
 }
 
-export default function PromptTemplateMatrix({
+export function PromptTemplateMatrix({
+  templates = TEMPLATES,
   selectedId: controlledSelectedId,
+  defaultSelectedId,
   onSelectTemplate,
   temperature: controlledTemp,
+  defaultTemperature,
   onTemperatureChange,
+  showTemperature = true,
+  minTemperature = 0,
+  maxTemperature = 1,
+  step = 0.05,
+  title = "Preset",
   compact = false,
-  className = "",
+  className,
 }: PromptTemplateMatrixProps) {
-  const [internalSelectedId, setInternalSelectedId] = React.useState("coder");
+  const fallbackTemplate = templates[0];
+  const [internalSelectedId, setInternalSelectedId] = React.useState(
+    defaultSelectedId ?? fallbackTemplate?.id ?? "",
+  );
   const selectedId = controlledSelectedId ?? internalSelectedId;
-  const activeTemplate = TEMPLATES.find((t) => t.id === selectedId) || TEMPLATES[0];
+  const activeTemplate = templates.find((t) => t.id === selectedId) ?? fallbackTemplate;
 
-  const [internalTemp, setInternalTemp] = React.useState(activeTemplate.temperature);
+  const [internalTemp, setInternalTemp] = React.useState(
+    defaultTemperature ?? activeTemplate?.temperature ?? minTemperature,
+  );
   const temp = controlledTemp ?? internalTemp;
+  const sliderId = React.useId();
+
+  const isTempModified =
+    activeTemplate !== undefined && Math.abs(temp - activeTemplate.temperature) > 0.001;
 
   const handleSelect = (tmpl: PromptTemplate) => {
     if (controlledSelectedId === undefined) setInternalSelectedId(tmpl.id);
@@ -72,92 +111,138 @@ export default function PromptTemplateMatrix({
     onTemperatureChange?.(tmpl.temperature);
   };
 
-  const handleTempChange = (newTemp: number) => {
-    if (controlledTemp === undefined) setInternalTemp(newTemp);
-    onTemperatureChange?.(newTemp);
+  const handleTempChange = (nextTemp: number) => {
+    const clamped = Math.min(maxTemperature, Math.max(minTemperature, nextTemp));
+    if (controlledTemp === undefined) setInternalTemp(clamped);
+    onTemperatureChange?.(clamped);
   };
 
-  return (
-    <div className={compact ? className : `w-full max-w-xl p-2 sm:p-4 ${className}`}>
-      <div className={compact ? "space-y-4" : "space-y-6"}>
-        {/* Header */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h3 className="text-foreground text-sm font-medium">Persona & Parameters</h3>
-            <p className="text-muted-foreground text-xs">Select a persona to tune behavior</p>
-          </div>
-          <Badge variant="secondary" className="text-xs">
-            Temp {temp}
-          </Badge>
-        </div>
+  const handleReset = () => {
+    if (!activeTemplate) return;
+    handleTempChange(activeTemplate.temperature);
+  };
 
-        {/* Template Grid */}
-        <div
-          className={cn(
-            "grid gap-2.5",
-            compact ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-3",
-          )}>
-          {TEMPLATES.map((t) => {
-            const Icon = t.icon;
-            const isSelected = selectedId === t.id;
-            return (
-              <div
-                key={t.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => handleSelect(t)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    handleSelect(t);
-                  }
-                }}
-                className={cn(
-                  "focus-visible:ring-ring cursor-pointer rounded-2xl p-3.5 transition-all outline-none focus-visible:ring-1",
-                  isSelected
-                    ? "bg-muted text-foreground ring-ring ring-1"
-                    : "bg-muted/40 text-muted-foreground hover:bg-muted/70",
-                )}>
-                <div className="flex items-center justify-between pb-2">
+  const span = Math.max(0.0001, maxTemperature - minTemperature);
+  const progressPercent = Math.min(100, Math.max(0, ((temp - minTemperature) / span) * 100));
+
+  return (
+    <div
+      className={cn(
+        "w-full",
+        compact ? "space-y-2" : "bg-card max-w-xs space-y-2 rounded-xl p-2.5 shadow-none",
+        className,
+      )}>
+      {/* Header */}
+      <div className="flex h-6 items-center justify-between px-2">
+        <span className="text-muted-foreground text-xs font-medium">{title}</span>
+        {showTemperature && isTempModified && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="xs"
+            onClick={handleReset}
+            className="text-muted-foreground hover:text-foreground h-5 gap-1 px-1.5 text-[11px] font-normal">
+            <RotateCcw className="size-3" aria-hidden="true" />
+            Reset
+          </Button>
+        )}
+      </div>
+
+      {/* Preset Rows */}
+      <div role="radiogroup" aria-label={title} className="space-y-0.5">
+        {templates.map((t) => {
+          const Icon = t.icon;
+          const isSelected = selectedId === t.id;
+
+          return (
+            <Button
+              key={t.id}
+              type="button"
+              variant="ghost"
+              role="radio"
+              aria-checked={isSelected}
+              onClick={() => handleSelect(t)}
+              className={cn(
+                "h-auto w-full items-center justify-between gap-2.5 rounded-lg px-2 py-2 text-left shadow-none transition-[color,background-color] duration-150",
+                isSelected
+                  ? "bg-muted text-foreground hover:bg-muted"
+                  : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
+              )}>
+              <div className="flex min-w-0 items-center gap-2.5">
+                {Icon && (
                   <Icon
+                    aria-hidden="true"
                     className={cn(
-                      "size-4",
+                      "size-4 shrink-0 transition-colors duration-150",
                       isSelected ? "text-foreground" : "text-muted-foreground",
                     )}
                   />
-                  {isSelected && <Check className="text-foreground size-3.5" />}
+                )}
+                <div className="min-w-0">
+                  <div className="text-foreground truncate text-xs leading-tight font-medium">
+                    {t.name}
+                  </div>
+                  {t.description && (
+                    <div className="text-muted-foreground truncate text-[11px] leading-snug font-normal">
+                      {t.description}
+                    </div>
+                  )}
                 </div>
-                <h4 className="text-foreground text-xs font-medium">{t.name}</h4>
-                <p className="text-muted-foreground mt-1 line-clamp-2 text-[11px] leading-normal">
-                  {t.description}
-                </p>
               </div>
-            );
-          })}
-        </div>
 
-        {/* Temperature Fine Tuning */}
-        <div className="bg-muted/30 space-y-2 rounded-2xl p-4">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-foreground font-medium">Creativity / Temperature</span>
-            <span className="text-muted-foreground">{temp}</span>
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="text-muted-foreground font-mono text-[11px] tabular-nums">
+                  {t.temperature.toFixed(2)}
+                </span>
+                <span className="flex size-3.5 items-center justify-center" aria-hidden="true">
+                  {isSelected && <Check className="text-foreground size-3.5" />}
+                </span>
+              </div>
+            </Button>
+          );
+        })}
+      </div>
+
+      {/* Inline Temperature Control */}
+      {showTemperature && (
+        <div className="bg-muted/45 space-y-2 rounded-lg px-2.5 py-2.5">
+          <div className="flex items-center justify-between">
+            <label htmlFor={sliderId} className="text-muted-foreground text-[11px] font-medium">
+              Temperature
+            </label>
+            <span className="text-foreground font-mono text-[11px] font-medium tabular-nums">
+              {temp.toFixed(2)}
+            </span>
           </div>
-          <input
-            type="range"
-            min="0"
-            max="1"
-            step="0.05"
-            value={temp}
-            onChange={(e) => handleTempChange(parseFloat(e.target.value))}
-            className="accent-foreground w-full cursor-pointer"
-          />
-          <div className="text-muted-foreground flex justify-between pt-1 text-[10px]">
-            <span>Precise (0.0)</span>
-            <span>Balanced (0.5)</span>
-            <span>Creative (1.0)</span>
+
+          <div className="relative flex h-4 items-center">
+            <div className="bg-muted pointer-events-none h-1 w-full overflow-hidden rounded-full">
+              <div
+                className="bg-foreground h-full rounded-full transition-[width] duration-150"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+            <input
+              id={sliderId}
+              type="range"
+              min={minTemperature}
+              max={maxTemperature}
+              step={step}
+              value={temp}
+              onChange={(e) => handleTempChange(Number.parseFloat(e.target.value))}
+              aria-label="Temperature"
+              className="focus-visible:ring-ring [&::-moz-range-thumb]:bg-foreground [&::-webkit-slider-thumb]:bg-foreground absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full bg-transparent outline-none focus-visible:ring-1 [&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full"
+            />
+          </div>
+
+          <div className="text-muted-foreground flex justify-between font-mono text-[10px] tabular-nums">
+            <span>{minTemperature.toFixed(2)}</span>
+            <span>{maxTemperature.toFixed(2)}</span>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
+
+export default PromptTemplateMatrix;
