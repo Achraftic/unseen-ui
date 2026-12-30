@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import NotFound03 from "@content/components/not-found/not-found-sky-glow";
+import NotFoundSkyGlow from "@content/components/not-found/not-found-sky-glow";
 
 export const metadata: Metadata = {
   title: "Not Found",
@@ -14,7 +14,7 @@ const NotFound = () => {
     <main
       id="main-content"
       className="flex h-screen flex-col items-center justify-center overflow-hidden text-center">
-      <NotFound03 />
+      <NotFoundSkyGlow />
     </main>
   );
 };

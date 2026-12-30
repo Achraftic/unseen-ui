@@ -1,5 +1,5 @@
 /**
- * @title "Interactive Notification Center"
+ * @title "Notification Center"
  * @description "Header notification trigger with unread badge count, categorized alerts, timestamps, and mark-as-read actions."
  */
 "use client";
@@ -64,7 +64,7 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
   },
 ];
 
-export default function HeaderNotifications01() {
+export default function NotificationCenter() {
   const [open, setOpen] = React.useState(false);
   const [filter, setFilter] = React.useState<"all" | "unread">("all");
   const [notifications, setNotifications] =

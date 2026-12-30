@@ -1,5 +1,5 @@
 /**
- * @title "Create  Button"
+ * @title "Create Button"
  * @description "Expandable project action button with an optional custom icon and responsive size variants."
  */
 "use client";
@@ -28,14 +28,14 @@ export const ButtonCreateVariants = cva(
   },
 );
 
-export interface ButtonCreateButtonProps
+export interface CreateButtonProps
   extends React.ComponentProps<typeof motion.button>,
     VariantProps<typeof ButtonCreateVariants> {
   children?: React.ReactNode;
   icon?: React.ReactNode;
 }
 
-export function ButtonCreateButton({
+export function CreateButton({
   className,
   size,
   children = "Create a Project",
@@ -43,7 +43,7 @@ export function ButtonCreateButton({
   disabled,
   onClick,
   ...props
-}: ButtonCreateButtonProps) {
+}: CreateButtonProps) {
   const [show, setShow] = React.useState(false);
   return (
     <motion.button
@@ -78,4 +78,4 @@ export function ButtonCreateButton({
   );
 }
 
-export default ButtonCreateButton;
+export default CreateButton;

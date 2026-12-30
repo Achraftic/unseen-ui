@@ -1,5 +1,5 @@
 /**
- * @title "Interactive Career Journey Timeline"
+ * @title "Career Timeline"
  * @description "Centered vertical milestone timeline with period badges, organization indicators, and technology tag chips."
  */
 "use client";
@@ -58,7 +58,7 @@ const TIMELINE_DATA: TimelineItem[] = [
   },
 ];
 
-export default function Timeline01() {
+export default function CareerTimeline() {
   const [filter, setFilter] = React.useState<"all" | "work" | "education">("all");
 
   const filteredItems = TIMELINE_DATA.filter((item) =>

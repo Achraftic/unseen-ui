@@ -1,5 +1,5 @@
 /**
- * @title "AI Chatbot Workspace"
+ * @title "AI Chat Workspace"
  * @description "Minimal AI assistant workspace with a high-contrast collapsible sidebar, model selector, reasoning inspector, attachments, and clean composer."
  */
 "use client";
@@ -227,7 +227,7 @@ function MarkdownContent({ content }: { content: string }) {
   );
 }
 
-export default function ChatAssistant01() {
+export default function AiChatWorkspace() {
   const [conversations, setConversations] = React.useState<Conversation[]>(INITIAL_CONVERSATIONS);
   const [activeChatId, setActiveChatId] = React.useState("c1");
   const [messages, setMessages] = React.useState<Message[]>(INITIAL_MESSAGES);

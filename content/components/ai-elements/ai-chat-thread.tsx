@@ -1,5 +1,5 @@
 /**
- * @title "Interactive Chat Thread"
+ * @title "AI Chat Thread"
  * @description "AI prompt chat layout with suggestion cards, model switcher controls, and prompt textarea."
  */
 "use client";
@@ -89,7 +89,7 @@ function MarkdownContent({ content }: { content: string }) {
   );
 }
 
-export default function PromptInput01() {
+export default function AiChatThread() {
   const [prompt, setPrompt] = React.useState("");
   const [messages, setMessages] = React.useState<ThreadMessage[]>([]);
   const [isTyping, setIsTyping] = React.useState(false);

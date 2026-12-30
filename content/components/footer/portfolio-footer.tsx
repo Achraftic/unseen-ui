@@ -24,7 +24,7 @@ const SOCIAL_LINKS = [
   { name: "ReadCV", href: "https://read.cv" },
 ];
 
-export default function Footer02() {
+export default function PortfolioFooter() {
   const [time, setTime] = useState<string>("");
 
   useEffect(() => {

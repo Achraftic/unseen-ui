@@ -36,7 +36,7 @@ const FAQS = [
   },
 ];
 
-export default function FAQ02() {
+export default function SplitFaq() {
   const [openItem, setOpenItem] = React.useState<string | null>("1");
   const baseId = React.useId();
 

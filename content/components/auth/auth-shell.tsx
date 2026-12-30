@@ -1,5 +1,5 @@
 /**
- * @title "Glassmorphic Auth Shell"
+ * @title "Auth Shell"
  * @description "Frosted glass authentication container with centered brand mark, social sign-in, and divider."
  */
 "use client";
@@ -24,7 +24,7 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-export default function AuthCard01() {
+export default function AuthShell() {
   const [email, setEmail] = React.useState("");
 
   const handleSubmit = (e: React.FormEvent) => {

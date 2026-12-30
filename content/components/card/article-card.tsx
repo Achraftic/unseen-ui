@@ -1,5 +1,5 @@
 /**
- * @title "Article Preview Card"
+ * @title "Article Card"
  * @description "Clean editorial showcase card with image preview, publish date metadata, and direct case study action trigger."
  */
 "use client";
@@ -27,7 +27,7 @@ const ARTICLE: ArticleItem = {
     "https://images.unsplash.com/photo-1698327615546-7f30183aa4e3?w=800&h=500&fit=crop&auto=format&q=80",
 };
 
-export default function TemplatePreviewCard() {
+export default function ArticleCard() {
   const [_isSelected, setIsSelected] = React.useState(false);
 
   return (

@@ -9,7 +9,7 @@ import Link from "next/link";
 import { Menu, X, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default function Header02() {
+export default function UnifiedNavbar() {
   const [isOpen, setIsOpen] = React.useState(false);
 
   const links = [

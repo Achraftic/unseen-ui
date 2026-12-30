@@ -1,5 +1,5 @@
 /**
- * @title "Subscription Pricing Cards"
+ * @title "Subscription Pricing"
  * @description "Three-tier pricing table with highlighted popular plan, feature checklists, and action buttons."
  */
 "use client";
@@ -56,7 +56,7 @@ const TIERS = [
   },
 ];
 
-export default function Pricing01() {
+export default function SubscriptionPricing() {
   return (
     <section className="w-full py-12">
       <div className="mx-auto max-w-6xl">

@@ -1,5 +1,5 @@
 /**
- * @title "Dual Infinite Tech Marquee"
+ * @title "Tech Marquee"
  * @description "Continuous dual-row scrolling technology showcase with edge gradient fade masks, hover pause, and developer icons."
  */
 "use client";
@@ -79,7 +79,7 @@ function MarqueeRow({ items, reverse = false }: { items: TechItem[]; reverse?: b
   );
 }
 
-export default function TechMarquee01() {
+export default function TechMarquee() {
   return (
     <div className="relative w-full overflow-hidden p-3 sm:p-8 md:p-10">
       {/* Header */}

@@ -1,5 +1,5 @@
 /**
- * @title "Social Media Profile Card"
+ * @title "Social Profile Card"
  * @description "Instagram-inspired user profile card featuring cover banner, verified badge, stats counter, follow toggle, story highlights, and interactive media grid."
  */
 "use client";

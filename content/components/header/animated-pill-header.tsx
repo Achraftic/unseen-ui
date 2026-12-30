@@ -1,5 +1,5 @@
 /**
- * @title "Floating Pill Navigation Header"
+ * @title "Animated Pill Header"
  * @description "A floating pill-style navigation header with smooth, animated dropdown menus for key site sections."
  */
 "use client";
@@ -126,7 +126,7 @@ function SubmenuList({ items }: { items: SubItems }) {
   );
 }
 
-export default function Header04() {
+export default function AnimatedPillHeader() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [shown, setShown] = useState<string>(NAV_ITEMS[0].href);
   const [anchorX, setAnchorX] = useState(0);

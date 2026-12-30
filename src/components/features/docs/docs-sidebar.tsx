@@ -241,7 +241,6 @@ export function DocsSidebar({
         {/* Section 1: Documentation */}
         <SidebarGroup className="p-0">
           <SidebarGroupLabel className="text-foreground flex items-center gap-1.5 p-0 text-xs font-medium tracking-wider capitalize">
-            <BookOpen className="size-3.5 shrink-0" />
             Documentation
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -283,7 +282,6 @@ export function DocsSidebar({
         <SidebarGroup className="p-0">
           <div className="flex items-center justify-between px-2">
             <SidebarGroupLabel className="text-foreground flex items-center gap-1.5 p-0 text-xs font-medium tracking-wider capitalize">
-              <Blocks className="size-3.5 shrink-0" />
               Components
             </SidebarGroupLabel>
             <span className="bg-sidebar-accent/80 text-muted-foreground rounded-sm px-1.5 py-0.5 font-mono text-[10px]">

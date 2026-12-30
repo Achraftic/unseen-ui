@@ -1,5 +1,5 @@
 /**
- * @title "Analytical Stat Card"
+ * @title "Stat Card"
  * @description "Dashboard metric card with icon indicator, percentage badge, and large typographic display with subtle blue hover glow."
  */
 "use client";
@@ -40,7 +40,7 @@ const STATS: StatItem[] = [
   },
 ];
 
-export default function CardStat01() {
+export default function StatCard() {
   return (
     <div className="w-full max-w-4xl p-4 sm:p-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

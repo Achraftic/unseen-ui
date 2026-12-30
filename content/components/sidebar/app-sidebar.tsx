@@ -1,5 +1,5 @@
 /**
- * @title "Application Dashboard Sidebar"
+ * @title "App Sidebar"
  * @description "Collapsible application dashboard sidebar using shadcn's icon-rail transition, smooth drawer easing, tooltips, and minimal skeleton canvas."
  */
 "use client";
@@ -56,7 +56,7 @@ const UnseenLogo = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-function AppSidebar({
+function AppSidebarPanel({
   activeItem,
   onSelectItem,
 }: {
@@ -176,13 +176,13 @@ function DashboardContent({ activeItem }: { activeItem: string }) {
   );
 }
 
-export default function Sidebar01() {
+export default function AppSidebar() {
   const [activeItem, setActiveItem] = React.useState("Overview");
 
   return (
     <div className="bg-card text-card-foreground relative h-[560px] w-full overflow-hidden rounded-xl shadow-none sm:h-[640px]">
       <SidebarProvider defaultOpen={true} className="h-full min-h-0">
-        <AppSidebar activeItem={activeItem} onSelectItem={setActiveItem} />
+        <AppSidebarPanel activeItem={activeItem} onSelectItem={setActiveItem} />
         <DashboardContent activeItem={activeItem} />
       </SidebarProvider>
     </div>

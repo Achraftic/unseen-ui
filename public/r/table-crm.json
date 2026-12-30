@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "table-crm",
   "type": "registry:block",
-  "title": "Full CRM Data Table",
+  "title": "CRM Data Table",
   "description": "Production-ready CRM datagrid powered by TanStack Table featuring search, status & priority filtering, multi-column sorting, row selection with bulk actions, column visibility, and pagination.",
   "registryDependencies": [
     "avatar",

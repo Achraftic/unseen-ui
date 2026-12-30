@@ -1,5 +1,5 @@
 /**
- * @title "Footwear & Sneaker Inventory Table"
+ * @title "Inventory Table"
  * @description "Clean product inventory datagrid powered by TanStack Table featuring search, status filtering, category tabs, column sorting, row selection, and quick actions."
  * @new
  */

@@ -1,5 +1,5 @@
 /**
- * @title "Minimalist Forgot Password"
+ * @title "Forgot Password"
  * @description "Clean and smooth password recovery card featuring state transitions, email validation, and countdown resend timer."
  */
 "use client";
@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export default function ForgotPassword01() {
+export default function ForgotPassword() {
   const [email, setEmail] = React.useState("");
   const [isSubmitting, _setIsSubmitting] = React.useState(false);
   const [error, setError] = React.useState("");

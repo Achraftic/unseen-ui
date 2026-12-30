@@ -1,5 +1,5 @@
 /**
- * @title "Developer Stack & Profile Form"
+ * @title "Developer Profile Form"
  * @description "Full engineering profile form with Zod validation, searchable multi-select tag input, role selectors, experience level, and validation feedback."
  */
 "use client";
@@ -71,7 +71,7 @@ const EXPERIENCE_OPTIONS = [
   "Staff / Principal (8+ Years)",
 ];
 
-export default function MultiSelect01() {
+export default function DeveloperProfileForm() {
   const [fullName, setFullName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [role, setRole] = React.useState("");

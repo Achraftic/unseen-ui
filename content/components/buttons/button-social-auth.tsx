@@ -208,7 +208,7 @@ export function GitLabAuthButton(props: Omit<SocialAuthButtonProps, "provider">)
   return <SocialAuthButton provider="gitlab" {...props} />;
 }
 
-export function SocialAuthStandard({ className }: { className?: string }) {
+export function SocialAuthButtons({ className }: { className?: string }) {
   return (
     <div className={cn("flex w-full max-w-xs flex-col gap-2.5", className)}>
       <GoogleAuthButton className="h-11 w-full" />
@@ -220,4 +220,4 @@ export function SocialAuthStandard({ className }: { className?: string }) {
   );
 }
 
-export default SocialAuthStandard;
+export default SocialAuthButtons;

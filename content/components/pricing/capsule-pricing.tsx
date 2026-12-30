@@ -10,7 +10,7 @@ import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export default function Pricing04() {
+export default function CapsulePricing() {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annually">("annually");
 
   const plans = [

@@ -1,5 +1,5 @@
 /**
- * @title "Tiered SaaS Pricing Comparison"
+ * @title "SaaS Pricing"
  * @description "Interactive 3-tier pricing cards with billing interval toggle, popular spotlight glow, and feature checklists."
  */
 "use client";
@@ -68,7 +68,7 @@ const PLANS: Plan[] = [
   },
 ];
 
-export default function Pricing02() {
+export default function SaasPricing() {
   const [billingCycle, setBillingCycle] = React.useState<"monthly" | "annual">("annual");
 
   return (

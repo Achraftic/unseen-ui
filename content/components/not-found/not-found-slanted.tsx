@@ -1,5 +1,5 @@
 /**
- * @title "Slanted Typography 404"
+ * @title "Slanted 404"
  * @description "Creative 404 page featuring rotated repetition of 'page not found' text and a focal circular back navigation button."
  * @new
  */
@@ -9,7 +9,7 @@ import Link from "next/link";
 import { ArrowUpLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default function NotFound01() {
+export default function NotFoundSlanted() {
   const repeatCount = 3;
   const message = "page not found";
 

@@ -6,7 +6,7 @@
 
 import { CreditCard, ShoppingCart, Receipt, Settings } from "lucide-react";
 
-export default function Features01() {
+export default function FeatureCardsGrid() {
   const features = [
     {
       icon: CreditCard,

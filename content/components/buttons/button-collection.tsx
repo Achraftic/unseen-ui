@@ -1,5 +1,5 @@
 /**
- * @title "Button Styles Collection"
+ * @title "Button Collection"
  * @description "Custom modern button styles crafted with Tailwind utilities for tactile inset shadows, aurora refraction beams, electric gradients, glass depth, and glowing rings."
  * @new
  */
@@ -17,7 +17,7 @@ import { EditorialPillButton } from "./button-editorial-pill";
 import { BlurredTrianglesButton } from "./button-blurred-triangles";
 import { GoogleAuthButton } from "./button-social-auth";
 
-export default function ButtonCollection01() {
+export default function ButtonCollection() {
   return (
     <div className="w-full max-w-4xl p-4 sm:p-8">
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

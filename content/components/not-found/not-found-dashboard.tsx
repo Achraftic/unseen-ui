@@ -1,5 +1,5 @@
 /**
- * @title "Dashboard Empty State 404"
+ * @title "Dashboard 404"
  * @description "Clean and structured 404 not found block with search icon badge, explanatory text, and return to dashboard action."
  * @new
  */
@@ -90,7 +90,7 @@ function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-export default function NotFound02() {
+export default function NotFoundDashboard() {
   return (
     <div className="border-border bg-card text-card-foreground relative flex min-h-[460px] w-full flex-col items-center justify-center rounded-2xl border p-4 text-center shadow-xs sm:p-6">
       <Empty className="h-full">

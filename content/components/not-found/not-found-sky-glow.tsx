@@ -1,5 +1,5 @@
 /**
- * @title "Atmospheric Sky Glow 404"
+ * @title "Sky Glow 404"
  * @description "High-impact 404 layout with ambient electric blue radial sky glow, giant numeric display, logo mark, and dual action buttons."
  */
 "use client";
@@ -19,7 +19,7 @@ function LogoIcon({ className }: { className?: string }) {
   );
 }
 
-export default function NotFound03() {
+export default function NotFoundSkyGlow() {
   return (
     <div className="bg-background relative flex min-h-[480px] w-full flex-col justify-between overflow-hidden rounded-2xl p-4 sm:p-12 md:p-16 lg:min-h-[640px]">
       <div className="pointer-events-none flex w-full justify-end select-none">

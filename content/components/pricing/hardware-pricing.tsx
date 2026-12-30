@@ -1,5 +1,5 @@
 /**
- * @title "Hardware & POS Equipment Packages"
+ * @title "Hardware Pricing"
  * @description "Modern 2-tier equipment package pricing cards with tactile checklists, hardware diagrams, and glowing beam CTA."
  * @new
  */
@@ -45,7 +45,7 @@ const PACKAGES = [
   },
 ];
 
-export default function Pricing03() {
+export default function HardwarePricing() {
   return (
     <section className="w-full max-w-5xl px-1 py-8 sm:px-6">
       <div className="mx-auto max-w-2xl text-center">

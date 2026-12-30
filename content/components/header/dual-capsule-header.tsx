@@ -19,7 +19,7 @@ const NAV_ITEMS = [
   { name: "Pricing", href: "#pricing" },
 ];
 
-export default function Header03() {
+export default function DualCapsuleHeader() {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [mounted, setMounted] = React.useState(false);
   const { resolvedTheme, setTheme } = useTheme();

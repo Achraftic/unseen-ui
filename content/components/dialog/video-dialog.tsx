@@ -1,5 +1,5 @@
 /**
- * @title "Hero Video Modal Dialog"
+ * @title "Video Dialog"
  * @description "Interactive video dialog triggered by a hero thumbnail preview with play button overlay."
  */
 "use client";
@@ -21,19 +21,19 @@ const DEFAULT_THUMBNAIL =
   "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&auto=format&fit=crop&q=80";
 const DEFAULT_VIDEO = "https://vjs.zencdn.net/v/oceans.mp4";
 
-interface VideoDialog01Props {
+interface VideoDialogProps {
   videoSrc?: string;
   thumbnailSrc?: string;
   title?: string;
   duration?: string;
 }
 
-export default function VideoDialog01({
+export default function VideoDialog({
   videoSrc = DEFAULT_VIDEO,
   thumbnailSrc = DEFAULT_THUMBNAIL,
   title = "Product Walkthrough Demo",
   duration = "2 min walkthrough",
-}: VideoDialog01Props) {
+}: VideoDialogProps) {
   return (
     <div className="flex w-full items-center justify-center p-2 sm:p-8">
       <Dialog>

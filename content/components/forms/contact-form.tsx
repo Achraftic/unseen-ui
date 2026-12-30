@@ -33,7 +33,7 @@ const contactFormSchema = z.object({
 
 type ContactFormValues = z.infer<typeof contactFormSchema>;
 
-export default function ContactForm01() {
+export default function ContactForm() {
   const [loading, _setLoading] = React.useState(false);
 
   const form = useForm<ContactFormValues>({

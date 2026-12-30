@@ -1,5 +1,5 @@
 /**
- * @title "Services Cards Grid"
+ * @title "Services Grid"
  * @description "Tactile services and technical expertise grid featuring rounded capsule header badges, action pill icons, and clean surface cards."
  * @new
  */
@@ -16,7 +16,7 @@ const service = {
   icon: Layout,
 };
 
-export default function CardServices01() {
+export default function ServicesGrid() {
   return (
     <Card className="border-border/50 bg-card/60 outline-muted/60 dark:outline-muted/90 flex h-full w-full max-w-md flex-col justify-between gap-4 rounded-3xl border p-4 outline-4 sm:p-6">
       <div className="border-border/50 bg-secondary/50 flex items-center justify-between gap-3 rounded-2xl border p-2 px-4">

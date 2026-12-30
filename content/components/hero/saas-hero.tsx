@@ -1,5 +1,5 @@
 /**
- * @title "Modern SaaS Hero"
+ * @title "SaaS Hero"
  * @description "Impactful landing page hero section with pill badges, strong typography, dual CTA buttons, and ambient glow."
  */
 "use client";
@@ -7,7 +7,7 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default function Hero01() {
+export default function SaasHero() {
   return (
     <section className="relative py-10 sm:py-16 md:py-24">
       {/* Background Ambient Glow */}

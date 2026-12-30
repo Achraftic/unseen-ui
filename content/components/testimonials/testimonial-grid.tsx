@@ -1,5 +1,5 @@
 /**
- * @title "Customer Testimonials Grid"
+ * @title "Testimonial Grid"
  * @description "Three-column feedback grid displaying customer quotes, avatars, names, roles, and star ratings."
  */
 "use client";
@@ -36,7 +36,7 @@ const TESTIMONIALS = [
   },
 ];
 
-export default function Testimonials01() {
+export default function TestimonialGrid() {
   return (
     <section className="w-full px-2 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-6xl">

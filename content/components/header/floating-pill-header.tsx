@@ -9,7 +9,7 @@ import Link from "next/link";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default function Header01() {
+export default function FloatingPillHeader() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [dark, setDark] = React.useState(false);
 

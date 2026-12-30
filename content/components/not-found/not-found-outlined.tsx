@@ -1,5 +1,5 @@
 /**
- * @title "Outlined Stroke 404"
+ * @title "Outlined 404"
  * @description "Bold architectural 404 block with giant stroked typography, contextual status labels, and quick action bar."
  */
 "use client";
@@ -8,7 +8,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default function NotFound04() {
+export default function NotFoundOutlined() {
   return (
     <div className="bg-background relative flex min-h-max w-full flex-col justify-between overflow-hidden rounded-2xl p-4 select-none sm:p-10 md:p-14 lg:min-h-[620px]">
       <div className="space-y-2 text-start">

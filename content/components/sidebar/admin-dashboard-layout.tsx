@@ -1,5 +1,5 @@
 /**
- * @title "Administrative Dashboard Layout"
+ * @title "Admin Dashboard Layout"
  * @description "Complete responsive dashboard layout featuring a collapsible navigation sidebar, top control bar, interactive stat metrics, project progression trackers, and analytics overview."
  * @new
  */
@@ -349,7 +349,7 @@ function Header() {
   );
 }
 
-export default function SidebarDashboard01() {
+export default function AdminDashboardLayout() {
   const [activeTab, setActiveTab] = React.useState("Home");
 
   return (

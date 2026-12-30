@@ -43,7 +43,7 @@ const faqs = [
   },
 ];
 
-export default function Faq03() {
+export default function EditorialFaq() {
   const [activeIndex, setActiveIndex] = React.useState<number | null>(0);
   const baseId = React.useId();
 

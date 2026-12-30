@@ -1,5 +1,5 @@
 /**
- * @title "Spotlight Carousel Testimonial"
+ * @title "Testimonial Carousel"
  * @description "Editorial spotlight quote paired with an interactive portrait carousel, author info, and smooth transitions."
  */
 "use client";
@@ -43,7 +43,7 @@ const TESTIMONIALS = [
   },
 ];
 
-export default function Testimonials03() {
+export default function TestimonialCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const activeTestimonial = TESTIMONIALS[currentIndex];

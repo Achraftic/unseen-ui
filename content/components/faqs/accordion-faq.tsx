@@ -37,7 +37,7 @@ const FAQS = [
   },
 ];
 
-export default function FAQ01() {
+export default function AccordionFaq() {
   const [activeIndex, setActiveIndex] = React.useState<number | null>(0);
   const baseId = React.useId();
 

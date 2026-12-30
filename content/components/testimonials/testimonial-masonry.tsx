@@ -1,5 +1,5 @@
 /**
- * @title "Masonry Quote Testimonials"
+ * @title "Testimonial Masonry"
  * @description "Multi-column masonry testimonial cards with watermark quotation marks, subtle gradient frames, and author avatars."
  * @new
  */
@@ -64,7 +64,7 @@ const TESTIMONIALS = [
   },
 ];
 
-export default function Testimonials02() {
+export default function TestimonialMasonry() {
   return (
     <section className="w-full max-w-6xl px-3 py-8 sm:px-6">
       <div className="mx-auto max-w-2xl text-center">
