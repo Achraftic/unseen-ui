@@ -10,7 +10,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 export interface SourceItem {
   id: number;
@@ -62,29 +62,31 @@ export function CitationBadge({
   if (!item) return <span>[{id}]</span>;
 
   return (
-    <HoverCard openDelay={120} closeDelay={150}>
-      <HoverCardTrigger asChild>
+    <Popover>
+      <PopoverTrigger asChild>
         <Button
           type="button"
           variant="ghost"
           size="xs"
-          className="bg-muted text-foreground hover:bg-muted/80 mx-0.5 inline-flex h-auto cursor-pointer items-center justify-center rounded-md px-1.5 py-0.5 align-baseline font-mono text-xs font-medium transition-all duration-150 hover:scale-105 active:scale-95">
+          aria-label={`Citation ${id}: ${item.title}`}
+          className="bg-muted text-foreground hover:bg-muted/80 mx-0.5 inline-flex h-auto min-h-6 min-w-6 cursor-pointer items-center justify-center rounded-md px-1.5 py-0.5 align-baseline font-mono text-xs font-medium transition-all duration-150 hover:scale-105 active:scale-95">
           [{id}]
         </Button>
-      </HoverCardTrigger>
-      <HoverCardContent
+      </PopoverTrigger>
+      <PopoverContent
         align="start"
         side="bottom"
         sideOffset={8}
-        className="bg-card w-80 rounded-2xl p-4 shadow-none backdrop-blur-md">
+        collisionPadding={12}
+        className="bg-card w-80 max-w-[calc(100vw-2rem)] rounded-2xl p-4 shadow-none backdrop-blur-md">
         <div className="space-y-3">
           <div className="flex items-start justify-between gap-2">
-            <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
-              <BookOpen className="size-3.5" />
-              <span>{item.domain}</span>
+            <div className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-xs">
+              <BookOpen className="size-3.5 shrink-0" />
+              <span className="truncate">{item.domain}</span>
             </div>
-            <Badge variant="secondary" className="text-foreground gap-1 text-[10px]">
-              <CheckCircle2 className="text-foreground size-3" />
+            <Badge variant="secondary" className="text-foreground shrink-0 gap-1 text-[10px]">
+              <CheckCircle2 className="text-foreground size-3 shrink-0" />
               {item.score}
             </Badge>
           </div>
@@ -103,8 +105,8 @@ export function CitationBadge({
             </Button>
           </div>
         </div>
-      </HoverCardContent>
-    </HoverCard>
+      </PopoverContent>
+    </Popover>
   );
 }
 

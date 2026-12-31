@@ -241,9 +241,9 @@ export default function AiChatWorkspace() {
   const [feedbackMessageId, setFeedbackMessageId] = React.useState<string | null>(null);
 
   const isMobile = useIsMobile();
-  const [isSidebarOpen, setIsSidebarOpen] = React.useState(
-    () => typeof window !== "undefined" && window.innerWidth >= 768,
-  );
+  const [isDesktopSidebarOpen, setIsDesktopSidebarOpen] = React.useState(true);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = React.useState(false);
+  const isSidebarOpen = isMobile ? isMobileSidebarOpen : isDesktopSidebarOpen;
   const [isSending, setIsSending] = React.useState(false);
   const [attachedFiles, setAttachedFiles] = React.useState<{ name: string; size: string }[]>([]);
   const [searchQuery, setSearchQuery] = React.useState("");
@@ -254,9 +254,29 @@ export default function AiChatWorkspace() {
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const renameInputRef = React.useRef<HTMLInputElement>(null);
+  const sidebarRef = React.useRef<HTMLElement>(null);
+  const sidebarOpenButtonRef = React.useRef<HTMLButtonElement>(null);
+  const sidebarCloseButtonRef = React.useRef<HTMLButtonElement>(null);
   const skipMenuFocusRestoreRef = React.useRef(false);
   const streamTimerRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
   const streamDelayRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openSidebar = React.useCallback(() => {
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      setIsMobileSidebarOpen(true);
+    } else {
+      setIsDesktopSidebarOpen(true);
+    }
+  }, []);
+
+  const closeSidebar = React.useCallback(() => {
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      setIsMobileSidebarOpen(false);
+      sidebarOpenButtonRef.current?.focus();
+    } else {
+      setIsDesktopSidebarOpen(false);
+    }
+  }, []);
 
   React.useEffect(() => {
     if (editingChatId) {
@@ -266,17 +286,43 @@ export default function AiChatWorkspace() {
   }, [editingChatId]);
 
   React.useEffect(() => {
-    setIsSidebarOpen(!isMobile);
-  }, [isMobile]);
+    if (!isMobile && isMobileSidebarOpen) {
+      setIsMobileSidebarOpen(false);
+    }
+  }, [isMobile, isMobileSidebarOpen]);
 
   React.useEffect(() => {
-    if (!isMobile || !isSidebarOpen) return;
+    if (!isMobile || !isMobileSidebarOpen) return;
+    sidebarCloseButtonRef.current?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsSidebarOpen(false);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeSidebar();
+        return;
+      }
+
+      if (e.key === "Tab" && sidebarRef.current) {
+        const focusable = Array.from(
+          sidebarRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isMobile, isSidebarOpen]);
+  }, [isMobile, isMobileSidebarOpen, closeSidebar]);
 
   React.useEffect(() => {
     return () => {
@@ -421,7 +467,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
     setActiveChatId(newId);
     setMessages([]);
     setIsListening(false);
-    if (isMobile) setIsSidebarOpen(false);
+    if (isMobile) setIsMobileSidebarOpen(false);
   };
 
   const handleDeleteConversation = (id: string) => {
@@ -521,16 +567,16 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
               variant="ghost"
               onClick={() => {
                 setActiveChatId(conv.id);
-                if (isMobile) setIsSidebarOpen(false);
+                if (isMobile) setIsMobileSidebarOpen(false);
               }}
               className={cn(
-                "h-9 min-w-0 flex-1 justify-between gap-2 rounded-lg px-2.5 text-left text-sm font-normal hover:bg-transparent",
+                "h-10 min-w-0 flex-1 justify-between gap-2 rounded-lg px-2.5 pr-9 text-left text-sm font-normal hover:bg-transparent [@media(hover:hover)_and_(pointer:fine)]:h-9 [@media(hover:hover)_and_(pointer:fine)]:pr-2.5",
                 isActive ? "text-foreground font-medium" : "hover:text-foreground text-current",
               )}>
-              <span className="truncate">{conv.title}</span>
+              <span className="min-w-0 truncate">{conv.title}</span>
               <span
                 className={cn(
-                  "text-muted-foreground shrink-0 text-xs tabular-nums transition-opacity group-focus-within:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-0",
+                  "text-muted-foreground shrink-0 text-xs tabular-nums transition-opacity group-focus-within:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-0 [@media(hover:none)]:hidden",
                   isMenuOpen && "opacity-0",
                 )}>
                 {conv.timestamp}
@@ -547,7 +593,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                   size="icon-xs"
                   aria-label={`More actions for ${conv.title}`}
                   className={cn(
-                    "text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/20 absolute right-1.5 size-6 rounded-md transition-opacity group-focus-within:opacity-100 focus-visible:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100",
+                    "text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/20 absolute right-1 size-8 rounded-md transition-opacity group-focus-within:opacity-100 focus-visible:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:right-1.5 [@media(hover:hover)_and_(pointer:fine)]:size-6 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100 [@media(hover:none)]:opacity-100",
                     isMenuOpen ? "opacity-100" : "opacity-0",
                   )}>
                   <MoreHorizontal aria-hidden="true" className="size-3.5" />
@@ -642,30 +688,32 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
   };
 
   return (
-    <div className="bg-card text-card-foreground relative mx-auto flex h-[680px] w-full overflow-hidden rounded-3xl shadow-none sm:h-[760px]">
+    <div className="bg-card text-card-foreground @container relative mx-auto flex h-[min(680px,100dvh)] w-full overflow-hidden rounded-2xl shadow-none sm:h-[760px] sm:rounded-3xl">
       {/* Mobile Drawer Backdrop */}
-      {isMobile && isSidebarOpen && (
+      {isMobileSidebarOpen && (
         <div
           aria-hidden="true"
-          onClick={() => setIsSidebarOpen(false)}
-          className="bg-foreground/25 dark:bg-background/70 absolute inset-0 z-20 transition-opacity duration-200"
+          onClick={closeSidebar}
+          className="bg-foreground/25 dark:bg-background/70 absolute inset-0 z-20 transition-opacity duration-200 md:hidden"
         />
       )}
 
       {/* Sidebar */}
       <aside
+        ref={sidebarRef}
         aria-label="Conversation history"
         aria-hidden={!isSidebarOpen}
         inert={!isSidebarOpen}
         className={cn(
           "bg-secondary dark:bg-sidebar flex flex-col overflow-hidden",
-          isMobile
-            ? "absolute inset-y-0 left-0 z-30 w-68 max-w-[82%] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
-            : "shrink-0 transition-[width,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
-          isMobile && (isSidebarOpen ? "translate-x-0" : "-translate-x-full"),
-          !isMobile && (isSidebarOpen ? "w-64 opacity-100" : "w-0 opacity-0"),
+          "max-md:absolute max-md:inset-y-0 max-md:left-0 max-md:z-30 max-md:w-68 max-md:max-w-[82%] max-md:transition-transform max-md:duration-200 max-md:ease-[cubic-bezier(0.23,1,0.32,1)] max-md:motion-reduce:transition-none",
+          isMobileSidebarOpen
+            ? "max-md:translate-x-0 max-md:visible"
+            : "max-md:-translate-x-full max-md:invisible",
+          "md:shrink-0 md:transition-[width,opacity] md:duration-200 md:ease-[cubic-bezier(0.23,1,0.32,1)] md:motion-reduce:transition-none",
+          isDesktopSidebarOpen ? "md:w-64 md:opacity-100" : "md:w-0 md:opacity-0 md:invisible",
         )}>
-        <div className="flex h-full w-64 shrink-0 flex-col p-3">
+        <div className="flex h-full w-full shrink-0 flex-col p-3 md:w-64">
           {/* Sidebar Header */}
           <div className="flex h-9 items-center justify-between px-1.5">
             <div className="flex items-center gap-2">
@@ -673,11 +721,12 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
               <span className="text-foreground text-sm font-medium tracking-tight">Assistant</span>
             </div>
             <Button
+              ref={sidebarCloseButtonRef}
               type="button"
               variant="ghost"
               size="icon-sm"
-              onClick={() => setIsSidebarOpen(false)}
-              className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-card rounded-lg"
+              onClick={closeSidebar}
+              className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-card size-9 rounded-lg [@media(hover:hover)_and_(pointer:fine)]:size-8"
               aria-label="Close sidebar">
               <PanelLeftClose aria-hidden="true" className="size-4" />
             </Button>
@@ -746,24 +795,37 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
       {/* Main Chat Area */}
       <main className="bg-card flex min-w-0 flex-1 flex-col overflow-hidden">
         {/* Top Bar */}
-        <div className="flex h-12 shrink-0 items-center justify-between gap-3 px-3 sm:px-5">
+        <div className="flex h-12 shrink-0 items-center justify-between gap-2 px-3 sm:gap-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-2">
-            {(isMobile || !isSidebarOpen) && (
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => setIsSidebarOpen(true)}
-                aria-label="Open sidebar"
-                className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background rounded-lg">
-                <PanelLeftOpen aria-hidden="true" className="size-4" />
-              </Button>
-            )}
-            <p className="text-foreground truncate text-sm font-medium">
+            <Button
+              ref={sidebarOpenButtonRef}
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              onClick={openSidebar}
+              aria-label="Open sidebar"
+              className={cn(
+                "text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background size-9 shrink-0 rounded-lg [@media(hover:hover)_and_(pointer:fine)]:size-8",
+                isDesktopSidebarOpen && "md:hidden",
+              )}>
+              <PanelLeftOpen aria-hidden="true" className="size-4" />
+            </Button>
+            <div className="min-w-0 md:hidden">
+              <AiModelSelector
+                selectedModel={selectedModel}
+                onSelectModel={setSelectedModel}
+                effort={effort}
+                onSelectEffort={setEffort}
+                side="bottom"
+                align="start"
+                showEffort={false}
+              />
+            </div>
+            <p className="text-foreground hidden truncate text-sm font-medium md:block">
               {activeConversation?.title ?? "New chat"}
             </p>
           </div>
-          <span className="text-muted-foreground hidden shrink-0 text-xs sm:inline">
+          <span className="text-muted-foreground hidden shrink-0 text-xs md:inline">
             {selectedModel.name}
           </span>
         </div>
@@ -775,10 +837,10 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
           scrollPreviousItemPeek={48}
           className="min-h-0 flex-1">
           <MessageScroller className="h-full">
-            <MessageScrollerViewport className="px-4 py-4 sm:px-6">
+            <MessageScrollerViewport className="px-3 py-3 sm:px-6 sm:py-4">
               <MessageScrollerContent ariaBusy={isSending} className="mx-auto min-h-full max-w-3xl">
                 {messages.length === 0 ? (
-                  <div className="flex h-full flex-col items-center justify-center text-center">
+                  <div className="flex h-full flex-col items-center justify-center px-2 py-8 text-center">
                     <div className="bg-secondary dark:bg-background flex size-10 items-center justify-center rounded-xl">
                       <Logo aria-hidden="true" className="text-foreground size-5" />
                     </div>
@@ -815,31 +877,35 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                           message.role === "user" ? "items-end" : "items-stretch",
                         )}>
                         {message.role === "user" && (
-                          <div className="bg-secondary text-foreground dark:bg-accent max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed sm:max-w-[75%]">
+                          <div className="bg-secondary text-foreground dark:bg-accent max-w-[90%] min-w-0 rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed sm:max-w-[75%] sm:px-4">
                             {message.attachments && message.attachments.length > 0 && (
                               <div className="mb-2 flex flex-wrap gap-1.5">
                                 {message.attachments.map((att) => (
                                   <span
                                     key={att.name}
-                                    className="bg-card text-foreground dark:bg-background flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs">
+                                    className="bg-card text-foreground dark:bg-background flex max-w-full min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-xs">
                                     <FileText
                                       aria-hidden="true"
-                                      className="text-muted-foreground size-3.5"
+                                      className="text-muted-foreground size-3.5 shrink-0"
                                     />
-                                    <span>{att.name}</span>
-                                    <span className="text-muted-foreground tabular-nums">
+                                    <span className="max-w-36 truncate sm:max-w-48">
+                                      {att.name}
+                                    </span>
+                                    <span className="text-muted-foreground shrink-0 tabular-nums">
                                       {att.size}
                                     </span>
                                   </span>
                                 ))}
                               </div>
                             )}
-                            <p className="whitespace-pre-wrap">{message.content}</p>
+                            <p className="break-words whitespace-pre-wrap [overflow-wrap:anywhere]">
+                              {message.content}
+                            </p>
                           </div>
                         )}
 
                         {message.role === "assistant" && (
-                          <div className="group text-foreground relative w-full space-y-3 text-sm leading-relaxed">
+                          <div className="group text-foreground relative w-full min-w-0 space-y-3 text-sm leading-relaxed">
                             {message.thoughtSteps && message.thoughtSteps.length > 0 && (
                               <AiReasoningInspector
                                 steps={message.thoughtSteps}
@@ -856,7 +922,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                               </div>
 
                               {message.branches && message.branches.length > 1 ? (
-                                <div className="mt-3 flex items-center gap-1">
+                                <div className="mt-3 flex min-w-0 items-center gap-1">
                                   <AiBranchingSwitcher
                                     responses={message.branches}
                                     currentIndex={message.activeBranchIndex ?? 0}
@@ -867,7 +933,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                                       triggerStreamResponse("Regenerate response variant")
                                     }
                                     renderContent={false}
-                                    className="flex-1"
+                                    className="min-w-0 flex-1"
                                   />
                                   <Button
                                     type="button"
@@ -876,7 +942,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                                     onClick={() => setFeedbackMessageId(message.id)}
                                     aria-label="Provide feedback"
                                     title="Provide feedback"
-                                    className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background size-7 shrink-0 rounded-md">
+                                    className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background size-9 shrink-0 rounded-md [@media(hover:hover)_and_(pointer:fine)]:size-7">
                                     <ThumbsDown aria-hidden="true" className="size-3.5" />
                                   </Button>
                                 </div>
@@ -889,7 +955,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                                     onClick={() => setFeedbackMessageId(message.id)}
                                     aria-label="Provide feedback"
                                     title="Provide feedback"
-                                    className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background size-7 rounded-md">
+                                    className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background size-9 rounded-md [@media(hover:hover)_and_(pointer:fine)]:size-7">
                                     <ThumbsDown aria-hidden="true" className="size-3.5" />
                                   </Button>
                                   <Button
@@ -901,7 +967,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                                       copiedId === message.id ? "Copied" : "Copy response"
                                     }
                                     title={copiedId === message.id ? "Copied" : "Copy response"}
-                                    className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background size-7 rounded-md">
+                                    className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background size-9 rounded-md [@media(hover:hover)_and_(pointer:fine)]:size-7">
                                     {copiedId === message.id ? (
                                       <Check
                                         aria-hidden="true"
@@ -933,8 +999,8 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
         </MessageScrollerProvider>
 
         {/* Composer */}
-        <div className="px-4 pt-2 pb-4 sm:px-6 sm:pb-5">
-          <div className="bg-secondary dark:bg-sidebar dark:ring-foreground/12 mx-auto max-w-3xl rounded-2xl p-3 shadow-none dark:ring-1">
+        <div className="px-3 pt-2 pb-3 sm:px-6 sm:pb-5">
+          <div className="bg-secondary dark:bg-sidebar dark:ring-foreground/12 mx-auto max-w-3xl rounded-2xl p-2.5 shadow-none sm:p-3 dark:ring-1">
             {attachedFiles.length > 0 && (
               <div className="mb-2 flex flex-wrap gap-1.5">
                 {attachedFiles.map((file, idx) => (
@@ -980,7 +1046,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
             />
 
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pt-1">
-              <div className="flex items-center gap-1.5">
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                 <Button
                   type="button"
                   variant="ghost"
@@ -988,7 +1054,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                   onClick={() => fileInputRef.current?.click()}
                   title="Attach files"
                   aria-label="Attach files"
-                  className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] dark:ring-1">
+                  className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 size-9 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:size-8 dark:ring-1">
                   <Paperclip aria-hidden="true" className="size-4" />
                 </Button>
 
@@ -1002,7 +1068,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                       size="sm"
                       aria-pressed={isToolsOpen}
                       className={cn(
-                        "h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                        "h-9 gap-1.5 rounded-lg px-2.5 text-xs font-medium shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:h-8",
                         isToolsOpen
                           ? "bg-accent-strong text-foreground dark:bg-foreground/25 dark:text-foreground dark:ring-foreground/25 dark:ring-1"
                           : "bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 dark:ring-1",
@@ -1014,13 +1080,17 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                 />
               </div>
 
-              <div className="flex items-center gap-1.5">
-                <AiModelSelector
-                  selectedModel={selectedModel}
-                  onSelectModel={setSelectedModel}
-                  effort={effort}
-                  onSelectEffort={setEffort}
-                />
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                <div className="hidden md:block">
+                  <AiModelSelector
+                    selectedModel={selectedModel}
+                    onSelectModel={setSelectedModel}
+                    effort={effort}
+                    onSelectEffort={setEffort}
+                    side="top"
+                    align="end"
+                  />
+                </div>
 
                 {isSending ? (
                   <Button
@@ -1029,7 +1099,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                     onClick={stopStream}
                     aria-label="Stop generating"
                     title="Stop generating"
-                    className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
+                    className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 size-9 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:size-8">
                     <Square aria-hidden="true" className="size-3 fill-current" />
                   </Button>
                 ) : !inputText.trim() && attachedFiles.length === 0 ? (
@@ -1042,7 +1112,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                     aria-label={isListening ? "Stop voice input" : "Voice input"}
                     title={isListening ? "Stop voice input" : "Voice input"}
                     className={cn(
-                      "h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                      "size-9 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:size-8",
                       isListening
                         ? "bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90"
                         : "bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 dark:ring-1",
@@ -1056,7 +1126,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                     onClick={handleSendMessage}
                     aria-label="Send message"
                     title="Send message"
-                    className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
+                    className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 size-9 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:size-8">
                     <ArrowUp aria-hidden="true" className="size-4" />
                   </Button>
                 )}
@@ -1078,6 +1148,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
             Select categories and add optional feedback on this response.
           </DialogDescription>
           <AiFeedbackModal
+            className="p-0 sm:p-0"
             onCancel={() => setFeedbackMessageId(null)}
             onSubmitFeedback={() => {
               setTimeout(() => setFeedbackMessageId(null), 800);

@@ -51,24 +51,26 @@ export default function AiBranchingSwitcher({
   };
 
   const footer = (
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between gap-2">
       {/* Branch controls */}
       <div className="flex items-center gap-1.5">
         <Button
           variant="outline"
           size="icon"
-          className="size-7"
+          aria-label="Previous response"
+          className="size-9 [@media(hover:hover)_and_(pointer:fine)]:size-7"
           disabled={index === 0}
           onClick={() => setIndex(Math.max(0, index - 1))}>
           <ChevronLeft className="size-3.5" />
         </Button>
-        <span className="text-muted-foreground px-1 text-xs font-medium">
+        <span className="text-muted-foreground px-1 text-xs font-medium tabular-nums">
           {index + 1} / {responses.length}
         </span>
         <Button
           variant="outline"
           size="icon"
-          className="size-7"
+          aria-label="Next response"
+          className="size-9 [@media(hover:hover)_and_(pointer:fine)]:size-7"
           disabled={index === responses.length - 1}
           onClick={() => setIndex(Math.min(responses.length - 1, index + 1))}>
           <ChevronRight className="size-3.5" />
@@ -83,7 +85,7 @@ export default function AiBranchingSwitcher({
           onClick={handleCopy}
           aria-label={copied ? "Copied" : "Copy"}
           title={copied ? "Copied" : "Copy"}
-          className="text-muted-foreground size-7">
+          className="text-muted-foreground size-9 [@media(hover:hover)_and_(pointer:fine)]:size-7">
           {copied ? (
             <Check aria-hidden="true" className="text-foreground size-3.5" />
           ) : (
@@ -96,7 +98,7 @@ export default function AiBranchingSwitcher({
           onClick={onRegenerate}
           aria-label="Regenerate"
           title="Regenerate"
-          className="text-muted-foreground size-7">
+          className="text-muted-foreground size-9 [@media(hover:hover)_and_(pointer:fine)]:size-7">
           <RotateCcw aria-hidden="true" className="size-3.5" />
         </Button>
       </div>

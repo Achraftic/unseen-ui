@@ -72,6 +72,9 @@ export interface AiModelSelectorProps {
   onSelectModel?: (model: AiModel) => void;
   effort?: string;
   onSelectEffort?: (effort: string) => void;
+  side?: React.ComponentProps<typeof PopoverContent>["side"];
+  align?: React.ComponentProps<typeof PopoverContent>["align"];
+  showEffort?: boolean;
   className?: string;
 }
 
@@ -81,6 +84,9 @@ export function AiModelSelector({
   onSelectModel,
   effort: controlledEffort,
   onSelectEffort,
+  side = "top",
+  align = "end",
+  showEffort = true,
   className,
 }: AiModelSelectorProps) {
   const [internalModel, setInternalModel] = React.useState<AiModel>(models[1]);
@@ -113,23 +119,28 @@ export function AiModelSelector({
           variant="ghost"
           size="sm"
           className={cn(
-            "h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+            "h-9 max-w-full min-w-0 gap-1.5 rounded-lg px-2.5 text-xs font-medium shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:h-8",
             isOpen
               ? "bg-accent-strong text-foreground dark:bg-foreground/25 dark:text-foreground dark:ring-foreground/25 dark:ring-1"
               : "bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 dark:ring-1",
             className,
           )}>
           <SelectedModelIcon size={14} className="shrink-0" />
-          <span className="font-medium">
+          <span className="min-w-0 truncate font-medium">
             {currentModel.name}
-            <span className="text-muted-foreground ml-1.5 text-xs font-normal">{effort}</span>
+            {showEffort && (
+              <span className="text-muted-foreground ml-1.5 hidden text-xs font-normal sm:inline">
+                {effort}
+              </span>
+            )}
           </span>
           <ChevronDown aria-hidden="true" className="text-muted-foreground size-3.5 shrink-0" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        align="end"
-        side="top"
+        align={align}
+        side={side}
+        collisionPadding={12}
         className="dark:border-foreground/15 w-64 max-w-[calc(100vw-2rem)] rounded-xl p-2 pb-1 shadow-none">
         <div className="space-y-1">
           {models.map((model) => {
@@ -170,7 +181,7 @@ export function AiModelSelector({
           })}
         </div>
         <Separator className="my-2" />
-        <DropdownMenu onOpenChange={(open) => setIsOpen(open)}>
+        <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
               type="button"
@@ -184,7 +195,8 @@ export function AiModelSelector({
           <DropdownMenuContent
             side="bottom"
             align="end"
-            className="w-48 rounded-xl p-1 shadow-none">
+            collisionPadding={12}
+            className="w-48 max-w-[calc(100vw-2rem)] rounded-xl p-1 shadow-none">
             <DropdownMenuGroup>
               {EFFORT_LEVELS.map((level) => {
                 const isSelected = effort === level.value;

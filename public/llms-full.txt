@@ -48,7 +48,7 @@ Total Blocks Available: 88
 - Description: Interactive citation badge preview with smooth hover transitions, persistent click support, and grounded source verification.
 - Install Command: `npx shadcn@latest add @unseen-ui/ai-citation-popover`
 - URL: https://unseen-ui.vercel.app/ai-elements/ai-citation-popover
-- Registry Dependencies: button, badge, hover-card
+- Registry Dependencies: button, badge, popover
 - Dependencies: react-markdown, remark-gfm
 
 ### AI Connector Matrix (`ai-connector-matrix`)

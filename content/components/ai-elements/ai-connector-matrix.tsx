@@ -290,18 +290,27 @@ export default function AiConnectorMatrix({
             "rounded-xl",
             "sm:w-[calc(100%-2rem)]",
           )}>
-          <div className="flex min-h-0 flex-1 flex-row">
+          <div className="relative flex min-h-0 flex-1 flex-row overflow-hidden">
+            {/* Mobile Backdrop */}
+            {isSidePanelOpen && (
+              <div
+                aria-hidden="true"
+                onClick={() => setIsSidePanelOpen(false)}
+                className="bg-foreground/25 dark:bg-background/70 absolute inset-0 z-20 md:hidden"
+              />
+            )}
+
             {/* -------------------------------------------------- */}
             {/* Left Pane: Connector List */}
             {/* -------------------------------------------------- */}
 
             <aside
+              aria-label="Connectors list"
               className={cn(
-                "flex shrink-0 flex-col",
-                "bg-muted",
-                "max-w-72 md:border-r md:border-b-0",
-                "transition-all duration-400 md:min-h-0",
-                isSidePanelOpen ? "w-full" : "w-0",
+                "bg-muted flex shrink-0 flex-col overflow-hidden",
+                "md:relative md:inset-auto md:z-auto md:w-72 md:translate-x-0 md:border-r md:border-b-0",
+                "absolute inset-y-0 left-0 z-30 w-72 max-w-[85%] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+                isSidePanelOpen ? "translate-x-0 visible" : "-translate-x-full invisible md:visible",
               )}>
               {/* Sidebar Header */}
               <div className="border-border shrink-0 border-b p-4 md:p-5">
@@ -315,7 +324,7 @@ export default function AiConnectorMatrix({
               </div>
 
               {/* Connector List */}
-              <div className="min-h-0 space-y-1 overflow-y-auto p-2.5 md:p-3">
+              <div className="min-h-0 flex-1 space-y-1 overflow-y-auto p-2.5 md:p-3">
                 {connectors.map((app) => {
                   const Icon = app.icon;
                   const isSelected = selectedId === app.id;
@@ -325,7 +334,12 @@ export default function AiConnectorMatrix({
                       key={app.id}
                       type="button"
                       variant="ghost"
-                      onClick={() => setSelectedId(app.id)}
+                      onClick={() => {
+                        setSelectedId(app.id);
+                        if (window.matchMedia("(max-width: 767px)").matches) {
+                          setIsSidePanelOpen(false);
+                        }
+                      }}
                       aria-pressed={isSelected}
                       className={cn(
                         "group flex h-auto w-full cursor-pointer",
@@ -380,13 +394,15 @@ export default function AiConnectorMatrix({
 
             <main className="bg-card flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto">
               <div className="flex-1 space-y-4 p-4 sm:p-5 md:space-y-6 md:p-8">
-                <PanelLeftDashed
-                  size={16}
-                  className={cn(
-                    "text-muted-foreground hover:text-foreground cursor-pointer transition-colors md:hidden",
-                  )}
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
                   onClick={() => setIsSidePanelOpen((prev) => !prev)}
-                />
+                  aria-label={isSidePanelOpen ? "Close connectors list" : "Open connectors list"}
+                  className="text-muted-foreground hover:text-foreground size-9 rounded-lg md:hidden">
+                  <PanelLeftDashed aria-hidden="true" className="size-4" />
+                </Button>
 
                 {/* Connector Header */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -396,9 +412,9 @@ export default function AiConnectorMatrix({
                     </div>
 
                     <div className="min-w-0">
-                      <h3 className="text-foreground truncate font-serif text-base font-medium md:text-lg">
+                      <h2 className="text-foreground truncate text-lg font-medium tracking-tight">
                         {selectedApp.name}
-                      </h3>
+                      </h2>
 
                       <p className="text-muted-foreground text-xs">{selectedApp.category}</p>
                     </div>
@@ -430,26 +446,26 @@ export default function AiConnectorMatrix({
 
                 {/* Tools */}
                 <section className="space-y-2.5">
-                  <h2 className="text-xl font-medium">Tools</h2>
+                  <h3 className="text-foreground text-sm font-medium">Tools</h3>
 
                   <div className="space-y-2">
                     {selectedApp.tools.map((tool) => (
-                      <div key={tool.name} className="bg-muted/30 min-w-0 space-y-1 rounded-md p-3">
+                      <div key={tool.name} className="bg-muted/30 min-w-0 space-y-1.5 rounded-md p-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-foreground min-w-0 font-mono text-xs font-medium break-all">
+                          <span className="text-foreground min-w-0 font-mono text-xs font-medium break-words [overflow-wrap:anywhere]">
                             {tool.name}
                           </span>
 
-                          <span className="text-muted-foreground shrink-0 text-[10px]">
+                          <span className="text-muted-foreground shrink-0 text-[11px]">
                             Callable
                           </span>
                         </div>
 
-                        <p className="text-muted-foreground font-mono text-[11px] leading-relaxed break-all">
+                        <p className="text-muted-foreground overflow-x-auto font-mono text-xs leading-relaxed break-words [overflow-wrap:anywhere]">
                           {tool.signature}
                         </p>
 
-                        <p className="text-muted-foreground/80 pt-0.5 text-[11px] leading-relaxed">
+                        <p className="text-muted-foreground/80 pt-0.5 text-xs leading-relaxed">
                           {tool.description}
                         </p>
                       </div>
@@ -464,7 +480,7 @@ export default function AiConnectorMatrix({
                     <span>Authorized Scopes</span>
                   </div>
 
-                  <ul className="text-muted-foreground space-y-2 pt-1 pl-1 text-[11px]">
+                  <ul className="text-muted-foreground space-y-2 pt-1 pl-1 text-xs">
                     {selectedApp.detailedScopes.map((scope, idx) => (
                       <li key={idx} className="flex items-start gap-2">
                         <span className="bg-foreground mt-1.5 size-1 shrink-0 rounded-full" />

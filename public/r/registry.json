@@ -144,7 +144,7 @@
       "registryDependencies": [
         "button",
         "badge",
-        "hover-card"
+        "popover"
       ],
       "dependencies": [
         "react-markdown",

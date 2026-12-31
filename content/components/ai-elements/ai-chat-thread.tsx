@@ -253,7 +253,7 @@ export default function AiChatThread() {
       <motion.div
         initial={false}
         animate={{
-          height: messages.length > 0 ? "90vh" : "auto",
+          height: messages.length > 0 ? "90dvh" : "auto",
         }}
         transition={{
           duration: shouldReduceMotion ? 0 : 0.45,
@@ -289,15 +289,17 @@ export default function AiChatThread() {
                           }>
                           {msg.role === "user" ? (
                             <>
-                              <div className="bg-primary text-primary-foreground max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed sm:max-w-[75%]">
-                                <p className="break-words whitespace-pre-wrap">{msg.content}</p>
+                              <div className="bg-primary text-primary-foreground max-w-[90%] min-w-0 rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed sm:max-w-[75%] sm:px-4">
+                                <p className="break-words whitespace-pre-wrap [overflow-wrap:anywhere]">
+                                  {msg.content}
+                                </p>
                                 {(msg.attachments?.length || msg.webSearch) && (
                                   <div className="mt-2 flex flex-wrap gap-1.5">
                                     {msg.attachments?.map((fileName) => (
                                       <span
                                         key={fileName}
-                                        className="bg-primary-foreground/15 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px]">
-                                        <FileText className="size-3" />
+                                        className="bg-primary-foreground/15 inline-flex max-w-full min-w-0 items-center gap-1 rounded-md px-2 py-0.5 text-[11px]">
+                                        <FileText className="size-3 shrink-0" />
                                         <span className="max-w-36 truncate">{fileName}</span>
                                       </span>
                                     ))}
@@ -328,7 +330,7 @@ export default function AiChatThread() {
                               </div>
                             </>
                           ) : (
-                            <div className="w-fit max-w-[88%] min-w-[120px] sm:max-w-[85%]">
+                            <div className="w-fit max-w-full min-w-0 sm:max-w-[85%]">
                               <div className="text-foreground w-full rounded-2xl bg-transparent px-1 py-1 text-sm leading-relaxed">
                                 <div className="[&>code]:bg-muted [&>pre]:bg-muted max-w-none space-y-2 text-sm leading-relaxed text-inherit [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&>code]:rounded-sm [&>code]:px-1 [&>code]:py-0.5 [&>code]:font-mono [&>code]:text-xs [&>ol]:list-decimal [&>ol]:space-y-1 [&>ol]:pl-5 [&>p]:mb-2 [&>p:last-child]:mb-0 [&>pre]:overflow-x-auto [&>pre]:rounded-lg [&>pre]:p-3 [&>strong]:font-medium [&>ul]:list-disc [&>ul]:space-y-1 [&>ul]:pl-5">
                                   <MarkdownContent content={msg.content} />
@@ -416,7 +418,7 @@ export default function AiChatThread() {
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
               <Button
                 type="button"
                 size="icon-sm"
@@ -424,15 +426,19 @@ export default function AiChatThread() {
                 onClick={() => fileInputRef.current?.click()}
                 aria-label="Attach files"
                 title="Attach files"
-                className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] dark:ring-1">
+                className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 size-9 shrink-0 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:size-8 dark:ring-1">
                 <PaperclipIcon aria-hidden="true" className="size-4" />
               </Button>
-              <AiModelSelector
-                selectedModel={selectedModel}
-                onSelectModel={setSelectedModel}
-                effort={effort}
-                onSelectEffort={setEffort}
-              />
+              <div className="min-w-0 max-w-full">
+                <AiModelSelector
+                  selectedModel={selectedModel}
+                  onSelectModel={setSelectedModel}
+                  effort={effort}
+                  onSelectEffort={setEffort}
+                  side="top"
+                  align="start"
+                />
+              </div>
               <Button
                 type="button"
                 size="icon-sm"
@@ -442,7 +448,7 @@ export default function AiChatThread() {
                 aria-label={webSearchEnabled ? "Disable web search" : "Enable web search"}
                 title={webSearchEnabled ? "Web search enabled" : "Enable web search"}
                 className={cn(
-                  "h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  "size-9 shrink-0 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:size-8",
                   webSearchEnabled
                     ? "bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90"
                     : "bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 dark:ring-1",
@@ -450,7 +456,7 @@ export default function AiChatThread() {
                 <Globe aria-hidden="true" className="size-4" />
               </Button>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="ml-auto flex shrink-0 items-center gap-1.5">
               <Button
                 type="button"
                 variant="ghost"
@@ -460,7 +466,7 @@ export default function AiChatThread() {
                 aria-label={isListening ? "Stop voice input" : "Start voice input"}
                 title={isListening ? "Stop voice input" : "Voice input"}
                 className={cn(
-                  "h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  "size-9 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:size-8",
                   isListening
                     ? "bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90"
                     : "bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 dark:ring-1",
@@ -474,7 +480,7 @@ export default function AiChatThread() {
                   onClick={stopStreaming}
                   aria-label="Stop generating"
                   title="Stop generating"
-                  className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 h-8 w-8 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
+                  className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 size-9 rounded-lg shadow-none transition-[color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:size-8">
                   <Square aria-hidden="true" className="size-3 fill-current" />
                 </Button>
               ) : (
@@ -485,7 +491,7 @@ export default function AiChatThread() {
                   onClick={() => submitMessage(prompt)}
                   aria-label="Submit prompt"
                   title="Send prompt"
-                  className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 h-8 w-8 rounded-lg shadow-none transition-[color,background-color,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
+                  className="bg-primary text-primary-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary/90 size-9 rounded-lg shadow-none transition-[color,background-color,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:size-8">
                   <ArrowUp aria-hidden="true" className="size-4" />
                 </Button>
               )}

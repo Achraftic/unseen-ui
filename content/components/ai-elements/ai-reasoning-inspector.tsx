@@ -44,13 +44,13 @@ export default function AiReasoningInspector({
       <div className="flex flex-col gap-2">
         {/* Header Trigger */}
         <div className="flex items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2">
-            <div>
-              <div className="flex items-center gap-1.5">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                 <span className="text-foreground text-xs font-medium">Thought Process</span>
-                <span className="text-muted-foreground text-[9px]">{duration}</span>
+                <span className="text-muted-foreground text-[9px] tabular-nums">{duration}</span>
               </div>
-              <p className="text-muted-foreground text-[10px]">
+              <p className="text-muted-foreground truncate text-[10px] tabular-nums">
                 Generated {tokens} reasoning tokens
               </p>
             </div>
@@ -59,7 +59,7 @@ export default function AiReasoningInspector({
             variant="ghost"
             size="sm"
             onClick={() => setIsOpen(!isOpen)}
-            className="text-muted-foreground hover:text-foreground h-7 gap-1 px-2 text-[11px]">
+            className="text-muted-foreground hover:text-foreground h-9 shrink-0 gap-1 px-2 text-[11px] [@media(hover:hover)_and_(pointer:fine)]:h-7">
             <span>{isOpen ? "Hide logic" : "Show logic"}</span>
             <ChevronDown
               className={cn("size-3 transition-transform duration-200", isOpen && "rotate-180")}
