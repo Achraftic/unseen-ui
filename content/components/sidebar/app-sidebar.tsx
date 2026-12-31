@@ -180,7 +180,7 @@ export default function AppSidebar() {
   const [activeItem, setActiveItem] = React.useState("Overview");
 
   return (
-    <div className="bg-card text-card-foreground relative h-[560px] w-full overflow-hidden rounded-xl shadow-none sm:h-[640px]">
+    <div className="bg-card text-card-foreground relative h-[min(560px,100dvh)] w-full overflow-hidden rounded-xl shadow-none sm:h-[640px]">
       <SidebarProvider defaultOpen={true} className="h-full min-h-0">
         <AppSidebarPanel activeItem={activeItem} onSelectItem={setActiveItem} />
         <DashboardContent activeItem={activeItem} />

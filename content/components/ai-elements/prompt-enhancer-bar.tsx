@@ -59,7 +59,7 @@ export default function PromptEnhancerBar({
         variant="outline"
         size="sm"
         onClick={() => handleEnhance("detailed")}
-        className="border-border/60 bg-background hover:bg-muted/50 h-7 gap-1.5 rounded-full px-2.5 text-xs font-normal transition-transform active:scale-95">
+        className="border-border/60 bg-background hover:bg-muted/50 h-9 gap-1.5 rounded-full px-3 text-xs font-normal transition-transform active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:h-7 [@media(hover:hover)_and_(pointer:fine)]:px-2.5">
         <Maximize2 className="size-3" />
         <span>Add Detail</span>
       </Button>
@@ -67,7 +67,7 @@ export default function PromptEnhancerBar({
         variant="outline"
         size="sm"
         onClick={() => handleEnhance("concise")}
-        className="border-border/60 bg-background hover:bg-muted/50 h-7 gap-1.5 rounded-full px-2.5 text-xs font-normal transition-transform active:scale-95">
+        className="border-border/60 bg-background hover:bg-muted/50 h-9 gap-1.5 rounded-full px-3 text-xs font-normal transition-transform active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:h-7 [@media(hover:hover)_and_(pointer:fine)]:px-2.5">
         <Minimize2 className="size-3" />
         <span>Make Concise</span>
       </Button>
@@ -75,7 +75,7 @@ export default function PromptEnhancerBar({
         variant="outline"
         size="sm"
         onClick={() => handleEnhance("expert")}
-        className="border-border/60 bg-background hover:bg-muted/50 h-7 gap-1.5 rounded-full px-2.5 text-xs font-normal transition-transform active:scale-95">
+        className="border-border/60 bg-background hover:bg-muted/50 h-9 gap-1.5 rounded-full px-3 text-xs font-normal transition-transform active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:h-7 [@media(hover:hover)_and_(pointer:fine)]:px-2.5">
         <UserCheck className="size-3" />
         <span>Expert Persona</span>
       </Button>
@@ -90,7 +90,7 @@ export default function PromptEnhancerBar({
     <div className={`w-full max-w-xl p-2 sm:p-4 ${className}`}>
       <div className="space-y-4">
         {/* Label & status */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Wand2 className="text-foreground size-4" />
             <span className="text-foreground text-sm font-medium">Prompt Enhancer</span>

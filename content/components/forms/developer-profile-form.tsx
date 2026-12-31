@@ -399,7 +399,7 @@ export default function DeveloperProfileForm() {
                         )}>
                         <div className="flex items-center gap-2 sm:gap-2.5">
                           <span>{opt.name}</span>
-                          <span className="bg-muted/80 text-muted-foreground rounded-md px-1.5 py-0.5 text-[10px]">
+                          <span className="bg-muted/80 text-muted-foreground rounded-md px-1.5 py-0.5 text-[11px]">
                             {opt.category}
                           </span>
                         </div>

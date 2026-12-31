@@ -31,7 +31,7 @@ export default function CardJob() {
         <div className="mb-12">
           <div className="mb-2 flex items-center gap-1.5">
             <p className="text-[13px] font-semibold">Anthropic AI</p>
-            <p className="text-muted-foreground/60 text-[10px]">3 days ago</p>
+            <p className="text-muted-foreground/60 text-[11px]">3 days ago</p>
           </div>
           <h2 className="text-foreground text-xl leading-tight font-medium sm:text-2xl">
             Software Engineer

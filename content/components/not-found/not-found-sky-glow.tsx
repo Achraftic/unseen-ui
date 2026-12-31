@@ -21,7 +21,7 @@ function LogoIcon({ className }: { className?: string }) {
 
 export default function NotFoundSkyGlow() {
   return (
-    <div className="bg-background relative flex min-h-[480px] w-full flex-col justify-between overflow-hidden rounded-2xl p-4 sm:p-12 md:p-16 lg:min-h-[640px]">
+    <div className="bg-background relative flex min-h-[min(480px,100dvh)] w-full flex-col justify-between overflow-hidden rounded-2xl p-4 sm:p-12 md:p-16 lg:min-h-[640px]">
       <div className="pointer-events-none flex w-full justify-end select-none">
         <span className="text-foreground/15 text-[80px] leading-none font-light sm:text-[180px] md:text-[240px] lg:text-[280px]">
           404

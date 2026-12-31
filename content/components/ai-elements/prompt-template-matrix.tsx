@@ -141,7 +141,7 @@ export function PromptTemplateMatrix({
             variant="ghost"
             size="xs"
             onClick={handleReset}
-            className="text-muted-foreground hover:text-foreground h-5 gap-1 px-1.5 text-[11px] font-normal">
+            className="text-muted-foreground hover:text-foreground h-8 gap-1 px-2 text-[11px] font-normal [@media(hover:hover)_and_(pointer:fine)]:h-5 [@media(hover:hover)_and_(pointer:fine)]:px-1.5">
             <RotateCcw className="size-3" aria-hidden="true" />
             Reset
           </Button>
@@ -215,7 +215,7 @@ export function PromptTemplateMatrix({
             </span>
           </div>
 
-          <div className="relative flex h-4 items-center">
+          <div className="relative flex h-7 items-center [@media(hover:hover)_and_(pointer:fine)]:h-4">
             <div className="bg-muted pointer-events-none h-1 w-full overflow-hidden rounded-full">
               <div
                 className="bg-foreground h-full rounded-full transition-[width] duration-150"
@@ -231,11 +231,11 @@ export function PromptTemplateMatrix({
               value={temp}
               onChange={(e) => handleTempChange(Number.parseFloat(e.target.value))}
               aria-label="Temperature"
-              className="focus-visible:ring-ring [&::-moz-range-thumb]:bg-foreground [&::-webkit-slider-thumb]:bg-foreground absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full bg-transparent outline-none focus-visible:ring-1 [&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full"
+              className="focus-visible:ring-ring [&::-moz-range-thumb]:bg-foreground [&::-webkit-slider-thumb]:bg-foreground absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full bg-transparent outline-none focus-visible:ring-1 [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [@media(hover:hover)_and_(pointer:fine)]:[&::-moz-range-thumb]:size-3 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [@media(hover:hover)_and_(pointer:fine)]:[&::-webkit-slider-thumb]:size-3"
             />
           </div>
 
-          <div className="text-muted-foreground flex justify-between font-mono text-[10px] tabular-nums">
+          <div className="text-muted-foreground flex justify-between font-mono text-[11px] tabular-nums">
             <span>{minTemperature.toFixed(2)}</span>
             <span>{maxTemperature.toFixed(2)}</span>
           </div>

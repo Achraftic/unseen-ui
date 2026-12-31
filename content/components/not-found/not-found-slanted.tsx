@@ -14,7 +14,7 @@ export default function NotFoundSlanted() {
   const message = "page not found";
 
   return (
-    <div className="border-border bg-background relative flex min-h-[520px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border p-4 text-center select-none lg:min-h-[620px]">
+    <div className="border-border bg-background relative flex min-h-[min(520px,100dvh)] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border p-4 text-center select-none lg:min-h-[620px]">
       <Button
         asChild
         className="group bg-primary text-primary-foreground shadow-primary/20 ring-primary/20 hover:bg-primary/90 my-14 flex size-28 items-center justify-center rounded-full p-0 shadow-lg ring-2 transition-all active:scale-95 sm:my-20 sm:size-32"

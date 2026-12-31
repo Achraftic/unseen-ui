@@ -25,8 +25,9 @@ export default function PasswordStrength() {
     { label: "At least one number", isValid: /\d/.test(password) },
     { label: "At least one symbol", isValid: /[^A-Za-z0-9]/.test(password) },
   ];
-  const strength = requirements.filter((requirement) => requirement.isValid).length - 1 || 0;
-  const isDisabled = strength !== 4;
+  const validCount = requirements.filter((requirement) => requirement.isValid).length;
+  const strength = Math.max(0, validCount - 1);
+  const isDisabled = validCount !== requirements.length;
 
   return (
     <div className="bg-card text-card-foreground mx-auto flex w-full max-w-md flex-col gap-6 rounded-2xl p-6 shadow-none sm:rounded-3xl sm:p-8">

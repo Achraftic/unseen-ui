@@ -113,7 +113,7 @@ export default function NotificationCenter() {
             aria-label="Open notifications">
             <Bell className="text-foreground size-4" />
             {unreadCount > 0 && (
-              <span className="ring-background bg-primary text-primary-foreground absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full text-[10px] font-bold ring-2">
+              <span className="ring-background bg-primary text-primary-foreground absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full text-[11px] font-medium tabular-nums ring-2">
                 {unreadCount}
               </span>
             )}
@@ -131,20 +131,26 @@ export default function NotificationCenter() {
               {unreadCount > 0 && <Badge variant="default">{unreadCount} new</Badge>}
             </div>
 
-            <Button type="button" variant="ghost" size="icon-xs" onClick={() => setOpen(false)}>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              aria-label="Close notifications"
+              onClick={() => setOpen(false)}
+              className="size-8 [@media(hover:hover)_and_(pointer:fine)]:size-6">
               <X />
             </Button>
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center justify-between gap-1 px-4 py-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2">
             <div className="flex items-center gap-1">
               <Button
                 type="button"
                 variant={filter === "all" ? "secondary" : "ghost"}
                 size="sm"
                 onClick={() => setFilter("all")}
-                className="h-7 rounded-full px-3 text-xs">
+                className="h-8 rounded-full px-3 text-xs tabular-nums [@media(hover:hover)_and_(pointer:fine)]:h-7">
                 All ({notifications.length})
               </Button>
               <Button
@@ -152,7 +158,7 @@ export default function NotificationCenter() {
                 variant={filter === "unread" ? "secondary" : "ghost"}
                 size="sm"
                 onClick={() => setFilter("unread")}
-                className="h-7 rounded-full px-3 text-xs">
+                className="h-8 rounded-full px-3 text-xs tabular-nums [@media(hover:hover)_and_(pointer:fine)]:h-7">
                 Unread ({unreadCount})
               </Button>
             </div>
@@ -206,7 +212,7 @@ export default function NotificationCenter() {
                         )}>
                         {notif.title}
                       </h4>
-                      <span className="text-muted-foreground shrink-0 text-[10px]">
+                      <span className="text-muted-foreground shrink-0 text-[11px] tabular-nums">
                         {notif.timestamp}
                       </span>
                     </div>

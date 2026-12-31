@@ -91,7 +91,7 @@ export default function CapsulePricing() {
             <span>Annual</span>
             <span
               className={cn(
-                "rounded-full px-1.5 py-0.5 text-[10px] font-semibold",
+                "rounded-full px-1.5 py-0.5 text-[11px] font-medium tabular-nums",
                 billingCycle === "annually"
                   ? "bg-primary-foreground/20 text-primary-foreground"
                   : "bg-primary/10 text-primary",

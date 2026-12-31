@@ -48,9 +48,9 @@ export default function AiReasoningInspector({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                 <span className="text-foreground text-xs font-medium">Thought Process</span>
-                <span className="text-muted-foreground text-[9px] tabular-nums">{duration}</span>
+                <span className="text-muted-foreground text-[11px] tabular-nums">{duration}</span>
               </div>
-              <p className="text-muted-foreground truncate text-[10px] tabular-nums">
+              <p className="text-muted-foreground truncate text-[11px] tabular-nums">
                 Generated {tokens} reasoning tokens
               </p>
             </div>
@@ -94,7 +94,7 @@ export default function AiReasoningInspector({
                     </motion.div>
                   ))}
                 </div>
-                <div className="text-muted-foreground/80 flex items-center gap-1.5 pt-0.5 text-[10px]">
+                <div className="text-muted-foreground/80 flex items-center gap-1.5 pt-0.5 text-[11px]">
                   <Clock className="size-2.5" />
                   <span>Completed in {duration} with 0 hallucination alerts</span>
                 </div>

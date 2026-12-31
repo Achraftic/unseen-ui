@@ -473,7 +473,7 @@ export default function TableCrm() {
         cell: ({ row }) => (
           <div className="flex flex-col">
             <span className="text-foreground text-sm font-medium">{row.original.company}</span>
-            <span className="inset-shadow-foreground/10 border-border/40 bg-muted/60 text-muted-foreground mt-1 w-fit rounded-md border px-2 py-0.5 text-[10px] font-normal inset-shadow-xs">
+            <span className="inset-shadow-foreground/10 border-border/40 bg-muted/60 text-muted-foreground mt-1 w-fit rounded-md border px-2 py-0.5 text-[11px] font-normal inset-shadow-xs">
               {row.original.industry}
             </span>
           </div>
@@ -540,7 +540,7 @@ export default function TableCrm() {
           return (
             <Badge
               variant="secondary"
-              className={cn("h-5 rounded-md px-2 text-[10px] font-medium", config.badgeClass)}>
+              className={cn("h-5 rounded-md px-2 text-[11px] font-medium", config.badgeClass)}>
               {config.label}
             </Badge>
           );

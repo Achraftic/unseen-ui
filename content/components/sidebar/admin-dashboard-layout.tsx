@@ -147,7 +147,7 @@ function NavUser() {
                 <span className="text-sidebar-foreground truncate text-xs font-medium">
                   Alex Morgan
                 </span>
-                <span className="text-muted-foreground truncate text-[10px]">alex@example.com</span>
+                <span className="text-muted-foreground truncate text-[11px]">alex@example.com</span>
               </div>
 
               <MoreVertical className="text-muted-foreground ml-auto size-4 shrink-0 transition-opacity duration-[220ms] ease-[cubic-bezier(0.32,0.72,0,1)] group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:opacity-0 motion-reduce:transition-none" />
@@ -170,7 +170,7 @@ function NavUser() {
                   <span className="text-sidebar-foreground truncate text-xs font-medium">
                     Alex Morgan
                   </span>
-                  <span className="text-muted-foreground truncate text-[10px]">
+                  <span className="text-muted-foreground truncate text-[11px]">
                     alex@example.com
                   </span>
                 </div>
@@ -354,14 +354,14 @@ export default function AdminDashboardLayout() {
 
   return (
     <div className="bg-sidebar text-sidebar-foreground relative w-full max-w-full overflow-hidden rounded-xl">
-      <SidebarProvider defaultOpen={true} className="min-h-[600px] sm:min-h-[880px]">
+      <SidebarProvider defaultOpen={true} className="min-h-[min(600px,100dvh)] sm:min-h-[880px]">
         <AppSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
         <main className="bg-sidebar w-full min-w-0 flex-1 overflow-hidden">
           <Header />
 
           {/* Dashboard Container with Inset Shadow White */}
           <div className="mt-2 px-2 pb-4 sm:px-4">
-            <div className="bg-background @container min-h-[500px] rounded-xl px-3.5 py-6 inset-shadow-sm inset-shadow-white sm:min-h-screen sm:rounded-2xl sm:px-6 md:px-10 dark:inset-shadow-white/20">
+            <div className="bg-background @container min-h-[min(500px,100dvh)] rounded-xl px-3.5 py-6 inset-shadow-sm inset-shadow-white sm:min-h-dvh sm:rounded-2xl sm:px-6 md:px-10 dark:inset-shadow-white/20">
               <div className="space-y-4">
                 {/* Welcome Section */}
                 <div className="space-y-6">

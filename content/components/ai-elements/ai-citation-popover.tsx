@@ -85,7 +85,7 @@ export function CitationBadge({
               <BookOpen className="size-3.5 shrink-0" />
               <span className="truncate">{item.domain}</span>
             </div>
-            <Badge variant="secondary" className="text-foreground shrink-0 gap-1 text-[10px]">
+            <Badge variant="secondary" className="text-foreground shrink-0 gap-1 text-[11px]">
               <CheckCircle2 className="text-foreground size-3 shrink-0" />
               {item.score}
             </Badge>

@@ -229,7 +229,7 @@ export default function CardSocialProfile() {
               </h3>
               <Badge
                 variant="secondary"
-                className="rounded-md px-1.5 py-0.5 text-[10px] font-normal">
+                className="rounded-md px-1.5 py-0.5 text-[11px] font-normal">
                 Designer
               </Badge>
             </div>
@@ -248,17 +248,17 @@ export default function CardSocialProfile() {
           {/* Metrics Stats Bar */}
           <div className="bg-muted/40 mt-6 grid grid-cols-3 rounded-2xl p-3 text-center">
             <div className="space-y-0.5">
-              <p className="text-foreground text-sm font-medium sm:text-base">142</p>
+              <p className="text-foreground text-sm font-medium tabular-nums sm:text-base">142</p>
               <p className="text-muted-foreground text-[11px]">Posts</p>
             </div>
             <div className="space-y-0.5">
-              <p className="text-foreground text-sm font-medium sm:text-base">
+              <p className="text-foreground text-sm font-medium tabular-nums sm:text-base">
                 {formatNumber(followerCount)}
               </p>
               <p className="text-muted-foreground text-[11px]">Followers</p>
             </div>
             <div className="space-y-0.5">
-              <p className="text-foreground text-sm font-medium sm:text-base">486</p>
+              <p className="text-foreground text-sm font-medium tabular-nums sm:text-base">486</p>
               <p className="text-muted-foreground text-[11px]">Following</p>
             </div>
           </div>
@@ -269,37 +269,37 @@ export default function CardSocialProfile() {
               type="button"
               variant="ghost"
               onClick={() => setActiveTab("posts")}
-              className={`flex-1 rounded-xl py-2 text-xs font-medium shadow-none ${
+              className={`min-w-0 flex-1 gap-1.5 rounded-xl px-2 py-2 text-xs font-medium shadow-none ${
                 activeTab === "posts"
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}>
-              <Grid3X3 className="mr-1.5 size-4" />
-              Posts
+              <Grid3X3 className="size-4 shrink-0" />
+              <span className="truncate">Posts</span>
             </Button>
             <Button
               type="button"
               variant="ghost"
               onClick={() => setActiveTab("reels")}
-              className={`flex-1 rounded-xl py-2 text-xs font-medium shadow-none ${
+              className={`min-w-0 flex-1 gap-1.5 rounded-xl px-2 py-2 text-xs font-medium shadow-none ${
                 activeTab === "reels"
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}>
-              <Film className="mr-1.5 size-4" />
-              Reels
+              <Film className="size-4 shrink-0" />
+              <span className="truncate">Reels</span>
             </Button>
             <Button
               type="button"
               variant="ghost"
               onClick={() => setActiveTab("saved")}
-              className={`flex-1 rounded-xl py-2 text-xs font-medium shadow-none ${
+              className={`min-w-0 flex-1 gap-1.5 rounded-xl px-2 py-2 text-xs font-medium shadow-none ${
                 activeTab === "saved"
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}>
-              <Bookmark className="mr-1.5 size-4" />
-              Saved
+              <Bookmark className="size-4 shrink-0" />
+              <span className="truncate">Saved</span>
             </Button>
           </div>
 

@@ -186,7 +186,7 @@ export function FloatingChatButton({
       )}
       <div
         className={cn(
-          "fixed right-0 bottom-0 z-50 flex items-center justify-center p-6 sm:p-10",
+          "fixed right-0 bottom-0 z-50 flex items-center justify-center p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-10",
           className,
         )}>
         <div ref={containerRef} className="relative">
@@ -227,14 +227,14 @@ export function FloatingChatButton({
                   ease: [0.23, 1, 0.32, 1],
                 }}
                 style={{ transformOrigin: "bottom right" }}
-                className="absolute right-6 bottom-11 mb-3">
+                className="absolute right-4 bottom-12 mb-2 max-w-[calc(100vw-2rem)] sm:right-6 sm:bottom-11 sm:mb-3">
                 <Button
                   variant="secondary"
                   onClick={() => {
                     setIsHelpPromptVisible(false);
                     setIsOpen(true);
                   }}
-                  className="bg-card text-card-foreground h-10 rounded-full rounded-br-none px-4 text-sm shadow-none">
+                  className="bg-card text-card-foreground h-10 rounded-full rounded-br-none px-4 text-sm whitespace-nowrap shadow-none">
                   Hi 👋 there! Need help?
                 </Button>
               </motion.div>
@@ -246,7 +246,13 @@ export function FloatingChatButton({
                 role="dialog"
                 aria-label="AI Assistant Chat"
                 initial={{ width: 0, height: 0, x: 0, y: 0, zIndex: 20 }}
-                animate={{ width: 320, height: 412, x: 0, y: 0, zIndex: 20 }}
+                animate={{
+                  width: "min(320px, calc(100vw - 2rem))",
+                  height: "min(412px, calc(100dvh - 2rem))",
+                  x: 0,
+                  y: 0,
+                  zIndex: 20,
+                }}
                 exit={{
                   width: 0,
                   height: 0,
@@ -268,16 +274,16 @@ export function FloatingChatButton({
                     opacity: 0,
                     transition: { duration: 0.18, ease: "easeOut" },
                   }}
-                  className="flex h-[412px] w-[320px] shrink-0 flex-col justify-between p-4">
+                  className="flex h-[min(412px,calc(100dvh-2rem))] w-[min(320px,calc(100vw-2rem))] shrink-0 flex-col justify-between p-4">
                   {/* Header */}
-                  <div className="flex h-[40px] items-center justify-between gap-1">
-                    <div className="flex flex-1 items-center gap-2">
-                      <div className="relative flex items-center justify-center">
+                  <div className="flex h-10 shrink-0 items-center justify-between gap-1.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-2">
+                      <div className="relative flex shrink-0 items-center justify-center">
                         <Bea animated size={26} />
                         <span className="bg-success absolute -right-0.5 -bottom-0.5 size-2 rounded-full" />
                       </div>
-                      <div>
-                        <h4 className="text-foreground text-xs leading-tight font-medium">
+                      <div className="min-w-0">
+                        <h4 className="text-foreground truncate text-xs leading-tight font-medium">
                           Bea Assistant
                         </h4>
                         <p className="text-muted-foreground text-[11px] leading-none">Online</p>
@@ -287,7 +293,7 @@ export function FloatingChatButton({
                       size="xs"
                       variant="ghost"
                       onClick={handleNewSession}
-                      className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 h-6 rounded-full px-2 text-[11px] shadow-none dark:ring-1">
+                      className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 h-8 shrink-0 rounded-full px-2.5 text-[11px] shadow-none [@media(hover:hover)_and_(pointer:fine)]:h-6 [@media(hover:hover)_and_(pointer:fine)]:px-2 dark:ring-1">
                       {messages.length === 0 ? "Reset" : "New Session"}
                     </Button>
                     <Button
@@ -295,7 +301,7 @@ export function FloatingChatButton({
                       size="icon-xs"
                       onClick={() => setIsOpen(false)}
                       aria-label="Close AI chat assistant"
-                      className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 size-6 rounded-full shadow-none dark:ring-1">
+                      className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 size-8 shrink-0 rounded-full shadow-none [@media(hover:hover)_and_(pointer:fine)]:size-6 dark:ring-1">
                       <X className="size-3.5" />
                     </Button>
                   </div>
@@ -304,7 +310,7 @@ export function FloatingChatButton({
                   <div className="relative flex min-h-0 flex-1 flex-col py-2">
                     {messages.length === 0 ? (
                       <div className="flex flex-1 flex-col justify-center p-3">
-                        <h5 className="text-foreground font-serif text-base font-medium">
+                        <h5 className="text-foreground text-base font-medium tracking-tight">
                           How can I make
                           <br />
                           your experience easier?
@@ -371,7 +377,7 @@ export function FloatingChatButton({
                           variant="ghost"
                           size="xs"
                           onClick={() => handleSend(suggestion)}
-                          className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 h-6 rounded-full px-2.5 text-[11px] shadow-none dark:ring-1">
+                          className="bg-card text-foreground dark:bg-accent-strong dark:text-foreground dark:ring-foreground/12 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent-strong dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/25 h-8 rounded-full px-2.5 text-[11px] shadow-none [@media(hover:hover)_and_(pointer:fine)]:h-6 dark:ring-1">
                           {suggestion}
                         </Button>
                       ))}
