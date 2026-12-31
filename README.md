@@ -1,175 +1,204 @@
 <div align="center">
-  <img src="public/favicon/apple-icon.png" width="76" height="76" alt="UnseenUI Logo" />
+  <a href="https://unseen-ui.vercel.app">
+    <img src="public/favicon/apple-icon.png" width="72" height="72" alt="UnseenUI Logo" />
+  </a>
 
-# UnseenUI
+  <h1>UnseenUI</h1>
 
-**Production-ready, accessible shadcn/ui block registry engineered for Next.js 16 (App Router) and React 19.**
+  <p>
+    <strong>Things I designed when standard UI felt flat.</strong><br />
+    88 open-source, tactile component blocks for React 19, Next.js 16, and Tailwind CSS v4.
+  </p>
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.3-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.3-149eca?style=flat-square&logo=react)](https://react.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.3-38bdf8?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
-[![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Registry-black?style=flat-square&logo=shadcnui)](https://ui.shadcn.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+  <p>
+    <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16.5-27272a?style=flat-square&labelColor=18181b&logo=next.js&logoColor=white" alt="Next.js 16.5" /></a>
+    <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.3-27272a?style=flat-square&labelColor=18181b&logo=react&logoColor=61dafb" alt="React 19.3" /></a>
+    <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-v4.3-27272a?style=flat-square&labelColor=18181b&logo=tailwindcss&logoColor=38bdf8" alt="Tailwind CSS v4.3" /></a>
+    <a href="https://ui.shadcn.com/"><img src="https://img.shields.io/badge/shadcn%2Fui-Registry-27272a?style=flat-square&labelColor=18181b&logo=shadcnui&logoColor=white" alt="shadcn/ui Registry" /></a>
+    <a href="https://github.com/Achraftic/unseen-ui/stargazers"><img src="https://img.shields.io/github/stars/Achraftic/unseen-ui?style=flat-square&labelColor=18181b&color=27272a" alt="GitHub stars" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-27272a?style=flat-square&labelColor=18181b" alt="MIT License" /></a>
+  </p>
 
-[Explore Live Blocks](https://unseen-ui.vercel.app) • [Quick Start](#quick-start) • [DotMates Avatars](#dotmates--expressive-vector-avatars) • [Registry Configuration](#registry-configuration) • [Component Catalog](#component-catalog) • [Local Development](#local-development) • [Pipeline & Scripts](#pipeline-and-build-scripts)
-
+  <p>
+    <a href="https://unseen-ui.vercel.app">Browse blocks</a> ·
+    <a href="https://unseen-ui.vercel.app/docs">Docs</a> ·
+    <a href="https://unseen-ui.vercel.app/dotmates">DotMates</a> ·
+    <a href="https://unseen-ui.vercel.app/templates">Templates</a> ·
+    <a href="https://unseen-ui.vercel.app/docs/mcp">MCP</a> ·
+    <a href="https://unseen-ui.vercel.app/changelog">Changelog</a>
+  </p>
 </div>
+
+<br />
+
+<a href="https://unseen-ui.vercel.app">
+  <img src="public/images/portfolio-frame.png" alt="UnseenUI: Production-ready shadcn/ui block registry for React 19 and Next.js 16" width="100%" />
+</a>
 
 ---
 
-![UnseenUI Preview](public/images/screen-shot-hero.png)
+UnseenUI is not an npm package. It is a [shadcn/ui](https://ui.shadcn.com) registry that copies clean, self-contained TypeScript source straight into your repository, so you own every line and can reshape it without fighting library overrides.
 
-UnseenUI is an open-source shadcn/ui block registry. It provides a single source of truth for production-ready, beautifully designed React 19 components and Next.js 16 App Router blocks that developers can inspect, preview live, and install directly into any application via the `shadcn` CLI.
+## Install
 
-## Quick Start
-
-Install any block directly into your existing project using its full registry URL:
+Install any block directly with the `shadcn` CLI. No extra config required:
 
 ```bash
-# Using pnpm
-pnpm dlx shadcn@latest add https://unseen-ui.vercel.app/r/card-master.json
-
-# Using npm
-npx shadcn@latest add https://unseen-ui.vercel.app/r/card-master.json
-
-# Using bun
-bunx --bun shadcn@latest add https://unseen-ui.vercel.app/r/card-master.json
+pnpm dlx shadcn@latest add https://unseen-ui.vercel.app/r/ai-model-selector.json
 ```
 
-> [!TIP]
-> You do not need to clone the repository to use UnseenUI blocks. The commands above fetch component code and automatically install required dependencies directly into your project.
-
-## DotMates | Expressive Vector Avatars
-
-UnseenUI includes **DotMates**, a collection of expressive, customizable SVG character avatars crafted for modern React 19 and Next.js applications:
-
-- **Interactive Character Studio**: Full studio playground block with live expression tuning (eyes, mouth, scale), palette customization, and instant JSX copy (`@unseen-ui/dotmates-collection`).
-- **Individual Avatar Blocks**: Each avatar character is packaged as an independent block ready to install on demand (`@unseen-ui/dotmate-pip`, `@unseen-ui/dotmate-bea`, `@unseen-ui/dotmate-juno`, etc.).
-- **Zero External Dependencies**: Pure SVG geometry and parametric shapes with full dark mode and OKLCH color token compatibility.
-- **Avatar Stacks & Status Presence**: Clean occlusion for overlapping avatar stacks and online indicator badges.
-
-```bash
-# Install the complete interactive studio collection
-npx shadcn@latest add https://unseen-ui.vercel.app/r/dotmates-collection.json
-
-# Install an individual avatar block (e.g. Pip)
-npx shadcn@latest add https://unseen-ui.vercel.app/r/dotmate-pip.json
-```
-
-Preview all avatars and test interactive expressions live at [/dotmates](https://unseen-ui.vercel.app/dotmates).
-
-## Registry Configuration
-
-To use blocks from this registry, configure your `components.json` file with the remote registry:
+Or register the `@unseen-ui` namespace once in `components.json`:
 
 ```json
 {
   "registries": {
-    "@unseen-ui": "https://unseen-ui.vercel.app/r"
+    "@unseen-ui": "https://unseen-ui.vercel.app/r/{name}.json"
   }
 }
 ```
 
-Once configured, install any block by its identifier:
+Then install blocks by name with any package manager:
 
 ```bash
-pnpm dlx shadcn@latest add @unseen-ui/card-master
-pnpm dlx shadcn@latest add @unseen-ui/dotmates-collection
+pnpm dlx shadcn@latest add @unseen-ui/ai-model-selector
+npx shadcn@latest add @unseen-ui/ai-model-selector
+bunx --bun shadcn@latest add @unseen-ui/ai-model-selector
 ```
 
-## Technical Highlights
+### Usage
 
-- **React 19 & Next.js 16 App Router**: Engineered for Server Components, Turbopack, and async request boundaries.
-- **Tailwind CSS v4 Engine**: Built on `@tailwindcss/postcss` with native CSS theme variables and zero configuration overhead.
-- **Architectural OKLCH Color Palette**: Curated Off White, Ivory, Nude, and Obsidian tones tuned for deep dark void contrast and luminous text.
-- **Accessible Foundation**: Built on Radix UI primitives with full keyboard navigation, screen reader announcements, and focus ring management.
-- **Zero-Runtime Code Highlighting**: Server-side Shiki syntax highlighting supporting dual light and dark themes.
-- **Single Source of Truth**: All blocks are authored once in TypeScript and automatically generate registry manifests, block data caches, and LLM documentation.
-- **Multi-Package Manager Support**: Formatted copy commands for pnpm, bun, npm, and yarn across all block previews.
+Once added, import the block directly from your components directory:
 
-## Component Catalog
+```tsx
+import { AiModelSelector } from "@/components/ai-model-selector";
 
-UnseenUI includes **66 production-ready component blocks across 18 categories**:
+export function PromptToolbar() {
+  return <AiModelSelector showEffort side="top" align="end" />;
+}
+```
 
-| Category         | Blocks | Description                                                                              |
-| ---------------- | :----: | ---------------------------------------------------------------------------------------- |
-| **AI Elements**  |   5    | Model selectors, floating chat triggers, prompt inputs, reasoning shells                 |
-| **Auth**         |   4    | Glassmorphic authentication cards, email magic links, gradient backdrops                 |
-| **Buttons**      |   1    | Tactile button collection with aurora refractions, elevated insets, wrap pills           |
-| **Card**         |   10   | Spotlight cursor cards, inverted cards, stat metrics, hover cards, social cards          |
-| **Dialog**       |   1    | Video lightbox modal with fluid triggers                                                 |
-| **DotMates**     |   11   | Expressive SVG character avatars, expression studio playground, individual avatar blocks |
-| **FAQs**         |   3    | Smooth collapsible accordion question sections                                           |
-| **Features**     |   4    | Interactive feature grids, timelines, technology marquee carousels                       |
-| **Footer**       |   2    | Minimalist and multi-column clean footer layouts                                         |
-| **Forms**        |   5    | Validated contact forms, dropzones, onboarding flows, multi-select primitives            |
-| **Header**       |   4    | Floating dual-pill navbars, responsive headers, notification popovers                    |
-| **Hero**         |   1    | Typography hero banners with callout badges                                              |
-| **Not Found**    |   4    | Minimal and interactive 404 error layouts with return navigation                         |
-| **Pricing**      |   4    | Tiered subscription pricing cards, annual billing toggles                                |
-| **Sidebar**      |   2    | Collapsible dashboard shell navigation and compact sidebars                              |
-| **Table**        |   1    | Data tables with sortable columns and pagination                                         |
-| **Team**         |   1    | Member profile grid showcases                                                            |
-| **Testimonials** |   3    | Social proof cards and testimonial review grids                                          |
+## Why UnseenUI
 
-## Local Development
+- **Open code, zero lock-in**: Every block lives inside your codebase with full TypeScript types and no wrapper runtime.
+- **Built for real viewports**: Preview blocks across live responsive breakpoints with optional interaction sound cues before installing.
+- **Achromatic OKLCH tokens**: Pure neutral surfaces (Chroma = 0) tuned for calm light mode paper and elevated dark mode graphite.
+- **Accessible by default**: Composed on [Radix UI](https://www.radix-ui.com) primitives with keyboard navigation, screen reader support, and clean focus states.
+- **AI native**: Ships with a remote MCP server plus machine-readable [`llms.txt`](https://unseen-ui.vercel.app/llms.txt) and [`llms-full.txt`](https://unseen-ui.vercel.app/llms-full.txt) catalogs.
 
-> [!IMPORTANT]
-> UnseenUI strictly uses **pnpm** (version 9 or higher, tested with pnpm 12). Avoid using `npm` or `yarn` directly to prevent dependency resolution issues.
+## Component catalog
 
-### 1. Clone the repository
+**88 production-ready blocks across 17 categories.** Click any category to preview live and copy source or CLI commands.
+
+| Category                                                      | Blocks | What is inside                                                                                                |
+| :------------------------------------------------------------ | :----: | :------------------------------------------------------------------------------------------------------------ |
+| **[AI Elements](https://unseen-ui.vercel.app/ai-elements)**   |   12   | Chat threads, workspaces, model selectors, reasoning inspector, diff stream, citation popovers, prompt tools  |
+| **[Auth](https://unseen-ui.vercel.app/auth)**                 |   4    | Frosted glass auth shell, gradient login, split view login, password recovery                                 |
+| **[Buttons](https://unseen-ui.vercel.app/buttons)**           |   13   | Ambient radiant, aurora beam, blurred triangles, solar beam, frosted glass, grayless, social auth, wrap pills |
+| **[Card](https://unseen-ui.vercel.app/card)**                 |   11   | Article, inverted corner, job, MasterCard limit, order receipt, social profile, spotlight, image folder, stat |
+| **[Dialog](https://unseen-ui.vercel.app/dialog)**             |   1    | Video lightbox modal with fluid triggers                                                                      |
+| **[DotMates](https://unseen-ui.vercel.app/dotmates)**         |   11   | Expressive SVG character avatars, interactive expression studio, 10 standalone character blocks               |
+| **[FAQs](https://unseen-ui.vercel.app/faqs)**                 |   3    | Smooth accordion, split grid, and editorial split FAQ sections                                                |
+| **[Features](https://unseen-ui.vercel.app/features)**         |   4    | Career timeline, 4-column feature grid, glow feature grid, dual-row tech marquee                              |
+| **[Footer](https://unseen-ui.vercel.app/footer)**             |   2    | Editorial portfolio footer and oversized typographic studio footer                                            |
+| **[Forms](https://unseen-ui.vercel.app/forms)**               |   6    | Contact inquiry, developer profile, job onboarding wizard, OTP verification, password strength, project brief |
+| **[Header](https://unseen-ui.vercel.app/header)**             |   5    | Animated pill, dual-capsule, and floating pill headers, notification center, unified Cmd+K navbar             |
+| **[Hero](https://unseen-ui.vercel.app/hero)**                 |   1    | SaaS hero banner with pill badges and dual CTAs                                                               |
+| **[Not Found](https://unseen-ui.vercel.app/not-found)**       |   4    | Dashboard, outlined, sky glow, and slanted 404 layouts                                                        |
+| **[Pricing](https://unseen-ui.vercel.app/pricing)**           |   4    | Capsule tier, hardware package, SaaS, and subscription pricing cards                                          |
+| **[Sidebar](https://unseen-ui.vercel.app/sidebar)**           |   2    | Complete admin dashboard layout and collapsible icon-rail app sidebar                                         |
+| **[Table](https://unseen-ui.vercel.app/table)**               |   2    | CRM and product inventory datagrids powered by TanStack Table                                                 |
+| **[Testimonials](https://unseen-ui.vercel.app/testimonials)** |   3    | Editorial spotlight carousel, 3-column grid, and masonry testimonial layouts                                  |
+
+Looking for full-page compositions? Explore [Templates](https://unseen-ui.vercel.app/templates).
+
+## DotMates
+
+**[DotMates](https://unseen-ui.vercel.app/dotmates)** is a collection of parametric, zero-dependency SVG character avatars built for React 19 apps, avatar stacks, and presence indicators.
+
+- Install the interactive studio (`dotmates-collection`) to tune eyes, mouth, scale, and palette with live JSX export.
+- Or pull individual characters on demand: `pip`, `bea`, `juno`, `kai`, `lio`, `moss`, `nova`, `otto`, `rex`, and `zuri`.
+
+```bash
+pnpm dlx shadcn@latest add @unseen-ui/dotmates-collection
+pnpm dlx shadcn@latest add @unseen-ui/dotmate-pip
+```
+
+## For AI agents
+
+Connect Cursor, Windsurf, VS Code (Cline / Roo Code), Claude Desktop, or Claude Code directly to the UnseenUI registry over the **Model Context Protocol (MCP)**:
+
+- **MCP endpoint**: `https://unseen-ui.vercel.app/api/mcp`
+- **Tools**: `list_categories`, `get_blocks`, `search_block`, `get_install_command`, `get_block`
+- **LLM index**: [`/llms.txt`](https://unseen-ui.vercel.app/llms.txt) and [`/llms-full.txt`](https://unseen-ui.vercel.app/llms-full.txt)
+
+```bash
+# Claude Code CLI
+claude mcp add unseen-ui https://unseen-ui.vercel.app/api/mcp
+```
+
+Cursor (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "unseen-ui": {
+      "url": "https://unseen-ui.vercel.app/api/mcp"
+    }
+  }
+}
+```
+
+Full setup instructions for every editor live at [unseen-ui.vercel.app/docs/mcp](https://unseen-ui.vercel.app/docs/mcp).
+
+## Local development
+
+Requires **Node.js >= 26.0.0** and **pnpm >= 12.0.0** (`pnpm@12.4.2`). A `preinstall` hook enforces pnpm.
 
 ```bash
 git clone https://github.com/Achraftic/unseen-ui.git
 cd unseen-ui
-```
-
-### 2. Install dependencies
-
-```bash
 pnpm install
-```
-
-### 3. Start the development server
-
-```bash
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Pipeline and Build Scripts
+<details>
+<summary><strong>Registry pipeline, scripts, and customization</strong></summary>
 
-The registry pipeline automates synchronization between authored blocks, public registry items, block caches, and AI documentation:
+Whenever you add, rename, or edit a block inside `content/components/`, regenerate the registry manifests and block cache before building:
 
 ```bash
-# Generate public registry manifests (public/r/*.json)
-pnpm run generate:registry
-
-# Generate block metadata cache and component map (src/lib/blocks-data.json)
-pnpm run generate:blocks
-
-# Generate LLM context documentation (public/llms.txt and public/llms-full.txt)
-pnpm run generate:llms
-
-# Execute complete prebuild validation pipeline
-pnpm run prebuild
-
-# Strict TypeScript type check
-pnpm tsc --noEmit
-
-# Production build
-pnpm build
+pnpm run generate:registry   # Build public/r/*.json manifests
+pnpm run validate:registry   # Validate generated registry output
+pnpm run generate:blocks     # Build src/lib/blocks-data.json and component map
+pnpm run generate:llms       # Build public/llms.txt and public/llms-full.txt
+pnpm run prebuild            # Run all four steps above
+pnpm run check               # Lint, format, and check with Biome
+pnpm run dry:check           # Check duplicate code with jscpd
+pnpm tsc --noEmit            # Strict TypeScript check
+pnpm build                   # Production build
 ```
 
-> [!NOTE]
-> Whenever you add, rename, or modify a block in `content/components/`, run `pnpm run generate:registry && pnpm run generate:blocks` to update the registry cache.
+Branding, URLs, registry namespace, and storage keys are centralized in [`src/lib/constants.ts`](src/lib/constants.ts):
 
-## Configuration & Customization
+- `BRAND_NAME` / `BRAND_TAGLINE`: Display identity for the registry.
+- `DEFAULT_SITE_URL`: Canonical site URL for distribution endpoints.
+- `CLI_PACKAGE_PREFIX`: Registry namespace (`@unseen-ui`).
+- `GITHUB_REPO_URL`: Repository URL used across site chrome and metadata.
 
-Project branding, domain URLs, repository links, and storage keys are centralized in `src/lib/constants.ts`. To adapt UnseenUI for your own registry, adjust the constants in that file:
+</details>
 
-- **`BRAND_NAME`**: Display name for the registry.
-- **`DEFAULT_SITE_URL`**: Canonical site URL for registry distributions.
-- **`CLI_PACKAGE_PREFIX`**: Registry namespace (e.g. `@unseen-ui`).
-- **`GITHUB_REPO_URL`**: Target GitHub repository URL.
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) for architecture conventions, design tokens, and pull request guidelines.
+
+## Built with
+
+- [Next.js 16](https://nextjs.org) · [React 19](https://react.dev) · [Tailwind CSS v4](https://tailwindcss.com)
+- [shadcn/ui](https://ui.shadcn.com) · [Radix UI](https://www.radix-ui.com) · [Motion](https://motion.dev)
+- [Shiki](https://shiki.style) · [TanStack Table](https://tanstack.com/table) · [Lucide](https://lucide.dev)
+
+## License
+
+[MIT](LICENSE) © 2025 [Achraf Tichirra](https://github.com/Achraftic).
