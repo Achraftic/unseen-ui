@@ -370,7 +370,7 @@ export default function AiChatThread() {
         </AnimatePresence>
 
         {/* Prompt Input Box */}
-        <div className="bg-secondary dark:bg-sidebar dark:ring-foreground/12 focus-within:ring-ring/50 mt-auto w-full rounded-2xl p-3 shadow-none transition-[box-shadow] duration-150 focus-within:ring-1 sm:p-4 dark:ring-1">
+        <div className="bg-secondary dark:bg-sidebar dark:ring-foreground/12 mt-auto w-full rounded-2xl p-3 shadow-none sm:p-4 dark:ring-1">
           <input
             ref={fileInputRef}
             type="file"
@@ -411,7 +411,7 @@ export default function AiChatThread() {
                 submitMessage(prompt);
               }
             }}
-            className="text-foreground placeholder:text-muted-foreground min-h-24 w-full resize-none border-0 bg-transparent p-2 text-sm outline-none focus:ring-0"
+            className="text-foreground placeholder:text-muted-foreground min-h-24 w-full resize-none border-0 bg-transparent p-2 text-sm outline-none focus:ring-0 focus:outline-none focus-visible:ring-0 focus-visible:outline-none"
             placeholder={isListening ? "Listening for your prompt..." : "Type here your prompt..."}
           />
 

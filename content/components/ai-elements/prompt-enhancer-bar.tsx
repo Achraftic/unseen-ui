@@ -112,7 +112,7 @@ export default function PromptEnhancerBar({
               onEnhance?.(e.target.value);
             }}
             rows={3}
-            className="text-foreground placeholder:text-muted-foreground w-full resize-none bg-transparent text-sm focus:outline-none"
+            className="text-foreground placeholder:text-muted-foreground w-full resize-none bg-transparent text-sm outline-none focus:ring-0 focus:outline-none focus-visible:ring-0 focus-visible:outline-none"
             placeholder="Type your prompt here..."
           />
         </div>

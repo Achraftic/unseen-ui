@@ -855,8 +855,8 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                                 <MarkdownContent content={message.content} />
                               </div>
 
-                              {message.branches && message.branches.length > 1 && (
-                                <div className="mt-3">
+                              {message.branches && message.branches.length > 1 ? (
+                                <div className="mt-3 flex items-center gap-1">
                                   <AiBranchingSwitcher
                                     responses={message.branches}
                                     currentIndex={message.activeBranchIndex ?? 0}
@@ -867,39 +867,52 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
                                       triggerStreamResponse("Regenerate response variant")
                                     }
                                     renderContent={false}
+                                    className="flex-1"
                                   />
+                                  <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon-xs"
+                                    onClick={() => setFeedbackMessageId(message.id)}
+                                    aria-label="Provide feedback"
+                                    title="Provide feedback"
+                                    className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background size-7 shrink-0 rounded-md">
+                                    <ThumbsDown aria-hidden="true" className="size-3.5" />
+                                  </Button>
+                                </div>
+                              ) : (
+                                <div className="mt-2 flex items-center justify-end gap-1">
+                                  <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon-xs"
+                                    onClick={() => setFeedbackMessageId(message.id)}
+                                    aria-label="Provide feedback"
+                                    title="Provide feedback"
+                                    className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background size-7 rounded-md">
+                                    <ThumbsDown aria-hidden="true" className="size-3.5" />
+                                  </Button>
+                                  <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon-xs"
+                                    onClick={() => handleCopy(message.content, message.id)}
+                                    aria-label={
+                                      copiedId === message.id ? "Copied" : "Copy response"
+                                    }
+                                    title={copiedId === message.id ? "Copied" : "Copy response"}
+                                    className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background size-7 rounded-md">
+                                    {copiedId === message.id ? (
+                                      <Check
+                                        aria-hidden="true"
+                                        className="text-foreground size-3.5"
+                                      />
+                                    ) : (
+                                      <Copy aria-hidden="true" className="size-3.5" />
+                                    )}
+                                  </Button>
                                 </div>
                               )}
-
-                              <div className="mt-2 flex items-center justify-end gap-1">
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon-xs"
-                                  onClick={() => setFeedbackMessageId(message.id)}
-                                  aria-label="Provide feedback"
-                                  title="Provide feedback"
-                                  className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background rounded-md">
-                                  <ThumbsDown aria-hidden="true" className="size-3.5" />
-                                </Button>
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon-xs"
-                                  onClick={() => handleCopy(message.content, message.id)}
-                                  aria-label={copiedId === message.id ? "Copied" : "Copy response"}
-                                  title={copiedId === message.id ? "Copied" : "Copy response"}
-                                  className="text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background rounded-md">
-                                  {copiedId === message.id ? (
-                                    <Check
-                                      aria-hidden="true"
-                                      className="text-foreground size-3.5"
-                                    />
-                                  ) : (
-                                    <Copy aria-hidden="true" className="size-3.5" />
-                                  )}
-                                </Button>
-                              </div>
                             </div>
                           </div>
                         )}
@@ -921,7 +934,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
 
         {/* Composer */}
         <div className="px-4 pt-2 pb-4 sm:px-6 sm:pb-5">
-          <div className="bg-secondary dark:bg-sidebar dark:ring-foreground/12 focus-within:ring-ring/50 mx-auto max-w-3xl rounded-2xl p-3 shadow-none transition-[box-shadow] duration-150 focus-within:ring-1 dark:ring-1">
+          <div className="bg-secondary dark:bg-sidebar dark:ring-foreground/12 mx-auto max-w-3xl rounded-2xl p-3 shadow-none dark:ring-1">
             {attachedFiles.length > 0 && (
               <div className="mb-2 flex flex-wrap gap-1.5">
                 {attachedFiles.map((file, idx) => (
@@ -963,7 +976,7 @@ Keep heavy client modules isolated behind dynamic imports [2].`;
               aria-label="Message"
               autoComplete="off"
               placeholder={isListening ? "Listening..." : "Ask anything..."}
-              className="text-foreground placeholder:text-muted-foreground w-full resize-none border-0 bg-transparent px-1.5 text-sm leading-relaxed outline-none focus:ring-0"
+              className="text-foreground placeholder:text-muted-foreground w-full resize-none border-0 bg-transparent px-1.5 text-sm leading-relaxed outline-none focus:ring-0 focus:outline-none focus-visible:ring-0 focus-visible:outline-none"
             />
 
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pt-1">

@@ -51,7 +51,7 @@ export default function AiBranchingSwitcher({
   };
 
   const footer = (
-    <div className="flex items-center justify-between pt-1">
+    <div className="flex items-center justify-between">
       {/* Branch controls */}
       <div className="flex items-center gap-1.5">
         <Button
@@ -76,26 +76,28 @@ export default function AiBranchingSwitcher({
       </div>
 
       {/* Quick utility actions */}
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1">
         <Button
           variant="ghost"
-          size="sm"
+          size="icon-xs"
           onClick={handleCopy}
-          className="text-muted-foreground h-7 px-2 text-xs">
+          aria-label={copied ? "Copied" : "Copy"}
+          title={copied ? "Copied" : "Copy"}
+          className="text-muted-foreground size-7">
           {copied ? (
-            <Check className="text-foreground mr-1 size-3" />
+            <Check aria-hidden="true" className="text-foreground size-3.5" />
           ) : (
-            <Copy className="mr-1 size-3" />
+            <Copy aria-hidden="true" className="size-3.5" />
           )}
-          {copied ? "Copied" : "Copy"}
         </Button>
         <Button
           variant="ghost"
-          size="sm"
+          size="icon-xs"
           onClick={onRegenerate}
-          className="text-muted-foreground h-7 px-2 text-xs">
-          <RotateCcw className="mr-1 size-3" />
-          Regenerate
+          aria-label="Regenerate"
+          title="Regenerate"
+          className="text-muted-foreground size-7">
+          <RotateCcw aria-hidden="true" className="size-3.5" />
         </Button>
       </div>
     </div>
