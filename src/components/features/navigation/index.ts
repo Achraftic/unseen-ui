@@ -1,5 +1,6 @@
 export * from "./site-header";
 export * from "./site-footer";
+export * from "./footer-watermark";
 export * from "./main-nav";
 export * from "./mobile-nav";
 export * from "./category-dropdown";

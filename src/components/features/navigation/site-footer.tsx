@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Logo from "@/components/features/brand/logo";
+import { FooterWatermark } from "@/components/features/navigation/footer-watermark";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/core/brand-logo";
@@ -90,12 +90,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
         </div>
 
         {/* Bottom Metadata Bar */}
-        <div className="pointer-events-none relative flex justify-center overflow-hidden mask-b-from-24 pb-0 select-none">
-          <Logo
-            aria-hidden="true"
-            className="text-foreground/[0.04] dark:text-foreground/[0.035] -mb-[4%] size-64 transition-all sm:-mb-[28%] sm:size-84 md:-mb-[32%] md:size-96 lg:-mb-[18%] lg:size-[28rem]"
-          />
-        </div>
+        <FooterWatermark />
         <div className="mt-12 flex flex-col items-center justify-between gap-4 text-xs sm:flex-row">
           <p className="text-muted-foreground">
             &copy; {new Date().getFullYear()} {siteConfig.name}
@@ -119,8 +114,6 @@ export function SiteFooter({ className }: SiteFooterProps) {
           </div>
         </div>
       </div>
-
-      {/* Giant Architectural Watermark Logo in Bottom - Half Submerged with Muted Low Opacity */}
     </footer>
   );
 }
